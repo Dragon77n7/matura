@@ -102,7 +102,10 @@ try {
     }
     if (t.type === 'matching') for (let k = 0; k < t.left.length; k++) await ev(`document.querySelector('[data-match="${k}"][data-value="${t.answer[k]}"]').click()`);
     if (t.type === 'short') await ev(`const el = document.querySelector('.short__input'); el.value = ${JSON.stringify(wrong ? '999' : t.answer.join('; '))}; el.dispatchEvent(new Event('input', { bubbles: true }));`);
-    if (t.type === 'open') await ev(`const el = document.querySelector('.open__text'); el.value = 'Δ = 1, x1 = 2, x2 = 3'; el.dispatchEvent(new Event('input', { bubbles: true }));`);
+    if (t.type === 'open') {
+      await ev(`const el = document.querySelector('.open__text'); el.value = 'Δ = 1, x1 = 2, x2 = 3'; el.dispatchEvent(new Event('input', { bubbles: true }));`);
+      ok(await waitFor(`document.querySelectorAll('.assist-live .assist__line--none').length === 1`), 'test: podgląd odczytanego zapisu (bez oceniania w trakcie testu)');
+    }
     if (i === 4) await shot('04-dopasowanie-telefon');
     if (i < testDef.taskIds.length - 1) await ev(`document.querySelector('[data-action="next"]').click()`);
   }
@@ -120,7 +123,9 @@ try {
   await ev(`document.querySelector('[data-action="confirm"]').click()`);
   await wait(200);
   ok(await ev(`return document.querySelector('h1').textContent.includes('Oceń')`), 'ekran samooceny zadań otwartych');
-  await ev(`document.querySelector('[data-criterion="0"]').click(); document.querySelector('[data-criterion="1"]').click();`);
+  ok(await ev(`return document.querySelector('[data-criterion="0"]').checked && !document.querySelector('[data-criterion="1"]').checked`), 'asystent zaznaczył kryterium „pierwiastki”, a „zbiór rozwiązań” nie');
+  ok(await ev(`return document.querySelector('.assist__proposal')?.textContent.includes('1/2')`), 'propozycja asystenta: 1/2 pkt');
+  await ev(`document.querySelectorAll('[data-criterion]').forEach((c) => { c.checked = true; })`);
   await shot('05-samoocena-telefon');
   await ev(`document.querySelector('[data-action="results"]').click()`);
   await wait(700);
@@ -173,6 +178,27 @@ try {
   await ev(`document.querySelector('[data-action="check"]').click()`);
   ok(await ev(`return !!document.querySelector('.feedback--ok')`), 'krótka odpowiedź 12π uznana');
   await shot('11-cwiczenie-dobrze-telefon');
+
+  // zadanie otwarte w ćwiczeniach: asystent sprawdza kroki na bieżąco
+  await go('#/cwicz/matematyka-podstawowa/funkcja-kwadratowa');
+  for (let k = 0; k < 5 && !(await ev(`return !!document.querySelector('.open__text')`)); k++) await ev(`document.querySelector('[data-action="next"]').click()`);
+  ok(await ev(`return !!document.querySelector('.open__text')`), 'ćwiczenia: zadanie otwarte');
+  await ev(`const el = document.querySelector('.open__text'); el.value = 'Δ = 25 - 24 = 2\\nΔ = 25 - 24 = 1\\nx1 = (5-1)/2 = 2, x2 = (5+1)/2 = 3\\nx ∈ '; el.focus(); el.setSelectionRange(el.value.length, el.value.length); el.dispatchEvent(new Event('input', { bubbles: true }));`);
+  await ev(`document.querySelector('.open [data-key="["]').click()`);
+  await ev(`const el = document.querySelector('.open__text'); el.value += '2, 3]'; el.dispatchEvent(new Event('input', { bubbles: true }));`);
+  ok(await waitFor(`document.querySelectorAll('.assist__line--bad').length === 1 && document.querySelectorAll('.assist__line--ok').length === 3`), 'asystent: 1 linia z błędem, 3 poprawne');
+  ok(await ev(`return document.querySelector('.open__text').value.includes('x ∈ [2, 3]')`), 'przycisk symbolu wstawia znak do rozwiązania');
+  ok(await ev(`return document.querySelector('.assist__line--bad').textContent.includes('Błąd rachunkowy')`), 'asystent opisuje błąd rachunkowy');
+  await ev(`document.querySelector('.howto').open = true`);
+  ok(await ev(`return document.querySelectorAll('.howto__table tbody tr').length >= 12 && !document.querySelector('.howto .katex-error, .assist .katex-error')`), 'ściąga „jak zapisywać” i wzory bez błędów');
+  await ev(`document.querySelector('.open__text').scrollIntoView()`);
+  await shot('20-asystent-telefon');
+  await ev(`document.querySelector('.howto').open = false; document.querySelector('[data-action="check"]').click()`);
+  ok(await ev(`return document.querySelector('.assist__proposal')?.textContent.includes('2/2') && [...document.querySelectorAll('[data-criterion]')].every((c) => c.checked)`), 'samoocena: asystent proponuje 2/2 pkt');
+  await ev(`document.querySelector('.selfscore').scrollIntoView()`);
+  await shot('21-asystent-samoocena-telefon');
+  await ev(`document.querySelector('[data-action="selfscore"]').click()`);
+  ok(await ev(`return !!document.querySelector('.feedback--ok')`), 'zatwierdzona ocena 2/2');
 
   await go('#/przedmiot/matematyka-podstawowa');
   ok(await ev(`return document.querySelectorAll('.topic .level--good, .topic .level--mid, .topic .level--weak').length === 13`), 'statystyki działów na stronie przedmiotu');

@@ -3,6 +3,8 @@
 import { esc, rich, $, $$, pts } from './dom.js';
 import { LETTERS, STATUS_LABEL } from '../core/checker.js';
 import { evaluate, splitValues } from '../core/answer-parser.js';
+import { analyzeSolution, proposeScore } from '../core/step-check.js';
+import { tokenize, parseSegment, segmentLatex } from '../core/expr.js';
 
 const TYPE_LABEL = {
   single: 'Zadanie zamknięte',
@@ -28,6 +30,8 @@ export function taskMeta(task, number, topicName) {
  * HTML treści zadania i pól odpowiedzi.
  * opts.locked  – odpowiedzi nie można już zmieniać
  * opts.reveal  – pokaż oznaczenia dobrze/źle (po sprawdzeniu)
+ * opts.assist  – zadania otwarte: 'full' (asystent sprawdza kroki na bieżąco – ćwiczenia)
+ *                albo 'preview' (tylko podgląd odczytanego zapisu – test, żeby nie podpowiadać)
  */
 export function taskBody(task, answer, opts = {}) {
   const { locked = false, reveal = false } = opts;
@@ -99,16 +103,96 @@ export function taskBody(task, answer, opts = {}) {
       </div>`;
       break;
 
-    case 'open':
+    case 'open': {
+      const mode = locked ? 'none' : (opts.assist || 'preview');
       controls = `<div class="open">
-        <label class="short__label" for="open-${esc(task.id)}">Twoje rozwiązanie <span class="muted">(możesz też liczyć na kartce)</span></label>
-        <textarea id="open-${esc(task.id)}" class="input open__text" rows="5" placeholder="Zapisz obliczenia i odpowiedź…" ${dis}>${esc(answer?.text || '')}</textarea>
-        <p class="muted small">Po zakończeniu zobaczysz rozwiązanie wzorcowe i kryteria oceniania, a punkty przyznasz sobie samodzielnie – uczciwie.</p>
+        <label class="short__label" for="open-${esc(task.id)}">Twoje rozwiązanie <span class="muted">(jeden krok w jednej linii)</span></label>
+        <textarea id="open-${esc(task.id)}" class="input open__text" rows="6" spellcheck="false" autocapitalize="off" data-assist="${mode}"
+          placeholder="Pisz każdy krok w nowej linii, np.&#10;Δ = 25 - 24 = 1&#10;x1 = (5-1)/2 = 2&#10;x ∈ [2, 3]" ${dis}>${esc(answer?.text || '')}</textarea>
+        ${locked ? '' : keysHTML(OPEN_KEYS)}
+        ${mode === 'none' ? '' : `<div class="assist-live" aria-live="polite">${assistHTML(analyzeSolution(answer?.text, task), { marks: mode === 'full' })}</div>`}
+        ${locked ? '' : howtoHTML()}
+        <p class="muted small">${mode === 'full'
+          ? 'Asystent na bieżąco sprawdza rachunki i przekształcenia. Na końcu porównasz rozwiązanie z wzorcowym i zatwierdzisz punkty.'
+          : 'Pod polem widzisz, jak komputer odczytał Twój zapis. Sprawdzenie kroków i propozycję punktów zobaczysz po zakończeniu testu.'}</p>
       </div>`;
       break;
+    }
   }
 
   return `<div class="task__question">${rich(task.question)}</div>${controls}`;
+}
+
+// Przyciski symboli pod polem rozwiązania zadania otwartego.
+const OPEN_KEYS = ['²', '^', '√', '/', 'π', 'Δ', '≤', '≥', '≠', '∈', '∪', '∞', '[', ']', '|'];
+const keysHTML = (keys) => `<div class="keys" aria-label="Symbole matematyczne">
+  ${keys.map((k) => `<button type="button" class="key" data-key="${esc(k)}" aria-label="Wstaw ${esc(k)}">${esc(k)}</button>`).join('')}
+</div>`;
+
+// Ściąga „jak zapisywać” – kolumna „komputer odczyta” jest liczona przez ten sam program, który sprawdza rozwiązania.
+const HOWTO = [
+  ['Potęga', 'x^2', 'albo x² (przycisk ²)'],
+  ['Potęga z dłuższym wykładnikiem', '2^(n+1)', 'wykładnik w nawiasie'],
+  ['Pierwiastek', '√(x+1)', 'albo sqrt(x+1); krótko: √2'],
+  ['Ułamek', '(5-1)/2', 'licznik i mianownik w nawiasach'],
+  ['Mnożenie', '4ac - 2*x', 'można bez znaku: 2x, 4ac; znak: * albo ·'],
+  ['Ułamek dziesiętny', '2,5 + 0.5', 'przecinek albo kropka'],
+  ['Indeks dolny', 'x1 + x2 + a_n', ''],
+  ['Delta', 'Δ = b^2 - 4ac', 'albo słowo delta'],
+  ['Nierówności', 'x <= 3, x >= -1', 'albo przyciski ≤ ≥ ≠'],
+  ['Przedział', 'x ∈ [2, 3]', 'albo x ∈ <2; 3>'],
+  ['Nieskończoność i suma', 'x ∈ (-∞, 1) ∪ (3, ∞)', '∞ możesz pisać jako inf, ∪ jako U'],
+  ['Kilka rozwiązań', 'x = 2 lub x = 3', 'albo: x1 = 2, x2 = 3'],
+  ['Wartość bezwzględna', '|x - 3| < 2', ''],
+  ['Trygonometria (stopnie)', 'sin30 + cos(60)', ''],
+];
+function howtoHTML() {
+  const show = (src) => {
+    const node = parseSegment(tokenize(src) || []);
+    return node ? rich(`$${segmentLatex(node)}$`) : '';
+  };
+  return `<details class="howto">
+    <summary>✍️ Jak zapisywać matematykę, żeby komputer zrozumiał</summary>
+    <div class="table-wrap"><table class="howto__table">
+      <thead><tr><th>Pisz tak</th><th>Komputer odczyta</th></tr></thead>
+      <tbody>${HOWTO.map(([what, src, note]) => `<tr>
+        <td><span class="howto__what">${esc(what)}</span><br><code>${esc(src)}</code>${note ? `<br><span class="muted small">${esc(note)}</span>` : ''}</td>
+        <td>${show(src)}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <ul class="howto__tips">
+      <li><b>Jeden krok = jedna linia.</b> Linia może zaczynać się od „=” albo „&lt;” – wtedy jest dalszym ciągiem poprzedniej.</li>
+      <li>Kilka wyników w jednej linii oddziel przecinkiem albo słowem „lub”.</li>
+      <li>Komentarze pisz zwykłymi słowami (więc, bo, czyli, ramiona w górę) – komputer je pokaże, ale ich nie liczy.</li>
+      <li>Pod polem widzisz, jak komputer odczytał zapis. Jeśli wygląda inaczej, niż chcesz – dodaj nawiasy.</li>
+    </ul>
+  </details>`;
+}
+
+/**
+ * Wynik asystenta jako HTML: każda linia ucznia ładnie zapisana + oznaczenia ✓ ✗ !.
+ * marks=false – sam podgląd odczytanego zapisu (bez oceniania, np. w trakcie testu).
+ */
+export function assistHTML(analysis, { marks = true } = {}) {
+  if (!analysis.lines.length) return '';
+  const ICON = { ok: '✓', bad: '✗', warn: '!', none: '•' };
+  const SR = { ok: 'poprawne', bad: 'błąd', warn: 'uwaga', none: '' };
+  const { ok, bad, warn } = analysis.summary;
+  const head = marks
+    ? `🤖 Asystent: <b>${ok}</b> ${ok === 1 ? 'linia poprawna' : 'linie poprawne'}${bad ? `, <b>${bad}</b> z błędem` : ''}${warn ? `, <b>${warn}</b> do sprawdzenia` : ''}`
+    : 'Tak komputer odczytał Twój zapis:';
+  return `<p class="assist__head">${head}</p>
+  <ol class="assist">${analysis.lines.map((l) => {
+    const st = marks ? l.status : 'none';
+    // części linii łączymy spacją – oprócz znaków interpunkcyjnych, które przyklejamy do poprzedniej części
+    const body = l.parts.map((p, i) => (i && !(p.kind === 'text' && /^[.,:;!?]/.test(p.text)) ? ' ' : '')
+      + (p.kind === 'math' ? rich(`$${p.latex}$`) : p.kind === 'raw' ? `<code>${esc(p.text)}</code>` : esc(p.text))).join('');
+    const notes = marks ? l.marks.filter((m) => m.status !== 'ok' || l.status === 'ok') : l.marks.filter((m) => m.status === 'warn' && m.msg.startsWith('Nie rozumiem'));
+    return `<li class="assist__line assist__line--${st}">
+      <span class="assist__icon" aria-label="${SR[st]}">${ICON[st]}</span>
+      <div class="assist__body"><div class="assist__math">${body}</div>
+        ${notes.length ? `<ul class="assist__notes">${notes.map((m) => `<li class="assist__note--${m.status}">${rich(m.msg)}</li>`).join('')}</ul>` : ''}
+      </div></li>`;
+  }).join('')}</ol>`;
 }
 
 /** „Odczytano: ≈ 3,46” – uczeń widzi, jak komputer zrozumiał jego zapis. */
@@ -143,7 +227,8 @@ export function bindTask(root, taskOrGetter, getAnswer, onChange) {
       arr[Number(btn.dataset.match)] = Number(btn.dataset.value);
       onChange(arr);
     } else if (btn.dataset.key !== undefined) {
-      const input = $('.short__input', root);
+      const input = btn.closest('.short, .open')?.querySelector('.short__input, .open__text');
+      if (!input) return;
       const k = btn.dataset.key;
       const start = input.selectionStart ?? input.value.length;
       const end = input.selectionEnd ?? input.value.length;
@@ -154,6 +239,7 @@ export function bindTask(root, taskOrGetter, getAnswer, onChange) {
     }
   });
 
+  let assistTimer = 0;
   root.addEventListener('input', (e) => {
     if (e.target.classList.contains('short__input')) {
       onChange(e.target.value, { soft: true });
@@ -161,6 +247,15 @@ export function bindTask(root, taskOrGetter, getAnswer, onChange) {
       if (p) p.innerHTML = previewText(e.target.value);
     } else if (e.target.classList.contains('open__text')) {
       onChange({ ...(getAnswer() || {}), text: e.target.value }, { soft: true });
+      // podgląd / asystent – z małym opóźnieniem, żeby nie liczyć przy każdym klawiszu
+      const live = $('.assist-live', root);
+      const area = e.target;
+      if (live) {
+        clearTimeout(assistTimer);
+        assistTimer = setTimeout(() => {
+          live.innerHTML = assistHTML(analyzeSolution(area.value, current()), { marks: area.dataset.assist === 'full' });
+        }, 250);
+      }
     }
   });
 }
@@ -204,16 +299,22 @@ export function feedbackHTML(task, result) {
 
 /** Samoocena zadania otwartego: rozwiązanie wzorcowe + kryteria do zaznaczenia. */
 export function selfScoreHTML(task, answer) {
-  const ticked = answer?.criteria || [];
+  // Asystent sprawdza zapis i zaznacza kryteria, które znalazł – uczeń to zatwierdza albo poprawia.
+  const analysis = answer?.text?.trim() ? analyzeSolution(answer.text, task) : null;
+  const proposal = analysis ? proposeScore(task, analysis) : null;
+  const ticked = answer?.criteria || (proposal?.available ? proposal.met : []);
   return `<div class="selfscore">
-    ${answer?.text?.trim() ? `<div class="selfscore__own"><b>Twoje rozwiązanie:</b><pre>${esc(answer.text)}</pre></div>` : ''}
+    ${analysis ? `<div class="selfscore__own"><b>Twoje rozwiązanie – sprawdzone przez asystenta:</b>${assistHTML(analysis)}</div>` : ''}
+    ${proposal?.available ? `<p class="assist__proposal">🤖 Propozycja asystenta: <b>${proposal.points}/${task.points} pkt</b>.
+      Kryteria, które znalazł w Twoim zapisie, są już zaznaczone. Sprawdź je i popraw, jeśli czegoś nie zrozumiał
+      (np. rozumowania opisanego słowami albo rysunku na kartce).</p>` : ''}
     <div class="selfscore__model"><b>Rozwiązanie wzorcowe:</b> ${rich(task.solution)}</div>
     <ol class="steps">${(task.steps || []).map((s) => `<li>${rich(s)}</li>`).join('')}</ol>
     <fieldset class="criteria">
       <legend>Kryteria oceniania – zaznacz te, które spełnia Twoje rozwiązanie:</legend>
       ${task.criteria.map((c, i) => `<label class="criterion">
         <input type="checkbox" data-criterion="${i}" ${ticked[i] ? 'checked' : ''}>
-        <span><b>${pts(c.points)}</b> – ${rich(c.text)}</span>
+        <span><b>${pts(c.points)}</b> – ${rich(c.text)}${proposal?.met[i] ? ' <span class="chip chip--auto">🤖 wykrył asystent</span>' : ''}</span>
       </label>`).join('')}
     </fieldset>
     <p class="muted small">Oceniaj uczciwie – tylko wtedy analiza pokaże, co naprawdę trzeba powtórzyć.</p>

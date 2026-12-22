@@ -50,6 +50,8 @@ js/views/               ekrany: start, przedmiot, test, ćwiczenia, wyniki, CKE,
 data/subjects.json      lista przedmiotów
 data/<przedmiot>/       topics.json (działy), tasks.json (zadania), tests.json (testy)
 data/<przedmiot>/lekcje/ lekcje powtórkowe – jeden plik na dział (<id działu>.json)
+js/core/expr.js         odczyt zapisu matematycznego ucznia (wyrażenia, równania, przedziały)
+js/core/step-check.js   asystent zadań otwartych: sprawdzanie kroków i propozycja punktów
 vendor/katex/           biblioteka do wzorów matematycznych (lokalna kopia)
 tests/                  testy automatyczne
 ```
@@ -106,6 +108,37 @@ Pola zależne od typu:
 Uczeń może wpisać krótką odpowiedź jako: `3/4`, `0,75`, `2√3`, `2sqrt(3)`, `12π`, `x = 4`, a kilka wartości oddziela średnikiem: `-2; 5`.
 
 Żeby zadanie trafiło do testu, dopisz jego `id` w `tests.json`. W ćwiczeniach według działów pojawia się samo.
+
+## Asystent sprawdzania zadań otwartych
+
+Plik `js/core/expr.js` czyta zapis ucznia (np. `x^2-4x+5 = (x-2)^2+1`, `x ∈ [2, 3]`), a `js/core/step-check.js`
+sprawdza linijka po linijce: rachunki, przekształcenia (porównuje obie strony dla wielu wartości $x$),
+nierówności prawdziwe dla każdego $x$, pierwiastki równań i zbiory rozwiązań nierówności.
+W ćwiczeniach ✓ / ✗ pojawiają się na bieżąco, w teście – dopiero po zakończeniu (żeby nie podpowiadać).
+Na koniec asystent zaznacza kryteria, które znalazł, i proponuje punkty – uczeń je zatwierdza.
+
+Żeby asystent proponował punkty, dopisz do zadania otwartego:
+
+```jsonc
+"check": { "target": "x^2-5x+6<=0", "env": { "a": 1, "b": -5, "c": 6 } },  // co rozwiązujemy + znane stałe
+"criteria": [
+  { "points": 1, "text": "…", "auto": [[{ "roots": [2, 3] }]] },
+  { "points": 1, "text": "…", "auto": [[{ "solution": "x^2-5x+6<=0" }]] }
+]
+```
+
+`auto` to lista wariantów (wystarczy jeden), a wariant to lista warunków (wszystkie muszą zajść):
+
+| warunek | znaczenie |
+|---|---|
+| `{ "claim": "Δ<0" }` | uczeń poprawnie zapisał tę zależność (także w łańcuchu, np. `Δ = 16-20 = -4 < 0`) |
+| `{ "form": "(x-2)^2+1" }` | uczeń zapisał wyrażenie równe temu, w tej samej postaci (kwadrat nawiasu) |
+| `{ "roots": [2, 3] }` | uczeń podał te rozwiązania równania |
+| `{ "solution": "x^2-5x+6<=0" }` | uczeń podał poprawny zbiór rozwiązań tej nierówności |
+| `{ "text": ["ramiona w gór"] }` | w rozwiązaniu jest któryś z tych fragmentów tekstu |
+
+Wzory w warunkach piszesz tak samo jak uczeń (bez `$`). `npm test` sprawdza, czy da się je odczytać,
+i ocenia kilkanaście przykładowych rozwiązań – dopisz swoje do listy `SOLUTIONS` w `tests/sprawdz.mjs`.
 
 ## Jak edytować lub dodać lekcję
 

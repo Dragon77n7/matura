@@ -144,6 +144,59 @@ for (const t of readJSON('data/matematyka-podstawowa/tasks.json').tasks) walk(t,
 for (const l of allLessons) walk(l, `lekcja ${l.topic}`);
 console.log(`  sprawdzono wzorów: ${formulasChecked}`);
 
+// ---------------------------------------------------------------- asystent zadań otwartych
+section('Asystent sprawdzania zadań otwartych');
+const { analyzeSolution, proposeScore } = await import('../js/core/step-check.js');
+const { tokenize: tok, parseSegment: parseSeg } = await import('../js/core/expr.js');
+const openTasks = readJSON("data/matematyka-podstawowa/tasks.json").tasks;
+const taskOf = (id) => openTasks.find((x) => x.id === id);
+// Każde zadanie otwarte: dane dla asystenta muszą być poprawne.
+for (const t of openTasks.filter((x) => x.type === "open")) {
+  if (t.check?.target) ok(!!parseSeg(tok(t.check.target)), `${t.id}: nie da się odczytać check.target`);
+  for (const c of t.criteria) for (const variant of c.auto || []) for (const cond of variant) {
+    const src = cond.claim || cond.form || cond.solution;
+    if (src) ok(!!parseSeg(tok(src)), `${t.id}: nie da się odczytać warunku „${src}”`);
+    ok(['claim', 'form', 'roots', 'solution', 'text'].some((k) => k in cond), `${t.id}: nieznany warunek ${JSON.stringify(cond)}`);
+  }
+}
+// Rozwiązania przykładowe → oczekiwana propozycja punktów.
+const SOLUTIONS = [
+  ['mp-wy-03', 'x^2-4x+5 = x^2-4x+4+1 = (x-2)^2+1\n(x-2)^2 >= 0, więc (x-2)^2+1 >= 1 > 0', 2],
+  ['mp-wy-03', 'x²-4x+5 = (x-2)²+1', 1],
+  ['mp-wy-03', 'Δ = 16-20 = -4 < 0\na = 1 > 0', 2],
+  ['mp-wy-03', 'delta = 16 - 20 = -4\nramiona w górę i Δ<0 więc nad osią', 2],
+  ['mp-wy-03', 'Δ = 16-20 = -4', 1],
+  ['mp-wy-03', 'x^2-4x+5 = (x-2)^2-1 > 0', 0],
+  ['mp-wy-03', 'nie wiem', 0],
+  ['mp-wy-03', '', 0],
+  ['mp-fk-03', 'Δ = 25-24 = 1\nx1 = 2, x2 = 3\nx ∈ [2,3]', 2],
+  ['mp-fk-03', 'x1=2 x2=3\nx∈<2;3>', 2],
+  ['mp-fk-03', 'Odp: 2 ≤ x ≤ 3, bo x=2 lub x=3', 2],
+  ['mp-fk-03', 'Δ=1\nx1=2, x2=3\nx ∈ (2,3)', 1],
+  ['mp-fk-03', '2 ≤ x ≤ 3', 1],
+  ['mp-fk-03', 'x1 = 1, x2 = 6\nx ∈ [1,6]', 0],
+  ['mp-fk-03', 'x ∈ (-∞,2] ∪ [3,∞)', 0],
+];
+for (const [id, text, want] of SOLUTIONS) {
+  const got = proposeScore(taskOf(id), analyzeSolution(text, taskOf(id))).points;
+  ok(got === want, `asystent ${id}: „${text.replace(/\n/g, ' | ')}” → ${got} pkt, oczekiwano ${want}`);
+}
+// Oznaczenia pojedynczych linii.
+const lineStatus = (text, task = {}) => analyzeSolution(text, task).lines.map((l) => l.status).join(',');
+const LINES = [
+  ['16 - 20 = -4', 'ok'], ['16 - 20 = 4', 'bad'], ['2,5 * 2 = 5', 'ok'], ['√16 = 4', 'ok'], ['sin30 = 1/2', 'ok'],
+  ['(x-2)^2 = x^2-4x+4', 'ok'], ['(x+3)^2 = x^2+9', 'warn'], ['(x-2)^2 >= 0', 'ok'], ['x^2 + 1 > 0', 'ok'],
+  ['2x+3 = 7\n2x = 4\nx = 2', 'none,ok,ok'], ['2x+3 = 7\nx = 3', 'none,bad'],
+  ['x^2-5x+6=0\nx1 = 2, x2 = 3', 'none,ok'], ['Δ = 25 - 24 = 2\nΔ = 25 - 24 = 1', 'bad,ok'],
+  ['x^2-4x+5\n= x^2-4x+4+1\n= (x-2)^2+1', 'none,ok,ok'], ['x ∈ [3, 2]', 'bad'],
+  ['Odp: x = 2', 'none'], ['f(2) = 4 - 10 + 6 = 0', 'ok'], ['2(x+1 = 4', 'warn'],
+];
+for (const [text, want] of LINES) {
+  const got = lineStatus(text);
+  ok(got === want, `asystent: „${text.replace(/\n/g, ' | ')}” → ${got}, oczekiwano ${want}`);
+}
+console.log(`  sprawdzono ${SOLUTIONS.length} rozwiązań i ${LINES.length} zapisów`);
+
 // ---------------------------------------------------------------- odczyt odpowiedzi
 section('Odczyt krótkich odpowiedzi');
 const near = (a, b) => a !== null && Math.abs(a - b) < 1e-9;

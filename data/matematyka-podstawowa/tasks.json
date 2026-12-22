@@ -282,13 +282,61 @@
       "criteria": [
         {
           "points": 1,
-          "text": "Zapisanie wyrażenia w postaci $(x-2)^{2}+1$ ALBO obliczenie $\\Delta=-4<0$."
+          "text": "Zapisanie wyrażenia w postaci $(x-2)^{2}+1$ ALBO obliczenie $\\Delta=-4<0$.",
+          "auto": [
+            [
+              {
+                "form": "(x-2)^2+1"
+              }
+            ],
+            [
+              {
+                "claim": "Δ=-4"
+              }
+            ]
+          ]
         },
         {
           "points": 1,
-          "text": "Pełne uzasadnienie: $(x-2)^{2}\\ge 0$, więc wyrażenie jest $\\ge 1>0$ ALBO $\\Delta<0$ i $a>0$, więc wykres leży nad osią $Ox$."
+          "text": "Pełne uzasadnienie: $(x-2)^{2}\\ge 0$, więc wyrażenie jest $\\ge 1>0$ ALBO $\\Delta<0$ i $a>0$, więc wykres leży nad osią $Ox$.",
+          "auto": [
+            [
+              {
+                "claim": "x^2-4x+5>0"
+              }
+            ],
+            [
+              {
+                "claim": "Δ<0"
+              },
+              {
+                "claim": "a>0"
+              }
+            ],
+            [
+              {
+                "claim": "Δ<0"
+              },
+              {
+                "text": [
+                  "ramiona w gór",
+                  "ramiona skierowane w gór",
+                  "nad osi",
+                  "powyżej osi"
+                ]
+              }
+            ]
+          ]
         }
-      ]
+      ],
+      "check": {
+        "target": "x^2-4x+5>0",
+        "env": {
+          "a": 1,
+          "b": -4,
+          "c": 5
+        }
+      }
     },
     {
       "id": "mp-rn-01",
@@ -563,13 +611,38 @@
       "criteria": [
         {
           "points": 1,
-          "text": "Poprawne wyznaczenie pierwiastków trójmianu: $x_1=2$, $x_2=3$ (lub zaznaczenie ich na szkicu wykresu)."
+          "text": "Poprawne wyznaczenie pierwiastków trójmianu: $x_1=2$, $x_2=3$ (lub zaznaczenie ich na szkicu wykresu).",
+          "auto": [
+            [
+              {
+                "roots": [
+                  2,
+                  3
+                ]
+              }
+            ]
+          ]
         },
         {
           "points": 1,
-          "text": "Poprawny zbiór rozwiązań: $[2,3]$ (lub zapis $2\\le x\\le 3$)."
+          "text": "Poprawny zbiór rozwiązań: $[2,3]$ (lub zapis $2\\le x\\le 3$).",
+          "auto": [
+            [
+              {
+                "solution": "x^2-5x+6<=0"
+              }
+            ]
+          ]
         }
-      ]
+      ],
+      "check": {
+        "target": "x^2-5x+6<=0",
+        "env": {
+          "a": 1,
+          "b": -5,
+          "c": 6
+        }
+      }
     },
     {
       "id": "mp-ci-01",

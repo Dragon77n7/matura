@@ -251,7 +251,37 @@ a.card:active { transform: scale(.99); }
 }
 .short__preview { min-height: 1.5em; margin-top: 6px; font-size: .9rem; color: var(--text-2); }
 .warn-text { color: var(--mid); }
-.open__text { font-size: 1rem; resize: vertical; }
+.open__text { font-size: 1.05rem; resize: vertical; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; line-height: 1.6; }
+
+/* asystent sprawdzania zadań otwartych */
+.assist-live:empty { display: none; }
+.assist-live { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); }
+.assist__head { margin: 0 0 6px; font-size: .92rem; color: var(--text-2); }
+.assist { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.assist__line { display: flex; gap: 10px; align-items: flex-start; padding: 6px 8px; border-radius: 8px; border-left: 4px solid transparent; }
+.assist__line--ok { border-left-color: var(--good); }
+.assist__line--bad { border-left-color: var(--bad); background: var(--bad-bg); }
+.assist__line--warn { border-left-color: var(--mid); background: var(--mid-bg); }
+.assist__icon { flex: 0 0 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .8rem; background: var(--surface); color: var(--text-2); }
+.assist__line--ok .assist__icon { background: var(--good); color: var(--surface); }
+.assist__line--bad .assist__icon { background: var(--bad); color: var(--surface); }
+.assist__line--warn .assist__icon { background: var(--mid); color: var(--surface); }
+.assist__body { min-width: 0; flex: 1; }
+.assist__math { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.assist__notes { margin: 2px 0 0; padding-left: 18px; font-size: .88rem; }
+.assist__notes li { margin: 2px 0; }
+.assist__notes .katex { white-space: nowrap; }
+.assist__note--ok { color: var(--text-2); }
+.assist__proposal { padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); }
+.chip--auto { font-size: .75rem; vertical-align: middle; }
+.howto { margin-top: 10px; }
+.howto summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 6px 0; }
+.howto__table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.howto__table th, .howto__table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.howto__table code { white-space: nowrap; }
+.howto__what { font-weight: 600; font-size: .85rem; color: var(--text-2); }
+.howto__table td:last-child { font-size: 1.05rem; }
+.howto__tips { font-size: .9rem; padding-left: 20px; }
 
 .nav-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
 .finish-area { margin-top: 8px; }

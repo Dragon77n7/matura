@@ -102,7 +102,7 @@ export async function practiceView({ subject: subjectId, topic: topicId }, root)
       bottom = hintsHTML(t, s.hints[t.id] || 0) +
         `<button class="btn btn--wide" data-action="check" ${canCheck ? '' : 'disabled'}>${t.type === 'open' ? 'Pokaż rozwiązanie i oceń się' : 'Sprawdź'}</button>`;
     }
-    card.innerHTML = taskMeta(t, s.index + 1) + taskBody(t, answer, { locked: !!result || !!s.selfScoring[t.id], reveal: !!result }) + bottom;
+    card.innerHTML = taskMeta(t, s.index + 1) + taskBody(t, answer, { locked: !!result || !!s.selfScoring[t.id], reveal: !!result, assist: 'full' }) + bottom;
 
     // Przycisk „Sprawdź” musi reagować na wpisywanie krótkiej odpowiedzi (bez przerysowania całego zadania).
     const input = card.querySelector('.short__input');
