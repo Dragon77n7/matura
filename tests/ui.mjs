@@ -1,6 +1,8 @@
 // Test w przeglądarce: uruchamia serwer i ukryty Chrome, przeklikuje całą aplikację
 // i zapisuje zrzuty ekranu do tests/zrzuty/.  Uruchom:  npm run test:ui
 // Wymaga zainstalowanego Google Chrome lub Microsoft Edge.
+// Sprawdzenie strony opublikowanej w internecie (PowerShell):
+//   $env:ADRES="https://dragon77n7.github.io/matura/"; npm run test:ui
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SHOTS = path.join(ROOT, 'tests', 'zrzuty');
 const PORT = 8891, DEBUG = 9345;
-const BASE = `http://localhost:${PORT}/`;
+const BASE = process.env.ADRES || `http://localhost:${PORT}/`;
 const BROWSERS = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
@@ -21,7 +23,7 @@ if (!browserPath) { console.log('Nie znaleziono Chrome ani Edge.'); process.exit
 fs.mkdirSync(SHOTS, { recursive: true });
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const server = spawn(process.execPath, [path.join(ROOT, 'server.mjs')], { env: { ...process.env, PORT: String(PORT) }, stdio: 'ignore' });
+const server = process.env.ADRES ? null : spawn(process.execPath, [path.join(ROOT, 'server.mjs')], { env: { ...process.env, PORT: String(PORT) }, stdio: 'ignore' });
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'maturapro-ui-'));
 const browser = spawn(browserPath, ['--headless=new', `--remote-debugging-port=${DEBUG}`, `--user-data-dir=${profile}`,
   '--no-first-run', '--no-default-browser-check', '--window-size=1280,900', 'about:blank'], { stdio: 'ignore' });
@@ -199,5 +201,5 @@ try {
 
 ok(errors.length === 0, 'błędy w konsoli przeglądarki:\n    ' + errors.join('\n    '));
 console.log(`\n${failed ? '❌' : '✅'} Zaliczone: ${passed}, błędy: ${failed}. Zrzuty ekranu: tests/zrzuty/`);
-ws.close(); browser.kill(); server.kill();
+ws.close(); browser.kill(); server?.kill();
 setTimeout(() => { try { fs.rmSync(profile, { recursive: true, force: true }); } catch { /* pomiń */ } process.exit(failed ? 1 : 0); }, 800);

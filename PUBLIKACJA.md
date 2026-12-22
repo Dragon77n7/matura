@@ -1,5 +1,10 @@
 # Jak opublikować MaturaPro w internecie (za darmo)
 
+> ✅ **Strona jest już opublikowana:** https://dragon77n7.github.io/matura/
+> Repozytorium: https://github.com/Dragon77n7/matura
+> Kroki 1–4 poniżej są już zrobione – zostały opisane, żebyś wiedział, jak to działa (i mógł to powtórzyć przy innym projekcie).
+> **Na co dzień potrzebujesz tylko kroku 5:** po zmianach dwuklik na `publikuj.bat`.
+
 Po publikacji strona będzie działać na **każdym komputerze, telefonie i tablecie** pod stałym adresem, np.
 `https://dragon77n7.github.io/matura/`. Nikt nie musi niczego instalować – wystarczy przeglądarka.
 
