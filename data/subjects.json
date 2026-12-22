@@ -1,0 +1,29 @@
+{
+  "subjects": [
+    {
+      "id": "matematyka-podstawowa",
+      "name": "Matematyka",
+      "level": "podstawowy",
+      "icon": "∑",
+      "available": true,
+      "folder": "data/matematyka-podstawowa",
+      "description": "Liczby, funkcje, geometria, ciągi, prawdopodobieństwo i statystyka."
+    },
+    {
+      "id": "polski-podstawowy",
+      "name": "Język polski",
+      "level": "podstawowy",
+      "icon": "✒",
+      "available": false,
+      "description": "Epoki literackie, lektury, wypracowanie. Wkrótce."
+    },
+    {
+      "id": "angielski-podstawowy",
+      "name": "Język angielski",
+      "level": "podstawowy",
+      "icon": "A",
+      "available": false,
+      "description": "Reading, listening, grammar, e-mail. Wkrótce."
+    }
+  ]
+}

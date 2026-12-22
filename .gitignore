@@ -1,0 +1,4 @@
+node_modules/
+tests/zrzuty/
+.DS_Store
+Thumbs.db

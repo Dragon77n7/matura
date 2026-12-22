@@ -1,0 +1,1216 @@
+{
+  "subjectId": "matematyka-podstawowa",
+  "tasks": [
+    {
+      "id": "mp-ppl-01",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "question": "Liczba $\\dfrac{2^{5}\\cdot 2^{-3}}{2^{4}}$ jest równa",
+      "options": [
+        "$\\dfrac{1}{4}$",
+        "$4$",
+        "$\\dfrac{1}{8}$",
+        "$16$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Przy mnożeniu potęg o tej samej podstawie wykładniki dodajemy, a przy dzieleniu – odejmujemy.",
+        "Potęga o ujemnym wykładniku: $a^{-n}=\\dfrac{1}{a^{n}}$."
+      ],
+      "solution": "$\\dfrac{2^{5}\\cdot 2^{-3}}{2^{4}}=2^{5+(-3)-4}=2^{-2}=\\dfrac{1}{4}$. Odpowiedź A.",
+      "steps": [
+        "Licznik: $2^{5}\\cdot 2^{-3}=2^{5+(-3)}=2^{2}$.",
+        "Dzielenie przez $2^{4}$: $2^{2}:2^{4}=2^{2-4}=2^{-2}$.",
+        "Zamieniamy wykładnik ujemny: $2^{-2}=\\dfrac{1}{2^{2}}=\\dfrac{1}{4}$."
+      ],
+      "mistakes": {
+        "1": "Zgubiony minus w wykładniku: wynik to $2^{-2}$, a nie $2^{2}$.",
+        "2": "Błąd w rachunku na wykładnikach. Policz jeszcze raz: $5+(-3)-4$.",
+        "3": "Wykładniki zostały dodane zamiast odjęte przy dzieleniu."
+      }
+    },
+    {
+      "id": "mp-ppl-02",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "question": "Liczba $\\log_{3} 54-\\log_{3} 2$ jest równa",
+      "options": [
+        "$3$",
+        "$27$",
+        "$\\log_{3} 52$",
+        "$2$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Różnica logarytmów o tej samej podstawie: $\\log_a x-\\log_a y=\\log_a \\dfrac{x}{y}$.",
+        "Do jakiej potęgi trzeba podnieść $3$, żeby otrzymać $27$?"
+      ],
+      "solution": "$\\log_{3} 54-\\log_{3} 2=\\log_{3}\\dfrac{54}{2}=\\log_{3} 27=3$, bo $3^{3}=27$. Odpowiedź A.",
+      "steps": [
+        "Stosujemy wzór na różnicę logarytmów: $\\log_{3} 54-\\log_{3} 2=\\log_{3}\\dfrac{54}{2}$.",
+        "Dzielimy: $\\dfrac{54}{2}=27$.",
+        "$\\log_{3} 27$ to wykładnik, do którego podnosimy $3$, aby dostać $27$. Ponieważ $3^{3}=27$, wynik to $3$."
+      ],
+      "mistakes": {
+        "1": "$27$ to liczba logarytmowana, a nie wartość logarytmu. Trzeba jeszcze obliczyć $\\log_{3} 27$.",
+        "2": "Różnica logarytmów to logarytm ilorazu, a nie logarytm różnicy liczb.",
+        "3": "Sprawdź: $3^{2}=9$, a nie $27$."
+      }
+    },
+    {
+      "id": "mp-ppl-03",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "short",
+      "difficulty": 3,
+      "points": 1,
+      "question": "Oblicz wartość wyrażenia $\\log_{2} 8+\\log_{5}\\dfrac{1}{25}+\\sqrt[3]{-27}$.",
+      "answer": [
+        "-2"
+      ],
+      "answerDisplay": "$-2$",
+      "inputHint": "Wpisz liczbę, np. -5",
+      "hints": [
+        "Oblicz każdy składnik osobno.",
+        "$\\dfrac{1}{25}=5^{-2}$, a pierwiastek trzeciego stopnia z liczby ujemnej istnieje."
+      ],
+      "solution": "$\\log_{2} 8=3$, $\\log_{5}\\dfrac{1}{25}=-2$, $\\sqrt[3]{-27}=-3$. Suma: $3+(-2)+(-3)=-2$.",
+      "steps": [
+        "$\\log_{2} 8=3$, bo $2^{3}=8$.",
+        "$\\log_{5}\\dfrac{1}{25}=-2$, bo $5^{-2}=\\dfrac{1}{25}$.",
+        "$\\sqrt[3]{-27}=-3$, bo $(-3)^{3}=-27$.",
+        "Dodajemy: $3-2-3=-2$."
+      ],
+      "mistakes": [
+        {
+          "value": "8",
+          "text": "Dwa błędy znaku: $\\log_{5}\\frac{1}{25}=-2$ oraz $\\sqrt[3]{-27}=-3$."
+        },
+        {
+          "value": "4",
+          "text": "Pierwiastek trzeciego stopnia z $-27$ to $-3$, a nie $3$."
+        },
+        {
+          "value": "2",
+          "text": "$\\log_{5}\\frac{1}{25}=-2$, a nie $2$ – liczba mniejsza od $1$ ma ujemny logarytm (dla podstawy większej od $1$)."
+        }
+      ]
+    },
+    {
+      "id": "mp-pr-01",
+      "topic": "procenty",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "question": "Cena kurtki wynosiła $250$ zł. Po obniżce o $20\\%$ kurtka kosztuje",
+      "options": [
+        "$230$ zł",
+        "$200$ zł",
+        "$50$ zł",
+        "$220$ zł"
+      ],
+      "answer": 1,
+      "hints": [
+        "$20\\%$ to $0{,}2$ ceny. Najpierw oblicz kwotę obniżki."
+      ],
+      "solution": "Obniżka: $0{,}2\\cdot 250=50$ zł. Nowa cena: $250-50=200$ zł. Szybciej: $0{,}8\\cdot 250=200$. Odpowiedź B.",
+      "steps": [
+        "$20\\%$ z $250$: $0{,}2\\cdot 250=50$ zł.",
+        "Odejmujemy obniżkę: $250-50=200$ zł.",
+        "Sprawdzenie innym sposobem: po obniżce zostaje $80\\%$ ceny, czyli $0{,}8\\cdot 250=200$ zł."
+      ],
+      "mistakes": {
+        "0": "Odjęto $20$ zł zamiast $20\\%$ ceny.",
+        "2": "$50$ zł to sama obniżka, a pytanie dotyczy nowej ceny.",
+        "3": "Błąd rachunkowy: $20\\%$ z $250$ to $50$, a nie $30$."
+      }
+    },
+    {
+      "id": "mp-pr-02",
+      "topic": "procenty",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "question": "Cenę towaru podniesiono o $10\\%$, a następnie nową cenę obniżono o $10\\%$. Po tych dwóch zmianach cena towaru jest",
+      "options": [
+        "taka sama jak na początku.",
+        "o $1\\%$ niższa niż na początku.",
+        "o $1\\%$ wyższa niż na początku.",
+        "o $10\\%$ niższa niż na początku."
+      ],
+      "answer": 1,
+      "hints": [
+        "Oznacz cenę początkową przez $x$. Podwyżka o $10\\%$ to mnożenie przez $1{,}1$.",
+        "Obniżka o $10\\%$ liczona jest od NOWEJ ceny – to mnożenie przez $0{,}9$."
+      ],
+      "solution": "$x\\cdot 1{,}1\\cdot 0{,}9=0{,}99x$. Cena końcowa to $99\\%$ ceny początkowej, czyli jest o $1\\%$ niższa. Odpowiedź B.",
+      "steps": [
+        "Po podwyżce: $1{,}1x$.",
+        "Po obniżce o $10\\%$ nowej ceny: $0{,}9\\cdot 1{,}1x=0{,}99x$.",
+        "$0{,}99x$ to $99\\%$ ceny początkowej, więc cena spadła o $1\\%$."
+      ],
+      "mistakes": {
+        "0": "Typowa pułapka: obie zmiany o $10\\%$ liczone są od różnych kwot, więc się nie znoszą.",
+        "2": "Druga zmiana to obniżka, więc cena końcowa nie może być wyższa – policz $1{,}1\\cdot 0{,}9$.",
+        "3": "Procenty z dwóch zmian nie dodają się ani nie odejmują wprost. Policz $1{,}1\\cdot 0{,}9$."
+      }
+    },
+    {
+      "id": "mp-pr-03",
+      "topic": "procenty",
+      "type": "short",
+      "difficulty": 3,
+      "points": 1,
+      "question": "Liczba $a$ stanowi $40\\%$ liczby $b$, gdzie $b>0$. Ile procent liczby $a$ stanowi liczba $b$? Wpisz samą liczbę procent.",
+      "answer": [
+        "250"
+      ],
+      "answerDisplay": "$250\\%$",
+      "inputHint": "Wpisz liczbę, np. 120",
+      "hints": [
+        "Zapisz: $a=0{,}4b$.",
+        "Oblicz $\\dfrac{b}{a}$ i zamień na procenty."
+      ],
+      "solution": "$a=0{,}4b$, więc $\\dfrac{b}{a}=\\dfrac{1}{0{,}4}=2{,}5=250\\%$.",
+      "steps": [
+        "Z treści: $a=0{,}4b$.",
+        "Szukamy, jaką częścią $a$ jest $b$: $\\dfrac{b}{a}=\\dfrac{b}{0{,}4b}=\\dfrac{1}{0{,}4}=2{,}5$.",
+        "$2{,}5=250\\%$."
+      ],
+      "mistakes": [
+        {
+          "value": "60",
+          "text": "To nie jest „reszta do 100%”. Trzeba policzyć iloraz $\\dfrac{b}{a}$."
+        },
+        {
+          "value": "140",
+          "text": "Procenty nie odwracają się przez dodanie. Policz $\\dfrac{1}{0{,}4}$."
+        },
+        {
+          "value": "2.5",
+          "text": "Dobrze policzony iloraz, ale trzeba go zamienić na procenty: $2{,}5=250\\%$."
+        }
+      ]
+    },
+    {
+      "id": "mp-wy-01",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "question": "Wyrażenie $(x-3)^{2}$ jest równe",
+      "options": [
+        "$x^{2}-9$",
+        "$x^{2}-6x+9$",
+        "$x^{2}+9$",
+        "$x^{2}-3x+9$"
+      ],
+      "answer": 1,
+      "hints": [
+        "Wzór skróconego mnożenia: $(a-b)^{2}=a^{2}-2ab+b^{2}$."
+      ],
+      "solution": "$(x-3)^{2}=x^{2}-2\\cdot x\\cdot 3+3^{2}=x^{2}-6x+9$. Odpowiedź B.",
+      "steps": [
+        "Rozpoznajemy wzór $(a-b)^{2}=a^{2}-2ab+b^{2}$, gdzie $a=x$, $b=3$.",
+        "$a^{2}=x^{2}$, $2ab=2\\cdot x\\cdot 3=6x$, $b^{2}=9$.",
+        "Wynik: $x^{2}-6x+9$."
+      ],
+      "mistakes": {
+        "0": "$(a-b)^{2}\\ne a^{2}-b^{2}$. Wyrażenie $a^{2}-b^{2}$ to $(a-b)(a+b)$.",
+        "2": "Pominięto środkowy wyraz $-2ab$.",
+        "3": "Zapomniano o dwójce w wyrazie $2ab$."
+      }
+    },
+    {
+      "id": "mp-wy-02",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "scoring": "all",
+      "question": "Oceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "statements": [
+        {
+          "text": "Dla każdych liczb rzeczywistych $a$, $b$ prawdziwa jest równość $(a+b)^{2}=a^{2}+b^{2}$.",
+          "answer": false
+        },
+        {
+          "text": "Dla każdych liczb rzeczywistych $a$, $b$ prawdziwa jest równość $a^{2}-b^{2}=(a-b)(a+b)$.",
+          "answer": true
+        },
+        {
+          "text": "Dla każdej liczby rzeczywistej $x$ prawdziwa jest równość $(2x+1)^{2}=4x^{2}+4x+1$.",
+          "answer": true
+        }
+      ],
+      "hints": [
+        "Sprawdź pierwsze zdanie dla $a=b=1$."
+      ],
+      "solution": "1. F – np. dla $a=b=1$: $(1+1)^{2}=4$, a $1^{2}+1^{2}=2$. 2. P – wzór na różnicę kwadratów. 3. P – $(2x)^{2}+2\\cdot 2x\\cdot 1+1^{2}=4x^{2}+4x+1$.",
+      "steps": [
+        "Zdanie 1: $(a+b)^{2}=a^{2}+2ab+b^{2}$, a $2ab$ nie zawsze jest zerem – kontrprzykład $a=b=1$. Fałsz.",
+        "Zdanie 2: to wzór na różnicę kwadratów. Prawda.",
+        "Zdanie 3: $(2x+1)^{2}=(2x)^{2}+2\\cdot 2x\\cdot 1+1=4x^{2}+4x+1$. Prawda."
+      ],
+      "mistakes": {
+        "0": "Najczęstszy błąd w algebrze: $(a+b)^{2}\\ne a^{2}+b^{2}$ – brakuje wyrazu $2ab$.",
+        "2": "Pamiętaj, że $(2x)^{2}=4x^{2}$, a nie $2x^{2}$."
+      }
+    },
+    {
+      "id": "mp-wy-03",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "open",
+      "difficulty": 3,
+      "points": 2,
+      "question": "Wykaż, że dla każdej liczby rzeczywistej $x$ prawdziwa jest nierówność $x^{2}-4x+5>0$.",
+      "hints": [
+        "Spróbuj zapisać $x^{2}-4x+5$ jako kwadrat pewnego wyrażenia plus liczba.",
+        "$x^{2}-4x+4=(x-2)^{2}$."
+      ],
+      "solution": "$x^{2}-4x+5=(x^{2}-4x+4)+1=(x-2)^{2}+1$. Kwadrat dowolnej liczby jest nieujemny: $(x-2)^{2}\\ge 0$, więc $(x-2)^{2}+1\\ge 1>0$. To kończy dowód.",
+      "steps": [
+        "Rozbijamy $5$ na $4+1$: $x^{2}-4x+5=x^{2}-4x+4+1$.",
+        "Zwijamy wzór skróconego mnożenia: $x^{2}-4x+4=(x-2)^{2}$.",
+        "Mamy $(x-2)^{2}+1$. Ponieważ $(x-2)^{2}\\ge 0$ dla każdego $x$, to $(x-2)^{2}+1\\ge 1$.",
+        "Liczba większa lub równa $1$ jest dodatnia, więc nierówność jest prawdziwa dla każdego $x$.",
+        "Inny sposób: $\\Delta=16-20=-4<0$ i $a=1>0$, więc parabola leży cała nad osią $Ox$."
+      ],
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie wyrażenia w postaci $(x-2)^{2}+1$ ALBO obliczenie $\\Delta=-4<0$."
+        },
+        {
+          "points": 1,
+          "text": "Pełne uzasadnienie: $(x-2)^{2}\\ge 0$, więc wyrażenie jest $\\ge 1>0$ ALBO $\\Delta<0$ i $a>0$, więc wykres leży nad osią $Ox$."
+        }
+      ]
+    },
+    {
+      "id": "mp-rn-01",
+      "topic": "rownania-nierownosci",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "question": "Rozwiązaniem równania $3x-7=2x+5$ jest liczba",
+      "options": [
+        "$12$",
+        "$-2$",
+        "$2$",
+        "$-12$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Przenieś wyrazy z $x$ na lewą stronę, a liczby na prawą. Przy przenoszeniu zmieniamy znak."
+      ],
+      "solution": "$3x-2x=5+7$, czyli $x=12$. Sprawdzenie: $3\\cdot 12-7=29$ i $2\\cdot 12+5=29$. Odpowiedź A.",
+      "steps": [
+        "Odejmujemy $2x$ od obu stron: $x-7=5$.",
+        "Dodajemy $7$ do obu stron: $x=12$.",
+        "Sprawdzamy: $L=36-7=29$, $P=24+5=29$. Zgadza się."
+      ],
+      "mistakes": {
+        "1": "Liczba $-7$ została przeniesiona bez zmiany znaku ($x=5-7$).",
+        "2": "Błąd znaków przy przenoszeniu obu liczb.",
+        "3": "Błąd znaku. Zawsze sprawdzaj wynik, wstawiając go do równania."
+      }
+    },
+    {
+      "id": "mp-rn-02",
+      "topic": "rownania-nierownosci",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "question": "Zbiorem wszystkich rozwiązań nierówności $-2x+4\\ge 10$ jest przedział",
+      "options": [
+        "$(-\\infty,-3]$",
+        "$[-3,+\\infty)$",
+        "$(-\\infty,3]$",
+        "$[3,+\\infty)$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Gdy dzielisz obie strony nierówności przez liczbę ujemną, musisz zmienić zwrot nierówności."
+      ],
+      "solution": "$-2x\\ge 6$, dzielimy przez $-2$ i zmieniamy zwrot: $x\\le -3$, czyli $x\\in(-\\infty,-3]$. Odpowiedź A.",
+      "steps": [
+        "Odejmujemy $4$: $-2x\\ge 6$.",
+        "Dzielimy przez $-2$ (liczba ujemna!), więc zmieniamy $\\ge$ na $\\le$: $x\\le -3$.",
+        "Zapis przedziałem: $(-\\infty,-3]$ – nawias kwadratowy, bo $-3$ też spełnia nierówność."
+      ],
+      "mistakes": {
+        "1": "Nie zmieniono zwrotu nierówności przy dzieleniu przez liczbę ujemną.",
+        "2": "Zgubiony znak minus przy dzieleniu $6:(-2)$.",
+        "3": "Dwa błędy naraz: znak wyniku i zwrot nierówności."
+      }
+    },
+    {
+      "id": "mp-rn-03",
+      "topic": "rownania-nierownosci",
+      "type": "short",
+      "difficulty": 3,
+      "points": 1,
+      "question": "Rozwiąż równanie $x^{3}-4x=0$. Wpisz wszystkie rozwiązania, oddzielając je średnikami.",
+      "answer": [
+        "-2",
+        "0",
+        "2"
+      ],
+      "answerDisplay": "$x\\in\\{-2,\\,0,\\,2\\}$",
+      "inputHint": "np. -1; 3; 5",
+      "hints": [
+        "Wyłącz $x$ przed nawias.",
+        "$x^{2}-4=(x-2)(x+2)$. Iloczyn jest równy zero, gdy jeden z czynników jest zerem."
+      ],
+      "solution": "$x(x^{2}-4)=0$, czyli $x(x-2)(x+2)=0$. Stąd $x=0$ lub $x=2$ lub $x=-2$.",
+      "steps": [
+        "Wyłączamy wspólny czynnik: $x^{3}-4x=x(x^{2}-4)$.",
+        "Rozkładamy różnicę kwadratów: $x^{2}-4=(x-2)(x+2)$.",
+        "Równanie $x(x-2)(x+2)=0$ jest spełnione, gdy $x=0$, $x=2$ albo $x=-2$."
+      ],
+      "mistakes": [
+        {
+          "value": "2; -2",
+          "text": "Zgubione rozwiązanie $x=0$. Nie dziel równania przez $x$ – wyłącz $x$ przed nawias."
+        },
+        {
+          "value": "-2; 2",
+          "text": "Zgubione rozwiązanie $x=0$. Nie dziel równania przez $x$ – wyłącz $x$ przed nawias."
+        },
+        {
+          "value": "2",
+          "text": "Równanie $x^{2}=4$ ma dwa rozwiązania: $2$ i $-2$. Brakuje też $x=0$."
+        }
+      ]
+    },
+    {
+      "id": "mp-fl-01",
+      "topic": "funkcja-liniowa",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "question": "Miejscem zerowym funkcji liniowej $f(x)=2x-6$ jest liczba",
+      "options": [
+        "$3$",
+        "$-6$",
+        "$-3$",
+        "$6$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Miejsce zerowe to taki argument $x$, dla którego $f(x)=0$."
+      ],
+      "solution": "$2x-6=0\\Rightarrow 2x=6\\Rightarrow x=3$. Odpowiedź A.",
+      "steps": [
+        "Przyrównujemy wzór do zera: $2x-6=0$.",
+        "$2x=6$, więc $x=3$."
+      ],
+      "mistakes": {
+        "1": "$-6$ to wyraz wolny – punkt przecięcia wykresu z osią $Oy$, a nie miejsce zerowe.",
+        "2": "Błąd znaku przy przenoszeniu $-6$.",
+        "3": "Zapomniano podzielić przez współczynnik $2$."
+      }
+    },
+    {
+      "id": "mp-fl-02",
+      "topic": "funkcja-liniowa",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "question": "Prosta przechodzi przez punkty $A=(1,2)$ i $B=(3,8)$. Współczynnik kierunkowy tej prostej jest równy",
+      "options": [
+        "$3$",
+        "$\\dfrac{1}{3}$",
+        "$5$",
+        "$-3$"
+      ],
+      "answer": 0,
+      "hints": [
+        "$a=\\dfrac{y_B-y_A}{x_B-x_A}$ – zmiana $y$ podzielona przez zmianę $x$."
+      ],
+      "solution": "$a=\\dfrac{8-2}{3-1}=\\dfrac{6}{2}=3$. Odpowiedź A.",
+      "steps": [
+        "Zmiana $y$: $8-2=6$.",
+        "Zmiana $x$: $3-1=2$.",
+        "$a=\\dfrac{6}{2}=3$."
+      ],
+      "mistakes": {
+        "1": "Odwrócony iloraz: dzielimy różnicę $y$ przez różnicę $x$, nie odwrotnie.",
+        "2": "Błąd w obliczeniu różnic współrzędnych.",
+        "3": "Błąd znaku. Gdy $x$ rośnie i $y$ rośnie, współczynnik jest dodatni."
+      }
+    },
+    {
+      "id": "mp-fl-03",
+      "topic": "funkcja-liniowa",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 3,
+      "scoring": "perItem",
+      "question": "Dopasuj do każdej funkcji (1–3) zdanie (A–D), które ją poprawnie opisuje. Jedno zdanie zostanie niewykorzystane.",
+      "left": [
+        "$f(x)=-3x+2$",
+        "$g(x)=4$",
+        "$h(x)=\\dfrac{1}{2}x-1$"
+      ],
+      "right": [
+        "Funkcja jest stała.",
+        "Funkcja jest malejąca.",
+        "Funkcja jest rosnąca, a jej wykres przecina oś $Oy$ w punkcie $(0,-1)$.",
+        "Funkcja jest rosnąca, a jej miejscem zerowym jest $-2$."
+      ],
+      "answer": [
+        1,
+        0,
+        2
+      ],
+      "hints": [
+        "Patrz na współczynnik $a$ w $y=ax+b$: $a>0$ – rosnąca, $a<0$ – malejąca, $a=0$ – stała.",
+        "Wyraz wolny $b$ to druga współrzędna punktu przecięcia z osią $Oy$."
+      ],
+      "solution": "1 – B ($a=-3<0$), 2 – A ($a=0$), 3 – C ($a=\\frac12>0$, $b=-1$). Zdanie D jest fałszywe dla $h$: $\\frac12x-1=0\\Rightarrow x=2$, a nie $-2$.",
+      "steps": [
+        "$f(x)=-3x+2$: $a=-3<0$, więc funkcja malejąca – B.",
+        "$g(x)=4$: brak $x$ ($a=0$), funkcja stała – A.",
+        "$h(x)=\\frac12x-1$: $a>0$ – rosnąca, $b=-1$ – przecina $Oy$ w $(0,-1)$ – C.",
+        "Zdanie D: miejsce zerowe $h$ to $2$, a nie $-2$, więc D nie pasuje."
+      ],
+      "mistakes": {
+        "2": "Miejsce zerowe $h$: $\\frac12x=1\\Rightarrow x=2$. Częsty błąd znaku daje $-2$."
+      }
+    },
+    {
+      "id": "mp-fk-01",
+      "topic": "funkcja-kwadratowa",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "question": "Wierzchołek paraboli o równaniu $y=(x-2)^{2}+3$ ma współrzędne",
+      "options": [
+        "$(2,3)$",
+        "$(-2,3)$",
+        "$(2,-3)$",
+        "$(-2,-3)$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Postać kanoniczna: $y=a(x-p)^{2}+q$, wierzchołek to $W=(p,q)$. Uważaj na znak przy $p$."
+      ],
+      "solution": "$y=(x-2)^{2}+3$ to postać kanoniczna z $p=2$, $q=3$. $W=(2,3)$. Odpowiedź A.",
+      "steps": [
+        "Porównujemy z $y=a(x-p)^{2}+q$.",
+        "W nawiasie jest $x-2$, więc $p=2$ (nie $-2$!).",
+        "Na końcu jest $+3$, więc $q=3$. Wierzchołek: $(2,3)$."
+      ],
+      "mistakes": {
+        "1": "W postaci kanonicznej jest $(x-p)$, więc $(x-2)$ oznacza $p=2$, a nie $-2$.",
+        "2": "$q$ odczytujemy wprost ze wzoru: $+3$, więc $q=3$.",
+        "3": "Odwrócone oba znaki. W postaci $a(x-p)^{2}+q$ tylko $p$ jest „z minusem” w nawiasie."
+      }
+    },
+    {
+      "id": "mp-fk-02",
+      "topic": "funkcja-kwadratowa",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "question": "Największa wartość funkcji $f(x)=-x^{2}+4x-1$ jest równa",
+      "options": [
+        "$3$",
+        "$2$",
+        "$-1$",
+        "$4$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Ramiona paraboli są skierowane w dół ($a<0$), więc największa wartość jest w wierzchołku.",
+        "$p=-\\dfrac{b}{2a}$, a największa wartość to $q=f(p)$."
+      ],
+      "solution": "$p=-\\dfrac{4}{2\\cdot(-1)}=2$, $q=f(2)=-4+8-1=3$. Odpowiedź A.",
+      "steps": [
+        "$a=-1<0$ – ramiona w dół, maksimum w wierzchołku.",
+        "$p=-\\dfrac{b}{2a}=-\\dfrac{4}{-2}=2$.",
+        "$q=f(2)=-(2)^{2}+4\\cdot 2-1=-4+8-1=3$."
+      ],
+      "mistakes": {
+        "1": "$2$ to pierwsza współrzędna wierzchołka ($p$), a pytanie dotyczy wartości funkcji ($q$).",
+        "2": "$-1$ to wartość funkcji dla $x=0$, a nie największa wartość.",
+        "3": "Sprawdź znak: $-(2)^{2}=-4$, a nie $+4$."
+      }
+    },
+    {
+      "id": "mp-fk-03",
+      "topic": "funkcja-kwadratowa",
+      "type": "open",
+      "difficulty": 3,
+      "points": 2,
+      "question": "Rozwiąż nierówność $x^{2}-5x+6\\le 0$.",
+      "hints": [
+        "Najpierw znajdź miejsca zerowe trójmianu (np. z $\\Delta$).",
+        "Narysuj szkic paraboli. Ramiona w górę – wartości $\\le 0$ są między pierwiastkami."
+      ],
+      "solution": "$\\Delta=25-24=1$, $x_1=\\dfrac{5-1}{2}=2$, $x_2=\\dfrac{5+1}{2}=3$. Parabola ma ramiona skierowane w górę, więc $x^{2}-5x+6\\le 0$ dla $x\\in[2,3]$.",
+      "steps": [
+        "Liczymy $\\Delta=b^{2}-4ac=(-5)^{2}-4\\cdot 1\\cdot 6=1$, $\\sqrt{\\Delta}=1$.",
+        "Pierwiastki: $x_1=\\dfrac{5-1}{2}=2$, $x_2=\\dfrac{5+1}{2}=3$.",
+        "$a=1>0$ – ramiona w górę. Parabola jest pod osią (lub na niej) między pierwiastkami.",
+        "Nierówność jest nieostra ($\\le$), więc końce należą do zbioru: $x\\in[2,3]$."
+      ],
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Poprawne wyznaczenie pierwiastków trójmianu: $x_1=2$, $x_2=3$ (lub zaznaczenie ich na szkicu wykresu)."
+        },
+        {
+          "points": 1,
+          "text": "Poprawny zbiór rozwiązań: $[2,3]$ (lub zapis $2\\le x\\le 3$)."
+        }
+      ]
+    },
+    {
+      "id": "mp-ci-01",
+      "topic": "ciagi",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "question": "Ciąg $(a_n)$ jest określony wzorem $a_n=3n-2$ dla $n\\ge 1$. Piąty wyraz tego ciągu jest równy",
+      "options": [
+        "$13$",
+        "$15$",
+        "$3$",
+        "$17$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Wstaw $n=5$ do wzoru."
+      ],
+      "solution": "$a_5=3\\cdot 5-2=13$. Odpowiedź A.",
+      "steps": [
+        "Podstawiamy $n=5$: $a_5=3\\cdot 5-2=15-2=13$."
+      ],
+      "mistakes": {
+        "1": "Zapomniano odjąć $2$.",
+        "3": "Dodano $2$ zamiast odjąć."
+      }
+    },
+    {
+      "id": "mp-ci-02",
+      "topic": "ciagi",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "question": "W ciągu arytmetycznym $(a_n)$ dane są $a_1=4$ oraz $a_3=10$. Różnica tego ciągu jest równa",
+      "options": [
+        "$6$",
+        "$3$",
+        "$2$",
+        "$14$"
+      ],
+      "answer": 1,
+      "hints": [
+        "$a_3=a_1+2r$ – od pierwszego do trzeciego wyrazu „przechodzimy” dwa razy o $r$."
+      ],
+      "solution": "$a_3=a_1+2r\\Rightarrow 10=4+2r\\Rightarrow r=3$. Odpowiedź B.",
+      "steps": [
+        "Wzór ogólny: $a_n=a_1+(n-1)r$, więc $a_3=a_1+2r$.",
+        "$10=4+2r$, czyli $2r=6$.",
+        "$r=3$. Sprawdzenie: $4,\\,7,\\,10$."
+      ],
+      "mistakes": {
+        "0": "$6$ to różnica między $a_3$ i $a_1$, czyli $2r$. Trzeba podzielić przez $2$.",
+        "3": "Wyrazy zostały dodane zamiast odjęte."
+      }
+    },
+    {
+      "id": "mp-ci-03",
+      "topic": "ciagi",
+      "type": "short",
+      "difficulty": 3,
+      "points": 1,
+      "question": "Ciąg geometryczny $(a_n)$ ma pierwszy wyraz $a_1=2$ i iloraz $q=3$. Oblicz sumę pięciu początkowych wyrazów tego ciągu.",
+      "answer": [
+        "242"
+      ],
+      "answerDisplay": "$S_5=242$",
+      "inputHint": "Wpisz liczbę",
+      "hints": [
+        "$S_n=a_1\\cdot\\dfrac{1-q^{n}}{1-q}$ dla $q\\ne 1$.",
+        "Możesz też wypisać wyrazy: $2, 6, 18, \\dots$"
+      ],
+      "solution": "$S_5=2\\cdot\\dfrac{1-3^{5}}{1-3}=2\\cdot\\dfrac{1-243}{-2}=242$. Sprawdzenie: $2+6+18+54+162=242$.",
+      "steps": [
+        "Wzór: $S_5=a_1\\cdot\\dfrac{1-q^{5}}{1-q}$.",
+        "$3^{5}=243$, więc $S_5=2\\cdot\\dfrac{-242}{-2}=242$.",
+        "Sprawdzenie przez wypisanie wyrazów: $2+6+18+54+162=242$."
+      ],
+      "mistakes": [
+        {
+          "value": "162",
+          "text": "$162$ to piąty wyraz ($a_5$), a nie suma pięciu wyrazów."
+        },
+        {
+          "value": "728",
+          "text": "To suma sześciu wyrazów. Policz $3^{5}$, a nie $3^{6}$."
+        },
+        {
+          "value": "80",
+          "text": "To suma czterech wyrazów. Potrzebujesz pięciu."
+        }
+      ]
+    },
+    {
+      "id": "mp-tr-01",
+      "topic": "trygonometria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "question": "Wartość wyrażenia $\\sin 30^{\\circ}+\\cos 60^{\\circ}$ jest równa",
+      "options": [
+        "$1$",
+        "$\\sqrt{3}$",
+        "$\\dfrac{\\sqrt{3}}{2}$",
+        "$\\dfrac{1}{2}$"
+      ],
+      "answer": 0,
+      "hints": [
+        "$\\sin 30^{\\circ}=\\dfrac12$ i $\\cos 60^{\\circ}=\\dfrac12$ – są w tablicach maturalnych."
+      ],
+      "solution": "$\\dfrac12+\\dfrac12=1$. Odpowiedź A.",
+      "steps": [
+        "$\\sin 30^{\\circ}=\\dfrac12$.",
+        "$\\cos 60^{\\circ}=\\dfrac12$.",
+        "Suma: $1$."
+      ],
+      "mistakes": {
+        "1": "Pomylone wartości: $\\cos 30^{\\circ}=\\sin 60^{\\circ}=\\frac{\\sqrt3}{2}$, ale tu są $\\sin 30^{\\circ}$ i $\\cos 60^{\\circ}$.",
+        "2": "Pomylone wartości kątów $30^{\\circ}$ i $60^{\\circ}$.",
+        "3": "Policzony tylko jeden składnik."
+      }
+    },
+    {
+      "id": "mp-tr-02",
+      "topic": "trygonometria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "question": "Kąt $\\alpha$ jest ostry i $\\sin\\alpha=\\dfrac{3}{5}$. Wtedy $\\cos\\alpha$ jest równy",
+      "options": [
+        "$\\dfrac{4}{5}$",
+        "$\\dfrac{2}{5}$",
+        "$\\dfrac{5}{3}$",
+        "$\\dfrac{3}{4}$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Jedynka trygonometryczna: $\\sin^{2}\\alpha+\\cos^{2}\\alpha=1$."
+      ],
+      "solution": "$\\cos^{2}\\alpha=1-\\dfrac{9}{25}=\\dfrac{16}{25}$. Kąt ostry, więc $\\cos\\alpha>0$: $\\cos\\alpha=\\dfrac45$. Odpowiedź A.",
+      "steps": [
+        "$\\cos^{2}\\alpha=1-\\sin^{2}\\alpha=1-\\dfrac{9}{25}=\\dfrac{16}{25}$.",
+        "$\\cos\\alpha=\\dfrac45$ lub $-\\dfrac45$.",
+        "Kąt ostry, więc cosinus jest dodatni: $\\cos\\alpha=\\dfrac45$.",
+        "Można też narysować trójkąt $3$–$4$–$5$."
+      ],
+      "mistakes": {
+        "1": "$\\cos\\alpha\\ne 1-\\sin\\alpha$. Jedynka trygonometryczna dotyczy KWADRATÓW.",
+        "2": "To odwrotność sinusa, a nie cosinus.",
+        "3": "$\\dfrac34$ to tangens kąta $\\alpha$, a nie cosinus."
+      }
+    },
+    {
+      "id": "mp-tr-03",
+      "topic": "trygonometria",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "question": "Przyprostokątne trójkąta prostokątnego mają długości $5$ i $12$. Oblicz sinus kąta leżącego naprzeciw krótszej przyprostokątnej. Wynik zapisz w postaci ułamka.",
+      "answer": [
+        "5/13"
+      ],
+      "answerDisplay": "$\\dfrac{5}{13}$",
+      "inputHint": "np. 3/7",
+      "hints": [
+        "Najpierw oblicz przeciwprostokątną z twierdzenia Pitagorasa.",
+        "Sinus = przyprostokątna naprzeciw kąta : przeciwprostokątna."
+      ],
+      "solution": "$c=\\sqrt{25+144}=13$, $\\sin\\alpha=\\dfrac{5}{13}$.",
+      "steps": [
+        "$c^{2}=5^{2}+12^{2}=169$, więc $c=13$.",
+        "Naprzeciw kąta $\\alpha$ leży krótsza przyprostokątna $5$.",
+        "$\\sin\\alpha=\\dfrac{5}{13}$."
+      ],
+      "mistakes": [
+        {
+          "value": "5/12",
+          "text": "$\\dfrac{5}{12}$ to tangens. Sinus dzieli przez przeciwprostokątną."
+        },
+        {
+          "value": "12/13",
+          "text": "To sinus drugiego kąta (lub cosinus kąta $\\alpha$)."
+        }
+      ]
+    },
+    {
+      "id": "mp-pl-01",
+      "topic": "planimetria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "question": "Pole trójkąta równobocznego o boku długości $6$ jest równe",
+      "options": [
+        "$9\\sqrt{3}$",
+        "$18\\sqrt{3}$",
+        "$36\\sqrt{3}$",
+        "$3\\sqrt{3}$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Wzór: $P=\\dfrac{a^{2}\\sqrt{3}}{4}$."
+      ],
+      "solution": "$P=\\dfrac{36\\sqrt{3}}{4}=9\\sqrt{3}$. Odpowiedź A.",
+      "steps": [
+        "$a^{2}=36$.",
+        "$P=\\dfrac{36\\sqrt3}{4}=9\\sqrt3$."
+      ],
+      "mistakes": {
+        "1": "Podzielono przez $2$ zamiast przez $4$.",
+        "2": "Pominięto dzielenie przez $4$.",
+        "3": "$3\\sqrt{3}$ to wysokość tego trójkąta ($h=\\frac{a\\sqrt3}{2}$), a nie jego pole."
+      }
+    },
+    {
+      "id": "mp-pl-02",
+      "topic": "planimetria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "question": "Kąt środkowy ma miarę $140^{\\circ}$. Kąt wpisany w ten sam okrąg, oparty na tym samym łuku, ma miarę",
+      "options": [
+        "$70^{\\circ}$",
+        "$140^{\\circ}$",
+        "$280^{\\circ}$",
+        "$40^{\\circ}$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Kąt wpisany jest dwa razy mniejszy od kąta środkowego opartego na tym samym łuku."
+      ],
+      "solution": "$140^{\\circ}:2=70^{\\circ}$. Odpowiedź A.",
+      "steps": [
+        "Twierdzenie: kąt wpisany $=\\frac12\\cdot$ kąt środkowy (ten sam łuk). $\\frac12\\cdot 140^{\\circ}=70^{\\circ}$."
+      ],
+      "mistakes": {
+        "1": "Kąt wpisany NIE jest równy środkowemu – jest dwa razy mniejszy.",
+        "2": "Pomnożono przez $2$ zamiast podzielić.",
+        "3": "$40^{\\circ}$ to $180^{\\circ}-140^{\\circ}$ – to inne twierdzenie, nie pasuje tutaj."
+      }
+    },
+    {
+      "id": "mp-pl-03",
+      "topic": "planimetria",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "question": "Przekątna prostokąta ma długość $10$, a jeden z jego boków ma długość $6$. Oblicz pole tego prostokąta.",
+      "answer": [
+        "48"
+      ],
+      "answerDisplay": "$P=48$",
+      "inputHint": "Wpisz liczbę",
+      "hints": [
+        "Przekątna dzieli prostokąt na dwa trójkąty prostokątne – użyj twierdzenia Pitagorasa."
+      ],
+      "solution": "Drugi bok: $b=\\sqrt{100-36}=8$. Pole: $6\\cdot 8=48$.",
+      "steps": [
+        "$6^{2}+b^{2}=10^{2}$, więc $b^{2}=64$, $b=8$.",
+        "$P=6\\cdot 8=48$."
+      ],
+      "mistakes": [
+        {
+          "value": "60",
+          "text": "Przekątna nie jest bokiem prostokąta. Najpierw oblicz drugi bok z twierdzenia Pitagorasa."
+        },
+        {
+          "value": "30",
+          "text": "Przekątna nie jest bokiem prostokąta – najpierw oblicz drugi bok ($b=8$)."
+        },
+        {
+          "value": "24",
+          "text": "To pole jednego z trójkątów. Prostokąt składa się z dwóch."
+        }
+      ]
+    },
+    {
+      "id": "mp-ga-01",
+      "topic": "geometria-analityczna",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "question": "Środkiem odcinka o końcach $A=(-2,4)$ i $B=(6,0)$ jest punkt",
+      "options": [
+        "$(2,2)$",
+        "$(4,-2)$",
+        "$(8,-4)$",
+        "$(2,-2)$"
+      ],
+      "answer": 0,
+      "hints": [
+        "$S=\\left(\\dfrac{x_A+x_B}{2},\\dfrac{y_A+y_B}{2}\\right)$ – średnie współrzędnych."
+      ],
+      "solution": "$S=\\left(\\dfrac{-2+6}{2},\\dfrac{4+0}{2}\\right)=(2,2)$. Odpowiedź A.",
+      "steps": [
+        "$x_S=\\dfrac{-2+6}{2}=2$.",
+        "$y_S=\\dfrac{4+0}{2}=2$."
+      ],
+      "mistakes": {
+        "1": "Współrzędne zostały odjęte zamiast dodane.",
+        "2": "Odjęto współrzędne i nie podzielono przez $2$.",
+        "3": "Błąd znaku w drugiej współrzędnej."
+      }
+    },
+    {
+      "id": "mp-ga-02",
+      "topic": "geometria-analityczna",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "question": "Proste o równaniach $y=2x+1$ oraz $y=ax-3$ są prostopadłe. Wtedy",
+      "options": [
+        "$a=-\\dfrac{1}{2}$",
+        "$a=2$",
+        "$a=\\dfrac{1}{2}$",
+        "$a=-2$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Proste prostopadłe: $a_1\\cdot a_2=-1$."
+      ],
+      "solution": "$2\\cdot a=-1\\Rightarrow a=-\\dfrac12$. Odpowiedź A.",
+      "steps": [
+        "Warunek prostopadłości: $a_1\\cdot a_2=-1$.",
+        "$2a=-1$, więc $a=-\\dfrac12$ (odwrotność z przeciwnym znakiem)."
+      ],
+      "mistakes": {
+        "1": "$a=2$ daje proste RÓWNOLEGŁE, a nie prostopadłe.",
+        "2": "Odwrotność jest dobra, ale brakuje zmiany znaku.",
+        "3": "Zmieniony znak, ale potrzebna też odwrotność liczby."
+      }
+    },
+    {
+      "id": "mp-ga-03",
+      "topic": "geometria-analityczna",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "question": "Oblicz długość odcinka o końcach $A=(1,2)$ i $B=(4,6)$.",
+      "answer": [
+        "5"
+      ],
+      "answerDisplay": "$|AB|=5$",
+      "inputHint": "Wpisz liczbę (może być z pierwiastkiem, np. 2√5)",
+      "hints": [
+        "$|AB|=\\sqrt{(x_B-x_A)^{2}+(y_B-y_A)^{2}}$."
+      ],
+      "solution": "$|AB|=\\sqrt{3^{2}+4^{2}}=\\sqrt{25}=5$.",
+      "steps": [
+        "Różnice: $4-1=3$, $6-2=4$.",
+        "$|AB|=\\sqrt{9+16}=\\sqrt{25}=5$."
+      ],
+      "mistakes": [
+        {
+          "value": "25",
+          "text": "Zapomniany pierwiastek na końcu: $\\sqrt{25}=5$."
+        },
+        {
+          "value": "7",
+          "text": "Długość to nie suma różnic. Trzeba użyć wzoru z pierwiastkiem (Pitagoras)."
+        }
+      ]
+    },
+    {
+      "id": "mp-sm-01",
+      "topic": "stereometria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "question": "Objętość sześcianu o krawędzi długości $3$ jest równa",
+      "options": [
+        "$27$",
+        "$9$",
+        "$54$",
+        "$12$"
+      ],
+      "answer": 0,
+      "hints": [
+        "$V=a^{3}$."
+      ],
+      "solution": "$V=3^{3}=27$. Odpowiedź A.",
+      "steps": [
+        "$V=a^{3}=3\\cdot 3\\cdot 3=27$."
+      ],
+      "mistakes": {
+        "1": "$9$ to pole jednej ściany ($a^{2}$), a nie objętość.",
+        "2": "$54$ to pole powierzchni całkowitej ($6a^{2}$).",
+        "3": "Pomylono potęgowanie z mnożeniem."
+      }
+    },
+    {
+      "id": "mp-sm-02",
+      "topic": "stereometria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "question": "Przekątna sześcianu o krawędzi długości $a$ ma długość",
+      "options": [
+        "$a\\sqrt{3}$",
+        "$a\\sqrt{2}$",
+        "$3a$",
+        "$2a$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Najpierw przekątna ściany: $a\\sqrt2$.",
+        "Przekątna sześcianu, przekątna podstawy i krawędź boczna tworzą trójkąt prostokątny."
+      ],
+      "solution": "$d^{2}=(a\\sqrt2)^{2}+a^{2}=3a^{2}$, więc $d=a\\sqrt3$. Odpowiedź A.",
+      "steps": [
+        "Przekątna podstawy (kwadratu): $a\\sqrt2$.",
+        "Twierdzenie Pitagorasa w trójkącie: przekątna podstawy, krawędź pionowa, przekątna sześcianu: $d^{2}=2a^{2}+a^{2}=3a^{2}$.",
+        "$d=a\\sqrt3$."
+      ],
+      "mistakes": {
+        "1": "$a\\sqrt2$ to przekątna ŚCIANY (kwadratu), a nie całego sześcianu.",
+        "2": "Długości nie dodają się wprost – potrzebne jest twierdzenie Pitagorasa.",
+        "3": "Długości nie dodają się wprost – potrzebne jest twierdzenie Pitagorasa."
+      }
+    },
+    {
+      "id": "mp-sm-03",
+      "topic": "stereometria",
+      "type": "short",
+      "difficulty": 3,
+      "points": 1,
+      "question": "Stożek ma promień podstawy $r=3$ i tworzącą $l=5$. Oblicz objętość tego stożka. Wynik zapisz z użyciem $\\pi$.",
+      "answer": [
+        "12π"
+      ],
+      "answerDisplay": "$V=12\\pi$",
+      "inputHint": "np. 7π (przycisk π poniżej)",
+      "hints": [
+        "Potrzebujesz wysokości $h$: tworząca, promień i wysokość tworzą trójkąt prostokątny.",
+        "$V=\\dfrac13\\pi r^{2}h$."
+      ],
+      "solution": "$h=\\sqrt{25-9}=4$, $V=\\dfrac13\\pi\\cdot 9\\cdot 4=12\\pi$.",
+      "steps": [
+        "$h^{2}+r^{2}=l^{2}$: $h^{2}=25-9=16$, $h=4$.",
+        "$V=\\dfrac13\\pi r^{2}h=\\dfrac13\\pi\\cdot 9\\cdot 4=12\\pi$."
+      ],
+      "mistakes": [
+        {
+          "value": "36π",
+          "text": "Zapomniany czynnik $\\dfrac13$ – to objętość walca, nie stożka."
+        },
+        {
+          "value": "15π",
+          "text": "Zamiast wysokości użyto tworzącej ($l=5$). Najpierw oblicz $h=4$."
+        },
+        {
+          "value": "45π",
+          "text": "Brak $\\dfrac13$ i użyta tworząca zamiast wysokości."
+        }
+      ]
+    },
+    {
+      "id": "mp-kp-01",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "question": "Rzucamy jeden raz symetryczną sześcienną kostką do gry. Prawdopodobieństwo otrzymania liczby oczek większej od $4$ jest równe",
+      "options": [
+        "$\\dfrac{1}{3}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{2}{3}$",
+        "$\\dfrac{1}{6}$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Wypisz wyniki większe od $4$. Czy $4$ się do nich zalicza?"
+      ],
+      "solution": "Sprzyjające wyniki: $5, 6$ – dwa z sześciu. $P=\\dfrac{2}{6}=\\dfrac13$. Odpowiedź A.",
+      "steps": [
+        "Wszystkich wyników: $|\\Omega|=6$.",
+        "Większe od $4$: $5$ i $6$, czyli $|A|=2$.",
+        "$P(A)=\\dfrac{2}{6}=\\dfrac13$."
+      ],
+      "mistakes": {
+        "1": "Wliczono $4$, a „większa od $4$” oznacza $5$ lub $6$.",
+        "2": "To prawdopodobieństwo zdarzenia przeciwnego (co najwyżej $4$).",
+        "3": "Policzono tylko jeden sprzyjający wynik."
+      }
+    },
+    {
+      "id": "mp-kp-02",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "question": "Wszystkich liczb naturalnych dwucyfrowych, w których obie cyfry są parzyste, jest",
+      "options": [
+        "$20$",
+        "$25$",
+        "$16$",
+        "$10$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Cyfra dziesiątek nie może być zerem.",
+        "Reguła mnożenia: liczba możliwości dla dziesiątek $\\cdot$ liczba możliwości dla jedności."
+      ],
+      "solution": "Cyfra dziesiątek: $2,4,6,8$ (4 możliwości). Cyfra jedności: $0,2,4,6,8$ (5 możliwości). Razem $4\\cdot 5=20$. Odpowiedź A.",
+      "steps": [
+        "Dziesiątki: parzyste i różne od zera – $\\{2,4,6,8\\}$, czyli $4$ możliwości.",
+        "Jedności: wszystkie parzyste – $\\{0,2,4,6,8\\}$, czyli $5$ możliwości.",
+        "Reguła mnożenia: $4\\cdot 5=20$."
+      ],
+      "mistakes": {
+        "1": "Zero nie może być cyfrą dziesiątek (np. „04” nie jest liczbą dwucyfrową).",
+        "2": "Zero MOŻE być cyfrą jedności (np. $20$).",
+        "3": "Cyfry dziesiątek i jedności wybieramy niezależnie, więc możliwości mnożymy, a nie dodajemy."
+      }
+    },
+    {
+      "id": "mp-kp-03",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "short",
+      "difficulty": 3,
+      "points": 1,
+      "question": "Rzucamy dwa razy symetryczną monetą. Oblicz prawdopodobieństwo, że co najmniej raz wypadnie orzeł. Wynik zapisz w postaci ułamka.",
+      "answer": [
+        "3/4"
+      ],
+      "answerDisplay": "$\\dfrac34$",
+      "inputHint": "np. 1/2",
+      "hints": [
+        "Wypisz wszystkie wyniki: OO, OR, RO, RR.",
+        "Albo użyj zdarzenia przeciwnego: „ani razu orzeł”."
+      ],
+      "solution": "$\\Omega=\\{OO,OR,RO,RR\\}$, sprzyjające: $OO,OR,RO$. $P=\\dfrac34$. Zdarzenie przeciwne: $P(RR)=\\dfrac14$, więc $1-\\dfrac14=\\dfrac34$.",
+      "steps": [
+        "$|\\Omega|=2\\cdot 2=4$.",
+        "„Co najmniej raz orzeł” to wszystko poza $RR$: $3$ wyniki.",
+        "$P=\\dfrac34$."
+      ],
+      "mistakes": [
+        {
+          "value": "1/2",
+          "text": "„Co najmniej raz” to jeden LUB dwa razy. Policz też wynik $OO$."
+        },
+        {
+          "value": "2/3",
+          "text": "Wyniki $OR$ i $RO$ są różne – zbiór $\\Omega$ ma $4$ elementy, a nie $3$."
+        },
+        {
+          "value": "1/4",
+          "text": "To prawdopodobieństwo zdarzenia przeciwnego ($RR$)."
+        }
+      ]
+    },
+    {
+      "id": "mp-sa-01",
+      "topic": "statystyka",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "question": "Średnia arytmetyczna liczb $2, 5, 7, 10$ jest równa",
+      "options": [
+        "$6$",
+        "$5$",
+        "$7$",
+        "$24$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Dodaj liczby i podziel przez ich liczbę."
+      ],
+      "solution": "$\\dfrac{2+5+7+10}{4}=\\dfrac{24}{4}=6$. Odpowiedź A.",
+      "steps": [
+        "Suma: $24$. Liczb jest $4$. Średnia: $24:4=6$."
+      ],
+      "mistakes": {
+        "1": "$5$ to jedna z danych, a nie średnia. Dodaj wszystkie liczby i podziel sumę przez $4$.",
+        "2": "Błąd rachunkowy przy dodawaniu lub dzieleniu.",
+        "3": "Zapomniano podzielić sumę przez liczbę danych."
+      }
+    },
+    {
+      "id": "mp-sa-02",
+      "topic": "statystyka",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "question": "Mediana zestawu danych $3, 8, 1, 9, 5, 2$ jest równa",
+      "options": [
+        "$4$",
+        "$5$",
+        "$3$",
+        "$4{,}5$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Najpierw uporządkuj dane od najmniejszej do największej.",
+        "Liczb jest parzyście wiele – mediana to średnia dwóch środkowych."
+      ],
+      "solution": "Po uporządkowaniu: $1, 2, 3, 5, 8, 9$. Środkowe: $3$ i $5$. Mediana $=\\dfrac{3+5}{2}=4$. Odpowiedź A.",
+      "steps": [
+        "Porządkujemy: $1, 2, 3, 5, 8, 9$.",
+        "Liczb jest $6$, więc środkowe to trzecia i czwarta: $3$ i $5$.",
+        "Mediana: $\\dfrac{3+5}{2}=4$."
+      ],
+      "mistakes": {
+        "1": "Dane nie zostały uporządkowane – środkowe w nieuporządkowanym zapisie to $1$ i $9$.",
+        "2": "Przy parzystej liczbie danych mediana to średnia DWÓCH środkowych liczb.",
+        "3": "Błąd rachunkowy przy liczeniu średniej z $3$ i $5$."
+      }
+    },
+    {
+      "id": "mp-sa-03",
+      "topic": "statystyka",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "scoring": "all",
+      "question": "Dany jest zestaw danych: $4, 4, 6, 7, 9$. Oceń prawdziwość podanych zdań.",
+      "statements": [
+        {
+          "text": "Dominanta tego zestawu jest równa $4$.",
+          "answer": true
+        },
+        {
+          "text": "Średnia arytmetyczna tego zestawu jest równa $6$.",
+          "answer": true
+        },
+        {
+          "text": "Mediana tego zestawu jest równa $7$.",
+          "answer": false
+        }
+      ],
+      "hints": [
+        "Dominanta – wartość występująca najczęściej. Mediana – wartość środkowa po uporządkowaniu."
+      ],
+      "solution": "Dominanta: $4$ (występuje dwa razy) – P. Średnia: $\\dfrac{30}{5}=6$ – P. Mediana: środkowa (trzecia) liczba to $6$, a nie $7$ – F.",
+      "steps": [
+        "Dominanta: $4$ występuje dwa razy, inne po razie – prawda.",
+        "Średnia: $(4+4+6+7+9):5=30:5=6$ – prawda.",
+        "Mediana: dane są uporządkowane, środkowa (trzecia) to $6$ – fałsz."
+      ],
+      "mistakes": {
+        "2": "Przy pięciu danych mediana to trzecia liczba po uporządkowaniu, czyli $6$."
+      }
+    }
+  ]
+}

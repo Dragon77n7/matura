@@ -1,0 +1,123 @@
+# MaturaPro
+
+Platforma do nauki do matury (Formuła 2023). Statyczna strona: HTML + CSS + JavaScript, bez frameworka i bez instalowania pakietów.
+Postęp ucznia zapisuje się w przeglądarce (localStorage), więc nie trzeba serwera ani logowania.
+
+## Uruchomienie na swoim komputerze
+
+Potrzebny jest **Node.js** (masz go już zainstalowanego).
+
+- **Najprościej:** kliknij dwa razy `start.bat`. Otworzy się przeglądarka z adresem http://localhost:8890.
+- **Albo w PowerShell / terminalu VS Code:**
+  ```
+  cd C:\Gra\matura
+  npm start
+  ```
+  Potem otwórz http://localhost:8890. Serwer zatrzymasz klawiszami **Ctrl + C**.
+
+> Dlaczego nie wystarczy otworzyć `index.html` podwójnym kliknięciem? Przeglądarka blokuje wczytywanie plików JSON
+> z dysku (`file://`). Mały serwer `server.mjs` rozwiązuje ten problem.
+
+## Testy
+
+```
+npm test          # sprawdza pliki z zadaniami, sprawdzanie odpowiedzi i analizę (ok. 1000 sprawdzeń)
+npm run test:ui   # otwiera ukrytą przeglądarkę Chrome/Edge, przeklikuje całą aplikację, robi zrzuty do tests/zrzuty/
+```
+
+**Po każdym dodaniu zadań uruchom `npm test`** – wyłapie literówki w danych (np. zły numer odpowiedzi, brakujący `$`).
+
+## Struktura plików
+
+```
+index.html              szkielet strony (nagłówek, menu, stopka)
+manifest.webmanifest    dane aplikacji PWA (nazwa, ikony)
+sw.js                   service worker – działanie offline
+server.mjs, start.bat   lokalny serwer do testowania
+publikuj.bat            wysyła zmiany na GitHuba (aktualizuje stronę w internecie)
+PUBLIKACJA.md           instrukcja publikacji krok po kroku
+css/style.css           wygląd (tryb jasny/ciemny, telefon/komputer)
+js/app.js               start aplikacji, lista ekranów
+js/router.js            przełączanie ekranów (#/adres)
+js/core/                logika BEZ wyglądu (łatwa do testowania):
+   answer-parser.js       odczyt odpowiedzi typu „2√3”, „3/4”, „12π”
+   checker.js             sprawdzanie zadań i punktacja
+   analysis.js            analiza wyniku, mocne/słabe działy, zalecenia
+   storage.js             zapis w przeglądarce (później: konto w chmurze)
+   data.js                wczytywanie plików JSON
+js/ui/                  elementy wyglądu: zadanie, wykresy, pomocnicze funkcje
+js/views/               ekrany: start, przedmiot, test, ćwiczenia, wyniki, CKE, prywatność
+data/subjects.json      lista przedmiotów
+data/<przedmiot>/       topics.json (działy), tasks.json (zadania), tests.json (testy)
+vendor/katex/           biblioteka do wzorów matematycznych (lokalna kopia)
+tests/                  testy automatyczne
+```
+
+## Jak dodać zadanie
+
+Otwórz `data/matematyka-podstawowa/tasks.json` i dopisz obiekt na liście `tasks` (pamiętaj o przecinku między obiektami).
+Wzory piszesz w LaTeX między znakami `$...$`. W JSON każdy ukośnik `\` trzeba podwoić: `\\dfrac`, `\\sqrt`.
+
+Pola wspólne dla wszystkich zadań:
+
+| pole | znaczenie |
+|---|---|
+| `id` | unikalny identyfikator, np. `mp-ci-04` |
+| `topic` | id działu z `topics.json` |
+| `type` | `single` (ABCD), `truefalse` (P/F), `matching` (dopasowanie), `short` (krótka odpowiedź), `open` (otwarte) |
+| `difficulty` | 1 – łatwe, 2 – średnie, 3 – trudne |
+| `points` | liczba punktów |
+| `question` | treść |
+| `hints` | lista wskazówek (pokazywane po kolei) |
+| `solution` | krótkie rozwiązanie wzorcowe |
+| `steps` | wyjaśnienie krok po kroku (lista) |
+| `mistakes` | opisy typowych błędów (patrz niżej) |
+
+Pola zależne od typu:
+
+```jsonc
+// single – zadanie zamknięte ABCD
+"options": ["$3$", "$27$", "$\\log_3 52$", "$2$"],
+"answer": 0,                                   // 0 = A, 1 = B, 2 = C, 3 = D
+"mistakes": { "1": "Opis błędu, gdy ktoś wybierze B" }
+
+// truefalse – prawda/fałsz
+"scoring": "all",                              // punkt tylko za wszystkie poprawne
+"statements": [ { "text": "…", "answer": true }, { "text": "…", "answer": false } ],
+"mistakes": { "0": "Opis błędu przy pierwszym zdaniu" }
+
+// matching – dopasowanie
+"scoring": "perItem",                          // 1 pkt za każdą parę (points = liczba par)
+"left":  ["$f(x)=-3x+2$", "$g(x)=4$"],
+"right": ["Funkcja stała.", "Funkcja malejąca.", "…"],
+"answer": [1, 0]                               // 1 → B, 2 → A
+
+// short – krótka odpowiedź sprawdzana automatycznie
+"answer": ["-2", "0", "2"],                    // kilka wartości = zbiór (kolejność dowolna)
+"answerDisplay": "$x\\in\\{-2,0,2\\}$",
+"inputHint": "np. -1; 3",
+"mistakes": [ { "value": "2; -2", "text": "Zgubione rozwiązanie x = 0" } ]
+
+// open – zadanie otwarte, uczeń ocenia się według kryteriów
+"criteria": [ { "points": 1, "text": "…" }, { "points": 1, "text": "…" } ]
+```
+
+Uczeń może wpisać krótką odpowiedź jako: `3/4`, `0,75`, `2√3`, `2sqrt(3)`, `12π`, `x = 4`, a kilka wartości oddziela średnikiem: `-2; 5`.
+
+Żeby zadanie trafiło do testu, dopisz jego `id` w `tests.json`. W ćwiczeniach według działów pojawia się samo.
+
+## Jak dodać przedmiot
+
+1. W `data/subjects.json` dopisz przedmiot (`"available": true`, `"folder": "data/<id>"`).
+2. Utwórz folder z plikami `topics.json`, `tasks.json`, `tests.json` w tym samym formacie.
+3. Dopisz nowe pliki do listy `PRECACHE` w `sw.js` (działanie offline) i uruchom `npm test`.
+
+## Publikacja w internecie
+
+Instrukcja krok po kroku: **[PUBLIKACJA.md](PUBLIKACJA.md)**. Aktualizacja opublikowanej strony: dwuklik na `publikuj.bat`.
+
+## Prawa autorskie i prywatność
+
+- Zadania są autorskie, w stylu maturalnym. Nie kopiujemy arkuszy CKE – podajemy tylko linki do cke.gov.pl.
+- Aplikacja nie zbiera danych osobowych. Wyniki zostają w przeglądarce ucznia.
+- KaTeX (folder `vendor/katex`) jest na licencji MIT – plik `vendor/katex/LICENSE`.

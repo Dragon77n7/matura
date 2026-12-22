@@ -1,0 +1,12 @@
+{
+  "name": "maturapro",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MaturaPro – platforma do nauki do matury (Formuła 2023)",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/sprawdz.mjs",
+    "test:ui": "node tests/ui.mjs"
+  }
+}

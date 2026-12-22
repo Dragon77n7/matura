@@ -1,0 +1,69 @@
+// Drobne funkcje pomocnicze do budowania strony.
+
+/** Zabezpiecz tekst przed wstawieniem do HTML (chroni przed zepsutym kodem strony). */
+export function esc(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/** Narysuj jeden wzór LaTeX przez KaTeX (gdy KaTeX się nie wczyta – zwykły tekst). */
+function tex(source, display) {
+  if (window.katex) {
+    return window.katex.renderToString(source, { displayMode: display, throwOnError: false, strict: 'ignore' });
+  }
+  return `<code>${esc(source)}</code>`;
+}
+
+/**
+ * Tekst z plików danych → HTML.
+ * $...$ to wzór w linii, $$...$$ to wzór w osobnym wierszu, nowe linie zamieniają się w <br>.
+ * Reszta jest zabezpieczana, więc pliki z danymi nie mogą wstrzyknąć HTML.
+ */
+export function rich(text) {
+  const parts = String(text ?? '').split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/g);
+  return parts
+    .map((p) => {
+      if (p.startsWith('$$') && p.endsWith('$$') && p.length > 4) return tex(p.slice(2, -2), true);
+      if (p.startsWith('$') && p.endsWith('$') && p.length > 2) return tex(p.slice(1, -1), false);
+      return esc(p).replace(/\n/g, '<br>');
+    })
+    .join('');
+}
+
+/** Skrót do querySelector. */
+export const $ = (selector, root = document) => root.querySelector(selector);
+export const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+/** Data po polsku, np. „22 grudnia 2026, 14:05”. */
+export function formatDate(ms, withTime = true) {
+  return new Date(ms).toLocaleString('pl-PL', {
+    day: 'numeric', month: 'long', year: 'numeric',
+    ...(withTime ? { hour: '2-digit', minute: '2-digit' } : {}),
+  });
+}
+
+/** Polska odmiana przez liczby: plural(5, 'zadanie', 'zadania', 'zadań') → "zadań". */
+export function plural(n, one, few, many) {
+  if (n === 1) return one;
+  const d = n % 10, t = n % 100;
+  if (d >= 2 && d <= 4 && (t < 12 || t > 14)) return few;
+  return many;
+}
+
+/** „3 pkt” / „1 pkt” – zapis jak na maturze. */
+export const pts = (n) => `${n} pkt`;
+
+/** Krótki komunikat na dole ekranu. */
+export function toast(message) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.setAttribute('role', 'status');
+  el.textContent = message;
+  document.body.appendChild(el);
+  setTimeout(() => el.classList.add('toast--hide'), 2600);
+  setTimeout(() => el.remove(), 3200);
+}

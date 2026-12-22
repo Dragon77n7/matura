@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MaturaPro – przygotowanie do matury</title>
+  <meta name="description" content="Darmowa nauka do matury (Formuła 2023): test diagnozujący, zadania w stylu maturalnym z rozwiązaniami krok po kroku i analiza słabych stron.">
+  <meta name="theme-color" content="#2563c9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <!-- Zanim wczyta się CSS: ustaw zapisany motyw, żeby strona nie mignęła na biało w trybie ciemnym. -->
+  <script>
+    try {
+      var t = JSON.parse(localStorage.getItem('maturapro.v1') || '{}').settings?.theme;
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- KaTeX rysuje wzory matematyczne (kopia lokalna, więc działa też offline). -->
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!-- Przycisk, a nie link: linki z „#…” zmieniałyby ekran (router oparty na #). -->
+  <button class="skip" type="button" onclick="document.getElementById('app').focus()">Przejdź do treści</button>
+  <header class="top">
+    <a class="logo" href="#/" aria-label="MaturaPro – strona główna">
+      <span class="logo__mark" aria-hidden="true">M</span><span class="logo__text">Matura<b>Pro</b></span>
+    </a>
+    <nav class="menu" aria-label="Menu główne">
+      <a href="#/">Start</a>
+      <a href="#/przedmiot/matematyka-podstawowa">Matematyka</a>
+      <a href="#/arkusze">Arkusze CKE</a>
+    </nav>
+    <button id="theme-btn" class="icon-btn" type="button" aria-label="Motyw">◐</button>
+  </header>
+
+  <main id="app" class="container" tabindex="-1">
+    <noscript><p>MaturaPro wymaga włączonego JavaScriptu.</p></noscript>
+  </main>
+
+  <footer class="foot">
+    <p>MaturaPro · zadania autorskie w stylu matury (Formuła 2023) – nie są kopiami arkuszy CKE.</p>
+    <p><a href="#/prywatnosc">Prywatność i dane</a> · <a href="#/arkusze">Oficjalne arkusze CKE</a></p>
+  </footer>
+</body>
+</html>

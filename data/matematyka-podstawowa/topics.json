@@ -1,0 +1,18 @@
+{
+  "subjectId": "matematyka-podstawowa",
+  "topics": [
+    { "id": "potegi-pierwiastki-logarytmy", "name": "Potęgi, pierwiastki i logarytmy", "short": "Potęgi i logarytmy" },
+    { "id": "procenty", "name": "Procenty", "short": "Procenty" },
+    { "id": "wyrazenia-algebraiczne", "name": "Wyrażenia algebraiczne", "short": "Wyrażenia" },
+    { "id": "rownania-nierownosci", "name": "Równania i nierówności", "short": "Równania" },
+    { "id": "funkcja-liniowa", "name": "Funkcja liniowa", "short": "F. liniowa" },
+    { "id": "funkcja-kwadratowa", "name": "Funkcja kwadratowa", "short": "F. kwadratowa" },
+    { "id": "ciagi", "name": "Ciągi", "short": "Ciągi" },
+    { "id": "trygonometria", "name": "Trygonometria", "short": "Trygonometria" },
+    { "id": "planimetria", "name": "Planimetria", "short": "Planimetria" },
+    { "id": "geometria-analityczna", "name": "Geometria analityczna", "short": "Geom. analityczna" },
+    { "id": "stereometria", "name": "Stereometria", "short": "Stereometria" },
+    { "id": "kombinatoryka-prawdopodobienstwo", "name": "Kombinatoryka i prawdopodobieństwo", "short": "Prawdopodobieństwo" },
+    { "id": "statystyka", "name": "Statystyka", "short": "Statystyka" }
+  ]
+}

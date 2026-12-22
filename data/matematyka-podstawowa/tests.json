@@ -1,0 +1,28 @@
+{
+  "subjectId": "matematyka-podstawowa",
+  "tests": [
+    {
+      "id": "diagnoza-1",
+      "type": "diagnostic",
+      "name": "Test diagnozujący – matematyka (poziom podstawowy)",
+      "description": "13 zadań, po jednym z każdego działu. Pokaże, co już umiesz, a co trzeba powtórzyć. Nie ma limitu czasu – rozwiązuj spokojnie, bez zgadywania.",
+      "timeLimitMinutes": null,
+      "passPercent": 30,
+      "taskIds": [
+        "mp-ppl-02",
+        "mp-pr-02",
+        "mp-wy-01",
+        "mp-rn-03",
+        "mp-fl-03",
+        "mp-fk-03",
+        "mp-ci-02",
+        "mp-tr-02",
+        "mp-pl-01",
+        "mp-ga-02",
+        "mp-sm-02",
+        "mp-kp-01",
+        "mp-sa-03"
+      ]
+    }
+  ]
+}

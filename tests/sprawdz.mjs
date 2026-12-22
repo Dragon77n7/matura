@@ -1,0 +1,178 @@
+// Testy automatyczne – uruchom:  npm test   (albo: node tests/sprawdz.mjs)
+// 1) Czy pliki z danymi są poprawne? (uruchamiaj po dodaniu nowych zadań!)
+// 2) Czy sprawdzanie odpowiedzi działa?
+// 3) Czy analiza liczy dobre wartości?
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { evaluate, compareValues } from '../js/core/answer-parser.js';
+import { checkTask } from '../js/core/checker.js';
+import { analyzeAttempt } from '../js/core/analysis.js';
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const readJSON = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
+
+let passed = 0, failed = 0;
+function ok(cond, message) {
+  if (cond) passed++;
+  else { failed++; console.log('  ✗ ' + message); }
+}
+const section = (name) => console.log('\n• ' + name);
+
+// ---------------------------------------------------------------- dane
+section('Pliki z danymi');
+const TYPES = ['single', 'truefalse', 'matching', 'short', 'open'];
+const subjects = readJSON('data/subjects.json').subjects;
+for (const s of subjects.filter((x) => x.available)) {
+  const topics = readJSON(`${s.folder}/topics.json`).topics;
+  const tasks = readJSON(`${s.folder}/tasks.json`).tasks;
+  const tests = readJSON(`${s.folder}/tests.json`).tests;
+  const topicIds = new Set(topics.map((t) => t.id));
+  const ids = new Set();
+  ok(topicIds.size === topics.length, `${s.id}: powtórzone id działu`);
+
+  for (const t of tasks) {
+    const where = `${s.id}/${t.id}`;
+    ok(!ids.has(t.id), `${where}: powtórzone id zadania`);
+    ids.add(t.id);
+    ok(topicIds.has(t.topic), `${where}: nieznany dział "${t.topic}"`);
+    ok(TYPES.includes(t.type), `${where}: nieznany typ "${t.type}"`);
+    ok([1, 2, 3].includes(t.difficulty), `${where}: trudność musi być 1, 2 lub 3`);
+    ok(Number.isInteger(t.points) && t.points > 0, `${where}: punkty muszą być liczbą całkowitą > 0`);
+    ok(typeof t.question === 'string' && t.question.length > 5, `${where}: brak treści`);
+    ok(typeof t.solution === 'string' && t.solution.length > 3, `${where}: brak rozwiązania`);
+    ok(Array.isArray(t.steps) && t.steps.length > 0, `${where}: brak wyjaśnienia krok po kroku (steps)`);
+    // Każdy znak $ musi mieć parę (inaczej wzór się zepsuje).
+    for (const text of [t.question, t.solution, ...(t.steps || []), ...(t.hints || []), ...(t.options || [])]) {
+      ok(((text || '').match(/\$/g) || []).length % 2 === 0, `${where}: nieparzysta liczba znaków $ w: ${text}`);
+    }
+    if (t.type === 'single') {
+      ok(Array.isArray(t.options) && t.options.length >= 2, `${where}: brak odpowiedzi do wyboru`);
+      ok(Number.isInteger(t.answer) && t.answer >= 0 && t.answer < t.options.length, `${where}: zły indeks odpowiedzi`);
+      ok(new Set(t.options).size === t.options.length, `${where}: powtórzone odpowiedzi`);
+      for (const k of Object.keys(t.mistakes || {})) ok(Number(k) !== t.answer && Number(k) < t.options.length, `${where}: opis błędu dla poprawnej/nieistniejącej odpowiedzi ${k}`);
+    }
+    if (t.type === 'truefalse') {
+      ok(Array.isArray(t.statements) && t.statements.every((x) => typeof x.answer === 'boolean'), `${where}: zdania muszą mieć answer true/false`);
+    }
+    if (t.type === 'matching') {
+      ok(Array.isArray(t.left) && Array.isArray(t.right) && t.answer.length === t.left.length, `${where}: zła liczba dopasowań`);
+      ok(t.answer.every((j) => Number.isInteger(j) && j >= 0 && j < t.right.length), `${where}: zły indeks dopasowania`);
+      if (t.scoring === 'perItem') ok(t.points === t.left.length, `${where}: przy scoring perItem punkty = liczba par`);
+    }
+    if (t.type === 'short') {
+      ok(Array.isArray(t.answer) && t.answer.length > 0, `${where}: answer musi być listą wartości`);
+      ok(t.answer.every((v) => evaluate(v) !== null), `${where}: komputer nie rozumie zapisu odpowiedzi ${t.answer}`);
+      ok(checkTask(t, t.answer.join('; ')).status === 'correct', `${where}: wzorcowa odpowiedź nie przechodzi sprawdzania`);
+      for (const m of t.mistakes || []) {
+        ok(checkTask(t, m.value).status !== 'correct', `${where}: „typowy błąd” ${m.value} jest uznawany za poprawny`);
+        ok(checkTask(t, m.value).mistakes.includes(m.text), `${where}: typowy błąd ${m.value} nie jest rozpoznawany`);
+      }
+    }
+    if (t.type === 'open') {
+      ok(Array.isArray(t.criteria) && t.criteria.length > 0, `${where}: brak kryteriów oceniania`);
+      ok(t.criteria.reduce((x, c) => x + c.points, 0) === t.points, `${where}: suma punktów kryteriów ≠ punkty zadania`);
+    }
+  }
+  for (const test of tests) {
+    for (const id of test.taskIds) ok(ids.has(id), `${s.id}/${test.id}: brak zadania ${id}`);
+    if (test.type === 'diagnostic') {
+      const covered = new Set(test.taskIds.map((id) => tasks.find((t) => t.id === id)?.topic));
+      ok(topics.every((t) => covered.has(t.id)), `${s.id}/${test.id}: test diagnozujący nie obejmuje wszystkich działów`);
+    }
+  }
+  for (const tp of topics) ok(tasks.some((t) => t.topic === tp.id), `${s.id}: dział ${tp.id} nie ma zadań`);
+  console.log(`  ${s.name}: ${topics.length} działów, ${tasks.length} zadań, ${tests.length} test(y)`);
+}
+
+// ---------------------------------------------------------------- odczyt odpowiedzi
+section('Odczyt krótkich odpowiedzi');
+const near = (a, b) => a !== null && Math.abs(a - b) < 1e-9;
+ok(near(evaluate('3/4'), 0.75), '3/4');
+ok(near(evaluate('-2,5'), -2.5), '-2,5 (przecinek dziesiętny)');
+ok(near(evaluate('2√3'), 2 * Math.sqrt(3)), '2√3');
+ok(near(evaluate('2sqrt(3)'), 2 * Math.sqrt(3)), '2sqrt(3)');
+ok(near(evaluate('√(8)/2'), Math.sqrt(2)), '√(8)/2');
+ok(near(evaluate('12π'), 12 * Math.PI), '12π');
+ok(near(evaluate('12pi'), 12 * Math.PI), '12pi');
+ok(near(evaluate('x = 4'), 4), 'x = 4');
+ok(near(evaluate('250%'), 250), '250%');
+ok(near(evaluate('2^10'), 1024), '2^10');
+ok(near(evaluate('-2^2'), -4), '-2^2 = -4 (jak w matematyce)');
+ok(near(evaluate('(1+2)(3)'), 9), 'mnożenie bez znaku');
+ok(near(evaluate('3·4'), 12), 'kropka mnożenia');
+ok(near(evaluate('−3'), -3), 'minus typograficzny');
+ok(evaluate('abc') === null, 'tekst nie jest liczbą');
+ok(evaluate('2++') === null, 'niepełne wyrażenie');
+ok(evaluate('(2') === null, 'niezamknięty nawias');
+ok(compareValues('2; -2; 0', ['-2', '0', '2']).ok, 'zbiór w dowolnej kolejności');
+ok(compareValues('-2, 0, 2', ['-2', '0', '2']).ok, 'lista z przecinkami i spacjami');
+ok(compareValues('x=2 lub x=3', ['2', '3']).ok, '„lub” jako separator');
+ok(!compareValues('2; 0', ['-2', '0', '2']).ok, 'brakujące rozwiązanie');
+ok(!compareValues('2; 2; 0', ['-2', '0', '2']).ok, 'powtórzona wartość');
+ok(compareValues('0,75', ['3/4']).ok, 'ułamek dziesiętny = zwykły');
+ok(compareValues('10/40', ['1/4']).ok, 'nieskrócony ułamek');
+
+// ---------------------------------------------------------------- sprawdzanie
+section('Sprawdzanie zadań');
+const allTasks = readJSON('data/matematyka-podstawowa/tasks.json').tasks;
+const byId = new Map(allTasks.map((t) => [t.id, t]));
+const single = byId.get('mp-ppl-01');
+ok(checkTask(single, 0).status === 'correct' && checkTask(single, 0).points === 1, 'ABCD poprawna');
+ok(checkTask(single, 1).status === 'wrong' && checkTask(single, 1).mistakes.length === 1, 'ABCD błędna + opis błędu');
+ok(checkTask(single, null).status === 'empty', 'brak odpowiedzi');
+const tf = byId.get('mp-wy-02');
+ok(checkTask(tf, [false, true, true]).points === 1, 'P/F wszystkie dobrze');
+ok(checkTask(tf, [true, true, true]).points === 0, 'P/F jeden błąd → 0 pkt (scoring all)');
+ok(checkTask(tf, [true, true, true]).mistakes.length === 1, 'P/F: opis typowego błędu');
+ok(checkTask(tf, [false, null, true]).points === 0, 'P/F niepełna odpowiedź');
+const match = byId.get('mp-fl-03');
+ok(checkTask(match, [1, 0, 2]).points === 3, 'dopasowanie 3/3');
+ok(checkTask(match, [1, 0, 3]).points === 2 && checkTask(match, [1, 0, 3]).status === 'partial', 'dopasowanie 2/3 → częściowo');
+const short = byId.get('mp-sm-03');
+ok(checkTask(short, '12π').status === 'correct', 'krótka: 12π');
+ok(checkTask(short, '36π').mistakes[0].includes('walca'), 'krótka: rozpoznany typowy błąd 36π');
+ok(checkTask(short, '37.7').mistakes[0]?.includes('przybliżenie'), 'krótka: przybliżenie dziesiętne');
+ok(checkTask(short, 'dwanaście').status === 'unreadable', 'krótka: nieczytelny zapis');
+const open = byId.get('mp-fk-03');
+ok(checkTask(open, { text: '', criteria: [true, false] }).points === 1, 'otwarte: samoocena 1/2');
+ok(checkTask(open, { text: 'x', criteria: [true, true] }).status === 'correct', 'otwarte: samoocena 2/2');
+
+// ---------------------------------------------------------------- analiza
+section('Analiza wyników');
+const topics = readJSON('data/matematyka-podstawowa/topics.json').topics;
+const mk = (id, finishedAt, answers, taskIds) => {
+  const results = Object.fromEntries(taskIds.map((t) => [t, checkTask(byId.get(t), answers[t])]));
+  const score = taskIds.reduce((s, t) => s + results[t].points, 0);
+  const max = taskIds.reduce((s, t) => s + results[t].max, 0);
+  return { id, subjectId: 'matematyka-podstawowa', testId: 'x', mode: 'test', finishedAt, taskIds, answers, results, score, max, percent: Math.round((score / max) * 100) };
+};
+const ids = ['mp-ppl-01', 'mp-ppl-02', 'mp-pr-01', 'mp-fl-03', 'mp-fk-03'];
+const first = mk('a1', 1000, { 'mp-ppl-01': 1, 'mp-ppl-02': 1, 'mp-pr-01': 1, 'mp-fl-03': [1, 0, 3], 'mp-fk-03': { criteria: [false, false] } }, ids);
+const second = mk('a2', 2000, { 'mp-ppl-01': 0, 'mp-ppl-02': 0, 'mp-pr-01': 1, 'mp-fl-03': [1, 0, 2], 'mp-fk-03': { criteria: [true, false] } }, ids);
+const a = analyzeAttempt(first, { taskById: byId, topics, history: [] });
+ok(a.score === 3 && a.max === 8, `wynik 3/8 (jest ${a.score}/${a.max})`);
+ok(a.percent === 38 && a.passed, 'procent 38% i zdany próg 30%');
+ok(a.byTopic.length === 4, 'cztery działy w wynikach');
+ok(a.byTopic.find((t) => t.id === 'procenty').percent === 100, 'procenty 100%');
+ok(a.byTopic.find((t) => t.id === 'potegi-pierwiastki-logarytmy').percent === 0, 'potęgi 0%');
+ok(a.strongest[0].id === 'procenty', 'najmocniejszy dział: procenty');
+ok(a.weakest[0].percent === 0, 'najsłabszy dział ma 0%');
+ok(a.mistakes.length === 3, `trzy typowe błędy (jest ${a.mistakes.length})`);
+ok(a.recommendation.text.startsWith('Masz już dobrą bazę.') && a.recommendation.text.includes('Powtórz:'), 'zalecenie zawiera „Powtórz:”');
+ok(a.change === null, 'pierwsze podejście – brak porównania');
+const b = analyzeAttempt(second, { taskById: byId, topics, history: [first, second] });
+ok(b.progress.length === 2 && b.change === b.percent - first.percent, 'postęp względem poprzedniego');
+ok(b.percent === 88, `drugie podejście 7/8 = 88% (jest ${b.percent})`);
+
+// ---------------------------------------------------------------- lista plików PWA
+section('Lista plików offline (sw.js)');
+const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+const listed = [...sw.matchAll(/'([^']+\.(?:js|css|json|html|svg|png|webmanifest))'/g)].map((m) => m[1]);
+for (const f of listed) ok(fs.existsSync(path.join(ROOT, f)), `sw.js: plik ${f} nie istnieje`);
+const jsFiles = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })
+  .flatMap((e) => (e.isDirectory() ? jsFiles(`${dir}/${e.name}`) : e.name.endsWith('.js') ? [`${dir}/${e.name}`] : []));
+for (const f of jsFiles('js')) ok(listed.includes(f), `sw.js: brak ${f} na liście PRECACHE`);
+
+console.log(`\n${failed ? '❌' : '✅'} Zaliczone: ${passed}, błędy: ${failed}`);
+process.exit(failed ? 1 : 0);

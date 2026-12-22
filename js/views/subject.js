@@ -1,0 +1,70 @@
+// Ekran przedmiotu: testy, ćwiczenia według działów, historia.
+import { loadSubject } from '../core/data.js';
+import { getAttempts } from '../core/storage.js';
+import { resultsByTopic } from '../core/analysis.js';
+import { esc, formatDate, plural } from '../ui/dom.js';
+
+/** Ostatni znany wynik (procent) w każdym dziale – z testów i ćwiczeń. */
+function latestTopicResults(attempts, data) {
+  const latest = new Map();
+  for (const a of [...attempts].sort((x, y) => x.finishedAt - y.finishedAt)) {
+    for (const t of resultsByTopic(a, data.taskById, data.topics)) latest.set(t.id, t);
+  }
+  return latest;
+}
+
+export async function subjectView({ subject: subjectId }, root) {
+  const data = await loadSubject(subjectId);
+  const attempts = getAttempts(subjectId).filter((a) => a.finishedAt);
+  const tests = attempts.filter((a) => a.mode === 'test').sort((a, b) => b.finishedAt - a.finishedAt);
+  const latest = latestTopicResults(attempts, data);
+
+  const topicRows = data.topics.map((t) => {
+    const n = data.tasks.filter((k) => k.topic === t.id).length;
+    const r = latest.get(t.id);
+    return `<a class="topic card" href="#/cwicz/${esc(subjectId)}/${esc(t.id)}">
+      <span class="topic__name">${esc(t.name)}</span>
+      <span class="topic__count">${n} ${plural(n, 'zadanie', 'zadania', 'zadań')}</span>
+      ${r ? `<span class="level level--${r.level.key}">${r.percent}% · ${esc(r.level.label)}</span>` : '<span class="level">jeszcze nie ćwiczono</span>'}
+    </a>`;
+  }).join('');
+
+  root.innerHTML = `
+    <nav class="crumbs"><a href="#/">Start</a> › ${esc(data.subject.name)}</nav>
+    <h1>${esc(data.subject.name)} <span class="muted">– poziom ${esc(data.subject.level)}</span></h1>
+
+    <section>
+      <h2>Testy</h2>
+      <div class="grid">
+        ${data.tests.map((t) => `<div class="card test-card">
+          <h3>${esc(t.name)}</h3>
+          <p>${esc(t.description)}</p>
+          <p class="muted small">${t.taskIds.length} zadań · ${t.timeLimitMinutes ? `${t.timeLimitMinutes} min` : 'bez limitu czasu'} · próg ${t.passPercent}%</p>
+          <a class="btn" href="#/test/${esc(subjectId)}/${esc(t.id)}">Rozpocznij</a>
+        </div>`).join('')}
+        <div class="card test-card test-card--soon">
+          <h3>Próbna matura</h3>
+          <p>Pełny arkusz z limitem czasu i punktacją jak na maturze.</p>
+          <span class="chip">wkrótce</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ćwicz według działu</h2>
+      <p class="muted">Wybierz dział – dostaniesz zadania z natychmiastowym sprawdzaniem i wskazówkami.</p>
+      <div class="topics">${topicRows}</div>
+    </section>
+
+    <section>
+      <h2>Historia testów</h2>
+      ${tests.length ? `<table class="table">
+        <thead><tr><th>Data</th><th>Wynik</th><th></th></tr></thead>
+        <tbody>${tests.map((a) => `<tr>
+          <td>${esc(formatDate(a.finishedAt))}</td>
+          <td>${a.score}/${a.max} pkt · <b>${a.percent}%</b></td>
+          <td><a href="#/wynik/${esc(a.id)}">analiza ›</a></td>
+        </tr>`).join('')}</tbody>
+      </table>` : '<p class="muted">Nie masz jeszcze żadnego testu. Zacznij od testu diagnozującego.</p>'}
+    </section>`;
+}
