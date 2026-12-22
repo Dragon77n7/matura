@@ -1,6 +1,6 @@
 // Ekran przedmiotu: testy, ćwiczenia według działów, historia.
 import { loadSubject } from '../core/data.js';
-import { getAttempts } from '../core/storage.js';
+import { getAttempts, getReadLessons } from '../core/storage.js';
 import { resultsByTopic } from '../core/analysis.js';
 import { esc, formatDate, plural } from '../ui/dom.js';
 
@@ -18,15 +18,20 @@ export async function subjectView({ subject: subjectId }, root) {
   const attempts = getAttempts(subjectId).filter((a) => a.finishedAt);
   const tests = attempts.filter((a) => a.mode === 'test').sort((a, b) => b.finishedAt - a.finishedAt);
   const latest = latestTopicResults(attempts, data);
+  const read = getReadLessons(subjectId);
 
   const topicRows = data.topics.map((t) => {
     const n = data.tasks.filter((k) => k.topic === t.id).length;
     const r = latest.get(t.id);
-    return `<a class="topic card" href="#/cwicz/${esc(subjectId)}/${esc(t.id)}">
+    return `<div class="topic card">
       <span class="topic__name">${esc(t.name)}</span>
-      <span class="topic__count">${n} ${plural(n, 'zadanie', 'zadania', 'zadań')}</span>
+      <span class="topic__count">${n} ${plural(n, 'zadanie', 'zadania', 'zadań')}${read.has(t.id) ? ' · lekcja przeczytana ✓' : ''}</span>
       ${r ? `<span class="level level--${r.level.key}">${r.percent}% · ${esc(r.level.label)}</span>` : '<span class="level">jeszcze nie ćwiczono</span>'}
-    </a>`;
+      <span class="topic__actions">
+        <a class="btn btn--small" href="#/lekcja/${esc(subjectId)}/${esc(t.id)}">📖 Lekcja</a>
+        <a class="btn btn--ghost btn--small" href="#/cwicz/${esc(subjectId)}/${esc(t.id)}">✏️ Zadania</a>
+      </span>
+    </div>`;
   }).join('');
 
   root.innerHTML = `
@@ -51,8 +56,10 @@ export async function subjectView({ subject: subjectId }, root) {
     </section>
 
     <section>
-      <h2>Ćwicz według działu</h2>
-      <p class="muted">Wybierz dział – dostaniesz zadania z natychmiastowym sprawdzaniem i wskazówkami.</p>
+      <h2>Nauka według działów</h2>
+      <p class="muted">Każdy dział ma <b>lekcję</b> (definicje, wzory, przykłady krok po kroku, typowe pułapki)
+        i <b>zadania</b> z natychmiastowym sprawdzaniem i wskazówkami. Najlepiej: najpierw lekcja, potem zadania.</p>
+      <p><a class="btn btn--ghost" href="#/wzory/${esc(subjectId)}">∑ Wszystkie wzory i definicje</a></p>
       <div class="topics">${topicRows}</div>
     </section>
 

@@ -3,7 +3,7 @@
 // bez internetu używa kopii zapisanej w pamięci podręcznej.
 // Po dodaniu nowych plików dopisz je do PRECACHE i zwiększ VERSION.
 
-const VERSION = 'maturapro-v1';
+const VERSION = 'maturapro-v2';
 const PRECACHE = [
   './',
   'index.html',
@@ -29,10 +29,24 @@ const PRECACHE = [
   'js/views/practice.js',
   'js/views/results.js',
   'js/views/static.js',
+  'js/views/lesson.js',
   'data/subjects.json',
   'data/matematyka-podstawowa/topics.json',
   'data/matematyka-podstawowa/tasks.json',
   'data/matematyka-podstawowa/tests.json',
+  'data/matematyka-podstawowa/lekcje/ciagi.json',
+  'data/matematyka-podstawowa/lekcje/funkcja-kwadratowa.json',
+  'data/matematyka-podstawowa/lekcje/funkcja-liniowa.json',
+  'data/matematyka-podstawowa/lekcje/geometria-analityczna.json',
+  'data/matematyka-podstawowa/lekcje/kombinatoryka-prawdopodobienstwo.json',
+  'data/matematyka-podstawowa/lekcje/planimetria.json',
+  'data/matematyka-podstawowa/lekcje/potegi-pierwiastki-logarytmy.json',
+  'data/matematyka-podstawowa/lekcje/procenty.json',
+  'data/matematyka-podstawowa/lekcje/rownania-nierownosci.json',
+  'data/matematyka-podstawowa/lekcje/statystyka.json',
+  'data/matematyka-podstawowa/lekcje/stereometria.json',
+  'data/matematyka-podstawowa/lekcje/trygonometria.json',
+  'data/matematyka-podstawowa/lekcje/wyrazenia-algebraiczne.json',
 ];
 
 self.addEventListener('install', (event) => {

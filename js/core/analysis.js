@@ -104,7 +104,7 @@ function buildRecommendation(repeat, byTopic, passed) {
   const start = passed ? 'Masz już dobrą bazę.' : 'Nie martw się – od tego jest diagnoza.';
   return {
     repeat,
-    text: `${start} Powtórz: ${list}. Potem zrób zadania z tych działów – zacznij od najłatwiejszych i czytaj wskazówki, gdy utkniesz.`,
+    text: `${start} Powtórz: ${list} – przeczytaj lekcje z tych działów (teoria, wzory, przykłady). Potem zrób zadania: zacznij od najłatwiejszych i korzystaj ze wskazówek, gdy utkniesz.`,
   };
 }
 

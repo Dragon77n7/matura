@@ -1,0 +1,84 @@
+{
+  "topic": "wyrazenia-algebraiczne",
+  "title": "Wyrażenia algebraiczne",
+  "minutes": 25,
+  "intro": "Wyrażenia algebraiczne to „rachunki na literach”. Najważniejsze są wzory skróconego mnożenia i rozkład na czynniki – przydają się przy równaniach, funkcjach i dowodach.",
+  "sections": [
+    {
+      "type": "formulas",
+      "title": "Wzory skróconego mnożenia",
+      "items": [
+        { "name": "Kwadrat sumy", "formula": "(a+b)^{2}=a^{2}+2ab+b^{2}" },
+        { "name": "Kwadrat różnicy", "formula": "(a-b)^{2}=a^{2}-2ab+b^{2}" },
+        { "name": "Różnica kwadratów", "formula": "a^{2}-b^{2}=(a-b)(a+b)" },
+        { "name": "Sześcian sumy", "formula": "(a+b)^{3}=a^{3}+3a^{2}b+3ab^{2}+b^{3}" },
+        { "name": "Sześcian różnicy", "formula": "(a-b)^{3}=a^{3}-3a^{2}b+3ab^{2}-b^{3}" },
+        { "name": "Suma i różnica sześcianów", "formula": "a^{3}+b^{3}=(a+b)(a^{2}-ab+b^{2}),\\qquad a^{3}-b^{3}=(a-b)(a^{2}+ab+b^{2})" }
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Rozkład na czynniki",
+      "body": "Rozłożyć wyrażenie na czynniki to zapisać je jako **iloczyn**. Kolejność działań, która prawie zawsze działa:\n- **Wyłącz wspólny czynnik przed nawias**: $6x^{2}-9x=3x(2x-3)$.\n- **Szukaj wzoru skróconego mnożenia**: $x^{2}-25=(x-5)(x+5)$, $x^{2}+6x+9=(x+3)^{2}$.\n- **Grupuj wyrazy** (przy czterech składnikach): $x^{3}+2x^{2}-4x-8=x^{2}(x+2)-4(x+2)=(x+2)(x^{2}-4)=(x+2)^{2}(x-2)$.\n- Trójmian kwadratowy rozkładasz z pomocą $\\Delta$ (lekcja o funkcji kwadratowej)."
+    },
+    {
+      "type": "definition",
+      "title": "Wyrażenia wymierne",
+      "term": "Wyrażenie wymierne i jego dziedzina",
+      "body": "Wyrażenie wymierne to iloraz dwóch wielomianów, np. $\\dfrac{x+1}{x^{2}-4}$.\n\n**Dziedzina** to wszystkie liczby, dla których wyrażenie ma sens – **mianownik nie może być zerem**. Tutaj $x^{2}-4\\ne 0$, czyli $x\\ne 2$ i $x\\ne -2$.\n\nWyrażenia wymierne skracamy tylko przez **czynniki** (rzeczy mnożone), nigdy przez składniki."
+    },
+    {
+      "type": "example",
+      "title": "Przykład 1 – rozkład na czynniki",
+      "problem": "Rozłóż na czynniki $x^{3}-4x$.",
+      "steps": [
+        "Wspólny czynnik $x$: $x^{3}-4x=x(x^{2}-4)$.",
+        "W nawiasie różnica kwadratów: $x^{2}-4=(x-2)(x+2)$."
+      ],
+      "answer": "$x(x-2)(x+2)$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 2 – skracanie wyrażenia wymiernego",
+      "problem": "Uprość $\\dfrac{x^{2}-9}{x^{2}+3x}$ i podaj, dla jakich $x$ wyrażenie ma sens.",
+      "steps": [
+        "Dziedzina: $x^{2}+3x=x(x+3)\\ne 0$, więc $x\\ne 0$ i $x\\ne -3$.",
+        "Licznik: $x^{2}-9=(x-3)(x+3)$. Mianownik: $x(x+3)$.",
+        "Skracamy wspólny czynnik $(x+3)$: $\\dfrac{(x-3)(x+3)}{x(x+3)}=\\dfrac{x-3}{x}$."
+      ],
+      "answer": "$\\dfrac{x-3}{x}$ dla $x\\ne 0$ i $x\\ne -3$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 3 – dowód",
+      "problem": "Wykaż, że dla dowolnych liczb rzeczywistych $a$, $b$ prawdziwa jest nierówność $a^{2}+b^{2}\\ge 2ab$.",
+      "steps": [
+        "Przenosimy wszystko na lewą stronę: $a^{2}-2ab+b^{2}\\ge 0$.",
+        "Lewa strona to kwadrat różnicy: $(a-b)^{2}\\ge 0$.",
+        "Kwadrat dowolnej liczby jest nieujemny, więc nierówność jest prawdziwa. Przekształcenia były równoważne, co kończy dowód."
+      ],
+      "answer": "Nierówność jest równoważna $(a-b)^{2}\\ge 0$, a to zawsze prawda."
+    },
+    {
+      "type": "traps",
+      "title": "Typowe pułapki",
+      "items": [
+        "$(a+b)^{2}\\ne a^{2}+b^{2}$ – zawsze pamiętaj o środkowym wyrazie $2ab$.",
+        "$(2x)^{2}=4x^{2}$, a nie $2x^{2}$.",
+        "Minus przed nawiasem zmienia znak **każdego** wyrazu: $-(x-3)=-x+3$.",
+        "Nie skracaj składników: $\\dfrac{x+3}{x}\\ne 3$. Skracać można tylko czynniki.",
+        "W wyrażeniach wymiernych zawsze zapisz dziedzinę **przed** skracaniem."
+      ]
+    },
+    {
+      "type": "summary",
+      "title": "Podsumowanie",
+      "items": [
+        "Trzy podstawowe wzory: $(a\\pm b)^{2}=a^{2}\\pm 2ab+b^{2}$ i $a^{2}-b^{2}=(a-b)(a+b)$.",
+        "Rozkład: wyłącz przed nawias → wzory → grupowanie.",
+        "Mianownik $\\ne 0$ – to wyznacza dziedzinę.",
+        "Dowód nierówności: przenieś na jedną stronę i zwiń do kwadratu."
+      ]
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import { testView } from './views/test.js';
 import { practiceView } from './views/practice.js';
 import { resultsView } from './views/results.js';
 import { ckeView, privacyView } from './views/static.js';
+import { lessonView, formulasView } from './views/lesson.js';
 
 // ---------- ekrany ----------
 route('/', homeView);
@@ -14,6 +15,8 @@ route('/przedmiot/:subject', subjectView);
 route('/test/:subject/:test', testView);
 route('/cwicz/:subject/:topic', practiceView);
 route('/wynik/:id', resultsView);
+route('/lekcja/:subject/:topic', lessonView);
+route('/wzory/:subject', formulasView);
 route('/arkusze', ckeView);
 route('/prywatnosc', privacyView);
 

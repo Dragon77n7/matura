@@ -1,0 +1,90 @@
+{
+  "topic": "trygonometria",
+  "title": "Trygonometria",
+  "minutes": 30,
+  "intro": "Trygonometria opisuje zależności między kątami a długościami boków. Na poziomie podstawowym wystarczy trójkąt prostokątny, tabelka wartości dla kątów $30^{\\circ}$, $45^{\\circ}$, $60^{\\circ}$ i kilka tożsamości.",
+  "sections": [
+    {
+      "type": "definition",
+      "title": "Funkcje trygonometryczne w trójkącie prostokątnym",
+      "term": "Sinus, cosinus, tangens kąta ostrego",
+      "body": "W trójkącie prostokątnym o przyprostokątnych $a$, $b$ i przeciwprostokątnej $c$, dla kąta ostrego $\\alpha$ leżącego **naprzeciw** boku $a$:\n- $\\sin\\alpha=\\dfrac{a}{c}$ – przyprostokątna naprzeciw kąta przez przeciwprostokątną,\n- $\\cos\\alpha=\\dfrac{b}{c}$ – przyprostokątna przy kącie przez przeciwprostokątną,\n- $\\operatorname{tg}\\alpha=\\dfrac{a}{b}$ – przyprostokątna naprzeciw przez przyprostokątną przy kącie.\n\nDla kąta ostrego wszystkie trzy wartości są dodatnie, a $\\sin\\alpha$ i $\\cos\\alpha$ są mniejsze od $1$."
+    },
+    {
+      "type": "table",
+      "title": "Wartości dla ważnych kątów",
+      "head": ["", "$30^{\\circ}$", "$45^{\\circ}$", "$60^{\\circ}$"],
+      "rows": [
+        ["$\\sin$", "$\\dfrac{1}{2}$", "$\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{\\sqrt{3}}{2}$"],
+        ["$\\cos$", "$\\dfrac{\\sqrt{3}}{2}$", "$\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{1}{2}$"],
+        ["$\\operatorname{tg}$", "$\\dfrac{\\sqrt{3}}{3}$", "$1$", "$\\sqrt{3}$"]
+      ],
+      "note": "Jak zapamiętać: sinus rośnie $\\frac{\\sqrt1}{2}, \\frac{\\sqrt2}{2}, \\frac{\\sqrt3}{2}$, a cosinus to te same liczby w odwrotnej kolejności. Pełne tablice wartości są w „Wybranych wzorach matematycznych” CKE."
+    },
+    {
+      "type": "formulas",
+      "title": "Tożsamości trygonometryczne",
+      "items": [
+        { "name": "Jedynka trygonometryczna", "formula": "\\sin^{2}\\alpha+\\cos^{2}\\alpha=1" },
+        { "name": "Tangens", "formula": "\\operatorname{tg}\\alpha=\\dfrac{\\sin\\alpha}{\\cos\\alpha}", "note": "Dla $\\cos\\alpha\\ne 0$." },
+        { "name": "Kąty dopełniające", "formula": "\\sin(90^{\\circ}-\\alpha)=\\cos\\alpha,\\qquad \\cos(90^{\\circ}-\\alpha)=\\sin\\alpha" },
+        { "name": "Kąty rozwarte", "formula": "\\sin(180^{\\circ}-\\alpha)=\\sin\\alpha,\\qquad \\cos(180^{\\circ}-\\alpha)=-\\cos\\alpha", "note": "Dla kąta rozwartego sinus jest dodatni, a cosinus i tangens – ujemne. Np. $\\cos 120^{\\circ}=-\\cos 60^{\\circ}=-\\frac12$." },
+        { "name": "Tangens a nachylenie prostej", "formula": "a=\\operatorname{tg}\\alpha", "note": "$a$ – współczynnik kierunkowy prostej, $\\alpha$ – kąt nachylenia do osi $Ox$." }
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Przykład 1 – pozostałe funkcje z jednej",
+      "problem": "Kąt $\\alpha$ jest ostry i $\\sin\\alpha=\\dfrac{5}{13}$. Oblicz $\\cos\\alpha$ i $\\operatorname{tg}\\alpha$.",
+      "steps": [
+        "Z jedynki: $\\cos^{2}\\alpha=1-\\dfrac{25}{169}=\\dfrac{144}{169}$.",
+        "Kąt ostry, więc $\\cos\\alpha>0$: $\\cos\\alpha=\\dfrac{12}{13}$.",
+        "$\\operatorname{tg}\\alpha=\\dfrac{\\sin\\alpha}{\\cos\\alpha}=\\dfrac{5}{13}:\\dfrac{12}{13}=\\dfrac{5}{12}$.",
+        "Szybciej: narysuj trójkąt o bokach $5$, $12$, $13$ i odczytaj wartości."
+      ],
+      "answer": "$\\cos\\alpha=\\dfrac{12}{13}$, $\\operatorname{tg}\\alpha=\\dfrac{5}{12}$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 2 – z tangensa",
+      "problem": "Kąt $\\alpha$ jest ostry i $\\operatorname{tg}\\alpha=2$. Oblicz $\\sin\\alpha$ i $\\cos\\alpha$.",
+      "steps": [
+        "$\\operatorname{tg}\\alpha=\\dfrac{\\sin\\alpha}{\\cos\\alpha}=2$, więc $\\sin\\alpha=2\\cos\\alpha$.",
+        "Wstawiamy do jedynki: $4\\cos^{2}\\alpha+\\cos^{2}\\alpha=1$, czyli $\\cos^{2}\\alpha=\\dfrac15$.",
+        "$\\cos\\alpha=\\dfrac{1}{\\sqrt5}=\\dfrac{\\sqrt5}{5}$, a $\\sin\\alpha=\\dfrac{2\\sqrt5}{5}$."
+      ],
+      "answer": "$\\sin\\alpha=\\dfrac{2\\sqrt{5}}{5}$, $\\cos\\alpha=\\dfrac{\\sqrt{5}}{5}$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 3 – zastosowanie",
+      "problem": "Drabina o długości $4$ m jest oparta o ścianę i tworzy z ziemią kąt $60^{\\circ}$. Na jakiej wysokości opiera się o ścianę?",
+      "steps": [
+        "Drabina to przeciwprostokątna ($c=4$), szukana wysokość leży naprzeciw kąta $60^{\\circ}$.",
+        "$\\sin 60^{\\circ}=\\dfrac{h}{4}$, więc $h=4\\cdot\\dfrac{\\sqrt3}{2}=2\\sqrt3\\approx 3{,}46$ m."
+      ],
+      "answer": "$2\\sqrt{3}\\approx 3{,}46$ m"
+    },
+    {
+      "type": "traps",
+      "title": "Typowe pułapki",
+      "items": [
+        "Zawsze ustal, który bok leży **naprzeciw** kąta, a który **przy** kącie.",
+        "$\\cos\\alpha\\ne 1-\\sin\\alpha$. Jedynka dotyczy kwadratów: $\\sin^{2}\\alpha+\\cos^{2}\\alpha=1$.",
+        "Po wyciągnięciu pierwiastka wybierz znak: dla kąta ostrego sinus i cosinus są dodatnie.",
+        "Nie myl wartości dla $30^{\\circ}$ i $60^{\\circ}$: $\\sin 30^{\\circ}=\\frac12$, a $\\sin 60^{\\circ}=\\frac{\\sqrt3}{2}$.",
+        "Dla kąta rozwartego cosinus jest ujemny."
+      ]
+    },
+    {
+      "type": "summary",
+      "title": "Podsumowanie",
+      "items": [
+        "$\\sin$ = naprzeciw / przeciwprostokątna, $\\cos$ = przy / przeciwprostokątna, $\\operatorname{tg}$ = naprzeciw / przy.",
+        "$\\sin^{2}\\alpha+\\cos^{2}\\alpha=1$, $\\operatorname{tg}\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}$.",
+        "Znaj tabelkę dla $30^{\\circ}$, $45^{\\circ}$, $60^{\\circ}$.",
+        "Gdy znasz jedną funkcję kąta ostrego – narysuj trójkąt albo użyj jedynki."
+      ]
+    }
+  ]
+}

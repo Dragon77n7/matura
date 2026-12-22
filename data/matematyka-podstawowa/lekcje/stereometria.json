@@ -1,0 +1,91 @@
+{
+  "topic": "stereometria",
+  "title": "Stereometria",
+  "minutes": 35,
+  "intro": "Stereometria to geometria brył: graniastosłupów, ostrosłupów, walców, stożków i kul. Prawie każde zadanie sprowadza się do znalezienia trójkąta prostokątnego wewnątrz bryły i zastosowania Pitagorasa albo trygonometrii.",
+  "sections": [
+    {
+      "type": "definition",
+      "title": "Podstawowe pojęcia",
+      "term": "Graniastosłup i ostrosłup",
+      "body": "- **Graniastosłup** ma dwie równoległe, jednakowe podstawy i ściany boczne będące prostokątami (w graniastosłupie prostym). Przykłady: sześcian, prostopadłościan.\n- **Ostrosłup** ma jedną podstawę i ściany boczne będące trójkątami, które schodzą się w wierzchołku.\n- **Prawidłowy** – podstawą jest wielokąt foremny (np. kwadrat, trójkąt równoboczny), a w ostrosłupie spodek wysokości leży w środku podstawy.\n- $P_p$ – pole podstawy, $P_b$ – pole powierzchni bocznej, $P_c$ – pole powierzchni całkowitej, $V$ – objętość."
+    },
+    {
+      "type": "formulas",
+      "title": "Wielościany",
+      "items": [
+        { "name": "Graniastosłup", "formula": "V=P_p\\cdot H,\\qquad P_c=2P_p+P_b" },
+        { "name": "Sześcian o krawędzi a", "formula": "V=a^{3},\\qquad P_c=6a^{2},\\qquad d=a\\sqrt{3}", "note": "Przekątna ściany: $a\\sqrt2$." },
+        { "name": "Prostopadłościan", "formula": "V=abc,\\qquad P_c=2(ab+bc+ac),\\qquad d=\\sqrt{a^{2}+b^{2}+c^{2}}" },
+        { "name": "Ostrosłup", "formula": "V=\\dfrac{1}{3}P_p\\cdot H,\\qquad P_c=P_p+P_b", "note": "Uwaga na $\\frac13$ – to najczęściej zapominany element." }
+      ]
+    },
+    {
+      "type": "formulas",
+      "title": "Bryły obrotowe",
+      "items": [
+        { "name": "Walec", "formula": "V=\\pi r^{2}H,\\qquad P_b=2\\pi rH,\\qquad P_c=2\\pi r^{2}+2\\pi rH" },
+        { "name": "Stożek", "formula": "V=\\dfrac{1}{3}\\pi r^{2}H,\\qquad P_b=\\pi rl,\\qquad P_c=\\pi r^{2}+\\pi rl", "note": "$l$ – tworząca; $r^{2}+H^{2}=l^{2}$." },
+        { "name": "Kula", "formula": "V=\\dfrac{4}{3}\\pi r^{3},\\qquad P=4\\pi r^{2}" }
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Kąty w bryłach",
+      "body": "Kąt nachylenia odcinka (np. krawędzi bocznej, przekątnej) do płaszczyzny podstawy to kąt między tym odcinkiem a jego **rzutem** na podstawę. Szukamy trójkąta prostokątnego, w którym:\n- jedną przyprostokątną jest **wysokość** bryły (pionowo),\n- drugą – rzut odcinka na podstawę (poziomo),\n- przeciwprostokątną – sam odcinek.\n\nPotem korzystamy z $\\sin$, $\\cos$ lub $\\operatorname{tg}$."
+    },
+    {
+      "type": "example",
+      "title": "Przykład 1 – ostrosłup prawidłowy czworokątny",
+      "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $6$ i wysokość $4$. Oblicz objętość i pole powierzchni całkowitej.",
+      "steps": [
+        "$P_p=6^{2}=36$, $V=\\dfrac13\\cdot 36\\cdot 4=48$.",
+        "Wysokość ściany bocznej $h$: trójkąt z wysokością bryły $4$ i połową krawędzi podstawy $3$: $h=\\sqrt{16+9}=5$.",
+        "Jedna ściana: $\\dfrac12\\cdot 6\\cdot 5=15$, cztery ściany: $P_b=60$.",
+        "$P_c=36+60=96$."
+      ],
+      "answer": "$V=48$, $P_c=96$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 2 – walec",
+      "problem": "Przekrój osiowy walca jest kwadratem o boku $4$. Oblicz objętość walca.",
+      "steps": [
+        "Przekrój osiowy to prostokąt $2r\\times H$. Kwadrat o boku $4$: $2r=4$ i $H=4$, więc $r=2$.",
+        "$V=\\pi\\cdot 2^{2}\\cdot 4=16\\pi$."
+      ],
+      "answer": "$16\\pi$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 3 – kąt w sześcianie",
+      "problem": "Oblicz tangens kąta nachylenia przekątnej sześcianu do płaszczyzny podstawy.",
+      "steps": [
+        "Trójkąt: krawędź pionowa $a$, przekątna podstawy $a\\sqrt2$, przekątna sześcianu.",
+        "Kąt leży przy przekątnej podstawy, naprzeciw krawędzi pionowej: $\\operatorname{tg}\\alpha=\\dfrac{a}{a\\sqrt2}=\\dfrac{1}{\\sqrt2}=\\dfrac{\\sqrt2}{2}$."
+      ],
+      "answer": "$\\operatorname{tg}\\alpha=\\dfrac{\\sqrt{2}}{2}$"
+    },
+    {
+      "type": "traps",
+      "title": "Typowe pułapki",
+      "items": [
+        "Ostrosłup i stożek: objętość ma czynnik $\\frac13$.",
+        "Wysokość ściany bocznej to nie to samo co wysokość bryły.",
+        "W stożku tworząca $l$ to nie wysokość: $H=\\sqrt{l^{2}-r^{2}}$.",
+        "Przekątna ściany sześcianu to $a\\sqrt2$, a przekątna sześcianu – $a\\sqrt3$.",
+        "Pole powierzchni całkowitej obejmuje **podstawy** – nie zapomnij o nich."
+      ]
+    },
+    {
+      "type": "summary",
+      "title": "Podsumowanie",
+      "items": [
+        "Graniastosłup i walec: $V=P_p\\cdot H$.",
+        "Ostrosłup i stożek: $V=\\frac13P_p\\cdot H$.",
+        "Kula: $V=\\frac43\\pi r^{3}$, $P=4\\pi r^{2}$.",
+        "W każdej bryle szukaj trójkąta prostokątnego."
+      ]
+    }
+  ]
+}

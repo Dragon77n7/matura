@@ -1,0 +1,78 @@
+{
+  "topic": "statystyka",
+  "title": "Statystyka",
+  "minutes": 20,
+  "intro": "Statystyka opisuje zestawy danych kilkoma liczbami: średnią, medianą, dominantą i odchyleniem standardowym. Na maturze dane są zwykle podane w liście, tabeli albo na diagramie.",
+  "sections": [
+    {
+      "type": "definition",
+      "title": "Miary średnie",
+      "term": "Średnia, mediana, dominanta",
+      "body": "- **Średnia arytmetyczna** – suma wszystkich danych podzielona przez ich liczbę.\n- **Mediana** – wartość środkowa po **uporządkowaniu** danych od najmniejszej do największej. Przy nieparzystej liczbie danych to dokładnie środkowa liczba; przy parzystej – średnia dwóch środkowych.\n- **Dominanta** (moda) – wartość, która występuje najczęściej. Może być kilka dominant albo żadna.\n- **Rozstęp** – różnica między największą a najmniejszą wartością."
+    },
+    {
+      "type": "formulas",
+      "title": "Wzory",
+      "items": [
+        { "name": "Średnia arytmetyczna", "formula": "\\bar{x}=\\dfrac{x_1+x_2+\\ldots+x_n}{n}" },
+        { "name": "Średnia ważona", "formula": "\\bar{x}=\\dfrac{w_1x_1+w_2x_2+\\ldots+w_kx_k}{w_1+w_2+\\ldots+w_k}", "note": "Wagi $w_i$ to np. liczebności z tabeli albo wagi ocen." },
+        { "name": "Wariancja", "formula": "\\sigma^{2}=\\dfrac{(x_1-\\bar{x})^{2}+(x_2-\\bar{x})^{2}+\\ldots+(x_n-\\bar{x})^{2}}{n}", "note": "Średnia z kwadratów odchyleń od średniej." },
+        { "name": "Odchylenie standardowe", "formula": "\\sigma=\\sqrt{\\sigma^{2}}", "note": "Mówi, jak bardzo dane są „rozrzucone” wokół średniej. Im mniejsze, tym dane bardziej skupione." }
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Przykład 1 – średnia ważona",
+      "problem": "Uczeń ma oceny: $5$ (waga $3$), $4$ (waga $2$) i $3$ (waga $1$). Oblicz średnią ważoną.",
+      "steps": [
+        "Licznik: $5\\cdot 3+4\\cdot 2+3\\cdot 1=15+8+3=26$.",
+        "Mianownik (suma wag): $3+2+1=6$.",
+        "$\\bar{x}=\\dfrac{26}{6}=\\dfrac{13}{3}\\approx 4{,}33$."
+      ],
+      "answer": "$\\dfrac{13}{3}\\approx 4{,}33$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 2 – odchylenie standardowe",
+      "problem": "Oblicz odchylenie standardowe danych: $2, 4, 6$.",
+      "steps": [
+        "Średnia: $\\bar{x}=\\dfrac{2+4+6}{3}=4$.",
+        "Kwadraty odchyleń: $(2-4)^{2}=4$, $(4-4)^{2}=0$, $(6-4)^{2}=4$.",
+        "Wariancja: $\\sigma^{2}=\\dfrac{4+0+4}{3}=\\dfrac83$.",
+        "$\\sigma=\\sqrt{\\dfrac83}=\\dfrac{2\\sqrt6}{3}\\approx 1{,}63$."
+      ],
+      "answer": "$\\sigma=\\dfrac{2\\sqrt{6}}{3}\\approx 1{,}63$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 3 – zmiana średniej",
+      "problem": "Średnia pięciu liczb wynosi $6$. Dopisano szóstą liczbę $12$. Jaka jest nowa średnia?",
+      "steps": [
+        "Suma pięciu liczb: $5\\cdot 6=30$.",
+        "Nowa suma: $30+12=42$, liczb jest $6$.",
+        "Nowa średnia: $42:6=7$."
+      ],
+      "answer": "$7$"
+    },
+    {
+      "type": "traps",
+      "title": "Typowe pułapki",
+      "items": [
+        "Medianę liczymy dopiero po **uporządkowaniu** danych.",
+        "Dane z tabeli liczebności: każdą wartość mnożymy przez liczbę jej wystąpień (średnia ważona), a dzielimy przez **sumę liczebności**, nie przez liczbę kolumn.",
+        "W wariancji podnosimy odchylenia do kwadratu – inaczej sumowałyby się do zera.",
+        "Odchylenie standardowe to pierwiastek z wariancji, a nie sama wariancja."
+      ]
+    },
+    {
+      "type": "summary",
+      "title": "Podsumowanie",
+      "items": [
+        "Średnia = suma / liczba danych; ważona = suma (waga · wartość) / suma wag.",
+        "Mediana – środek uporządkowanych danych.",
+        "Dominanta – wartość najczęstsza.",
+        "$\\sigma$ – pierwiastek ze średniej kwadratów odchyleń."
+      ]
+    }
+  ]
+}

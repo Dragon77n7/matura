@@ -85,6 +85,65 @@ for (const s of subjects.filter((x) => x.available)) {
   console.log(`  ${s.name}: ${topics.length} działów, ${tasks.length} zadań, ${tests.length} test(y)`);
 }
 
+// ---------------------------------------------------------------- lekcje
+section('Lekcje powtórkowe');
+const SECTION_TYPES = ['text', 'definition', 'formulas', 'table', 'example', 'traps', 'summary'];
+const allLessons = [];
+for (const s of subjects.filter((x) => x.available)) {
+  const topics = readJSON(`${s.folder}/topics.json`).topics;
+  for (const t of topics) {
+    const file = `${s.folder}/lekcje/${t.id}.json`;
+    if (!fs.existsSync(path.join(ROOT, file))) { ok(false, `${s.id}: brak lekcji dla działu ${t.id}`); continue; }
+    const l = readJSON(file);
+    allLessons.push(l);
+    const where = `lekcja ${t.id}`;
+    ok(l.topic === t.id, `${where}: pole topic musi być "${t.id}"`);
+    ok(l.title && l.intro && Number.isInteger(l.minutes), `${where}: brak title/intro/minutes`);
+    ok(Array.isArray(l.sections) && l.sections.length >= 5, `${where}: za mało sekcji`);
+    for (const sec of l.sections) {
+      ok(SECTION_TYPES.includes(sec.type), `${where}: nieznany typ sekcji "${sec.type}"`);
+      ok(typeof sec.title === 'string' && sec.title.length > 0, `${where}: sekcja bez tytułu`);
+      if (sec.type === 'formulas') for (const f of sec.items) {
+        ok(f.name && f.formula, `${where}: wzór bez nazwy lub treści`);
+        ok(!f.formula.includes('$'), `${where}: pole formula piszemy BEZ znaków $ (${f.name})`);
+      }
+      if (sec.type === 'example') ok(sec.problem && sec.steps?.length && sec.answer, `${where}: przykład musi mieć problem, steps i answer`);
+      if (sec.type === 'traps' || sec.type === 'summary') ok(sec.items?.length > 0, `${where}: pusta lista`);
+      if (sec.type === 'table') ok(sec.rows.every((r) => r.length === sec.head.length), `${where}: zła liczba kolumn w tabeli`);
+      if (sec.type === 'text' || sec.type === 'definition') ok(typeof sec.body === 'string' && sec.body.length > 20, `${where}: pusta treść`);
+    }
+    for (const kind of ['definition', 'formulas', 'example', 'traps', 'summary']) {
+      ok(l.sections.some((x) => x.type === kind), `${where}: brak sekcji typu ${kind}`);
+    }
+  }
+  console.log(`  ${s.name}: ${allLessons.length} lekcji`);
+}
+
+// ---------------------------------------------------------------- wzory (KaTeX)
+section('Każdy wzór da się wyświetlić (KaTeX)');
+// KaTeX z folderu vendor (plik UMD) – uruchamiamy go w Node bez przeglądarki.
+const katexModule = { exports: {} };
+new Function('module', 'exports', fs.readFileSync(path.join(ROOT, 'vendor/katex/katex.min.js'), 'utf8'))(katexModule, katexModule.exports);
+const katex = katexModule.exports.default || katexModule.exports;
+let formulasChecked = 0;
+const checkTex = (latex, display, where) => {
+  formulasChecked++;
+  try { katex.renderToString(latex, { displayMode: display, throwOnError: true, strict: 'ignore' }); }
+  catch (e) { ok(false, `${where}: błąd we wzorze „${latex}” → ${e.message.split('\n')[0]}`); }
+};
+// Przechodzi przez wszystkie teksty obiektu i sprawdza wzory w $...$ / $$...$$ (jak funkcja rich()).
+const walk = (value, where, key = '') => {
+  if (typeof value === 'string') {
+    if (key === 'formula') return checkTex(value, true, where);
+    ok((value.match(/\$/g) || []).length % 2 === 0, `${where}: nieparzysta liczba znaków $ w: ${value.slice(0, 80)}`);
+    for (const m of value.matchAll(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g)) checkTex(m[1] ?? m[2], !!m[1], where);
+  } else if (Array.isArray(value)) value.forEach((v) => walk(v, where, key));
+  else if (value && typeof value === 'object') for (const [k, v] of Object.entries(value)) walk(v, where, k);
+};
+for (const t of readJSON('data/matematyka-podstawowa/tasks.json').tasks) walk(t, `zadanie ${t.id}`);
+for (const l of allLessons) walk(l, `lekcja ${l.topic}`);
+console.log(`  sprawdzono wzorów: ${formulasChecked}`);
+
 // ---------------------------------------------------------------- odczyt odpowiedzi
 section('Odczyt krótkich odpowiedzi');
 const near = (a, b) => a !== null && Math.abs(a - b) < 1e-9;
@@ -173,6 +232,9 @@ for (const f of listed) ok(fs.existsSync(path.join(ROOT, f)), `sw.js: plik ${f} 
 const jsFiles = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })
   .flatMap((e) => (e.isDirectory() ? jsFiles(`${dir}/${e.name}`) : e.name.endsWith('.js') ? [`${dir}/${e.name}`] : []));
 for (const f of jsFiles('js')) ok(listed.includes(f), `sw.js: brak ${f} na liście PRECACHE`);
+const dataFiles = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })
+  .flatMap((e) => (e.isDirectory() ? dataFiles(`${dir}/${e.name}`) : e.name.endsWith('.json') ? [`${dir}/${e.name}`] : []));
+for (const f of dataFiles('data')) ok(listed.includes(f), `sw.js: brak ${f} na liście PRECACHE (nie zadziała offline)`);
 
 console.log(`\n${failed ? '❌' : '✅'} Zaliczone: ${passed}, błędy: ${failed}`);
 process.exit(failed ? 1 : 0);

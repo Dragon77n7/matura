@@ -1,0 +1,110 @@
+{
+  "topic": "funkcja-kwadratowa",
+  "title": "Funkcja kwadratowa",
+  "minutes": 35,
+  "intro": "Funkcja kwadratowa to jeden z najważniejszych działów matury – pojawia się w zadaniach zamkniętych, nierównościach i zadaniach optymalizacyjnych. Jej wykresem jest parabola, a wszystko kręci się wokół delty i wierzchołka.",
+  "sections": [
+    {
+      "type": "definition",
+      "title": "Definicja i postaci",
+      "term": "Funkcja kwadratowa",
+      "body": "Funkcja kwadratowa to $f(x)=ax^{2}+bx+c$, gdzie $a\\ne 0$. Jej wykresem jest **parabola**.\n\n- $a>0$ – ramiona skierowane **w górę** (parabola ma najniższy punkt),\n- $a<0$ – ramiona skierowane **w dół** (parabola ma najwyższy punkt),\n- $c$ – punkt przecięcia z osią $Oy$: $(0,c)$.\n\nTę samą funkcję można zapisać w trzech postaciach – każda pokazuje co innego."
+    },
+    {
+      "type": "formulas",
+      "title": "Postaci funkcji kwadratowej",
+      "items": [
+        { "name": "Postać ogólna", "formula": "f(x)=ax^{2}+bx+c", "note": "Widać przecięcie z osią $Oy$: $(0,c)$." },
+        { "name": "Postać kanoniczna", "formula": "f(x)=a(x-p)^{2}+q", "note": "Widać wierzchołek $W=(p,q)$." },
+        { "name": "Postać iloczynowa", "formula": "f(x)=a(x-x_1)(x-x_2)", "note": "Widać miejsca zerowe $x_1$, $x_2$ (istnieje tylko, gdy $\\Delta\\ge 0$)." }
+      ]
+    },
+    {
+      "type": "formulas",
+      "title": "Delta, pierwiastki i wierzchołek",
+      "items": [
+        { "name": "Wyróżnik (delta)", "formula": "\\Delta=b^{2}-4ac" },
+        { "name": "Pierwiastki dla Δ > 0", "formula": "x_1=\\dfrac{-b-\\sqrt{\\Delta}}{2a},\\qquad x_2=\\dfrac{-b+\\sqrt{\\Delta}}{2a}", "note": "Dwa miejsca zerowe." },
+        { "name": "Pierwiastek dla Δ = 0", "formula": "x_0=-\\dfrac{b}{2a}", "note": "Jedno miejsce zerowe (wierzchołek leży na osi $Ox$). Dla $\\Delta<0$ brak miejsc zerowych." },
+        { "name": "Wierzchołek paraboli", "formula": "W=(p,q),\\qquad p=-\\dfrac{b}{2a},\\qquad q=-\\dfrac{\\Delta}{4a}", "note": "Można też liczyć $q=f(p)$." },
+        { "name": "Wzory Viète'a", "formula": "x_1+x_2=-\\dfrac{b}{a},\\qquad x_1\\cdot x_2=\\dfrac{c}{a}", "note": "Gdy $\\Delta\\ge 0$." }
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Monotoniczność, zbiór wartości, najmniejsza i największa wartość",
+      "body": "Dla $a>0$: funkcja maleje w $(-\\infty,p]$, rośnie w $[p,+\\infty)$, zbiór wartości to $[q,+\\infty)$, a najmniejsza wartość to $q$.\n\nDla $a<0$: funkcja rośnie w $(-\\infty,p]$, maleje w $[p,+\\infty)$, zbiór wartości to $(-\\infty,q]$, a największa wartość to $q$.\n\n**W przedziale domkniętym** $[m,n]$ najmniejszą i największą wartość szukamy wśród liczb: $f(m)$, $f(n)$ oraz $f(p)$ – ale $f(p)$ tylko wtedy, gdy $p$ należy do przedziału."
+    },
+    {
+      "type": "text",
+      "title": "Nierówności kwadratowe",
+      "body": "Schemat:\n- Przenieś wszystko na jedną stronę ($\\ldots>0$, $\\ldots\\le 0$ itp.).\n- Znajdź miejsca zerowe (delta).\n- Narysuj **szkic paraboli**: zaznacz miejsca zerowe na osi i ramiona zgodnie ze znakiem $a$.\n- Odczytaj, gdzie parabola jest nad osią ($>0$) albo pod osią ($<0$).\n\nDla $a>0$ i dwóch pierwiastków: $f(x)<0$ **między** pierwiastkami, $f(x)>0$ **na zewnątrz**."
+    },
+    {
+      "type": "example",
+      "title": "Przykład 1 – trzy postaci",
+      "problem": "Zapisz $f(x)=2x^{2}-8x+6$ w postaci kanonicznej i iloczynowej.",
+      "steps": [
+        "$p=-\\dfrac{-8}{2\\cdot 2}=2$, $q=f(2)=8-16+6=-2$. Postać kanoniczna: $f(x)=2(x-2)^{2}-2$.",
+        "$\\Delta=64-48=16$, $\\sqrt{\\Delta}=4$.",
+        "$x_1=\\dfrac{8-4}{4}=1$, $x_2=\\dfrac{8+4}{4}=3$. Postać iloczynowa: $f(x)=2(x-1)(x-3)$."
+      ],
+      "answer": "$f(x)=2(x-2)^{2}-2=2(x-1)(x-3)$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 2 – nierówność kwadratowa",
+      "problem": "Rozwiąż nierówność $-x^{2}+x+6>0$.",
+      "steps": [
+        "Mnożymy przez $-1$ i odwracamy zwrot: $x^{2}-x-6<0$.",
+        "$\\Delta=1+24=25$, $x_1=\\dfrac{1-5}{2}=-2$, $x_2=\\dfrac{1+5}{2}=3$.",
+        "Parabola $x^{2}-x-6$ ma ramiona w górę, więc jest pod osią między pierwiastkami."
+      ],
+      "answer": "$x\\in(-2,3)$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 3 – wartości w przedziale",
+      "problem": "Wyznacz najmniejszą i największą wartość funkcji $f(x)=x^{2}-4x+1$ w przedziale $[3,5]$.",
+      "steps": [
+        "$p=-\\dfrac{-4}{2}=2$ – **nie należy** do przedziału $[3,5]$, więc liczymy tylko końce.",
+        "$f(3)=9-12+1=-2$, $f(5)=25-20+1=6$."
+      ],
+      "answer": "Najmniejsza wartość $-2$, największa $6$."
+    },
+    {
+      "type": "example",
+      "title": "Przykład 4 – optymalizacja",
+      "problem": "Obwód prostokąta wynosi $20$ cm. Jakie wymiary ma prostokąt o największym polu?",
+      "steps": [
+        "Boki: $x$ i $10-x$ (bo połowa obwodu to $10$), gdzie $0<x<10$.",
+        "Pole: $P(x)=x(10-x)=-x^{2}+10x$ – parabola z ramionami w dół.",
+        "Maksimum w wierzchołku: $p=-\\dfrac{10}{-2}=5$, $P(5)=25$."
+      ],
+      "answer": "Kwadrat $5\\times 5$ cm, pole $25\\ \\text{cm}^{2}$."
+    },
+    {
+      "type": "traps",
+      "title": "Typowe pułapki",
+      "items": [
+        "W postaci $a(x-p)^{2}+q$: $(x-2)^{2}$ oznacza $p=2$, a $(x+2)^{2}$ oznacza $p=-2$.",
+        "Pytanie o **wartość** funkcji to pytanie o $q$ (drugą współrzędną), a nie o $p$.",
+        "W nierówności nie kończ na pierwiastkach – narysuj parabolę i odczytaj przedział.",
+        "Nawiasy: dla $<$, $>$ – okrągłe; dla $\\le$, $\\ge$ – kwadratowe.",
+        "Przy wartościach w przedziale sprawdź, czy wierzchołek do niego należy.",
+        "$\\Delta=b^{2}-4ac$: gdy $b$ jest ujemne, $b^{2}$ i tak jest dodatnie, np. $(-5)^{2}=25$."
+      ]
+    },
+    {
+      "type": "summary",
+      "title": "Podsumowanie",
+      "items": [
+        "$\\Delta=b^{2}-4ac$; pierwiastki $\\frac{-b\\pm\\sqrt\\Delta}{2a}$.",
+        "Wierzchołek: $p=-\\frac{b}{2a}$, $q=-\\frac{\\Delta}{4a}$ (lub $f(p)$).",
+        "$a>0$ – ramiona w górę, minimum $q$; $a<0$ – w dół, maksimum $q$.",
+        "Nierówność: pierwiastki → szkic → odczyt.",
+        "Optymalizacja: zapisz wielkość jako funkcję kwadratową i znajdź wierzchołek."
+      ]
+    }
+  ]
+}

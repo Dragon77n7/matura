@@ -13,10 +13,11 @@ export async function homeView(_params, root) {
     <section class="hero">
       <h1>Przygotuj się do matury <span class="accent">spokojnie i skutecznie</span></h1>
       <p class="lead">Rozwiąż test diagnozujący, zobacz, które działy już umiesz, a które trzeba powtórzyć.
-        Wszystkie zadania mają wskazówki i rozwiązania krok po kroku. Formuła 2023.</p>
+        Każdy dział ma lekcję z teorią, wzorami i przykładami, a zadania mają wskazówki i rozwiązania krok po kroku. Formuła 2023.</p>
       <div class="hero__actions">
         <a class="btn btn--big" href="#/test/matematyka-podstawowa/diagnoza-1">Zacznij test diagnozujący</a>
-        <a class="btn btn--ghost btn--big" href="#/przedmiot/matematyka-podstawowa">Ćwicz wybrany dział</a>
+        <a class="btn btn--ghost btn--big" href="#/przedmiot/matematyka-podstawowa">Lekcje i zadania</a>
+        <a class="btn btn--ghost btn--big" href="#/wzory/matematyka-podstawowa">Wzory i definicje</a>
       </div>
     </section>
 

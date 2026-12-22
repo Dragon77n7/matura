@@ -134,6 +134,7 @@ try {
   ok(pct === '75%', `wynik 75% (jest ${pct})`);
   ok(await ev(`return document.querySelectorAll('.bar').length`) === 13, '13 słupków działów');
   ok(await ev(`return document.querySelector('.recommend').textContent.includes('Powtórz')`), 'zalecenie „Powtórz: …”');
+  ok(await ev(`return document.querySelectorAll('.recommend a[href^="#/lekcja/"]').length`) >= 1, 'plan powtórki prowadzi do lekcji');
   ok(await ev(`return document.querySelectorAll('.mistakes li').length`) >= 2, 'lista typowych błędów');
   ok(await ev(`return document.querySelectorAll('.review__item').length`) === 13, 'przegląd 13 zadań');
   await shot('06-wyniki-telefon');
@@ -176,6 +177,33 @@ try {
   await go('#/przedmiot/matematyka-podstawowa');
   ok(await ev(`return document.querySelectorAll('.topic .level--good, .topic .level--mid, .topic .level--weak').length === 13`), 'statystyki działów na stronie przedmiotu');
   await shot('12-przedmiot-telefon');
+
+  // ---- lekcje
+  console.log('• Lekcje i wzory');
+  const topicIds = (await ev(`return (await (await fetch('data/matematyka-podstawowa/topics.json')).json()).topics.map(t => t.id)`));
+  for (const id of topicIds) {
+    await go(`#/lekcja/matematyka-podstawowa/${id}`);
+    await waitFor(`!!document.querySelector('.lesson-sec')`);
+    const info = await ev(`return { s: document.querySelectorAll('.lesson-sec').length, err: document.querySelectorAll('.katex-error').length, k: document.querySelectorAll('.katex').length, h: document.querySelector('h1')?.textContent }`);
+    ok(info.s >= 6 && info.k > 5 && info.err === 0, `lekcja ${id}: sekcje ${info.s}, wzory ${info.k}, błędy wzorów ${info.err}`);
+  }
+  await go('#/lekcja/matematyka-podstawowa/funkcja-kwadratowa');
+  await shot('15-lekcja-telefon');
+  await ev(`document.querySelector('.example__solution').open = true; document.querySelector('.lesson-sec--example').scrollIntoView()`);
+  await shot('16-lekcja-przyklad-telefon');
+  await desktop(); await go('#/lekcja/matematyka-podstawowa/trygonometria'); await shot('17-lekcja-komputer');
+  await go('#/wzory/matematyka-podstawowa');
+  const total = await ev(`return document.querySelectorAll('.formula').length`);
+  ok(total > 60, `strona wzorów: ${total} pozycji`);
+  ok(await ev(`return document.querySelectorAll('.katex-error').length`) === 0, 'strona wzorów bez błędów we wzorach');
+  await shot('18-wzory-komputer');
+  await ev(`const i = document.getElementById('szukaj'); i.value = 'delta'; i.dispatchEvent(new Event('input'))`);
+  const found = await ev(`return [...document.querySelectorAll('.formula')].filter(f => !f.hidden).length`);
+  ok(found >= 1 && found < total, `wyszukiwanie „delta”: ${found} wyników`);
+  await phone(); await shot('19-wzory-szukaj-telefon');
+  await go('#/przedmiot/matematyka-podstawowa');
+  ok(await ev(`return document.querySelectorAll('.topic a[href^="#/lekcja/"]').length`) === 13, 'przyciski „Lekcja” przy każdym dziale');
+  ok(await ev(`return document.body.textContent.includes('lekcja przeczytana')`), 'oznaczenie przeczytanych lekcji');
 
   // ---- tryb ciemny + strony informacyjne
   console.log('• Tryb ciemny i strony informacyjne');

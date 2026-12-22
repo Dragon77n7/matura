@@ -29,7 +29,30 @@ export function rich(text) {
     .map((p) => {
       if (p.startsWith('$$') && p.endsWith('$$') && p.length > 4) return tex(p.slice(2, -2), true);
       if (p.startsWith('$') && p.endsWith('$') && p.length > 2) return tex(p.slice(1, -1), false);
-      return esc(p).replace(/\n/g, '<br>');
+      // **pogrubienie** (tylko w zwykłym tekście, poza wzorami)
+      return esc(p).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+    })
+    .join('');
+}
+
+/**
+ * Dłuższy tekst lekcji → HTML z akapitami i listami.
+ * Akapity oddzielamy pustą linią (\n\n), a wiersze zaczynające się od „- ” tworzą listę punktowaną.
+ */
+export function blocks(text) {
+  return String(text ?? '')
+    .split(/\n\s*\n/)
+    .map((para) => {
+      const lines = para.split('\n');
+      const out = [];
+      let list = [];
+      const flush = () => { if (list.length) { out.push(`<ul>${list.map((li) => `<li>${rich(li)}</li>`).join('')}</ul>`); list = []; } };
+      for (const line of lines) {
+        if (/^\s*- /.test(line)) list.push(line.replace(/^\s*- /, ''));
+        else { flush(); if (line.trim()) out.push(`<p>${rich(line)}</p>`); }
+      }
+      flush();
+      return out.join('');
     })
     .join('');
 }

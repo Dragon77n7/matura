@@ -54,9 +54,11 @@ export async function resultsView({ id }, root) {
     <section class="card recommend">
       <h2>Twój plan na teraz</h2>
       <p>${esc(a.recommendation.text)}</p>
-      ${a.recommendation.repeat.length ? `<div class="row">${a.recommendation.repeat.map((t) =>
-        `<a class="btn" href="#/cwicz/${esc(attempt.subjectId)}/${esc(t.id)}">Ćwicz: ${esc(t.short)}</a>`).join('')}</div>
-        <p class="muted small">Lekcje powtórkowe z teorią i przykładami pojawią się w kolejnym etapie.</p>` : ''}
+      ${a.recommendation.repeat.length ? `<div class="plan">${a.recommendation.repeat.map((t, k) => `<div class="plan__row">
+          <span class="plan__no">${k + 1}</span><span class="plan__name">${esc(t.name)}</span>
+          <a class="btn btn--small" href="#/lekcja/${esc(attempt.subjectId)}/${esc(t.id)}">📖 Lekcja</a>
+          <a class="btn btn--ghost btn--small" href="#/cwicz/${esc(attempt.subjectId)}/${esc(t.id)}">✏️ Zadania</a>
+        </div>`).join('')}</div>` : ''}
     </section>
 
     <section class="card">

@@ -49,6 +49,7 @@ js/ui/                  elementy wyglądu: zadanie, wykresy, pomocnicze funkcje
 js/views/               ekrany: start, przedmiot, test, ćwiczenia, wyniki, CKE, prywatność
 data/subjects.json      lista przedmiotów
 data/<przedmiot>/       topics.json (działy), tasks.json (zadania), tests.json (testy)
+data/<przedmiot>/lekcje/ lekcje powtórkowe – jeden plik na dział (<id działu>.json)
 vendor/katex/           biblioteka do wzorów matematycznych (lokalna kopia)
 tests/                  testy automatyczne
 ```
@@ -106,11 +107,42 @@ Uczeń może wpisać krótką odpowiedź jako: `3/4`, `0,75`, `2√3`, `2sqrt(3)
 
 Żeby zadanie trafiło do testu, dopisz jego `id` w `tests.json`. W ćwiczeniach według działów pojawia się samo.
 
+## Jak edytować lub dodać lekcję
+
+Lekcja działu to plik `data/matematyka-podstawowa/lekcje/<id działu>.json`:
+
+```jsonc
+{
+  "topic": "ciagi",                 // id działu z topics.json
+  "title": "Ciągi",
+  "minutes": 30,                    // orientacyjny czas czytania
+  "intro": "Krótki wstęp…",
+  "sections": [ … ]                 // sekcje w kolejności wyświetlania
+}
+```
+
+Rodzaje sekcji (pole `type`):
+
+| type | pola | wygląd |
+|---|---|---|
+| `text` | `title`, `body` | zwykła teoria |
+| `definition` | `title`, `term`, `body` | ramka z definicją |
+| `formulas` | `title`, `items: [{ name, formula, note }]` | karty wzorów (trafiają też na stronę „Wzory”) |
+| `table` | `title`, `head`, `rows`, `note` | tabela |
+| `example` | `title`, `problem`, `steps`, `answer` | przykład z rozwiązaniem do odkrycia |
+| `traps` | `title`, `items` | typowe pułapki |
+| `summary` | `title`, `items` | podsumowanie |
+
+W polu `body` pusta linia (`\n\n`) zaczyna nowy akapit, wiersz zaczynający się od `- ` to punkt listy, a `**tekst**` to pogrubienie.
+Pole `formula` piszesz w LaTeX **bez** znaków dolara; w pozostałych polach wzory są między dwoma znakami dolara, np. `$x^{2}$`.
+Po zmianach uruchom `npm test` – sprawdzi każdy wzór, czy KaTeX potrafi go wyświetlić.
+
 ## Jak dodać przedmiot
 
 1. W `data/subjects.json` dopisz przedmiot (`"available": true`, `"folder": "data/<id>"`).
 2. Utwórz folder z plikami `topics.json`, `tasks.json`, `tests.json` w tym samym formacie.
-3. Dopisz nowe pliki do listy `PRECACHE` w `sw.js` (działanie offline) i uruchom `npm test`.
+3. Dodaj lekcje w podfolderze `lekcje/`.
+4. Dopisz nowe pliki do listy `PRECACHE` w `sw.js` (działanie offline), zwiększ `VERSION` i uruchom `npm test`.
 
 ## Publikacja w internecie
 

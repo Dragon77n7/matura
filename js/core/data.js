@@ -25,6 +25,24 @@ export async function loadSubjects() {
 }
 
 /**
+ * Lekcja powtórkowa jednego działu: plik <folder przedmiotu>/lekcje/<id działu>.json.
+ * Zwraca null, jeśli dział nie ma jeszcze lekcji.
+ */
+export async function loadLesson(subject, topicId) {
+  try {
+    return await getJSON(`${subject.folder}/lekcje/${topicId}.json`);
+  } catch {
+    return null;
+  }
+}
+
+/** Wszystkie lekcje przedmiotu w kolejności działów (pomija działy bez lekcji). */
+export async function loadLessons(subject, topics) {
+  const list = await Promise.all(topics.map((t) => loadLesson(subject, t.id)));
+  return list.filter(Boolean);
+}
+
+/**
  * Wszystko o jednym przedmiocie:
  * { subject, topics, tasks, tests, taskById: Map, topicById: Map }
  */

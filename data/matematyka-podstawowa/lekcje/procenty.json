@@ -1,0 +1,87 @@
+{
+  "topic": "procenty",
+  "title": "Procenty",
+  "minutes": 20,
+  "intro": "Procenty to matematyka z życia: obniżki, podwyżki, lokaty, podatki. Na maturze najczęściej trzeba policzyć cenę po zmianie, cenę sprzed zmiany albo rozróżnić procenty od punktów procentowych.",
+  "sections": [
+    {
+      "type": "definition",
+      "title": "Czym jest procent",
+      "term": "Procent",
+      "body": "Procent to setna część całości: $1\\%=\\dfrac{1}{100}=0{,}01$.\n\nDlatego $p\\%$ liczby $x$ to $\\dfrac{p}{100}\\cdot x$. Na przykład $15\\%$ z $240$ to $0{,}15\\cdot 240=36$.\n\n**Najważniejszy trik:** zamiast liczyć osobno zmianę i dodawać, od razu mnóż przez odpowiednią liczbę:\n- podwyżka o $20\\%$ → mnożymy przez $1{,}2$ (zostaje $100\\%+20\\%=120\\%$),\n- obniżka o $20\\%$ → mnożymy przez $0{,}8$ (zostaje $100\\%-20\\%=80\\%$)."
+    },
+    {
+      "type": "formulas",
+      "title": "Wzory",
+      "items": [
+        { "name": "p procent liczby x", "formula": "\\dfrac{p}{100}\\cdot x" },
+        { "name": "Jakim procentem liczby a jest liczba b", "formula": "\\dfrac{b}{a}\\cdot 100\\%", "note": "Dzielimy przez liczbę, **od której** liczymy procent." },
+        { "name": "Wartość po podwyżce o p%", "formula": "x\\cdot\\left(1+\\dfrac{p}{100}\\right)" },
+        { "name": "Wartość po obniżce o p%", "formula": "x\\cdot\\left(1-\\dfrac{p}{100}\\right)" },
+        { "name": "Kolejne zmiany procentowe", "formula": "x\\cdot\\left(1+\\dfrac{p_1}{100}\\right)\\cdot\\left(1+\\dfrac{p_2}{100}\\right)", "note": "Zmiany **mnożymy**, a nie dodajemy (obniżka ma ujemne $p$)." },
+        { "name": "Procent składany (lokata)", "formula": "K_n=K\\cdot\\left(1+\\dfrac{p}{100}\\right)^{n}", "note": "$K$ – kapitał początkowy, $p$ – oprocentowanie w okresie, $n$ – liczba okresów (kapitalizacji)." }
+      ]
+    },
+    {
+      "type": "definition",
+      "title": "Punkty procentowe",
+      "term": "Punkt procentowy",
+      "body": "Punkty procentowe (p.p.) opisują **różnicę dwóch procentów**.\n\nPrzykład: oprocentowanie lokaty wzrosło z $4\\%$ do $5\\%$.\n- Wzrosło o $1$ **punkt procentowy** ($5-4=1$).\n- Wzrosło o $25\\%$ (bo $\\dfrac{1}{4}=0{,}25$ – zmiana w stosunku do starej wartości)."
+    },
+    {
+      "type": "example",
+      "title": "Przykład 1 – cena przed podwyżką",
+      "problem": "Po podwyżce o $15\\%$ książka kosztuje $92$ zł. Ile kosztowała przed podwyżką?",
+      "steps": [
+        "Oznaczamy starą cenę przez $x$. Po podwyżce: $1{,}15x$.",
+        "Równanie: $1{,}15x=92$.",
+        "$x=\\dfrac{92}{1{,}15}=80$ zł.",
+        "Sprawdzenie: $15\\%$ z $80$ to $12$, a $80+12=92$. Zgadza się."
+      ],
+      "answer": "$80$ zł"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 2 – lokata",
+      "problem": "Wpłacamy $2000$ zł na lokatę z oprocentowaniem $5\\%$ w skali roku, kapitalizacja roczna. Ile będzie na lokacie po $2$ latach (bez podatku)?",
+      "steps": [
+        "Po roku: $2000\\cdot 1{,}05=2100$ zł.",
+        "Po drugim roku procent liczy się już od $2100$: $2100\\cdot 1{,}05=2205$ zł.",
+        "Wzorem: $K_2=2000\\cdot 1{,}05^{2}=2000\\cdot 1{,}1025=2205$ zł."
+      ],
+      "answer": "$2205$ zł"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 3 – jakim procentem",
+      "problem": "W klasie jest $12$ dziewcząt i $18$ chłopców. Jaki procent klasy stanowią dziewczęta?",
+      "steps": [
+        "Całość to cała klasa: $12+18=30$ osób.",
+        "$\\dfrac{12}{30}=0{,}4=40\\%$."
+      ],
+      "answer": "$40\\%$"
+    },
+    {
+      "type": "traps",
+      "title": "Typowe pułapki",
+      "items": [
+        "Podwyżka o $10\\%$, a potem obniżka o $10\\%$ **nie** daje ceny początkowej: $1{,}1\\cdot 0{,}9=0{,}99$, czyli cena spada o $1\\%$.",
+        "Licząc cenę sprzed podwyżki, **nie** odejmuj procentu od nowej ceny ($92-15\\%$ to błąd). Ułóż równanie $1{,}15x=92$.",
+        "Zawsze ustal, **od czego** liczysz procent – to liczba, przez którą dzielisz.",
+        "Nie myl procentów z punktami procentowymi.",
+        "Przy procencie składanym odsetki doliczane są do kapitału – to potęga, a nie mnożenie przez $n$."
+      ]
+    },
+    {
+      "type": "summary",
+      "title": "Podsumowanie",
+      "items": [
+        "$p\\%$ z $x$ to $\\frac{p}{100}\\cdot x$.",
+        "Podwyżka o $p\\%$ – mnóż przez $1+\\frac{p}{100}$, obniżka – przez $1-\\frac{p}{100}$.",
+        "Kilka zmian – mnożymy czynniki po kolei.",
+        "Cena sprzed zmiany – ułóż równanie.",
+        "Procent składany: $K\\cdot(1+\\frac{p}{100})^{n}$."
+      ]
+    }
+  ]
+}

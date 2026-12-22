@@ -1,0 +1,106 @@
+{
+  "topic": "planimetria",
+  "title": "Planimetria",
+  "minutes": 40,
+  "intro": "Planimetria to geometria na płaszczyźnie: trójkąty, czworokąty, okręgi. Na maturze liczy się znajomość wzorów na pola, twierdzenia Pitagorasa, podobieństwa i kątów w okręgu. Zawsze zaczynaj od rysunku!",
+  "sections": [
+    {
+      "type": "text",
+      "title": "Trójkąty – podstawy",
+      "body": "- Suma kątów w trójkącie wynosi $180^{\\circ}$.\n- **Nierówność trójkąta**: z odcinków $a$, $b$, $c$ można zbudować trójkąt, gdy każdy bok jest krótszy od sumy dwóch pozostałych (wystarczy sprawdzić najdłuższy).\n- Naprzeciw dłuższego boku leży większy kąt.\n- W trójkącie równoramiennym kąty przy podstawie są równe.\n- Wysokość to odcinek z wierzchołka prostopadły do przeciwległego boku."
+    },
+    {
+      "type": "formulas",
+      "title": "Trójkąty – wzory",
+      "items": [
+        { "name": "Twierdzenie Pitagorasa", "formula": "a^{2}+b^{2}=c^{2}", "note": "$c$ – przeciwprostokątna (najdłuższy bok, naprzeciw kąta prostego). Działa też w drugą stronę: jeśli $a^{2}+b^{2}=c^{2}$, to trójkąt jest prostokątny." },
+        { "name": "Pole trójkąta", "formula": "P=\\dfrac{1}{2}a\\cdot h_a", "note": "Bok razy wysokość opuszczona na ten bok, przez $2$." },
+        { "name": "Pole z dwóch boków i kąta", "formula": "P=\\dfrac{1}{2}ab\\sin\\gamma", "note": "$\\gamma$ – kąt między bokami $a$ i $b$." },
+        { "name": "Trójkąt równoboczny", "formula": "h=\\dfrac{a\\sqrt{3}}{2},\\qquad P=\\dfrac{a^{2}\\sqrt{3}}{4}" },
+        { "name": "Trójkąt o kątach 45°, 45°, 90°", "formula": "\\text{boki: } a,\\ a,\\ a\\sqrt{2}", "note": "Połowa kwadratu – przekątna kwadratu to $a\\sqrt2$." },
+        { "name": "Trójkąt o kątach 30°, 60°, 90°", "formula": "\\text{boki: } a,\\ a\\sqrt{3},\\ 2a", "note": "Najkrótszy bok leży naprzeciw kąta $30^{\\circ}$ i jest połową przeciwprostokątnej." }
+      ]
+    },
+    {
+      "type": "definition",
+      "title": "Podobieństwo",
+      "term": "Figury podobne",
+      "body": "Figury są podobne, gdy jedna jest powiększeniem (lub pomniejszeniem) drugiej w skali $k$. Wtedy:\n- odpowiednie **długości** mają się do siebie jak $k$,\n- **pola** mają się do siebie jak $k^{2}$,\n- kąty są takie same.\n\nTrójkąty są podobne, gdy mają dwa kąty równe (cecha kąt–kąt–kąt) albo gdy boki są proporcjonalne.\n\n**Twierdzenie Talesa**: jeśli ramiona kąta przetniemy prostymi równoległymi, to odcinki na jednym ramieniu są proporcjonalne do odpowiednich odcinków na drugim."
+    },
+    {
+      "type": "formulas",
+      "title": "Czworokąty",
+      "items": [
+        { "name": "Kwadrat", "formula": "P=a^{2},\\qquad d=a\\sqrt{2}" },
+        { "name": "Prostokąt", "formula": "P=a\\cdot b,\\qquad d=\\sqrt{a^{2}+b^{2}}" },
+        { "name": "Równoległobok", "formula": "P=a\\cdot h=ab\\sin\\alpha" },
+        { "name": "Romb", "formula": "P=\\dfrac{d_1\\cdot d_2}{2}=a\\cdot h", "note": "Przekątne rombu są prostopadłe i dzielą się na połowy." },
+        { "name": "Trapez", "formula": "P=\\dfrac{a+b}{2}\\cdot h", "note": "$a$, $b$ – podstawy (boki równoległe), $h$ – wysokość." }
+      ]
+    },
+    {
+      "type": "formulas",
+      "title": "Koło i okrąg",
+      "items": [
+        { "name": "Obwód (długość okręgu) i pole koła", "formula": "L=2\\pi r,\\qquad P=\\pi r^{2}" },
+        { "name": "Łuk i wycinek koła", "formula": "l=\\dfrac{\\alpha}{360^{\\circ}}\\cdot 2\\pi r,\\qquad P_w=\\dfrac{\\alpha}{360^{\\circ}}\\cdot\\pi r^{2}", "note": "$\\alpha$ – kąt środkowy." },
+        { "name": "Kąt wpisany i środkowy", "formula": "\\beta=\\dfrac{1}{2}\\alpha", "note": "Kąt wpisany $\\beta$ jest połową kąta środkowego $\\alpha$ opartego na tym samym łuku. Kąty wpisane oparte na tym samym łuku są równe; kąt wpisany oparty na średnicy jest prosty ($90^{\\circ}$)." },
+        { "name": "Styczna", "formula": "\\text{styczna}\\perp\\text{promień w punkcie styczności}" },
+        { "name": "Okrąg opisany i wpisany w trójkąt równoboczny", "formula": "R=\\dfrac{2}{3}h=\\dfrac{a\\sqrt{3}}{3},\\qquad r=\\dfrac{1}{3}h=\\dfrac{a\\sqrt{3}}{6}" },
+        { "name": "Okrąg opisany na trójkącie prostokątnym", "formula": "R=\\dfrac{c}{2}", "note": "Środek okręgu leży w środku przeciwprostokątnej." }
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Przykład 1 – podobieństwo",
+      "problem": "Trójkąt o polu $5$ powiększono w skali $3$. Jakie pole ma nowy trójkąt?",
+      "steps": [
+        "Pola figur podobnych mają się jak kwadrat skali: $k^{2}=9$.",
+        "$P'=9\\cdot 5=45$."
+      ],
+      "answer": "$45$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 2 – trapez",
+      "problem": "Trapez równoramienny ma podstawy $10$ i $4$ oraz ramiona długości $5$. Oblicz jego pole.",
+      "steps": [
+        "Opuszczamy wysokości z końców krótszej podstawy. Odcinają one z dłuższej podstawy dwa kawałki po $\\dfrac{10-4}{2}=3$.",
+        "Z Pitagorasa: $h^{2}+3^{2}=5^{2}$, więc $h=4$.",
+        "$P=\\dfrac{10+4}{2}\\cdot 4=28$."
+      ],
+      "answer": "$28$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 3 – okrąg opisany",
+      "problem": "Przyprostokątne trójkąta prostokątnego mają długości $6$ i $8$. Oblicz promień okręgu opisanego na tym trójkącie.",
+      "steps": [
+        "Przeciwprostokątna: $c=\\sqrt{36+64}=10$.",
+        "Na trójkącie prostokątnym $R=\\dfrac{c}{2}=5$."
+      ],
+      "answer": "$R=5$"
+    },
+    {
+      "type": "traps",
+      "title": "Typowe pułapki",
+      "items": [
+        "W Pitagorasie $c$ to zawsze **najdłuższy** bok – sprawdź, czy dana długość nie jest właśnie przeciwprostokątną.",
+        "Pola figur podobnych zmieniają się o $k^{2}$, a nie o $k$.",
+        "Wysokość musi być prostopadła do boku, do którego ją stosujesz.",
+        "Kąt wpisany to połowa środkowego (a nie odwrotnie).",
+        "Bez rysunku łatwo pomylić boki – rysuj zawsze, nawet w zadaniach zamkniętych."
+      ]
+    },
+    {
+      "type": "summary",
+      "title": "Podsumowanie",
+      "items": [
+        "Pitagoras: $a^{2}+b^{2}=c^{2}$.",
+        "Pola: trójkąt $\\frac12ah$, równoboczny $\\frac{a^{2}\\sqrt3}{4}$, trapez $\\frac{a+b}{2}h$, romb $\\frac{d_1d_2}{2}$, koło $\\pi r^{2}$.",
+        "Podobieństwo w skali $k$: długości $\\times k$, pola $\\times k^{2}$.",
+        "Kąt wpisany = połowa środkowego; oparty na średnicy = $90^{\\circ}$."
+      ]
+    }
+  ]
+}

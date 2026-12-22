@@ -1,0 +1,92 @@
+{
+  "topic": "funkcja-liniowa",
+  "title": "Funkcja liniowa (i podstawy funkcji)",
+  "minutes": 30,
+  "intro": "Najpierw kilka pojęć, które dotyczą każdej funkcji – będą potrzebne także przy funkcji kwadratowej i ciągach. Potem funkcja liniowa: jej wykresem jest prosta, a cały „charakter” zapisany jest w dwóch liczbach $a$ i $b$.",
+  "sections": [
+    {
+      "type": "definition",
+      "title": "Funkcja – podstawowe pojęcia",
+      "term": "Funkcja",
+      "body": "Funkcja $f$ przyporządkowuje **każdemu** argumentowi $x$ z dziedziny **dokładnie jedną** wartość $f(x)$.\n\n- **Dziedzina** – zbiór wszystkich argumentów $x$ (na wykresie: „cień” na osi $Ox$).\n- **Zbiór wartości** – wszystkie wartości $f(x)$ (na wykresie: „cień” na osi $Oy$).\n- **Miejsce zerowe** – argument, dla którego $f(x)=0$ (punkt przecięcia wykresu z osią $Ox$).\n- Funkcja **rosnąca** – gdy $x$ rośnie, $f(x)$ rośnie; **malejąca** – gdy $x$ rośnie, $f(x)$ maleje; **stała** – wartość się nie zmienia.\n- Punkt przecięcia z osią $Oy$ to $(0,f(0))$."
+    },
+    {
+      "type": "formulas",
+      "title": "Przesuwanie wykresu",
+      "items": [
+        { "name": "Przesunięcie w górę/dół", "formula": "y=f(x)+q", "note": "O $q$ jednostek w górę ($q>0$) lub w dół ($q<0$)." },
+        { "name": "Przesunięcie w prawo/lewo", "formula": "y=f(x-p)", "note": "O $p$ jednostek **w prawo** dla $p>0$ (uwaga na znak: $f(x-3)$ – w prawo o $3$)." },
+        { "name": "Odbicia symetryczne", "formula": "y=-f(x)\\ \\text{(względem osi }Ox),\\qquad y=f(-x)\\ \\text{(względem osi }Oy)" }
+      ]
+    },
+    {
+      "type": "definition",
+      "title": "Funkcja liniowa",
+      "term": "Funkcja liniowa",
+      "body": "Funkcja liniowa to $f(x)=ax+b$. Jej wykresem jest prosta.\n\n- $a$ – **współczynnik kierunkowy**: mówi, o ile zmienia się $y$, gdy $x$ wzrośnie o $1$. $a>0$ – funkcja rosnąca, $a<0$ – malejąca, $a=0$ – stała.\n- $b$ – **wyraz wolny**: wykres przecina oś $Oy$ w punkcie $(0,b)$.\n- Miejsce zerowe (dla $a\\ne 0$): $x_0=-\\dfrac{b}{a}$.\n- $a=\\operatorname{tg}\\alpha$, gdzie $\\alpha$ to kąt nachylenia prostej do osi $Ox$."
+    },
+    {
+      "type": "formulas",
+      "title": "Wzory",
+      "items": [
+        { "name": "Postać kierunkowa prostej", "formula": "y=ax+b" },
+        { "name": "Współczynnik kierunkowy z dwóch punktów", "formula": "a=\\dfrac{y_B-y_A}{x_B-x_A}", "note": "Dla prostej przez punkty $A=(x_A,y_A)$ i $B=(x_B,y_B)$, $x_A\\ne x_B$." },
+        { "name": "Miejsce zerowe", "formula": "x_0=-\\dfrac{b}{a}" },
+        { "name": "Proste równoległe", "formula": "a_1=a_2", "note": "Ten sam kierunek, np. $y=2x+1$ i $y=2x-5$." },
+        { "name": "Proste prostopadłe", "formula": "a_1\\cdot a_2=-1", "note": "Współczynnik prostopadłej: odwrotność z przeciwnym znakiem, np. $2$ i $-\\frac12$." },
+        { "name": "Kąt nachylenia", "formula": "a=\\operatorname{tg}\\alpha" }
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Przykład 1 – wzór prostej przez dwa punkty",
+      "problem": "Wyznacz wzór funkcji liniowej, której wykres przechodzi przez punkty $A=(1,2)$ i $B=(3,8)$.",
+      "steps": [
+        "$a=\\dfrac{8-2}{3-1}=\\dfrac{6}{2}=3$.",
+        "Wstawiamy punkt $A$ do $y=3x+b$: $2=3\\cdot 1+b$, więc $b=-1$.",
+        "Sprawdzenie punktem $B$: $3\\cdot 3-1=8$. Zgadza się."
+      ],
+      "answer": "$y=3x-1$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 2 – prosta prostopadła",
+      "problem": "Wyznacz równanie prostej prostopadłej do $y=2x+1$, przechodzącej przez punkt $P=(2,1)$.",
+      "steps": [
+        "Prostopadła ma $a=-\\dfrac{1}{2}$ (bo $2\\cdot\\left(-\\frac12\\right)=-1$).",
+        "$y=-\\dfrac12x+b$. Wstawiamy $P$: $1=-1+b$, więc $b=2$."
+      ],
+      "answer": "$y=-\\dfrac{1}{2}x+2$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 3 – zadanie z treścią",
+      "problem": "Taksówka pobiera $8$ zł za wejście i $3{,}50$ zł za każdy kilometr. Zapisz koszt $K$ jako funkcję liczby kilometrów $x$ i oblicz, ile km przejechano, jeśli kurs kosztował $43$ zł.",
+      "steps": [
+        "Opłata stała to $b=8$, koszt kilometra to $a=3{,}5$: $K(x)=3{,}5x+8$.",
+        "$3{,}5x+8=43$, więc $3{,}5x=35$ i $x=10$."
+      ],
+      "answer": "$K(x)=3{,}5x+8$, przejechano $10$ km"
+    },
+    {
+      "type": "traps",
+      "title": "Typowe pułapki",
+      "items": [
+        "Wyraz wolny $b$ to punkt przecięcia z osią $Oy$, a **nie** miejsce zerowe.",
+        "We wzorze na $a$ różnicę $y$ dzielimy przez różnicę $x$ – nie odwrotnie – i odejmujemy w tej samej kolejności.",
+        "Prostopadła: odwrotność **i** zmiana znaku. Sama zmiana znaku albo sama odwrotność to błąd.",
+        "$f(x-3)$ przesuwa wykres w **prawo**, a nie w lewo."
+      ]
+    },
+    {
+      "type": "summary",
+      "title": "Podsumowanie",
+      "items": [
+        "$y=ax+b$: $a$ – nachylenie (znak mówi o monotoniczności), $b$ – przecięcie z $Oy$.",
+        "$a=\\frac{y_B-y_A}{x_B-x_A}$, miejsce zerowe $-\\frac{b}{a}$.",
+        "Równoległe: równe $a$. Prostopadłe: $a_1a_2=-1$.",
+        "Wzór prostej: policz $a$, potem wstaw punkt i wylicz $b$."
+      ]
+    }
+  ]
+}

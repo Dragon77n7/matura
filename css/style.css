@@ -104,8 +104,9 @@ a.card:active { transform: scale(.99); }
   background: var(--accent); color: var(--accent-text); font-weight: 800;
 }
 .logo__text b { color: var(--accent); }
-.menu { display: flex; order: 3; width: 100%; gap: 4px; overflow-x: auto; }
-.menu a { padding: 8px 12px; border-radius: 10px; text-decoration: none; color: var(--text-2); }
+.menu { display: flex; order: 3; width: 100%; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.menu::-webkit-scrollbar { display: none; }
+.menu a { white-space: nowrap; padding: 8px 12px; border-radius: 10px; text-decoration: none; color: var(--text-2); }
 .menu a.is-active, .menu a:hover { background: var(--accent-soft); color: var(--accent); }
 .icon-btn {
   margin-left: auto; width: var(--tap); height: var(--tap); border-radius: 12px; border: 1px solid var(--border);
@@ -336,6 +337,55 @@ a.card:active { transform: scale(.99); }
 }
 .toast--hide { opacity: 0; }
 
+/* ---------- lekcje i wzory ---------- */
+.lesson-head { margin-bottom: 10px; }
+.kind { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); margin: 0 0 2px; }
+.kind--definition { color: var(--accent); }
+.kind--formulas { color: var(--accent); }
+.kind--example { color: var(--good); }
+.kind--traps { color: var(--bad); }
+.kind--summary { color: var(--mid); }
+.lesson-sec h2 { margin-top: 0; scroll-margin-top: 80px; }
+.lesson-sec ul { padding-left: 1.2em; }
+.lesson-sec li { margin: 6px 0; }
+.lesson-sec--definition { border-left: 5px solid var(--accent); }
+.lesson-sec--example { border-left: 5px solid var(--good); }
+.lesson-sec--traps { border-left: 5px solid var(--bad); }
+.lesson-sec--summary { border-left: 5px solid var(--mid); background: var(--mid-bg); }
+.def-term { font-weight: 700; font-size: 1.05rem; margin-top: 0; }
+.formulas { display: grid; gap: 10px; }
+.formula { background: var(--surface-2); border-radius: 12px; padding: 10px 14px; overflow-x: auto; }
+.formula__name { font-weight: 600; margin: 0 0 4px; }
+.formula__tex { overflow-x: auto; overflow-y: hidden; }
+.formula__tex .katex-display { margin: .4em 0; }
+.formula__note { font-size: .92rem; color: var(--text-2); margin: 4px 0 0; }
+.example__problem { font-size: 1.05rem; padding: 10px 12px; background: var(--surface-2); border-radius: 10px; }
+.example__solution { margin-top: 10px; }
+.example__solution summary { cursor: pointer; font-weight: 600; color: var(--accent); min-height: 40px; display: flex; align-items: center; }
+.example__answer { padding: 8px 12px; background: var(--good-bg); border-radius: 8px; }
+.traps { list-style: none; padding-left: 0 !important; }
+.traps li { padding-left: 28px; position: relative; }
+.traps li::before { content: "⚠"; position: absolute; left: 2px; color: var(--bad); }
+.summary-list li::marker { color: var(--mid); }
+.toc ol { margin: 4px 0 0; padding-left: 1.4em; columns: 1; }
+.toc li { margin: 2px 0; }
+.toc__title { font-weight: 700; margin: 0; }
+.link-btn { background: none; border: 0; padding: 4px 0; color: var(--accent); font: inherit; text-align: left; cursor: pointer; text-decoration: underline; min-height: 32px; }
+.lesson-nav { display: flex; justify-content: space-between; gap: 10px; margin: 18px 0; }
+.lesson-end { border-left: 5px solid var(--accent); }
+.table-wrap { overflow-x: auto; }
+.table--center td, .table--center th { text-align: center; }
+.search { margin: 10px 0 4px; }
+.formula-group[hidden], .formula[hidden] { display: none; }
+.practice__lesson { margin-top: -4px; }
+
+/* plan powtórki w wynikach */
+.plan { display: grid; gap: 8px; margin-top: 10px; }
+.plan__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; background: var(--surface-2); border-radius: 12px; }
+.plan__no { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-text); font-weight: 700; flex: 0 0 auto; }
+.plan__name { flex: 1 1 140px; font-weight: 600; }
+.topic__actions { display: flex; gap: 8px; flex: 1 1 100%; margin-top: 6px; }
+
 /* ---------- tablet i komputer ---------- */
 @media (min-width: 640px) {
   .container { padding: 20px 24px 48px; }
@@ -345,6 +395,9 @@ a.card:active { transform: scale(.99); }
   .grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
   .grid--2 { grid-template-columns: 1fr 1fr; }
   .topics { grid-template-columns: 1fr 1fr; }
+  .formulas { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .toc ol { columns: 2; column-gap: 40px; }
+  .toc li { break-inside: avoid; }
   .card { padding: 20px; }
   .tf__row, .match__row { grid-template-columns: 1fr auto; align-items: center; }
   .tf__fix { grid-column: 1 / -1; }

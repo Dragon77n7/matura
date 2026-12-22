@@ -1,0 +1,130 @@
+{
+  "topic": "geometria-analityczna",
+  "title": "Geometria analityczna",
+  "minutes": 30,
+  "intro": "Geometria analityczna to geometria „w liczbach”: punkty mają współrzędne, a proste i okręgi – równania. Dzięki temu długości, środki i przecięcia liczymy wzorami zamiast mierzyć.",
+  "sections": [
+    {
+      "type": "definition",
+      "title": "Układ współrzędnych",
+      "term": "Współrzędne punktu",
+      "body": "Punkt na płaszczyźnie zapisujemy jako $P=(x,y)$: najpierw **odcięta** $x$ (położenie poziome), potem **rzędna** $y$ (położenie pionowe).\n\n- Osie $Ox$ (pozioma) i $Oy$ (pionowa) przecinają się w początku układu $O=(0,0)$.\n- Punkty na osi $Ox$ mają $y=0$, a punkty na osi $Oy$ mają $x=0$.\n- Osie dzielą płaszczyznę na cztery **ćwiartki**; w I ćwiartce obie współrzędne są dodatnie.\n- **Równanie figury** (prostej, okręgu) to warunek, który spełniają współrzędne **wszystkich** jej punktów – i tylko one."
+    },
+    {
+      "type": "formulas",
+      "title": "Punkty i odcinki",
+      "items": [
+        {
+          "name": "Długość odcinka AB",
+          "formula": "|AB|=\\sqrt{(x_B-x_A)^{2}+(y_B-y_A)^{2}}",
+          "note": "To twierdzenie Pitagorasa w układzie współrzędnych."
+        },
+        {
+          "name": "Środek odcinka AB",
+          "formula": "S=\\left(\\dfrac{x_A+x_B}{2},\\ \\dfrac{y_A+y_B}{2}\\right)",
+          "note": "Średnie współrzędnych."
+        },
+        {
+          "name": "Symetrie punktu P = (x, y)",
+          "formula": "\\text{oś }Ox:\\ (x,-y),\\qquad \\text{oś }Oy:\\ (-x,y),\\qquad \\text{punkt }(0,0):\\ (-x,-y)"
+        }
+      ]
+    },
+    {
+      "type": "formulas",
+      "title": "Proste",
+      "items": [
+        {
+          "name": "Postać kierunkowa",
+          "formula": "y=ax+b",
+          "note": "Nie opisuje prostych pionowych $x=c$."
+        },
+        {
+          "name": "Postać ogólna",
+          "formula": "Ax+By+C=0",
+          "note": "$A$ i $B$ nie są jednocześnie zerami. Opisuje każdą prostą."
+        },
+        {
+          "name": "Prosta przez dwa punkty",
+          "formula": "a=\\dfrac{y_B-y_A}{x_B-x_A},\\qquad y-y_A=a(x-x_A)"
+        },
+        {
+          "name": "Równoległość i prostopadłość",
+          "formula": "a_1=a_2\\ \\ (\\parallel),\\qquad a_1\\cdot a_2=-1\\ \\ (\\perp)"
+        },
+        {
+          "name": "Odległość punktu od prostej",
+          "formula": "d=\\dfrac{|Ax_0+By_0+C|}{\\sqrt{A^{2}+B^{2}}}",
+          "note": "Punkt $P=(x_0,y_0)$, prosta $Ax+By+C=0$."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Punkt przecięcia prostych",
+      "body": "Punkt wspólny dwóch prostych to rozwiązanie **układu** ich równań. Na przykład proste $y=2x-1$ i $y=-x+5$: $2x-1=-x+5$, więc $x=2$, $y=3$ – przecinają się w $(2,3)$.\n\nAby sprawdzić, czy punkt leży na prostej, wstaw jego współrzędne do równania – musi wyjść prawda."
+    },
+    {
+      "type": "formulas",
+      "title": "Okrąg",
+      "items": [
+        {
+          "name": "Równanie okręgu",
+          "formula": "(x-a)^{2}+(y-b)^{2}=r^{2}",
+          "note": "Środek $S=(a,b)$, promień $r>0$. Uwaga na znaki: $(x+3)^{2}$ oznacza $a=-3$."
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Przykład 1 – prosta przez dwa punkty",
+      "problem": "Wyznacz równanie prostej przechodzącej przez $A=(-1,3)$ i $B=(3,-5)$.",
+      "steps": [
+        "$a=\\dfrac{-5-3}{3-(-1)}=\\dfrac{-8}{4}=-2$.",
+        "$y=-2x+b$; wstawiamy $A$: $3=2+b$, więc $b=1$."
+      ],
+      "answer": "$y=-2x+1$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 2 – symetralna odcinka",
+      "problem": "Wyznacz symetralną odcinka $AB$ z przykładu 1 (prostą prostopadłą do $AB$ przez jego środek).",
+      "steps": [
+        "Środek: $S=\\left(\\dfrac{-1+3}{2},\\dfrac{3+(-5)}{2}\\right)=(1,-1)$.",
+        "Prosta $AB$ ma $a=-2$, więc prostopadła ma $a=\\dfrac12$.",
+        "$y=\\dfrac12x+b$; wstawiamy $S$: $-1=\\dfrac12+b$, więc $b=-\\dfrac32$."
+      ],
+      "answer": "$y=\\dfrac{1}{2}x-\\dfrac{3}{2}$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 3 – równanie okręgu",
+      "problem": "Okrąg ma środek $S=(2,-1)$ i przechodzi przez punkt $P=(5,3)$. Napisz jego równanie.",
+      "steps": [
+        "Promień to odległość $|SP|=\\sqrt{(5-2)^{2}+(3+1)^{2}}=\\sqrt{9+16}=5$.",
+        "Wstawiamy do wzoru: $(x-2)^{2}+(y-(-1))^{2}=5^{2}$."
+      ],
+      "answer": "$(x-2)^{2}+(y+1)^{2}=25$"
+    },
+    {
+      "type": "traps",
+      "title": "Typowe pułapki",
+      "items": [
+        "W środku odcinka współrzędne **dodajemy**, a w długości – **odejmujemy**.",
+        "W równaniu okręgu po prawej stronie jest $r^{2}$, nie $r$.",
+        "$(y+1)^{2}$ w równaniu okręgu oznacza $b=-1$.",
+        "Przy odejmowaniu ujemnych współrzędnych używaj nawiasów: $3-(-1)=4$."
+      ]
+    },
+    {
+      "type": "summary",
+      "title": "Podsumowanie",
+      "items": [
+        "Długość: $\\sqrt{\\Delta x^{2}+\\Delta y^{2}}$; środek: średnie współrzędnych.",
+        "Prosta: policz $a$, wstaw punkt, wylicz $b$.",
+        "Przecięcie prostych = układ równań.",
+        "Okrąg: $(x-a)^{2}+(y-b)^{2}=r^{2}$."
+      ]
+    }
+  ]
+}

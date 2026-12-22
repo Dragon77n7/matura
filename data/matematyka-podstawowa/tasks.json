@@ -28,7 +28,7 @@
       "mistakes": {
         "1": "Zgubiony minus w wykładniku: wynik to $2^{-2}$, a nie $2^{2}$.",
         "2": "Błąd w rachunku na wykładnikach. Policz jeszcze raz: $5+(-3)-4$.",
-        "3": "Wykładniki zostały dodane zamiast odjęte przy dzieleniu."
+        "3": "Zgubiony minus przy wykładniku $-3$: rachunek $5+3-4=4$ daje $2^{4}=16$. Poprawnie: $5+(-3)-4=-2$."
       }
     },
     {
@@ -187,7 +187,7 @@
         },
         {
           "value": "140",
-          "text": "Procenty nie odwracają się przez dodanie. Policz $\\dfrac{1}{0{,}4}$."
+          "text": "To nie jest $100\\%+40\\%$. Trzeba policzyć iloraz $\\dfrac{b}{a}=\\dfrac{1}{0{,}4}$."
         },
         {
           "value": "2.5",
@@ -539,7 +539,7 @@
       "mistakes": {
         "1": "$2$ to pierwsza współrzędna wierzchołka ($p$), a pytanie dotyczy wartości funkcji ($q$).",
         "2": "$-1$ to wartość funkcji dla $x=0$, a nie największa wartość.",
-        "3": "Sprawdź znak: $-(2)^{2}=-4$, a nie $+4$."
+        "3": "$4$ to współczynnik $b$ ze wzoru, a nie wartość funkcji. Największa wartość to $q=f(p)$."
       }
     },
     {

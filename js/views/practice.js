@@ -42,6 +42,7 @@ export async function practiceView({ subject: subjectId, topic: topicId }, root)
     <nav class="crumbs"><a href="#/">Start</a> › <a href="#/przedmiot/${esc(subjectId)}">${esc(data.subject.name)}</a> › ćwiczenia</nav>
     <h1>${esc(topic.name)}</h1>
     <p class="muted practice__info"></p>
+    <p class="practice__lesson">Nie pamiętasz teorii? <a href="#/lekcja/${esc(subjectId)}/${esc(topicId)}">📖 Lekcja: ${esc(topic.short)}</a> · <a href="#/wzory/${esc(subjectId)}">wzory</a></p>
     <article class="card task"></article>
     <div class="nav-buttons">
       <button class="btn btn--ghost" data-action="prev">‹ Poprzednie</button>
@@ -119,7 +120,7 @@ export async function practiceView({ subject: subjectId, topic: topicId }, root)
       area.innerHTML = `<div class="card summary">
         <p>Wynik w tym dziale: <b>${attempt.score}/${attempt.max} pkt (${attempt.percent}%)</b> z ${done} ${plural(done, 'zadania', 'zadań', 'zadań')}.</p>
         ${done === tasks.length ? `<p>To wszystkie zadania z tego działu. ${attempt.percent >= 80 ? 'Świetna robota!' : 'Przeczytaj jeszcze raz rozwiązania zadań, w których był błąd, i wróć do nich jutro.'}</p>` : ''}
-        <div class="row"><a class="btn btn--ghost" href="#/przedmiot/${esc(subjectId)}">Inne działy</a></div>
+        <div class="row"><a class="btn btn--ghost" href="#/lekcja/${esc(subjectId)}/${esc(topicId)}">Wróć do lekcji</a><a class="btn btn--ghost" href="#/przedmiot/${esc(subjectId)}">Inne działy</a></div>
       </div>`;
     } else area.innerHTML = '';
   }

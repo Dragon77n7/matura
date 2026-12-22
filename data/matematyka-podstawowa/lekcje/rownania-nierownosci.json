@@ -1,0 +1,137 @@
+{
+  "topic": "rownania-nierownosci",
+  "title": "Równania i nierówności",
+  "minutes": 30,
+  "intro": "Rozwiązać równanie to znaleźć wszystkie liczby, które je spełniają. Na maturze pojawiają się równania liniowe, kwadratowe, wielomianowe, wymierne, z wartością bezwzględną oraz układy równań. Każdy typ ma swój prosty schemat.",
+  "sections": [
+    {
+      "type": "definition",
+      "title": "Podstawowe pojęcia",
+      "term": "Rozwiązanie równania",
+      "body": "**Rozwiązanie** (pierwiastek) równania to liczba, która po wstawieniu w miejsce niewiadomej daje zdanie prawdziwe. Na przykład $x=4$ jest rozwiązaniem równania $2x-3=5$, bo $2\\cdot 4-3=5$.\n\n- Równanie może mieć jedno rozwiązanie, kilka, nieskończenie wiele (**tożsamościowe**, np. $x+1=1+x$) albo żadnego (**sprzeczne**, np. $x+1=x$).\n- **Rozwiązanie nierówności** to zwykle cały przedział liczb.\n- **Równania równoważne** mają te same rozwiązania. Dodanie tej samej liczby do obu stron albo pomnożenie obu stron przez liczbę różną od zera daje równanie równoważne.\n- Zawsze możesz **sprawdzić** wynik, wstawiając go do równania – to najprostszy sposób na wyłapanie błędu."
+    },
+    {
+      "type": "text",
+      "title": "Równania i nierówności liniowe",
+      "body": "Przenosimy niewiadome na jedną stronę, liczby na drugą (przy przenoszeniu **zmieniamy znak**) i dzielimy przez współczynnik przy $x$.\n\nW nierównościach obowiązuje jedna dodatkowa zasada: **mnożąc lub dzieląc przez liczbę ujemną, odwracamy zwrot nierówności** ($<$ na $>$, $\\le$ na $\\ge$).\n\nZbiór rozwiązań nierówności zapisujemy przedziałem:\n- $x>2$ to $(2,+\\infty)$ – nawias okrągły, bo $2$ nie należy,\n- $x\\le -1$ to $(-\\infty,-1]$ – nawias kwadratowy, bo $-1$ należy,\n- przy $\\infty$ nawias jest zawsze okrągły."
+    },
+    {
+      "type": "text",
+      "title": "Równania wielomianowe – iloczyn równy zero",
+      "body": "Najważniejsza zasada: **iloczyn jest równy zero wtedy, gdy co najmniej jeden czynnik jest zerem**.\n\nDlatego równanie wyższego stopnia rozkładamy na czynniki (lekcja „Wyrażenia algebraiczne”) i każdy czynnik przyrównujemy do zera. Na przykład $x(x-3)(2x+1)=0$ daje $x=0$ lub $x=3$ lub $x=-\\frac12$.\n\n**Nie dziel** obu stron przez $x$ – zgubisz rozwiązanie $x=0$."
+    },
+    {
+      "type": "text",
+      "title": "Równania wymierne",
+      "body": "Równanie z niewiadomą w mianowniku rozwiązujemy w trzech krokach:\n- **Dziedzina**: mianownik $\\ne 0$.\n- Mnożymy obie strony przez mianownik (lub „na krzyż”, gdy są dwa ułamki).\n- Sprawdzamy, czy wynik należy do dziedziny. Jeśli nie – odrzucamy go."
+    },
+    {
+      "type": "formulas",
+      "title": "Wartość bezwzględna",
+      "items": [
+        {
+          "name": "Definicja",
+          "formula": "|x|=\\begin{cases} x, & x\\ge 0\\\\ -x, & x<0\\end{cases}",
+          "note": "Interpretacja: $|x-a|$ to **odległość** liczb $x$ i $a$ na osi liczbowej."
+        },
+        {
+          "name": "Równanie",
+          "formula": "|x-a|=r\\iff x=a-r\\ \\text{ lub }\\ x=a+r",
+          "note": "Dla $r>0$. Gdy $r<0$ – brak rozwiązań."
+        },
+        {
+          "name": "Nierówność „mniejsze”",
+          "formula": "|x-a|<r\\iff a-r<x<a+r",
+          "note": "Punkty bliżej niż $r$ od $a$ – jeden przedział."
+        },
+        {
+          "name": "Nierówność „większe”",
+          "formula": "|x-a|>r\\iff x<a-r\\ \\text{ lub }\\ x>a+r",
+          "note": "Punkty dalej niż $r$ od $a$ – dwa przedziały."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Układy równań",
+      "body": "Układ dwóch równań liniowych z dwiema niewiadomymi rozwiązujemy:\n- **metodą podstawiania** – z jednego równania wyznaczamy $y$ (lub $x$) i wstawiamy do drugiego,\n- **metodą przeciwnych współczynników** – mnożymy równania tak, żeby po dodaniu jedna niewiadoma zniknęła.\n\nInterpretacja: każde równanie to prosta, a rozwiązanie to **punkt przecięcia** prostych. Proste równoległe – brak rozwiązań (układ sprzeczny); proste pokrywające się – nieskończenie wiele rozwiązań."
+    },
+    {
+      "type": "example",
+      "title": "Przykład 1 – nierówność liniowa",
+      "problem": "Rozwiąż nierówność $2(x-3)\\ge 5x+3$.",
+      "steps": [
+        "Wymnażamy nawias: $2x-6\\ge 5x+3$.",
+        "Przenosimy: $2x-5x\\ge 3+6$, czyli $-3x\\ge 9$.",
+        "Dzielimy przez $-3$ i **odwracamy zwrot**: $x\\le -3$."
+      ],
+      "answer": "$x\\in(-\\infty,-3]$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 2 – równanie wielomianowe",
+      "problem": "Rozwiąż równanie $x^{3}-2x^{2}-9x+18=0$.",
+      "steps": [
+        "Grupujemy: $x^{2}(x-2)-9(x-2)=0$.",
+        "Wyłączamy $(x-2)$: $(x-2)(x^{2}-9)=0$, czyli $(x-2)(x-3)(x+3)=0$.",
+        "Każdy czynnik przyrównujemy do zera: $x=2$, $x=3$, $x=-3$."
+      ],
+      "answer": "$x\\in\\{-3,\\,2,\\,3\\}$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 3 – równanie wymierne",
+      "problem": "Rozwiąż równanie $\\dfrac{x+1}{x-2}=3$.",
+      "steps": [
+        "Dziedzina: $x\\ne 2$.",
+        "Mnożymy obie strony przez $(x-2)$: $x+1=3x-6$.",
+        "$-2x=-7$, więc $x=\\dfrac{7}{2}$.",
+        "$\\dfrac72\\ne 2$, więc rozwiązanie należy do dziedziny."
+      ],
+      "answer": "$x=\\dfrac{7}{2}$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 4 – układ równań",
+      "problem": "Rozwiąż układ $\\begin{cases} x+y=5\\\\ 2x-y=1\\end{cases}$",
+      "steps": [
+        "Dodajemy równania stronami – $y$ się redukuje: $3x=6$, więc $x=2$.",
+        "Wstawiamy do pierwszego równania: $2+y=5$, więc $y=3$.",
+        "Sprawdzenie w drugim: $2\\cdot 2-3=1$. Zgadza się."
+      ],
+      "answer": "$x=2$, $y=3$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 5 – wartość bezwzględna",
+      "problem": "Rozwiąż nierówność $|x-3|\\le 2$.",
+      "steps": [
+        "Szukamy liczb, których odległość od $3$ jest najwyżej $2$.",
+        "$3-2\\le x\\le 3+2$, czyli $1\\le x\\le 5$."
+      ],
+      "answer": "$x\\in[1,5]$"
+    },
+    {
+      "type": "traps",
+      "title": "Typowe pułapki",
+      "items": [
+        "Dzielenie nierówności przez liczbę ujemną – **zawsze** odwróć zwrot.",
+        "Dzielenie równania przez $x$ gubi rozwiązanie $x=0$. Wyłączaj $x$ przed nawias.",
+        "Równanie wymierne: wynik spoza dziedziny trzeba odrzucić.",
+        "$x^{2}=9$ ma **dwa** rozwiązania: $3$ i $-3$.",
+        "W przedziale nawias kwadratowy oznacza, że koniec należy do zbioru; przy $\\infty$ zawsze nawias okrągły."
+      ]
+    },
+    {
+      "type": "summary",
+      "title": "Podsumowanie",
+      "items": [
+        "Liniowe: przenieś, uprość, podziel (w nierównościach uważaj na znak).",
+        "Wielomianowe: rozłóż na czynniki, każdy czynnik $=0$.",
+        "Wymierne: dziedzina → pomnóż przez mianownik → sprawdź dziedzinę.",
+        "$|x-a|$ to odległość od $a$.",
+        "Układ równań: podstawianie albo przeciwne współczynniki; rozwiązanie = punkt przecięcia prostych."
+      ]
+    }
+  ]
+}

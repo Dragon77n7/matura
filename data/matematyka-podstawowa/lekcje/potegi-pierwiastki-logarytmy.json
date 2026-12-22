@@ -1,0 +1,118 @@
+{
+  "topic": "potegi-pierwiastki-logarytmy",
+  "title": "Potęgi, pierwiastki i logarytmy",
+  "minutes": 25,
+  "intro": "Potęgi, pierwiastki i logarytmy pojawiają się na każdej maturze – zwykle w pierwszych zadaniach zamkniętych. To łatwe punkty, jeśli znasz kilka wzorów i pilnujesz znaków. Logarytm to po prostu „pytanie o wykładnik”.",
+  "sections": [
+    {
+      "type": "definition",
+      "title": "Potęga",
+      "term": "Potęga o wykładniku naturalnym",
+      "body": "$a^{n}=\\underbrace{a\\cdot a\\cdot\\ldots\\cdot a}_{n\\text{ razy}}$ – mnożymy liczbę $a$ (podstawę) przez siebie $n$ razy ($n$ to wykładnik).\n\nDodatkowo umawiamy się, że:\n- $a^{0}=1$ dla $a\\ne 0$,\n- $a^{-n}=\\dfrac{1}{a^{n}}$ dla $a\\ne 0$ – ujemny wykładnik oznacza **odwrotność**, a nie liczbę ujemną,\n- $a^{\\frac{m}{n}}=\\sqrt[n]{a^{m}}$ dla $a\\ge 0$ – wykładnik ułamkowy to pierwiastek."
+    },
+    {
+      "type": "formulas",
+      "title": "Działania na potęgach",
+      "items": [
+        { "name": "Mnożenie potęg o tej samej podstawie", "formula": "a^{m}\\cdot a^{n}=a^{m+n}", "note": "Wykładniki dodajemy." },
+        { "name": "Dzielenie potęg o tej samej podstawie", "formula": "a^{m}:a^{n}=a^{m-n}", "note": "Wykładniki odejmujemy ($a\\ne 0$)." },
+        { "name": "Potęga potęgi", "formula": "\\left(a^{m}\\right)^{n}=a^{m\\cdot n}", "note": "Wykładniki mnożymy." },
+        { "name": "Potęga iloczynu", "formula": "(a\\cdot b)^{n}=a^{n}\\cdot b^{n}" },
+        { "name": "Potęga ilorazu", "formula": "\\left(\\dfrac{a}{b}\\right)^{n}=\\dfrac{a^{n}}{b^{n}}", "note": "$b\\ne 0$" },
+        { "name": "Potęga o wykładniku ujemnym", "formula": "a^{-n}=\\dfrac{1}{a^{n}},\\qquad \\left(\\dfrac{a}{b}\\right)^{-n}=\\left(\\dfrac{b}{a}\\right)^{n}" },
+        { "name": "Potęga o wykładniku wymiernym", "formula": "a^{\\frac{m}{n}}=\\sqrt[n]{a^{m}}", "note": "Np. $8^{\\frac{2}{3}}=\\sqrt[3]{8^{2}}=\\sqrt[3]{64}=4$." }
+      ]
+    },
+    {
+      "type": "definition",
+      "title": "Pierwiastek",
+      "term": "Pierwiastek kwadratowy",
+      "body": "$\\sqrt{a}=b$ oznacza, że $b\\ge 0$ i $b^{2}=a$. Pierwiastek kwadratowy liczymy tylko z liczb nieujemnych ($a\\ge 0$) i zawsze wychodzi liczba nieujemna, np. $\\sqrt{9}=3$ (a nie $-3$).\n\n**Pierwiastek trzeciego stopnia** $\\sqrt[3]{a}=b$ oznacza $b^{3}=a$. Istnieje także z liczb ujemnych, np. $\\sqrt[3]{-8}=-2$, bo $(-2)^{3}=-8$."
+    },
+    {
+      "type": "formulas",
+      "title": "Działania na pierwiastkach",
+      "items": [
+        { "name": "Pierwiastek iloczynu", "formula": "\\sqrt{a\\cdot b}=\\sqrt{a}\\cdot\\sqrt{b}", "note": "Dla $a,b\\ge 0$. Służy do wyłączania czynnika: $\\sqrt{50}=\\sqrt{25\\cdot 2}=5\\sqrt{2}$." },
+        { "name": "Pierwiastek ilorazu", "formula": "\\sqrt{\\dfrac{a}{b}}=\\dfrac{\\sqrt{a}}{\\sqrt{b}}", "note": "Dla $a\\ge 0$, $b>0$." },
+        { "name": "Pierwiastek z kwadratu", "formula": "\\sqrt{a^{2}}=|a|", "note": "Np. $\\sqrt{(-5)^{2}}=5$." },
+        { "name": "Usuwanie niewymierności z mianownika", "formula": "\\dfrac{1}{\\sqrt{a}}=\\dfrac{\\sqrt{a}}{a},\\qquad \\dfrac{1}{\\sqrt{a}-\\sqrt{b}}=\\dfrac{\\sqrt{a}+\\sqrt{b}}{a-b}", "note": "Mnożymy licznik i mianownik przez ten sam pierwiastek (albo przez „sprzężenie”)." }
+      ]
+    },
+    {
+      "type": "definition",
+      "title": "Logarytm",
+      "term": "Logarytm",
+      "body": "$\\log_{a} b=c\\iff a^{c}=b$, gdzie $a>0$, $a\\ne 1$, $b>0$.\n\nCzytamy: „logarytm przy podstawie $a$ z liczby $b$”. Logarytm odpowiada na pytanie: **do jakiej potęgi trzeba podnieść $a$, żeby otrzymać $b$?**\n\nPrzykłady: $\\log_{2} 8=3$, bo $2^{3}=8$; $\\log_{3}\\dfrac{1}{9}=-2$, bo $3^{-2}=\\dfrac19$; $\\log_{5} 1=0$, bo $5^{0}=1$.\n\nGdy podstawy nie ma, chodzi o $10$: $\\log 1000=\\log_{10}1000=3$."
+    },
+    {
+      "type": "formulas",
+      "title": "Własności logarytmów",
+      "items": [
+        { "name": "Logarytm z jedynki i z podstawy", "formula": "\\log_{a} 1=0,\\qquad \\log_{a} a=1" },
+        { "name": "Logarytm iloczynu", "formula": "\\log_{a}(x\\cdot y)=\\log_{a} x+\\log_{a} y" },
+        { "name": "Logarytm ilorazu", "formula": "\\log_{a}\\dfrac{x}{y}=\\log_{a} x-\\log_{a} y" },
+        { "name": "Logarytm potęgi", "formula": "\\log_{a} x^{k}=k\\cdot\\log_{a} x", "note": "Wykładnik „schodzi” przed logarytm – i odwrotnie: $2\\log_{3} 5=\\log_{3} 25$." },
+        { "name": "Podstawa podniesiona do logarytmu", "formula": "a^{\\log_{a} b}=b" },
+        { "name": "Zamiana podstawy", "formula": "\\log_{a} b=\\dfrac{\\log_{c} b}{\\log_{c} a}" }
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Przykład 1 – potęgi",
+      "problem": "Oblicz $\\dfrac{2^{3}\\cdot 4^{-1}}{8^{2}}$.",
+      "steps": [
+        "Sprowadzamy wszystko do podstawy $2$: $4=2^{2}$, $8=2^{3}$.",
+        "$4^{-1}=(2^{2})^{-1}=2^{-2}$ oraz $8^{2}=(2^{3})^{2}=2^{6}$.",
+        "Licznik: $2^{3}\\cdot 2^{-2}=2^{1}$.",
+        "Całość: $2^{1}:2^{6}=2^{1-6}=2^{-5}=\\dfrac{1}{32}$."
+      ],
+      "answer": "$\\dfrac{1}{32}$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 2 – pierwiastki",
+      "problem": "Zapisz w najprostszej postaci: $\\sqrt{72}+\\dfrac{6}{\\sqrt{2}}$.",
+      "steps": [
+        "Wyłączamy czynnik spod pierwiastka: $\\sqrt{72}=\\sqrt{36\\cdot 2}=6\\sqrt{2}$.",
+        "Usuwamy niewymierność: $\\dfrac{6}{\\sqrt{2}}=\\dfrac{6\\sqrt{2}}{2}=3\\sqrt{2}$.",
+        "Dodajemy „podobne” pierwiastki jak wyrazy podobne: $6\\sqrt{2}+3\\sqrt{2}=9\\sqrt{2}$."
+      ],
+      "answer": "$9\\sqrt{2}$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 3 – logarytmy",
+      "problem": "Oblicz $2\\log_{3} 6-\\log_{3} 4$.",
+      "steps": [
+        "Wykładnik wchodzi do środka: $2\\log_{3} 6=\\log_{3} 6^{2}=\\log_{3} 36$.",
+        "Różnica logarytmów to logarytm ilorazu: $\\log_{3} 36-\\log_{3} 4=\\log_{3}\\dfrac{36}{4}=\\log_{3} 9$.",
+        "$\\log_{3} 9=2$, bo $3^{2}=9$."
+      ],
+      "answer": "$2$"
+    },
+    {
+      "type": "traps",
+      "title": "Typowe pułapki",
+      "items": [
+        "$2^{-3}$ to $\\dfrac{1}{8}$, a **nie** $-8$. Minus w wykładniku oznacza odwrotność.",
+        "$-2^{2}=-4$, ale $(-2)^{2}=4$. Potęga dotyczy tylko tego, co stoi bezpośrednio przy niej.",
+        "$\\sqrt{a+b}\\ne\\sqrt{a}+\\sqrt{b}$. Sprawdź: $\\sqrt{9+16}=5$, a $\\sqrt9+\\sqrt{16}=7$.",
+        "$\\log_{a}(x+y)\\ne\\log_{a}x+\\log_{a}y$. Wzór na sumę logarytmów dotyczy **iloczynu**.",
+        "Przy dzieleniu potęg odejmujemy wykładniki w kolejności: licznik minus mianownik.",
+        "Zanim zastosujesz wzór na potęgi, sprowadź liczby do **tej samej podstawy** ($4=2^{2}$, $27=3^{3}$, $\\frac{1}{9}=3^{-2}$)."
+      ]
+    },
+    {
+      "type": "summary",
+      "title": "Podsumowanie",
+      "items": [
+        "Mnożenie potęg – dodaj wykładniki, dzielenie – odejmij, potęga potęgi – pomnóż.",
+        "$a^{-n}=\\frac{1}{a^{n}}$, $a^{0}=1$, $a^{\\frac{m}{n}}=\\sqrt[n]{a^{m}}$.",
+        "Wyłączaj kwadraty spod pierwiastka: $\\sqrt{50}=5\\sqrt2$.",
+        "$\\log_{a} b=c\\iff a^{c}=b$ – logarytm to wykładnik.",
+        "Suma logarytmów = logarytm iloczynu, różnica = logarytm ilorazu."
+      ]
+    }
+  ]
+}

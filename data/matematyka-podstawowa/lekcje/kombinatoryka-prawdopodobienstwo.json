@@ -1,0 +1,93 @@
+{
+  "topic": "kombinatoryka-prawdopodobienstwo",
+  "title": "Kombinatoryka i prawdopodobieństwo",
+  "minutes": 30,
+  "intro": "Kombinatoryka uczy liczyć możliwości bez wypisywania ich wszystkich. Prawdopodobieństwo klasyczne to po prostu stosunek liczby wyników „dobrych” do liczby wszystkich – więc najpierw trzeba umieć je policzyć.",
+  "sections": [
+    {
+      "type": "text",
+      "title": "Reguła mnożenia i dodawania",
+      "body": "**Reguła mnożenia**: jeśli wybór składa się z kilku kroków, a w kolejnych krokach mamy $n_1$, $n_2$, $\\ldots$ możliwości, to wszystkich wyników jest $n_1\\cdot n_2\\cdot\\ldots$\n\nPrzykład: obiad z $3$ zup i $4$ drugich dań można wybrać na $3\\cdot 4=12$ sposobów.\n\n**Reguła dodawania**: jeśli wynik jest z jednej **albo** z drugiej rozłącznej grupy, liczby możliwości dodajemy. Przykład: wybieramy jedną książkę z $5$ polskich lub $7$ angielskich: $5+7=12$ sposobów.\n\nCzęsto pomaga **drzewko** albo **tabela** (np. dwa rzuty kostką to tabela $6\\times 6$)."
+    },
+    {
+      "type": "formulas",
+      "title": "Wzory kombinatoryczne",
+      "items": [
+        { "name": "Silnia", "formula": "n!=1\\cdot 2\\cdot\\ldots\\cdot n,\\qquad 0!=1" },
+        { "name": "Permutacje (ustawienia n elementów w kolejce)", "formula": "P_n=n!", "note": "Np. $4$ osoby w kolejce: $4!=24$." },
+        { "name": "Ciągi k-elementowe bez powtórzeń z n elementów", "formula": "n\\cdot(n-1)\\cdot\\ldots\\cdot(n-k+1)=\\dfrac{n!}{(n-k)!}", "note": "Kolejność ma znaczenie, elementy się nie powtarzają (np. kod z różnych cyfr)." },
+        { "name": "Ciągi k-elementowe z powtórzeniami", "formula": "n^{k}", "note": "Np. kod PIN z $4$ cyfr: $10^{4}$." },
+        { "name": "Kombinacje (podzbiory k-elementowe)", "formula": "\\binom{n}{k}=\\dfrac{n!}{k!\\,(n-k)!}", "note": "Kolejność nie ma znaczenia (np. wybór $2$ osób do delegacji)." }
+      ]
+    },
+    {
+      "type": "definition",
+      "title": "Prawdopodobieństwo klasyczne",
+      "term": "Prawdopodobieństwo zdarzenia",
+      "body": "$\\Omega$ – zbiór wszystkich możliwych wyników doświadczenia (zdarzeń elementarnych), wszystkie **jednakowo prawdopodobne**. Zdarzenie $A$ to zbiór wyników sprzyjających.\n\n$$P(A)=\\dfrac{|A|}{|\\Omega|}$$\n\n$|A|$ – liczba wyników sprzyjających, $|\\Omega|$ – liczba wszystkich wyników. Zawsze $0\\le P(A)\\le 1$."
+    },
+    {
+      "type": "formulas",
+      "title": "Własności prawdopodobieństwa",
+      "items": [
+        { "name": "Prawdopodobieństwo klasyczne", "formula": "P(A)=\\dfrac{|A|}{|\\Omega|}" },
+        { "name": "Zdarzenie przeciwne", "formula": "P(A')=1-P(A)", "note": "Przydaje się przy „co najmniej jeden”: łatwiej policzyć „ani jednego”." },
+        { "name": "Suma zdarzeń", "formula": "P(A\\cup B)=P(A)+P(B)-P(A\\cap B)" },
+        { "name": "Zdarzenie pewne i niemożliwe", "formula": "P(\\Omega)=1,\\qquad P(\\varnothing)=0" }
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Przykład 1 – dwie kostki",
+      "problem": "Rzucamy dwa razy symetryczną kostką. Oblicz prawdopodobieństwo, że suma oczek wyniesie $7$.",
+      "steps": [
+        "$|\\Omega|=6\\cdot 6=36$ (pary wyników).",
+        "Sprzyjające: $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$, czyli $|A|=6$.",
+        "$P(A)=\\dfrac{6}{36}=\\dfrac16$."
+      ],
+      "answer": "$\\dfrac{1}{6}$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 2 – kod z różnych cyfr",
+      "problem": "Ile jest czterocyfrowych kodów (mogą zaczynać się od zera) złożonych z różnych cyfr?",
+      "steps": [
+        "Pierwsza cyfra: $10$ możliwości, druga: $9$ (bez powtórzeń), trzecia: $8$, czwarta: $7$.",
+        "Reguła mnożenia: $10\\cdot 9\\cdot 8\\cdot 7=5040$."
+      ],
+      "answer": "$5040$"
+    },
+    {
+      "type": "example",
+      "title": "Przykład 3 – losowanie bez zwracania",
+      "problem": "W urnie są $3$ kule białe i $2$ czarne. Losujemy kolejno dwie kule bez zwracania. Oblicz prawdopodobieństwo, że obie będą białe.",
+      "steps": [
+        "Wszystkie uporządkowane pary: $|\\Omega|=5\\cdot 4=20$.",
+        "Pary dwóch białych: $|A|=3\\cdot 2=6$.",
+        "$P(A)=\\dfrac{6}{20}=\\dfrac{3}{10}$."
+      ],
+      "answer": "$\\dfrac{3}{10}$"
+    },
+    {
+      "type": "traps",
+      "title": "Typowe pułapki",
+      "items": [
+        "Zastanów się, czy kolejność ma znaczenie, i licz $\\Omega$ i $A$ **w ten sam sposób**.",
+        "Wyniki $(1,6)$ i $(6,1)$ przy dwóch rzutach to dwa **różne** wyniki.",
+        "„Większa od 4” nie obejmuje $4$; „co najmniej 4” – obejmuje.",
+        "Liczba dwucyfrowa nie może zaczynać się od zera.",
+        "Prawdopodobieństwo nigdy nie jest większe od $1$ ani ujemne – jeśli wyszło inaczej, jest błąd."
+      ]
+    },
+    {
+      "type": "summary",
+      "title": "Podsumowanie",
+      "items": [
+        "Kroki po kolei – mnożymy; rozłączne przypadki – dodajemy.",
+        "$P(A)=\\frac{|A|}{|\\Omega|}$.",
+        "„Co najmniej jeden” – policz zdarzenie przeciwne: $P(A)=1-P(A')$.",
+        "Przy dwóch rzutach / losowaniach rysuj tabelę albo drzewko."
+      ]
+    }
+  ]
+}

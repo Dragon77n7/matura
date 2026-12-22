@@ -73,6 +73,25 @@ export function deleteAllData() {
   localStorage.removeItem(KEY + '.draft');
 }
 
+// ---------- przeczytane lekcje ----------
+
+/** Zapamiętaj, że uczeń otworzył lekcję danego działu. */
+export function markLessonRead(subjectId, topicId) {
+  const state = load();
+  state.lessonsRead = state.lessonsRead || {};
+  const key = `${subjectId}/${topicId}`;
+  if (!state.lessonsRead[key]) {
+    state.lessonsRead[key] = Date.now();
+    save(state);
+  }
+}
+
+/** Zbiór id działów, których lekcje uczeń już otwierał. */
+export function getReadLessons(subjectId) {
+  const read = load().lessonsRead || {};
+  return new Set(Object.keys(read).filter((k) => k.startsWith(subjectId + '/')).map((k) => k.slice(subjectId.length + 1)));
+}
+
 // ---------- niedokończony test (odświeżenie strony nie kasuje odpowiedzi) ----------
 
 export function saveDraft(draft) {
