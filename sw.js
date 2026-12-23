@@ -3,7 +3,7 @@
 // bez internetu używa kopii zapisanej w pamięci podręcznej.
 // Po dodaniu nowych plików dopisz je do PRECACHE i zwiększ VERSION.
 
-const VERSION = 'maturapro-v5';
+const VERSION = 'maturapro-v6';
 const PRECACHE = [
   './',
   'index.html',
@@ -74,7 +74,7 @@ const PRECACHE = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(PRECACHE.map((url) => new Request(url, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -90,7 +90,8 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   event.respondWith(
-    fetch(req)
+    // no-cache: zawsze pytaj serwer, czy plik się zmienił (GitHub Pages pozwala przeglądarce trzymać stare pliki 10 minut)
+    fetch(req, { cache: 'no-cache' })
       .then((res) => {
         // Zapisz kopię każdego pobranego pliku (np. czcionek KaTeX) do użytku offline.
         if (res.ok) {
