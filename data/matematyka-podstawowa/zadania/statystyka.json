@@ -1,0 +1,1812 @@
+{
+  "subjectId": "matematyka-podstawowa",
+  "topic": "statystyka",
+  "tasks": [
+    {
+      "id": "mp-sa-01",
+      "topic": "statystyka",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "srednia",
+      "question": "Średnia arytmetyczna liczb $2, 5, 7, 10$ jest równa",
+      "options": [
+        "$6$",
+        "$5$",
+        "$7$",
+        "$24$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "$5$ to jedna z danych, a nie średnia. Dodaj wszystkie liczby i podziel sumę przez $4$.",
+        "2": "Błąd rachunkowy przy dodawaniu lub dzieleniu.",
+        "3": "Zapomniano podzielić sumę przez liczbę danych."
+      },
+      "mistakeKinds": {
+        "1": "odczyt",
+        "2": "rachunek",
+        "3": "przypadek"
+      },
+      "hints": [
+        "Dodaj liczby i podziel przez ich liczbę."
+      ],
+      "idea": "Średnia to „po równo”: gdyby każda liczba miała być taka sama, a suma się nie zmieniła.",
+      "steps": [
+        {
+          "text": "$2+5+7+10=24$",
+          "why": "Najpierw suma."
+        },
+        {
+          "text": "$24:4=6$",
+          "why": "Danych jest cztery."
+        }
+      ],
+      "solution": "$6$, odpowiedź A.",
+      "trap": "Podanie samej sumy.",
+      "verify": "Odchylenia od $6$: $-4,-1,1,4$ – razem $0$."
+    },
+    {
+      "id": "mp-sa-04",
+      "topic": "statystyka",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "dominanta",
+      "question": "Dominantą zestawu danych $3, 7, 3, 5, 7, 3, 9$ jest",
+      "options": [
+        "$9$",
+        "$5$",
+        "$3$",
+        "$7$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "To największa wartość. Dominanta to wartość **najczęstsza**.",
+        "1": "To mediana tego zestawu.",
+        "3": "$7$ występuje dwa razy, a $3$ trzy razy."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "3": "odczyt"
+      },
+      "hints": [
+        "Policz, ile razy występuje każda liczba."
+      ],
+      "idea": "Dominanta odpowiada na pytanie „co zdarza się najczęściej”.",
+      "steps": [
+        {
+          "text": "$3$ – trzy razy, $7$ – dwa razy, $5$ i $9$ – po razie.",
+          "why": "Liczymy wystąpienia."
+        }
+      ],
+      "solution": "$3$, odpowiedź C.",
+      "trap": "Mylenie dominanty z największą wartością.",
+      "verify": "$3+2+1+1=7$ – tyle jest danych."
+    },
+    {
+      "id": "mp-sa-05",
+      "topic": "statystyka",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "mediana",
+      "question": "Podaj medianę zestawu danych $12, 4, 9, 15, 7$.",
+      "answer": [
+        "9"
+      ],
+      "answerDisplay": "$9$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "9,4",
+          "kind": "wzor",
+          "text": "To średnia arytmetyczna."
+        },
+        {
+          "value": "15",
+          "kind": "wzor",
+          "text": "To największa liczba."
+        }
+      ],
+      "hints": [
+        "Uporządkuj dane rosnąco."
+      ],
+      "idea": "Mediana to liczba stojąca dokładnie w środku, ale dopiero **po ustawieniu** od najmniejszej do największej.",
+      "steps": [
+        {
+          "text": "$4,7,9,12,15$",
+          "why": "Porządkujemy."
+        },
+        {
+          "text": "Trzecia z pięciu liczb to $9$.",
+          "why": "Po dwie liczby są z każdej strony."
+        }
+      ],
+      "solution": "Odpowiedź: $9$.",
+      "trap": "Wzięcie środkowej bez porządkowania. Tu przypadkiem wychodzi to samo, ale zwykle nie.",
+      "verify": "Dwie liczby są mniejsze od $9$ i dwie większe."
+    },
+    {
+      "id": "mp-sa-06",
+      "topic": "statystyka",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "odczyt",
+      "question": "Diagram przedstawia liczby książek przeczytanych przez uczniów w ciągu miesiąca. Ilu uczniów przeczytało co najmniej dwie książki?",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          248,
+          200
+        ],
+        "alt": "Diagram: 0 książek – 4 osoby, 1 – 8 osób, 2 – 6 osób, 3 – 2 osoby",
+        "items": [
+          {
+            "poly": [
+              [
+                28,
+                160
+              ],
+              [
+                62,
+                160
+              ],
+              [
+                62,
+                100
+              ],
+              [
+                28,
+                100
+              ]
+            ]
+          },
+          {
+            "poly": [
+              [
+                80,
+                160
+              ],
+              [
+                114,
+                160
+              ],
+              [
+                114,
+                40
+              ],
+              [
+                80,
+                40
+              ]
+            ]
+          },
+          {
+            "poly": [
+              [
+                132,
+                160
+              ],
+              [
+                166,
+                160
+              ],
+              [
+                166,
+                70
+              ],
+              [
+                132,
+                70
+              ]
+            ]
+          },
+          {
+            "poly": [
+              [
+                184,
+                160
+              ],
+              [
+                218,
+                160
+              ],
+              [
+                218,
+                130
+              ],
+              [
+                184,
+                130
+              ]
+            ]
+          },
+          {
+            "line": [
+              14,
+              160,
+              238,
+              160
+            ],
+            "style": "axis"
+          },
+          {
+            "text": "4",
+            "at": [
+              45,
+              90
+            ]
+          },
+          {
+            "text": "8",
+            "at": [
+              97,
+              30
+            ]
+          },
+          {
+            "text": "6",
+            "at": [
+              149,
+              60
+            ]
+          },
+          {
+            "text": "2",
+            "at": [
+              201,
+              120
+            ]
+          },
+          {
+            "text": "0",
+            "at": [
+              45,
+              176
+            ]
+          },
+          {
+            "text": "1",
+            "at": [
+              97,
+              176
+            ]
+          },
+          {
+            "text": "2",
+            "at": [
+              149,
+              176
+            ]
+          },
+          {
+            "text": "3",
+            "at": [
+              201,
+              176
+            ]
+          },
+          {
+            "text": "liczba książek",
+            "at": [
+              124,
+              194
+            ]
+          }
+        ]
+      },
+      "options": [
+        "$6$",
+        "$8$",
+        "$2$",
+        "$18$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "To „dokładnie dwie”. „Co najmniej” obejmuje też trzy.",
+        "2": "To „więcej niż dwie”.",
+        "3": "To „co najwyżej dwie”."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "2": "przypadek",
+        "3": "odczyt"
+      },
+      "hints": [
+        "„Co najmniej dwie” to dwie lub trzy."
+      ],
+      "idea": "Oś pozioma to liczba książek, a wysokość słupka – liczba uczniów.",
+      "steps": [
+        {
+          "text": "Dwie książki: $6$ uczniów, trzy: $2$.",
+          "why": "Odczytujemy wysokości słupków."
+        },
+        {
+          "text": "$6+2=8$",
+          "why": "Dodajemy pasujące grupy."
+        }
+      ],
+      "solution": "$8$, odpowiedź B.",
+      "trap": "Pomylenie osi albo słów „co najmniej” i „co najwyżej”.",
+      "verify": "Wszystkich uczniów jest $20$, a poniżej dwóch książek $12$: $20-12=8$."
+    },
+    {
+      "id": "mp-sa-07",
+      "topic": "statystyka",
+      "type": "truefalse",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "mediana",
+      "question": "Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Mediana zestawu danych zawsze jest jedną z danych.",
+          "answer": false,
+          "why": "Przy parzystej liczbie danych może być średnią dwóch środkowych, np. dla $1,2$ to $1{,}5$."
+        },
+        {
+          "text": "Jeśli wszystkie dane są równe, to średnia jest równa medianie.",
+          "answer": true,
+          "why": "Obie są równe tej jednej wartości."
+        }
+      ],
+      "mistakes": {
+        "0": "Przy parzystej liczbie danych może być średnią dwóch środkowych, np. dla $1,2$ to $1{,}5$.",
+        "1": "Obie są równe tej jednej wartości."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "wzor"
+      },
+      "hints": [
+        "Sprawdź zestaw złożony z dwóch różnych liczb."
+      ],
+      "idea": "Do obalenia pierwszego zdania wystarczy jeden mały przykład.",
+      "steps": [
+        {
+          "text": "Dla $1,2$ mediana to $\\dfrac{1+2}{2}=1{,}5$. Fałsz.",
+          "why": "$1{,}5$ nie jest żadną z danych."
+        },
+        {
+          "text": "Dla $5,5,5$: średnia $5$ i mediana $5$. Tak samo dla każdej innej liczby. Prawda.",
+          "why": "Suma $n$ równych liczb podzielona przez $n$ to ta liczba."
+        }
+      ],
+      "solution": "1 – fałsz, 2 – prawda.",
+      "trap": "Sprawdzanie tylko zestawów o nieparzystej liczbie danych.",
+      "verify": "$(1+2):2=1{,}5$."
+    },
+    {
+      "id": "mp-sa-08",
+      "topic": "statystyka",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "srednia",
+      "question": "Średnia arytmetyczna pięciu liczb jest równa $14$. Oblicz sumę tych liczb.",
+      "answer": [
+        "70"
+      ],
+      "answerDisplay": "$70$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "2,8",
+          "kind": "wzor",
+          "text": "Podzielono zamiast pomnożyć."
+        },
+        {
+          "value": "19",
+          "kind": "wzor",
+          "text": "Dodano $14+5$."
+        }
+      ],
+      "hints": [
+        "Suma to średnia razy liczba danych."
+      ],
+      "idea": "Średnia powstaje z podzielenia sumy przez $5$, więc sumę odzyskamy, mnożąc.",
+      "steps": [
+        {
+          "text": "$14\\cdot 5=70$",
+          "why": "Działanie odwrotne do dzielenia."
+        }
+      ],
+      "solution": "Odpowiedź: $70$.",
+      "trap": "Zostawienie średniej jako sumy.",
+      "verify": "$70:5=14$."
+    },
+    {
+      "id": "mp-sa-09",
+      "topic": "statystyka",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "srednia",
+      "question": "Temperatury w kolejnych dniach wynosiły: $-3$, $2$, $-1$, $6$ stopni. Średnia temperatura była równa",
+      "options": [
+        "$3^\\circ$",
+        "$4^\\circ$",
+        "$2^\\circ$",
+        "$1^\\circ$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Pominięto minusy: $3+2+1+6=12$.",
+        "1": "To suma. Trzeba podzielić przez $4$.",
+        "2": "Policzono średnią tylko z dodatnich liczb i podzielono przez $4$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "przypadek",
+        "2": "przypadek"
+      },
+      "hints": [
+        "Uważaj na liczby ujemne przy dodawaniu."
+      ],
+      "idea": "Liczby ujemne zmniejszają sumę – nie wolno ich pomijać ani zmieniać im znaku.",
+      "steps": [
+        {
+          "text": "$-3+2-1+6=4$",
+          "why": "Dodajemy ze znakami."
+        },
+        {
+          "text": "$4:4=1$",
+          "why": "Dni było cztery."
+        }
+      ],
+      "solution": "$1^\\circ$, odpowiedź D.",
+      "trap": "Zgubienie znaków.",
+      "verify": "Średnia leży między $-3$ a $6$."
+    },
+    {
+      "id": "mp-sa-10",
+      "topic": "statystyka",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "odczyt",
+      "question": "W ankiecie wzięło udział $200$ osób. Rower jako główny środek transportu wskazało $15\\%$ z nich. Na rower wskazało",
+      "options": [
+        "$30$ osób",
+        "$15$ osób",
+        "$20$ osób",
+        "$185$ osób"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "$15\\%$ to nie $15$ osób. To $15$ na każde $100$.",
+        "2": "To $10\\%$ z $200$.",
+        "3": "Odjęto $15$ od $200$."
+      },
+      "mistakeKinds": {
+        "1": "odczyt",
+        "2": "rachunek",
+        "3": "wzor"
+      },
+      "hints": [
+        "$10\\%$ z $200$ to $20$."
+      ],
+      "idea": "Procent zamieniamy na ułamek i mnożymy przez liczbę ankietowanych.",
+      "steps": [
+        {
+          "text": "$0{,}15\\cdot 200=30$",
+          "why": "$15\\%=0{,}15$."
+        }
+      ],
+      "solution": "$30$ osób, odpowiedź A.",
+      "trap": "Utożsamienie procentów z liczbą osób.",
+      "verify": "$10\\%$ to $20$, $5\\%$ to $10$, razem $30$."
+    },
+    {
+      "id": "mp-sa-02",
+      "topic": "statystyka",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "mediana",
+      "question": "Mediana zestawu danych $3, 8, 1, 9, 5, 2$ jest równa",
+      "options": [
+        "$4$",
+        "$5$",
+        "$3$",
+        "$4{,}5$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Wzięto większą z dwóch środkowych liczb albo środek nieuporządkowanych danych: $\\frac{1+9}{2}$.",
+        "2": "Przy parzystej liczbie danych mediana to średnia **dwóch** środkowych liczb.",
+        "3": "Błąd rachunkowy przy liczeniu średniej z $3$ i $5$."
+      },
+      "mistakeKinds": {
+        "1": "przypadek",
+        "2": "przypadek",
+        "3": "rachunek"
+      },
+      "hints": [
+        "Najpierw uporządkuj dane od najmniejszej do największej.",
+        "Liczb jest parzyście wiele – mediana to średnia dwóch środkowych."
+      ],
+      "idea": "Porządkujemy i szukamy środka. Przy sześciu liczbach środek wypada między trzecią a czwartą.",
+      "steps": [
+        {
+          "text": "$1,2,3,5,8,9$",
+          "why": "Porządkujemy."
+        },
+        {
+          "text": "$\\dfrac{3+5}{2}=4$",
+          "why": "Średnia trzeciej i czwartej liczby."
+        }
+      ],
+      "solution": "$4$, odpowiedź A.",
+      "trap": "Szukanie środka w nieuporządkowanych danych.",
+      "verify": "Trzy liczby są mniejsze od $4$ i trzy większe."
+    },
+    {
+      "id": "mp-sa-03",
+      "topic": "statystyka",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "mediana",
+      "question": "Dany jest zestaw danych: $4, 4, 6, 7, 9$. Oceń prawdziwość podanych zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Dominanta tego zestawu jest równa $4$.",
+          "answer": true,
+          "why": "$4$ występuje dwa razy, a pozostałe liczby po razie."
+        },
+        {
+          "text": "Średnia arytmetyczna tego zestawu jest równa $6$.",
+          "answer": true,
+          "why": "$30:5=6$."
+        },
+        {
+          "text": "Mediana tego zestawu jest równa $7$.",
+          "answer": false,
+          "why": "Przy pięciu danych mediana to trzecia liczba po uporządkowaniu, czyli $6$."
+        }
+      ],
+      "mistakes": {
+        "0": "$4$ występuje dwa razy, a pozostałe liczby po razie.",
+        "1": "$30:5=6$.",
+        "2": "Przy pięciu danych mediana to trzecia liczba po uporządkowaniu, czyli $6$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "rachunek",
+        "2": "przypadek"
+      },
+      "hints": [
+        "Dominanta – wartość występująca najczęściej. Mediana – wartość środkowa po uporządkowaniu."
+      ],
+      "idea": "Każde zdanie dotyczy innej miary. Dane są już uporządkowane, więc liczymy po kolei.",
+      "steps": [
+        {
+          "text": "$4$ występuje najczęściej. Prawda.",
+          "why": "Definicja dominanty."
+        },
+        {
+          "text": "$(4+4+6+7+9):5=30:5=6$. Prawda.",
+          "why": "Suma przez liczbę danych."
+        },
+        {
+          "text": "Trzecia liczba to $6$, a nie $7$. Fałsz.",
+          "why": "Z każdej strony mają być dwie liczby."
+        }
+      ],
+      "solution": "1 – prawda, 2 – prawda, 3 – fałsz.",
+      "trap": "Zła pozycja środkowej liczby.",
+      "verify": "Średnia i mediana są tu równe – tak może się zdarzyć."
+    },
+    {
+      "id": "mp-sa-11",
+      "topic": "statystyka",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "srednia",
+      "question": "Średnia arytmetyczna liczb $4, 9, x, 11, 6$ jest równa $8$. Oblicz $x$ oraz medianę tego zestawu.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie $x=10$."
+        },
+        {
+          "points": 1,
+          "text": "Podanie mediany: $9$."
+        }
+      ],
+      "noPoints": [
+        "Mediana odczytana z nieuporządkowanych danych.",
+        "Zgadnięcie $x$ bez zapisania warunku ze średnią."
+      ],
+      "final": [
+        "x=10",
+        "9"
+      ],
+      "hints": [
+        "Suma wszystkich liczb to $8\\cdot 5$."
+      ],
+      "idea": "Znając średnią, znamy sumę. Brakująca liczba to różnica.",
+      "steps": [
+        {
+          "text": "$4+9+x+11+6=8\\cdot 5$, czyli $30+x=40$ i $x=10$.",
+          "why": "Suma to średnia razy liczba danych."
+        },
+        {
+          "text": "$4,6,9,10,11$ – mediana to $9$.",
+          "why": "Porządkujemy z nową liczbą i bierzemy trzecią."
+        }
+      ],
+      "solution": "Odpowiedź: $x=10$, mediana: $9$.",
+      "trap": "Podzielenie sumy znanych liczb przez $4$.",
+      "verify": "$(4+9+10+11+6):5=40:5=8$."
+    },
+    {
+      "id": "mp-sa-12",
+      "topic": "statystyka",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wazona",
+      "question": "Uczeń dostał ocenę $5$ ze sprawdzianu o wadze $3$, ocenę $3$ z kartkówki o wadze $2$ i ocenę $4$ z zadania o wadze $1$. Średnia ważona tych ocen jest równa",
+      "options": [
+        "$4$",
+        "$\\dfrac{25}{6}$",
+        "$\\dfrac{25}{3}$",
+        "$2$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "To zwykła średnia, bez wag.",
+        "2": "Podzielono przez liczbę ocen zamiast przez **sumę wag**.",
+        "3": "To suma wag podzielona przez liczbę ocen."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Ocena o wadze $3$ liczy się jak trzy takie oceny."
+      ],
+      "idea": "Waga mówi, ile razy liczymy daną ocenę: $5,5,5,3,3,4$.",
+      "steps": [
+        {
+          "text": "$5\\cdot 3+3\\cdot 2+4\\cdot 1=25$",
+          "why": "Każdą ocenę mnożymy przez jej wagę."
+        },
+        {
+          "text": "$3+2+1=6$, więc średnia to $\\dfrac{25}{6}$.",
+          "why": "Dzielimy przez sumę wag."
+        }
+      ],
+      "solution": "$\\dfrac{25}{6}$, odpowiedź B.",
+      "trap": "Dzielenie przez liczbę ocen.",
+      "verify": "$\\dfrac{25}{6}\\approx 4{,}17$ – trochę więcej niż $4$, bo piątka ma największą wagę."
+    },
+    {
+      "id": "mp-sa-13",
+      "topic": "statystyka",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "odczyt",
+      "question": "Diagram przedstawia oceny ze sprawdzianu w pewnej klasie. Średnia ocen jest równa",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          300,
+          200
+        ],
+        "alt": "Diagram ocen: jedynka 1, dwójki 4, trójki 7, czwórki 5, piątki 3",
+        "items": [
+          {
+            "poly": [
+              [
+                28,
+                160
+              ],
+              [
+                62,
+                160
+              ],
+              [
+                62,
+                142.85714285714286
+              ],
+              [
+                28,
+                142.85714285714286
+              ]
+            ]
+          },
+          {
+            "poly": [
+              [
+                80,
+                160
+              ],
+              [
+                114,
+                160
+              ],
+              [
+                114,
+                91.42857142857143
+              ],
+              [
+                80,
+                91.42857142857143
+              ]
+            ]
+          },
+          {
+            "poly": [
+              [
+                132,
+                160
+              ],
+              [
+                166,
+                160
+              ],
+              [
+                166,
+                40
+              ],
+              [
+                132,
+                40
+              ]
+            ]
+          },
+          {
+            "poly": [
+              [
+                184,
+                160
+              ],
+              [
+                218,
+                160
+              ],
+              [
+                218,
+                74.28571428571428
+              ],
+              [
+                184,
+                74.28571428571428
+              ]
+            ]
+          },
+          {
+            "poly": [
+              [
+                236,
+                160
+              ],
+              [
+                270,
+                160
+              ],
+              [
+                270,
+                108.57142857142858
+              ],
+              [
+                236,
+                108.57142857142858
+              ]
+            ]
+          },
+          {
+            "line": [
+              14,
+              160,
+              290,
+              160
+            ],
+            "style": "axis"
+          },
+          {
+            "text": "1",
+            "at": [
+              45,
+              132.85714285714286
+            ]
+          },
+          {
+            "text": "4",
+            "at": [
+              97,
+              81.42857142857143
+            ]
+          },
+          {
+            "text": "7",
+            "at": [
+              149,
+              30
+            ]
+          },
+          {
+            "text": "5",
+            "at": [
+              201,
+              64.28571428571428
+            ]
+          },
+          {
+            "text": "3",
+            "at": [
+              253,
+              98.57142857142858
+            ]
+          },
+          {
+            "text": "1",
+            "at": [
+              45,
+              176
+            ]
+          },
+          {
+            "text": "2",
+            "at": [
+              97,
+              176
+            ]
+          },
+          {
+            "text": "3",
+            "at": [
+              149,
+              176
+            ]
+          },
+          {
+            "text": "4",
+            "at": [
+              201,
+              176
+            ]
+          },
+          {
+            "text": "5",
+            "at": [
+              253,
+              176
+            ]
+          },
+          {
+            "text": "ocena",
+            "at": [
+              150,
+              194
+            ]
+          }
+        ]
+      },
+      "options": [
+        "$3$",
+        "$4$",
+        "$3{,}25$",
+        "$13$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "To średnia liczb $1,2,3,4,5$ albo mediana. Każda ocena występuje inną liczbę razy.",
+        "1": "To średnia wysokość słupka: $20:5$.",
+        "3": "Sumę $65$ podzielono przez liczbę rodzajów ocen zamiast przez liczbę uczniów."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Ilu jest uczniów?"
+      ],
+      "idea": "To średnia ważona: wagą każdej oceny jest liczba uczniów, którzy ją dostali.",
+      "steps": [
+        {
+          "text": "Uczniów: $1+4+7+5+3=20$.",
+          "why": "Suma wysokości słupków."
+        },
+        {
+          "text": "Suma ocen: $1\\cdot 1+2\\cdot 4+3\\cdot 7+4\\cdot 5+5\\cdot 3=65$.",
+          "why": "Ocena razy liczba osób."
+        },
+        {
+          "text": "$65:20=3{,}25$",
+          "why": "Dzielimy przez liczbę uczniów."
+        }
+      ],
+      "solution": "$3{,}25$, odpowiedź C.",
+      "trap": "Dzielenie przez liczbę słupków.",
+      "verify": "Najwięcej jest trójek, a czwórek i piątek więcej niż jedynek i dwójek – średnia trochę ponad $3$."
+    },
+    {
+      "id": "mp-sa-14",
+      "topic": "statystyka",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "mediana",
+      "question": "Dany jest zestaw danych: $2, 2, 3, 5, 8, 10$. Każdej wielkości przyporządkuj jej wartość.",
+      "scoring": "perItem",
+      "left": [
+        "średnia arytmetyczna",
+        "mediana",
+        "dominanta"
+      ],
+      "right": [
+        "$2$",
+        "$4$",
+        "$5$",
+        "$8$"
+      ],
+      "answer": [
+        2,
+        1,
+        0
+      ],
+      "why": [
+        "$30:6=5$.",
+        "$\\frac{3+5}{2}=4$.",
+        "$2$ występuje najczęściej."
+      ],
+      "mistakes": {
+        "0": "$30:6=5$.",
+        "1": "$\\frac{3+5}{2}=4$.",
+        "2": "$2$ występuje najczęściej."
+      },
+      "mistakeKinds": {
+        "0": "rachunek",
+        "1": "przypadek",
+        "2": "wzor"
+      },
+      "hints": [
+        "Danych jest parzyście wiele."
+      ],
+      "idea": "Ten sam zestaw, trzy różne „środki”. Każdy opisuje dane inaczej.",
+      "steps": [
+        {
+          "text": "$2+2+3+5+8+10=30$, a $30:6=5$.",
+          "why": "Średnia."
+        },
+        {
+          "text": "Środkowe liczby to $3$ i $5$, więc mediana to $4$.",
+          "why": "Trzecia i czwarta z sześciu."
+        },
+        {
+          "text": "Dominanta to $2$.",
+          "why": "Występuje dwa razy."
+        }
+      ],
+      "solution": "1 – C, 2 – B, 3 – A.",
+      "trap": "Odpowiedź $8$ to różnica między największą a najmniejszą liczbą (rozstęp).",
+      "verify": "Duże liczby $8$ i $10$ ciągną średnią w górę, dlatego jest większa od mediany."
+    },
+    {
+      "id": "mp-sa-15",
+      "topic": "statystyka",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "srednia",
+      "question": "Średnia wieku pięciu osób jest równa $20$ lat. Dołączyła do nich szósta osoba i średnia wzrosła do $22$ lat. Ile lat ma szósta osoba?",
+      "answer": [
+        "32"
+      ],
+      "answerDisplay": "$32$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "24",
+          "kind": "wzor",
+          "text": "Policzono tak, jakby $22$ było średnią liczb $20$ i $x$. Pierwsza średnia dotyczy pięciu osób."
+        },
+        {
+          "value": "22",
+          "kind": "odczyt",
+          "text": "To nowa średnia. Żeby ją podnieść, nowa osoba musi być starsza."
+        }
+      ],
+      "hints": [
+        "Porównaj sumy lat przed i po."
+      ],
+      "idea": "Średnich nie wolno po prostu odejmować. Przechodzimy na sumy.",
+      "steps": [
+        {
+          "text": "Suma pięciu osób: $5\\cdot 20=100$.",
+          "why": "Średnia razy liczba osób."
+        },
+        {
+          "text": "Suma sześciu: $6\\cdot 22=132$.",
+          "why": "Tak samo dla nowej grupy."
+        },
+        {
+          "text": "$132-100=32$",
+          "why": "Różnica to wiek nowej osoby."
+        }
+      ],
+      "solution": "Odpowiedź: $32$.",
+      "trap": "Działania na samych średnich.",
+      "verify": "Nowa osoba ma $22$ lata i jeszcze po $2$ lata „dla” pięciu osób: $22+10=32$."
+    },
+    {
+      "id": "mp-sa-16",
+      "topic": "statystyka",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "wazona",
+      "question": "W klasie A jest $20$ osób, a średnia wyników testu to $70$ punktów. W klasie B jest $30$ osób, a średnia to $60$ punktów. Oblicz średnią wyników wszystkich uczniów obu klas.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie sumy punktów w obu klasach ($1400$ i $1800$) lub zapisanie średniej ważonej."
+        },
+        {
+          "points": 1,
+          "text": "Wynik: $64$."
+        }
+      ],
+      "noPoints": [
+        "Policzenie średniej ze średnich: $65$.",
+        "Podanie samej sumy punktów."
+      ],
+      "final": [
+        "64"
+      ],
+      "hints": [
+        "Oblicz sumę punktów w każdej klasie."
+      ],
+      "idea": "Klasy mają różną liczbę osób, więc ich średnie mają różne wagi. Liczymy sumę wszystkich punktów i dzielimy przez wszystkich uczniów.",
+      "steps": [
+        {
+          "text": "Suma punktów: $20\\cdot 70+30\\cdot 60=1400+1800=3200$.",
+          "why": "Średnia razy liczba uczniów."
+        },
+        {
+          "text": "$\\dfrac{3200}{50}=64$",
+          "why": "Wszystkich uczniów jest $50$."
+        }
+      ],
+      "solution": "Odpowiedź: $64$ punkty.",
+      "trap": "Średnia ze średnich: $\\dfrac{70+60}{2}=65$. Byłaby dobra tylko dla równych klas.",
+      "verify": "Wynik jest bliżej $60$, bo klasa B jest liczniejsza."
+    },
+    {
+      "id": "mp-sa-17",
+      "topic": "statystyka",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "srednia",
+      "question": "Każdą z liczb pewnego zestawu danych zwiększono o $3$. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Średnia arytmetyczna wzrosła o $3$.",
+          "answer": true,
+          "why": "Suma wzrosła o $3n$, a po podzieleniu przez $n$ zostaje $3$."
+        },
+        {
+          "text": "Mediana się nie zmieniła.",
+          "answer": false,
+          "why": "Kolejność danych jest ta sama, ale środkowa liczba też wzrosła o $3$."
+        }
+      ],
+      "mistakes": {
+        "0": "Suma wzrosła o $3n$, a po podzieleniu przez $n$ zostaje $3$.",
+        "1": "Kolejność danych jest ta sama, ale środkowa liczba też wzrosła o $3$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor"
+      },
+      "hints": [
+        "Sprawdź na przykładzie $1,2,6$."
+      ],
+      "idea": "Cały zestaw przesuwa się na osi liczbowej, więc przesuwają się też jego „środki”.",
+      "steps": [
+        {
+          "text": "$n$ liczb wzrosło po $3$: suma większa o $3n$, średnia o $3$. Prawda.",
+          "why": "$\\frac{3n}{n}=3$."
+        },
+        {
+          "text": "Dla $1,2,6$ mediana to $2$, a dla $4,5,9$ to $5$. Fałsz.",
+          "why": "Jeden kontrprzykład wystarczy."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Skojarzenie „kolejność ta sama, więc mediana ta sama”.",
+      "verify": "Średnie: $9:3=3$ i $18:3=6$."
+    },
+    {
+      "id": "mp-sa-18",
+      "topic": "statystyka",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "mediana",
+      "question": "Zestaw danych $2, 5, x, 9, 12, 14$ jest uporządkowany rosnąco, a jego mediana jest równa $8$. Wtedy $x$ jest równe",
+      "options": [
+        "$8$",
+        "$6$",
+        "$8{,}5$",
+        "$7$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "$8$ to mediana, a nie dana. Przy sześciu liczbach mediana to średnia dwóch środkowych.",
+        "1": "Dla $x=6$ mediana to $7{,}5$.",
+        "2": "To średnia z $8$ i $9$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "rachunek",
+        "2": "wzor"
+      },
+      "hints": [
+        "Środkowe liczby to $x$ i $9$."
+      ],
+      "idea": "Sześć danych, więc mediana to średnia trzeciej i czwartej.",
+      "steps": [
+        {
+          "text": "$\\dfrac{x+9}{2}=8$",
+          "why": "Trzecia liczba to $x$, czwarta to $9$."
+        },
+        {
+          "text": "$x+9=16$, więc $x=7$.",
+          "why": "Mnożymy przez $2$ i odejmujemy $9$."
+        }
+      ],
+      "solution": "$7$, odpowiedź D.",
+      "trap": "Wstawienie mediany w miejsce $x$.",
+      "verify": "$5\\le 7\\le 9$, więc porządek jest zachowany, a $\\dfrac{7+9}{2}=8$."
+    },
+    {
+      "id": "mp-sa-19",
+      "topic": "statystyka",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "odczyt",
+      "question": "Diagram przedstawia liczbę goli strzelonych przez drużynę w kolejnych meczach sezonu. Podaj medianę liczby goli w meczu.",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          300,
+          200
+        ],
+        "alt": "Diagram goli: 0 goli – 3 mecze, 1 – 5 meczów, 2 – 4 mecze, 3 – 2 mecze, 4 – 1 mecz",
+        "items": [
+          {
+            "poly": [
+              [
+                28,
+                160
+              ],
+              [
+                62,
+                160
+              ],
+              [
+                62,
+                88
+              ],
+              [
+                28,
+                88
+              ]
+            ]
+          },
+          {
+            "poly": [
+              [
+                80,
+                160
+              ],
+              [
+                114,
+                160
+              ],
+              [
+                114,
+                40
+              ],
+              [
+                80,
+                40
+              ]
+            ]
+          },
+          {
+            "poly": [
+              [
+                132,
+                160
+              ],
+              [
+                166,
+                160
+              ],
+              [
+                166,
+                64
+              ],
+              [
+                132,
+                64
+              ]
+            ]
+          },
+          {
+            "poly": [
+              [
+                184,
+                160
+              ],
+              [
+                218,
+                160
+              ],
+              [
+                218,
+                112
+              ],
+              [
+                184,
+                112
+              ]
+            ]
+          },
+          {
+            "poly": [
+              [
+                236,
+                160
+              ],
+              [
+                270,
+                160
+              ],
+              [
+                270,
+                136
+              ],
+              [
+                236,
+                136
+              ]
+            ]
+          },
+          {
+            "line": [
+              14,
+              160,
+              290,
+              160
+            ],
+            "style": "axis"
+          },
+          {
+            "text": "3",
+            "at": [
+              45,
+              78
+            ]
+          },
+          {
+            "text": "5",
+            "at": [
+              97,
+              30
+            ]
+          },
+          {
+            "text": "4",
+            "at": [
+              149,
+              54
+            ]
+          },
+          {
+            "text": "2",
+            "at": [
+              201,
+              102
+            ]
+          },
+          {
+            "text": "1",
+            "at": [
+              253,
+              126
+            ]
+          },
+          {
+            "text": "0",
+            "at": [
+              45,
+              176
+            ]
+          },
+          {
+            "text": "1",
+            "at": [
+              97,
+              176
+            ]
+          },
+          {
+            "text": "2",
+            "at": [
+              149,
+              176
+            ]
+          },
+          {
+            "text": "3",
+            "at": [
+              201,
+              176
+            ]
+          },
+          {
+            "text": "4",
+            "at": [
+              253,
+              176
+            ]
+          },
+          {
+            "text": "liczba goli",
+            "at": [
+              150,
+              194
+            ]
+          }
+        ]
+      },
+      "answer": [
+        "1"
+      ],
+      "answerDisplay": "$1$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "2",
+          "kind": "odczyt",
+          "text": "To środkowa wartość na osi. Mediana zależy od liczby meczów."
+        },
+        {
+          "value": "3",
+          "kind": "odczyt",
+          "text": "To mediana wysokości słupków, a nie liczby goli."
+        },
+        {
+          "value": "23/15",
+          "kind": "wzor",
+          "text": "To średnia, a nie mediana."
+        }
+      ],
+      "hints": [
+        "Ile było meczów? Który z nich jest środkowy?"
+      ],
+      "idea": "Diagram to skrócony zapis listy: trzy zera, pięć jedynek i tak dalej. Szukamy środka tej listy.",
+      "steps": [
+        {
+          "text": "Meczów: $3+5+4+2+1=15$, więc środkowy jest ósmy.",
+          "why": "Po siedem meczów z każdej strony."
+        },
+        {
+          "text": "Pierwsze $3$ mecze to $0$ goli, a mecze od $4.$ do $8.$ to $1$ gol.",
+          "why": "$3+5=8$, więc ósmy mecz jest jeszcze w grupie „jeden gol”."
+        }
+      ],
+      "solution": "Odpowiedź: $1$.",
+      "trap": "Wzięcie środkowego słupka.",
+      "verify": "Lista: $0,0,0,1,1,1,1,\\mathbf{1},2,\\ldots$"
+    },
+    {
+      "id": "mp-sa-20",
+      "topic": "statystyka",
+      "type": "open",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "odczyt",
+      "question": "W konkursie $4$ osoby zdobyły po $10$ punktów, $6$ osób po $15$ punktów, a $x$ osób po $20$ punktów. Średnia wyników była równa $16{,}5$ punktu. Oblicz $x$, medianę wyników oraz procent uczestników, którzy zdobyli mniej punktów niż wynosi średnia.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie równania ze średnią i obliczenie $x=10$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie mediany: $17{,}5$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie procentu: $50\\%$."
+        }
+      ],
+      "noPoints": [
+        "Średnia policzona bez uwzględnienia liczby osób.",
+        "Mediana jako środkowa z liczb $10,15,20$."
+      ],
+      "final": [
+        "x=10",
+        "17{,}5",
+        "50"
+      ],
+      "hints": [
+        "Zapisz średnią ważoną z niewiadomą $x$."
+      ],
+      "idea": "Średnia daje równanie na $x$. Gdy znamy liczbę osób, medianę i procent odczytamy z uporządkowanej listy.",
+      "steps": [
+        {
+          "text": "$\\dfrac{4\\cdot 10+6\\cdot 15+20x}{10+x}=16{,}5$",
+          "why": "Suma punktów przez liczbę osób."
+        },
+        {
+          "text": "$130+20x=165+16{,}5x$, więc $3{,}5x=35$ i $x=10$.",
+          "why": "Mnożymy obie strony przez $10+x$."
+        },
+        {
+          "text": "Osób jest $20$. Dziesiąty wynik to $15$, jedenasty $20$, więc mediana to $\\dfrac{15+20}{2}=17{,}5$.",
+          "why": "Pierwsze $4$ wyniki to $10$, a wyniki od piątego do dziesiątego to $15$."
+        },
+        {
+          "text": "Mniej niż średnia mają $4+6=10$ osób, czyli $\\dfrac{10}{20}=50\\%$.",
+          "why": "Wyniki $10$ i $15$ są mniejsze od $16{,}5$."
+        }
+      ],
+      "solution": "$x=10$, mediana: $17{,}5$, mniej niż średnia: $50\\%$",
+      "trap": "Podanie $15$ (środkowej z trzech wartości) jako mediany.",
+      "verify": "$\\dfrac{40+90+200}{20}=\\dfrac{330}{20}=16{,}5$."
+    },
+    {
+      "id": "mp-sa-21",
+      "topic": "statystyka",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "dominanta",
+      "question": "Dominantą zestawu danych $4, 6, x, 6, 4, 9$ jest liczba $4$ i jest to jedyna dominanta. Wtedy $x$ jest równe",
+      "options": [
+        "$4$",
+        "$6$",
+        "$9$",
+        "$5$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Wtedy szóstki byłyby trzy i dominantą byłoby $6$.",
+        "2": "Wtedy każda liczba wystąpiłaby po dwa razy.",
+        "3": "Wtedy $4$ i $6$ występowałyby po dwa razy – nie byłoby jednej dominanty."
+      },
+      "mistakeKinds": {
+        "1": "odczyt",
+        "2": "przypadek",
+        "3": "wzor"
+      },
+      "hints": [
+        "Ile razy występuje $4$, a ile $6$?"
+      ],
+      "idea": "Czwórek i szóstek jest po równo. O tym, co jest dominantą, decyduje $x$.",
+      "steps": [
+        {
+          "text": "Bez $x$: dwie czwórki, dwie szóstki, jedna dziewiątka.",
+          "why": "Jest remis."
+        },
+        {
+          "text": "$x=4$ daje trzy czwórki – jedyną najczęstszą wartość.",
+          "why": "Każda inna wartość zostawia remis albo wskazuje $6$."
+        }
+      ],
+      "solution": "$4$, odpowiedź A.",
+      "trap": "Pominięcie słowa „jedyna”.",
+      "verify": "$4,4,4,6,6,9$."
+    },
+    {
+      "id": "mp-sa-22",
+      "topic": "statystyka",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wazona",
+      "question": "Kilogram cukierków kosztuje $30$ zł, a kilogram ciastek $20$ zł. Zmieszano $2$ kg cukierków i $3$ kg ciastek. Kilogram mieszanki powinien kosztować",
+      "options": [
+        "$25$ zł",
+        "$26$ zł",
+        "$24$ zł",
+        "$120$ zł"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "To średnia cen bez uwzględnienia ilości. Ciastek jest więcej.",
+        "1": "Zamieniono ilości: $3$ kg cukierków i $2$ kg ciastek.",
+        "3": "To koszt całej mieszanki, a nie kilograma."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "odczyt",
+        "3": "przypadek"
+      },
+      "hints": [
+        "Oblicz koszt całej mieszanki."
+      ],
+      "idea": "Cena mieszanki to średnia ważona, a wagami są kilogramy.",
+      "steps": [
+        {
+          "text": "Koszt: $2\\cdot 30+3\\cdot 20=120$.",
+          "why": "Ilość razy cena."
+        },
+        {
+          "text": "$120:5=24$",
+          "why": "Mieszanki jest $5$ kg."
+        }
+      ],
+      "solution": "$24$ zł, odpowiedź C.",
+      "trap": "Zwykła średnia z cen.",
+      "verify": "Cena jest bliżej $20$ zł, bo ciastek jest więcej."
+    },
+    {
+      "id": "mp-sa-23",
+      "topic": "statystyka",
+      "type": "open",
+      "difficulty": 3,
+      "points": 4,
+      "lesson": "srednia",
+      "question": "Pięć różnych liczb naturalnych dodatnich ma średnią $8$ i medianę $9$, a najmniejsza z nich jest równa $2$. Wyznacz największą możliwą wartość największej z tych liczb i podaj cały zestaw, dla którego jest osiągana.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie sumy liczb: $40$."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie zestawu w postaci $2,a,9,b,c$ z wykorzystaniem mediany."
+        },
+        {
+          "points": 1,
+          "text": "Wskazanie najmniejszych możliwych $a=3$, $b=10$ z uzasadnieniem."
+        },
+        {
+          "points": 1,
+          "text": "Podanie $16$ i całego zestawu."
+        }
+      ],
+      "noPoints": [
+        "Podanie zestawu bez uzasadnienia, że większa liczba jest niemożliwa.",
+        "Zestaw z powtarzającymi się liczbami."
+      ],
+      "final": [
+        "16"
+      ],
+      "hints": [
+        "Ustaw liczby rosnąco. Które już znasz?",
+        "Żeby jedna liczba była jak największa, pozostałe muszą być jak najmniejsze."
+      ],
+      "idea": "Suma jest stała, więc „oddajemy” jak najwięcej największej liczbie, a resztę wybieramy możliwie małą – pilnując, że liczby są różne i mediana to $9$.",
+      "steps": [
+        {
+          "text": "Suma: $5\\cdot 8=40$.",
+          "why": "Średnia razy liczba danych."
+        },
+        {
+          "text": "Uporządkowane liczby: $2,a,9,b,c$, gdzie $2<a<9<b<c$.",
+          "why": "Najmniejsza to $2$, a trzecia (mediana) to $9$. Liczby są różne."
+        },
+        {
+          "text": "$a+b+c=40-11=29$. Najmniejsze możliwe $a=3$ i $b=10$.",
+          "why": "$a$ to pierwsza liczba większa od $2$, a $b$ – większa od $9$."
+        },
+        {
+          "text": "$c=29-3-10=16$",
+          "why": "Każde większe $a$ lub $b$ zmniejszyłoby $c$."
+        }
+      ],
+      "solution": "Największa możliwa wartość: $16$, zestaw: $2, 3, 9, 10, 16$.",
+      "trap": "Dopuszczenie powtórzeń, np. $a=2$ lub $b=9$. Wtedy wychodzi $18$.",
+      "verify": "$2+3+9+10+16=40$, $40:5=8$, a środkowa liczba to $9$."
+    },
+    {
+      "id": "mp-sa-24",
+      "topic": "statystyka",
+      "type": "open",
+      "difficulty": 3,
+      "points": 2,
+      "lesson": "srednia",
+      "question": "Wykaż, że średnia arytmetyczna pięciu kolejnych liczb całkowitych jest równa ich medianie.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie pięciu kolejnych liczb za pomocą jednej zmiennej."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie średniej i mediany oraz wniosek o równości."
+        }
+      ],
+      "noPoints": [
+        "Sprawdzenie na przykładach.",
+        "Pięć dowolnych liczb $a,b,c,d,e$ bez wykorzystania, że są kolejne."
+      ],
+      "final": [],
+      "hints": [
+        "Oznacz środkową liczbę przez $n$."
+      ],
+      "idea": "Kolejne liczby zapisujemy względem środkowej. Wtedy odchylenia w lewo i w prawo się zniosą.",
+      "steps": [
+        {
+          "text": "Liczby: $n-2,\\ n-1,\\ n,\\ n+1,\\ n+2$.",
+          "why": "Każdą piątkę kolejnych liczb można tak zapisać."
+        },
+        {
+          "text": "Suma: $5n$, więc średnia to $\\dfrac{5n}{5}=n$.",
+          "why": "$-2-1+1+2=0$."
+        },
+        {
+          "text": "Mediana to trzecia liczba, czyli $n$. Średnia jest równa medianie, co kończy dowód.",
+          "why": "Liczby są ustawione rosnąco."
+        }
+      ],
+      "solution": "Obie są równe środkowej liczbie $n$.",
+      "trap": "Sprawdzenie kilku przykładów zamiast dowodu z literą.",
+      "verify": "Dla $3,4,5,6,7$: $25:5=5$ i mediana $5$."
+    },
+    {
+      "id": "mp-sa-25",
+      "topic": "statystyka",
+      "type": "open",
+      "difficulty": 3,
+      "points": 3,
+      "lesson": "wazona",
+      "question": "Ocena końcowa z przedmiotu to średnia ważona: egzamin ma wagę $5$, projekt wagę $3$, a aktywność wagę $2$. Student otrzymał $3$ z egzaminu i $4$ z projektu. Oblicz, jaką najmniejszą ocenę całkowitą (od $2$ do $5$) musi mieć z aktywności, żeby średnia ważona była nie mniejsza niż $3{,}5$, i podaj średnią dla tej oceny.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Poprawne zapisanie średniej ważonej z niewiadomą."
+        },
+        {
+          "points": 1,
+          "text": "Rozwiązanie nierówności: $x\\ge 4$."
+        },
+        {
+          "points": 1,
+          "text": "Podanie oceny $4$ i średniej $3{,}5$."
+        }
+      ],
+      "noPoints": [
+        "Dzielenie przez liczbę ocen zamiast sumy wag.",
+        "Odpowiedź $5$ (odrzucenie równości)."
+      ],
+      "final": [
+        "4",
+        "3{,}5"
+      ],
+      "hints": [
+        "Zapisz średnią ważoną z niewiadomą i ułóż nierówność."
+      ],
+      "idea": "„Nie mniejsza niż” to znak $\\ge$. Rozwiązujemy nierówność, a potem wybieramy ocenę ze skali.",
+      "steps": [
+        {
+          "text": "$\\dfrac{3\\cdot 5+4\\cdot 3+2x}{10}\\ge 3{,}5$",
+          "why": "Suma wag: $5+3+2=10$."
+        },
+        {
+          "text": "$27+2x\\ge 35$, więc $x\\ge 4$.",
+          "why": "Mnożymy przez $10$, odejmujemy $27$ i dzielimy przez $2$."
+        },
+        {
+          "text": "Najmniejsza ocena to $4$, a średnia: $\\dfrac{27+8}{10}=3{,}5$.",
+          "why": "Równość jest dozwolona, bo „nie mniejsza”."
+        }
+      ],
+      "solution": "Ocena $4$, średnia $3{,}5$",
+      "trap": "Użycie zwykłej średniej: $\\dfrac{3+4+x}{3}$.",
+      "verify": "Dla oceny $3$: $\\dfrac{27+6}{10}=3{,}3<3{,}5$ – za mało."
+    },
+    {
+      "id": "mp-sa-26",
+      "topic": "statystyka",
+      "type": "single",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "srednia",
+      "question": "Średnia arytmetyczna liczb $a$, $b$, $c$ jest równa $7$. Średnia arytmetyczna liczb $2a+1$, $2b+1$, $2c+1$ jest równa",
+      "options": [
+        "$14$",
+        "$15$",
+        "$17$",
+        "$45$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Zapomniano o dodawaniu jedynek.",
+        "2": "Dodano trzy jedynki, ale nie podzielono ich przez $3$.",
+        "3": "To suma, a nie średnia."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "2": "rachunek",
+        "3": "przypadek"
+      },
+      "hints": [
+        "$a+b+c=21$"
+      ],
+      "idea": "Nie znamy liczb, ale znamy ich sumę. To wystarczy.",
+      "steps": [
+        {
+          "text": "$a+b+c=3\\cdot 7=21$",
+          "why": "Średnia razy liczba danych."
+        },
+        {
+          "text": "$\\dfrac{2(a+b+c)+3}{3}=\\dfrac{42+3}{3}=15$",
+          "why": "Dwójkę wyłączamy przed nawias, a jedynki są trzy."
+        }
+      ],
+      "solution": "$15$, odpowiedź B.",
+      "trap": "Podzielenie tylko części licznika.",
+      "verify": "Dla $a=b=c=7$ każda nowa liczba to $15$."
+    },
+    {
+      "id": "mp-sa-27",
+      "topic": "statystyka",
+      "type": "truefalse",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "mediana",
+      "question": "W firmie pracuje $9$ osób i każda zarabia $5000$ zł. Zatrudniono dyrektora z pensją $25\\,000$ zł. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Średnia pensja wzrosła o $2000$ zł.",
+          "answer": true,
+          "why": "$(45\\,000+25\\,000):10=7000$."
+        },
+        {
+          "text": "Mediana pensji wzrosła.",
+          "answer": false,
+          "why": "Dwie środkowe pensje nadal są równe $5000$ zł."
+        }
+      ],
+      "mistakes": {
+        "0": "$(45\\,000+25\\,000):10=7000$.",
+        "1": "Dwie środkowe pensje nadal są równe $5000$ zł."
+      },
+      "mistakeKinds": {
+        "0": "rachunek",
+        "1": "przypadek"
+      },
+      "hints": [
+        "Oblicz obie miary przed zmianą i po zmianie."
+      ],
+      "idea": "Jedna bardzo duża wartość mocno zmienia średnią, a mediany prawie nie rusza. Dlatego przy zarobkach często podaje się medianę.",
+      "steps": [
+        {
+          "text": "Nowa średnia: $\\dfrac{70\\,000}{10}=7000$, wzrost o $2000$. Prawda.",
+          "why": "Przedtem średnia była równa $5000$."
+        },
+        {
+          "text": "Piąta i szósta pensja to po $5000$ zł, więc mediana się nie zmienia. Fałsz.",
+          "why": "Dyrektor stoi na końcu listy."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Założenie, że obie miary zmieniają się razem.",
+      "verify": "$9\\cdot 5000=45\\,000$."
+    }
+  ]
+}

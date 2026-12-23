@@ -1,6 +1,7 @@
 // Wczytywanie treści do nauki z plików JSON w folderze /data.
 // Nowy przedmiot: dopisz go w data/subjects.json i utwórz jego folder z plikami
 // topics.json, tasks.json i tests.json (taki sam format jak matematyka-podstawowa).
+// Zadania rozbudowanego działu są w osobnym pliku – wskazuje go pole "tasksFile" w topics.json.
 
 const cache = new Map();
 
@@ -45,22 +46,32 @@ export async function loadLessons(subject, topics) {
 /**
  * Wszystko o jednym przedmiocie:
  * { subject, topics, tasks, tests, taskById: Map, topicById: Map }
+ * tasks to bank do ćwiczeń. Zadania z próbnych matur (tests.json: pole tasksFile) są tylko w taskById,
+ * żeby nie pojawiły się w ćwiczeniach, zanim uczeń rozwiąże arkusz.
  */
 export async function loadSubject(subjectId) {
   const subjects = await loadSubjects();
   const subject = subjects.find((s) => s.id === subjectId);
   if (!subject || !subject.available) throw new Error('Ten przedmiot nie jest jeszcze dostępny.');
-  const [t, k, s] = await Promise.all([
+  const [t, common, s] = await Promise.all([
     getJSON(`${subject.folder}/topics.json`),
     getJSON(`${subject.folder}/tasks.json`),
     getJSON(`${subject.folder}/tests.json`),
   ]);
+  // Wspólny plik z zadaniami + osobne pliki działów.
+  const own = await Promise.all(t.topics.filter((x) => x.tasksFile).map((x) => getJSON(`${subject.folder}/${x.tasksFile}`)));
+  const tasks = [...common.tasks, ...own.flatMap((x) => x.tasks)];
+  const tests = await Promise.all(s.tests.map(async (test) => {
+    if (!test.tasksFile) return { ...test, tasks: [] };
+    const file = await getJSON(`${subject.folder}/${test.tasksFile}`);
+    return { ...test, tasks: file.tasks, taskIds: file.tasks.map((x) => x.id) };
+  }));
   return {
     subject,
     topics: t.topics,
-    tasks: k.tasks,
-    tests: s.tests,
-    taskById: new Map(k.tasks.map((x) => [x.id, x])),
+    tasks,
+    tests,
+    taskById: new Map([...tasks, ...tests.flatMap((x) => x.tasks)].map((x) => [x.id, x])),
     topicById: new Map(t.topics.map((x) => [x.id, x])),
   };
 }

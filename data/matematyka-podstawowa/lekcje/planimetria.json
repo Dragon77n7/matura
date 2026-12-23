@@ -1,105 +1,620 @@
 {
   "topic": "planimetria",
   "title": "Planimetria",
-  "minutes": 40,
-  "intro": "Planimetria to geometria na płaszczyźnie: trójkąty, czworokąty, okręgi. Na maturze liczy się znajomość wzorów na pola, twierdzenia Pitagorasa, podobieństwa i kątów w okręgu. Zawsze zaczynaj od rysunku!",
+  "minutes": 85,
+  "intro": "Planimetria to geometria figur na płaszczyźnie. Wzory są w tablicach, więc prawdziwa umiejętność to **zobaczenie w rysunku znanej figury**: trójkąta prostokątnego, równoramiennego albo pary trójkątów podobnych. Zawsze zaczynaj od dużego szkicu.",
   "sections": [
     {
       "type": "text",
-      "title": "Trójkąty – podstawy",
-      "body": "- Suma kątów w trójkącie wynosi $180^{\\circ}$.\n- **Nierówność trójkąta**: z odcinków $a$, $b$, $c$ można zbudować trójkąt, gdy każdy bok jest krótszy od sumy dwóch pozostałych (wystarczy sprawdzić najdłuższy).\n- Naprzeciw dłuższego boku leży większy kąt.\n- W trójkącie równoramiennym kąty przy podstawie są równe.\n- Wysokość to odcinek z wierzchołka prostopadły do przeciwległego boku."
-    },
-    {
-      "type": "formulas",
-      "title": "Trójkąty – wzory",
-      "items": [
-        { "name": "Twierdzenie Pitagorasa", "formula": "a^{2}+b^{2}=c^{2}", "note": "$c$ – przeciwprostokątna (najdłuższy bok, naprzeciw kąta prostego). Działa też w drugą stronę: jeśli $a^{2}+b^{2}=c^{2}$, to trójkąt jest prostokątny." },
-        { "name": "Pole trójkąta", "formula": "P=\\dfrac{1}{2}a\\cdot h_a", "note": "Bok razy wysokość opuszczona na ten bok, przez $2$." },
-        { "name": "Pole z dwóch boków i kąta", "formula": "P=\\dfrac{1}{2}ab\\sin\\gamma", "note": "$\\gamma$ – kąt między bokami $a$ i $b$." },
-        { "name": "Trójkąt równoboczny", "formula": "h=\\dfrac{a\\sqrt{3}}{2},\\qquad P=\\dfrac{a^{2}\\sqrt{3}}{4}" },
-        { "name": "Trójkąt o kątach 45°, 45°, 90°", "formula": "\\text{boki: } a,\\ a,\\ a\\sqrt{2}", "note": "Połowa kwadratu – przekątna kwadratu to $a\\sqrt2$." },
-        { "name": "Trójkąt o kątach 30°, 60°, 90°", "formula": "\\text{boki: } a,\\ a\\sqrt{3},\\ 2a", "note": "Najkrótszy bok leży naprzeciw kąta $30^{\\circ}$ i jest połową przeciwprostokątnej." }
-      ]
+      "id": "trojkaty",
+      "title": "Trójkąty – od czego zacząć",
+      "body": "Trzy fakty, które działają w **każdym** trójkącie:\n\n- suma kątów to $180^\\circ$,\n- suma dwóch krótszych boków jest większa od najdłuższego,\n- naprzeciw większego kąta leży dłuższy bok.\n\n**Trójkąt równoramienny:** kąty przy podstawie są równe, a wysokość na podstawę dzieli ją na połowy. To ta wysokość zamienia zadanie w dwa trójkąty prostokątne.\n\n**Jaki to trójkąt?** Porównaj kwadrat najdłuższego boku $c$ z sumą kwadratów pozostałych:\n\n- $a^{2}+b^{2}=c^{2}$ – prostokątny,\n- $a^{2}+b^{2}>c^{2}$ – ostrokątny,\n- $a^{2}+b^{2}<c^{2}$ – rozwartokątny."
     },
     {
       "type": "definition",
+      "title": "Punkty szczególne trójkąta",
+      "term": "Cztery środki trójkąta",
+      "body": "**Środek okręgu opisanego** – przecięcie symetralnych boków; jest równo odległy od wierzchołków.\n\n**Środek okręgu wpisanego** – przecięcie dwusiecznych kątów; jest równo odległy od boków.\n\n**Środek ciężkości** – przecięcie środkowych; dzieli każdą środkową w stosunku $2:1$, licząc od wierzchołka.\n\n**Ortocentrum** – przecięcie wysokości (lub ich przedłużeń).\n\nW trójkącie równobocznym wszystkie cztery to jeden punkt. Dlatego $R=\\frac23h$, a $r=\\frac13h$."
+    },
+    {
+      "type": "formulas",
+      "title": "Trójkąty",
+      "items": [
+        {
+          "name": "Twierdzenie Pitagorasa",
+          "formula": "a^{2}+b^{2}=c^{2}"
+        },
+        {
+          "name": "Pole trójkąta",
+          "formula": "P=\\dfrac12 ah=\\dfrac12 ab\\sin\\gamma"
+        },
+        {
+          "name": "Trójkąt równoboczny",
+          "formula": "h=\\dfrac{a\\sqrt{3}}{2},\\qquad P=\\dfrac{a^{2}\\sqrt{3}}{4}"
+        },
+        {
+          "name": "Okrąg opisany i wpisany (równoboczny)",
+          "formula": "R=\\dfrac{a\\sqrt{3}}{3},\\qquad r=\\dfrac{a\\sqrt{3}}{6}"
+        },
+        {
+          "name": "Okrąg opisany na trójkącie prostokątnym",
+          "formula": "R=\\dfrac12 c"
+        },
+        {
+          "name": "Pole a okrąg wpisany",
+          "formula": "P=\\dfrac{a+b+c}{2}\\cdot r"
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "level": 1,
+      "title": "Przykład 1 – trójkąt równoboczny",
+      "problem": "Trójkąt równoboczny ma wysokość $9$. Oblicz jego bok i pole.",
+      "idea": "Wzór na wysokość czytamy „od tyłu”.",
+      "steps": [
+        {
+          "text": "$\\dfrac{a\\sqrt3}{2}=9$, więc $a=\\dfrac{18}{\\sqrt3}=6\\sqrt3$.",
+          "why": "Mnożymy przez $2$, dzielimy przez $\\sqrt3$ i usuwamy niewymierność."
+        },
+        {
+          "text": "$P=\\dfrac12\\cdot 6\\sqrt3\\cdot 9=27\\sqrt3$",
+          "why": "Podstawa razy wysokość przez dwa."
+        }
+      ],
+      "answer": "$a=6\\sqrt3$, $P=27\\sqrt3$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Trójkąt o bokach $5$, $6$, $8$ jest",
+          "options": [
+            "prostokątny",
+            "rozwartokątny",
+            "ostrokątny"
+          ],
+          "answer": 1,
+          "why": [
+            "$25+36=61$, a $8^{2}=64$.",
+            "$61<64$ – najdłuższy bok jest „za długi”.",
+            "Byłby, gdyby suma kwadratów była większa od $64$."
+          ]
+        },
+        {
+          "question": "Środek okręgu wpisanego w trójkąt leży na przecięciu",
+          "options": [
+            "symetralnych boków",
+            "środkowych",
+            "dwusiecznych kątów"
+          ],
+          "answer": 2,
+          "why": [
+            "To środek okręgu opisanego.",
+            "To środek ciężkości.",
+            "Punkt na dwusiecznej jest równo odległy od ramion kąta."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "katy-okrag",
+      "title": "Kąt środkowy i wpisany",
+      "body": "**Kąt środkowy** ma wierzchołek w środku okręgu, **wpisany** – na okręgu. Jeśli oba opierają się na tym samym łuku, to środkowy jest **dwa razy większy**.\n\nDlaczego? Narysuj promień do wierzchołka kąta wpisanego. Powstaną trójkąty równoramienne (dwa boki to promienie), a kąt zewnętrzny każdego z nich jest sumą dwóch równych kątów.\n\nDwa ważne wnioski:\n\n- kąty wpisane oparte na tym samym łuku są **równe**,\n- kąt wpisany oparty na **średnicy** jest **prosty**.\n\nW zadaniach szukaj trójkątów z dwoma promieniami – zawsze są równoramienne.",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          300,
+          220
+        ],
+        "items": [
+          {
+            "circle": [
+              150,
+              110,
+              90
+            ]
+          },
+          {
+            "line": [
+              150,
+              110,
+              65.4,
+              140.8
+            ]
+          },
+          {
+            "line": [
+              150,
+              110,
+              234.6,
+              140.8
+            ]
+          },
+          {
+            "line": [
+              165.6,
+              21.4,
+              65.4,
+              140.8
+            ]
+          },
+          {
+            "line": [
+              165.6,
+              21.4,
+              234.6,
+              140.8
+            ]
+          },
+          {
+            "dot": [
+              150,
+              110
+            ]
+          },
+          {
+            "text": "O",
+            "at": [
+              150,
+              100
+            ]
+          },
+          {
+            "text": "A",
+            "at": [
+              53.400000000000006,
+              148.8
+            ]
+          },
+          {
+            "text": "B",
+            "at": [
+              246.6,
+              148.8
+            ]
+          },
+          {
+            "text": "C",
+            "at": [
+              169.6,
+              13.399999999999999
+            ]
+          },
+          {
+            "text": "2α",
+            "at": [
+              150,
+              138
+            ]
+          },
+          {
+            "text": "α",
+            "at": [
+              159.6,
+              55.4
+            ]
+          }
+        ],
+        "alt": "Kąt środkowy AOB i kąt wpisany ACB oparte na tym samym łuku AB"
+      }
+    },
+    {
+      "type": "formulas",
+      "title": "Kąty w okręgu",
+      "items": [
+        {
+          "name": "Kąt środkowy i wpisany",
+          "formula": "\\beta=2\\alpha",
+          "note": "$\\beta$ – środkowy, $\\alpha$ – wpisany, ten sam łuk."
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 2 – kąty w okręgu",
+      "problem": "Trójkąt $ABC$ jest wpisany w okrąg o środku $O$, a kąt $ACB$ ma $50^\\circ$. Oblicz kąt $OAB$.",
+      "idea": "Od wpisanego do środkowego, potem trójkąt równoramienny.",
+      "steps": [
+        {
+          "text": "Kąt $AOB$: $2\\cdot 50^\\circ=100^\\circ$.",
+          "why": "Oparty na tym samym łuku."
+        },
+        {
+          "text": "Kąt $OAB$: $\\dfrac{180^\\circ-100^\\circ}{2}=40^\\circ$.",
+          "why": "$|OA|=|OB|$, więc kąty przy $AB$ są równe."
+        }
+      ],
+      "answer": "$40^\\circ$"
+    },
+    {
+      "type": "text",
+      "id": "okrag-styczne",
+      "title": "Styczne i cięciwy",
+      "body": "**Styczna** dotyka okręgu w jednym punkcie i jest **prostopadła do promienia** w tym punkcie. Zobaczysz styczną – narysuj promień i masz kąt prosty.\n\nZ jednego punktu poza okręgiem można poprowadzić dwie styczne. Odcinki od tego punktu do punktów styczności są **równe**.\n\n**Cięciwa:** odcinek ze środka okręgu prostopadły do cięciwy dzieli ją na połowy. Promień, odległość cięciwy od środka i połowa cięciwy tworzą trójkąt prostokątny."
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 3 – okrąg wpisany w trójkąt prostokątny",
+      "problem": "Przyprostokątne mają $5$ i $12$. Oblicz promień okręgu wpisanego.",
+      "idea": "Pole można zapisać dwoma sposobami.",
+      "steps": [
+        {
+          "text": "$c=\\sqrt{25+144}=13$, $P=\\dfrac12\\cdot 5\\cdot 12=30$",
+          "why": "Pitagoras i pole trójkąta prostokątnego."
+        },
+        {
+          "text": "$\\dfrac{5+12+13}{2}\\cdot r=30$, więc $15r=30$ i $r=2$.",
+          "why": "Pole to połowa obwodu razy promień okręgu wpisanego."
+        }
+      ],
+      "answer": "$r=2$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Kąt wpisany ma $35^\\circ$. Kąt środkowy oparty na tym samym łuku ma",
+          "options": [
+            "$70^\\circ$",
+            "$35^\\circ$",
+            "$17{,}5^\\circ$"
+          ],
+          "answer": 0,
+          "why": [
+            "Jest dwa razy większy.",
+            "Równe są tylko dwa kąty **wpisane**.",
+            "Podzielono zamiast pomnożyć."
+          ]
+        },
+        {
+          "question": "Kąt między styczną a promieniem w punkcie styczności to",
+          "options": [
+            "zależy od okręgu",
+            "$90^\\circ$",
+            "$180^\\circ$"
+          ],
+          "answer": 1,
+          "why": [
+            "Jest zawsze taki sam.",
+            "Styczna jest prostopadła do promienia.",
+            "Wtedy promień leżałby na stycznej."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "podobienstwo",
+      "title": "Podobieństwo i twierdzenie Talesa",
+      "body": "Figury **podobne** mają ten sam kształt, ale inną wielkość. Skala $k$ mówi, ile razy powiększono długości.\n\nTrójkąty są podobne, gdy zachodzi jeden z warunków:\n\n- mają **dwa równe kąty** (najczęściej używane na maturze),\n- wszystkie boki są proporcjonalne,\n- dwa boki są proporcjonalne, a kąt między nimi ten sam.\n\n**Długości** (boki, wysokości, obwód) mnożą się przez $k$, a **pola** przez $k^{2}$.\n\n**Twierdzenie Talesa:** proste równoległe przecinające ramiona kąta wyznaczają na nich odcinki proporcjonalne. Jeśli chcesz porównać też odcinki **leżące na prostych równoległych**, porównuj całe trójkąty: część boku do **całego** boku.",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          320,
+          200
+        ],
+        "items": [
+          {
+            "poly": [
+              [
+                30,
+                175
+              ],
+              [
+                290,
+                175
+              ],
+              [
+                120,
+                15
+              ]
+            ]
+          },
+          {
+            "line": [
+              75,
+              95,
+              205,
+              95
+            ]
+          },
+          {
+            "text": "A",
+            "at": [
+              22,
+              190
+            ]
+          },
+          {
+            "text": "B",
+            "at": [
+              298,
+              190
+            ]
+          },
+          {
+            "text": "C",
+            "at": [
+              120,
+              10
+            ]
+          },
+          {
+            "text": "D",
+            "at": [
+              62,
+              95
+            ]
+          },
+          {
+            "text": "E",
+            "at": [
+              218,
+              95
+            ]
+          }
+        ],
+        "alt": "Prosta DE równoległa do AB odcina trójkąt podobny",
+        "caption": "DE ∥ AB, więc trójkąty CDE i CAB są podobne."
+      }
+    },
+    {
+      "type": "formulas",
       "title": "Podobieństwo",
-      "term": "Figury podobne",
-      "body": "Figury są podobne, gdy jedna jest powiększeniem (lub pomniejszeniem) drugiej w skali $k$. Wtedy:\n- odpowiednie **długości** mają się do siebie jak $k$,\n- **pola** mają się do siebie jak $k^{2}$,\n- kąty są takie same.\n\nTrójkąty są podobne, gdy mają dwa kąty równe (cecha kąt–kąt–kąt) albo gdy boki są proporcjonalne.\n\n**Twierdzenie Talesa**: jeśli ramiona kąta przetniemy prostymi równoległymi, to odcinki na jednym ramieniu są proporcjonalne do odpowiednich odcinków na drugim."
-    },
-    {
-      "type": "formulas",
-      "title": "Czworokąty",
       "items": [
-        { "name": "Kwadrat", "formula": "P=a^{2},\\qquad d=a\\sqrt{2}" },
-        { "name": "Prostokąt", "formula": "P=a\\cdot b,\\qquad d=\\sqrt{a^{2}+b^{2}}" },
-        { "name": "Równoległobok", "formula": "P=a\\cdot h=ab\\sin\\alpha" },
-        { "name": "Romb", "formula": "P=\\dfrac{d_1\\cdot d_2}{2}=a\\cdot h", "note": "Przekątne rombu są prostopadłe i dzielą się na połowy." },
-        { "name": "Trapez", "formula": "P=\\dfrac{a+b}{2}\\cdot h", "note": "$a$, $b$ – podstawy (boki równoległe), $h$ – wysokość." }
-      ]
-    },
-    {
-      "type": "formulas",
-      "title": "Koło i okrąg",
-      "items": [
-        { "name": "Obwód (długość okręgu) i pole koła", "formula": "L=2\\pi r,\\qquad P=\\pi r^{2}" },
-        { "name": "Łuk i wycinek koła", "formula": "l=\\dfrac{\\alpha}{360^{\\circ}}\\cdot 2\\pi r,\\qquad P_w=\\dfrac{\\alpha}{360^{\\circ}}\\cdot\\pi r^{2}", "note": "$\\alpha$ – kąt środkowy." },
-        { "name": "Kąt wpisany i środkowy", "formula": "\\beta=\\dfrac{1}{2}\\alpha", "note": "Kąt wpisany $\\beta$ jest połową kąta środkowego $\\alpha$ opartego na tym samym łuku. Kąty wpisane oparte na tym samym łuku są równe; kąt wpisany oparty na średnicy jest prosty ($90^{\\circ}$)." },
-        { "name": "Styczna", "formula": "\\text{styczna}\\perp\\text{promień w punkcie styczności}" },
-        { "name": "Okrąg opisany i wpisany w trójkąt równoboczny", "formula": "R=\\dfrac{2}{3}h=\\dfrac{a\\sqrt{3}}{3},\\qquad r=\\dfrac{1}{3}h=\\dfrac{a\\sqrt{3}}{6}" },
-        { "name": "Okrąg opisany na trójkącie prostokątnym", "formula": "R=\\dfrac{c}{2}", "note": "Środek okręgu leży w środku przeciwprostokątnej." }
+        {
+          "name": "Skala podobieństwa",
+          "formula": "\\dfrac{a_2}{a_1}=\\dfrac{b_2}{b_1}=\\dfrac{c_2}{c_1}=k"
+        },
+        {
+          "name": "Obwody i pola",
+          "formula": "\\dfrac{L_2}{L_1}=k,\\qquad \\dfrac{P_2}{P_1}=k^{2}"
+        }
       ]
     },
     {
       "type": "example",
-      "title": "Przykład 1 – podobieństwo",
-      "problem": "Trójkąt o polu $5$ powiększono w skali $3$. Jakie pole ma nowy trójkąt?",
+      "level": 2,
+      "title": "Przykład 4 – cień",
+      "problem": "Uczeń o wzroście $1{,}8$ m rzuca cień $2{,}4$ m. W tym samym czasie maszt rzuca cień $12$ m. Jak wysoki jest maszt?",
+      "idea": "Promienie słońca padają pod tym samym kątem, więc trójkąty są podobne.",
       "steps": [
-        "Pola figur podobnych mają się jak kwadrat skali: $k^{2}=9$.",
-        "$P'=9\\cdot 5=45$."
+        {
+          "text": "$\\dfrac{h}{12}=\\dfrac{1{,}8}{2{,}4}$",
+          "why": "Wysokość do cienia jest dla obu taka sama."
+        },
+        {
+          "text": "$h=12\\cdot 0{,}75=9$",
+          "why": "$1{,}8:2{,}4=0{,}75$."
+        }
       ],
-      "answer": "$45$"
+      "answer": "$9$ m"
     },
     {
       "type": "example",
-      "title": "Przykład 2 – trapez",
-      "problem": "Trapez równoramienny ma podstawy $10$ i $4$ oraz ramiona długości $5$. Oblicz jego pole.",
+      "level": 2,
+      "title": "Przykład 5 – pola figur podobnych",
+      "problem": "Pola dwóch trójkątów podobnych to $12$ i $75$. Obwód mniejszego jest równy $16$. Oblicz obwód większego.",
+      "idea": "Najpierw skala z pól, potem obwód.",
       "steps": [
-        "Opuszczamy wysokości z końców krótszej podstawy. Odcinają one z dłuższej podstawy dwa kawałki po $\\dfrac{10-4}{2}=3$.",
-        "Z Pitagorasa: $h^{2}+3^{2}=5^{2}$, więc $h=4$.",
-        "$P=\\dfrac{10+4}{2}\\cdot 4=28$."
+        {
+          "text": "$k^{2}=\\dfrac{75}{12}=\\dfrac{25}{4}$, więc $k=\\dfrac52$.",
+          "why": "Stosunek pól to kwadrat skali."
+        },
+        {
+          "text": "$16\\cdot\\dfrac52=40$",
+          "why": "Obwód jest długością, więc mnożymy przez $k$."
+        }
       ],
-      "answer": "$28$"
+      "answer": "$40$"
+    },
+    {
+      "type": "text",
+      "id": "czworokaty",
+      "title": "Czworokąty – własności, które dają punkty",
+      "body": "- **Równoległobok:** przeciwległe boki i kąty są równe, przekątne dzielą się na **połowy**.\n- **Prostokąt:** dodatkowo przekątne są **równe**.\n- **Romb:** wszystkie boki równe, przekątne są **prostopadłe** i dzielą kąty na połowy.\n- **Kwadrat:** wszystko naraz.\n- **Trapez:** jedna para boków równoległych; kąty przy jednym ramieniu sumują się do $180^\\circ$. W trapezie równoramiennym opuść dwie wysokości – po bokach powstaną jednakowe trójkąty prostokątne."
+    },
+    {
+      "type": "formulas",
+      "title": "Pola czworokątów i koła",
+      "items": [
+        {
+          "name": "Równoległobok",
+          "formula": "P=ah=ab\\sin\\alpha"
+        },
+        {
+          "name": "Romb",
+          "formula": "P=\\dfrac12 d_1d_2"
+        },
+        {
+          "name": "Trapez",
+          "formula": "P=\\dfrac{a+b}{2}\\cdot h"
+        },
+        {
+          "name": "Koło",
+          "formula": "P=\\pi r^{2},\\qquad L=2\\pi r"
+        },
+        {
+          "name": "Wycinek koła i łuk",
+          "formula": "P=\\dfrac{\\alpha}{360^{\\circ}}\\cdot\\pi r^{2},\\qquad l=\\dfrac{\\alpha}{360^{\\circ}}\\cdot 2\\pi r"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "wycinki",
+      "title": "Wycinki i figury złożone",
+      "body": "**Wycinek** to część koła – jak kawałek pizzy. Ułamek $\\frac{\\alpha}{360^\\circ}$ mówi, jaka to część, i mnożysz przez niego pole koła albo długość okręgu.\n\n**Obwód wycinka** to łuk **i dwa promienie**.\n\nPola nieregularnych kształtów licz przez **dodawanie i odejmowanie**: całe koło minus kwadrat, wycinek minus trójkąt. Wynik zostaw z $\\pi$, chyba że treść każe zaokrąglić."
+    },
+    {
+      "type": "text",
+      "id": "pola",
+      "title": "Pole dwoma sposobami",
+      "body": "Pole figury jest jedno, ale można je policzyć różnymi wzorami. To świetny sposób na znalezienie brakującej długości: zapisz pole na dwa sposoby i przyrównaj.\n\nPrzykład: w trójkącie prostokątnym $6,8,10$ pole to $24$. To samo pole to $\\frac12\\cdot 10\\cdot h$, więc wysokość na przeciwprostokątną ma $h=4{,}8$."
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Skala podobieństwa to $4$. Pole większej figury jest większe",
+          "options": [
+            "$4$ razy",
+            "$8$ razy",
+            "$16$ razy"
+          ],
+          "answer": 2,
+          "why": [
+            "Tyle razy rosną długości.",
+            "Kwadrat to nie podwojenie.",
+            "$4^{2}=16$."
+          ]
+        },
+        {
+          "question": "Romb ma przekątne $10$ i $4$. Jego pole to",
+          "options": [
+            "$20$",
+            "$40$",
+            "$14$"
+          ],
+          "answer": 0,
+          "why": [
+            "Połowa iloczynu przekątnych.",
+            "Zapomniano o połowie.",
+            "Przekątnych nie dodajemy."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "dowody",
+      "title": "Jak pisać dowód geometryczny",
+      "body": "1. Zrób rysunek i oznacz to, co wiadomo. Rysuj trójkąt **ogólny**, nie równoboczny.\n2. Szukaj: trójkątów równoramiennych, przystających, podobnych, kątów naprzemianległych i wierzchołkowych.\n3. Każde zdanie uzasadnij: „bo to kąty wierzchołkowe”, „bo $E$ jest środkiem $BC$”.\n4. Zakończ zdaniem, które powtarza tezę.\n\n**Przystawanie** (ten sam kształt i wielkość): bok–bok–bok, bok–kąt–bok, kąt–bok–kąt. Zawsze podaj, której cechy używasz.\n\nNie wolno zakładać tego, co masz wykazać, ani powoływać się na to, co „widać”."
     },
     {
       "type": "example",
-      "title": "Przykład 3 – okrąg opisany",
-      "problem": "Przyprostokątne trójkąta prostokątnego mają długości $6$ i $8$. Oblicz promień okręgu opisanego na tym trójkącie.",
+      "level": 3,
+      "title": "Przykład 6 – dowód z polem",
+      "problem": "W trójkącie $ABC$ punkt $M$ jest środkiem boku $AB$. Wykaż, że trójkąty $AMC$ i $MBC$ mają równe pola.",
+      "idea": "Obie figury mają wspólną wysokość.",
       "steps": [
-        "Przeciwprostokątna: $c=\\sqrt{36+64}=10$.",
-        "Na trójkącie prostokątnym $R=\\dfrac{c}{2}=5$."
+        {
+          "text": "Niech $h$ będzie wysokością trójkąta $ABC$ opuszczoną z $C$ na prostą $AB$.",
+          "why": "Jest to jednocześnie wysokość obu małych trójkątów."
+        },
+        {
+          "text": "Pola: $\\dfrac12\\cdot|AM|\\cdot h$ oraz $\\dfrac12\\cdot|MB|\\cdot h$.",
+          "why": "Podstawy leżą na tej samej prostej $AB$."
+        },
+        {
+          "text": "$|AM|=|MB|$, więc pola są równe, co kończy dowód.",
+          "why": "$M$ jest środkiem boku."
+        }
       ],
-      "answer": "$R=5$"
+      "answer": "Oba pola są równe $\\frac12\\cdot|AM|\\cdot h$."
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Trójkąty są przystające, gdy mają równe",
+          "options": [
+            "wszystkie kąty",
+            "dwa boki i kąt między nimi",
+            "obwody"
+          ],
+          "answer": 1,
+          "why": [
+            "Wtedy są tylko podobne – mogą mieć różną wielkość.",
+            "To cecha bok–kąt–bok.",
+            "Trójkąty o bokach $3,4,5$ i $4,4,4$ mają równe obwody, a są różne."
+          ]
+        },
+        {
+          "question": "Trapez równoramienny ma podstawy $4$ i $10$ oraz wysokość $4$. Jego ramię ma długość",
+          "options": [
+            "$4$",
+            "$\\sqrt{52}$",
+            "$5$"
+          ],
+          "answer": 2,
+          "why": [
+            "To wysokość. Ramię jest pochylone, więc dłuższe.",
+            "Użyto całej różnicy podstaw ($6$) zamiast połowy.",
+            "$\\sqrt{3^{2}+4^{2}}=5$, bo $\\frac{10-4}{2}=3$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "optymalizacja",
+      "title": "Największe pole",
+      "body": "W zadaniach „jakie wymiary dają największe pole” postępuj zawsze tak samo:\n\n1. Oznacz jedną długość przez $x$.\n2. Z warunku zadania wyraź drugą długość przez $x$.\n3. Zapisz pole jako funkcję $x$ i podaj **dziedzinę** (długości są dodatnie).\n4. Jeśli to funkcja kwadratowa z ramionami w dół, największa wartość jest w wierzchołku. Sprawdź, czy leży on w dziedzinie.\n5. Odpowiedz na pytanie: wymiary, pole, czy jedno i drugie."
+    },
+    {
+      "type": "example",
+      "level": 3,
+      "title": "Przykład 7 – równoległobok o stałym obwodzie",
+      "problem": "Równoległobok ma obwód $20$ i kąt ostry $30^\\circ$. Jakie boki dają największe pole?",
+      "idea": "Pole przez jeden bok.",
+      "steps": [
+        {
+          "text": "Boki: $x$ i $10-x$, gdzie $x\\in(0,10)$.",
+          "why": "Połowa obwodu to suma dwóch boków."
+        },
+        {
+          "text": "$P(x)=x(10-x)\\sin 30^\\circ=-\\dfrac12x^{2}+5x$",
+          "why": "$\\sin 30^\\circ=\\frac12$."
+        },
+        {
+          "text": "Wierzchołek: $x=5$, więc drugi bok też ma $5$, a $P=12{,}5$.",
+          "why": "Ramiona w dół – w wierzchołku jest maksimum."
+        }
+      ],
+      "answer": "Boki $5$ i $5$ (romb), pole $12{,}5$."
+    },
+    {
+      "type": "exam",
+      "id": "na-maturze",
+      "title": "Na maturze to wygląda tak",
+      "body": "Planimetria daje zwykle więcej punktów niż inne działy geometrii.\n\n- **Kąty w okręgu (zwykle 1 pkt).**\n- **Trójkąt prostokątny lub równoboczny (zwykle 1–2 pkt).**\n- **Podobieństwo, twierdzenie Talesa, stosunek pól (zwykle 1–2 pkt).**\n- **Wycinek koła, styczna, cięciwa (zwykle 1 pkt).**\n- **Dowód geometryczny (zwykle 2–3 pkt)** albo zadanie na kilka etapów.\n\nW dowodzie punktowane są uzasadnienia. Nawet niedokończony dowód może dać punkt, jeśli pokażesz istotny krok, np. podobieństwo z podaną cechą."
     },
     {
       "type": "traps",
+      "id": "pulapki",
       "title": "Typowe pułapki",
       "items": [
-        "W Pitagorasie $c$ to zawsze **najdłuższy** bok – sprawdź, czy dana długość nie jest właśnie przeciwprostokątną.",
-        "Pola figur podobnych zmieniają się o $k^{2}$, a nie o $k$.",
-        "Wysokość musi być prostopadła do boku, do którego ją stosujesz.",
-        "Kąt wpisany to połowa środkowego (a nie odwrotnie).",
-        "Bez rysunku łatwo pomylić boki – rysuj zawsze, nawet w zadaniach zamkniętych."
+        "**Przekątna to nie bok.** Najpierw twierdzenie Pitagorasa.",
+        "**Kąt środkowy jest dwa razy większy**, a nie mniejszy od wpisanego.",
+        "**Tales: część do całości**, gdy w proporcji są odcinki równoległe.",
+        "**Pola: $k^{2}$**, a nie $k$.",
+        "**Promień i średnica** – sprawdź, co podano.",
+        "**Obwód wycinka** zawiera dwa promienie.",
+        "**$4\\pi+12$ to nie $16\\pi$.**",
+        "**„Widać z rysunku”** nie jest uzasadnieniem."
       ]
     },
     {
       "type": "summary",
+      "id": "podsumowanie",
       "title": "Podsumowanie",
       "items": [
-        "Pitagoras: $a^{2}+b^{2}=c^{2}$.",
-        "Pola: trójkąt $\\frac12ah$, równoboczny $\\frac{a^{2}\\sqrt3}{4}$, trapez $\\frac{a+b}{2}h$, romb $\\frac{d_1d_2}{2}$, koło $\\pi r^{2}$.",
-        "Podobieństwo w skali $k$: długości $\\times k$, pola $\\times k^{2}$.",
-        "Kąt wpisany = połowa środkowego; oparty na średnicy = $90^{\\circ}$."
+        "Suma kątów trójkąta to $180^\\circ$; naprzeciw większego kąta leży dłuższy bok.",
+        "Szukaj trójkątów prostokątnych i równoramiennych – także z promieni.",
+        "Kąt środkowy to dwa kąty wpisane; na średnicy opiera się kąt prosty.",
+        "Styczna jest prostopadła do promienia.",
+        "Podobieństwo: długości razy $k$, pola razy $k^{2}$.",
+        "Pole policzone dwoma sposobami daje brakującą długość.",
+        "Dowód: każdy krok z uzasadnieniem, na końcu wniosek."
       ]
     }
   ]

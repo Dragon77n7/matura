@@ -1,117 +1,639 @@
 {
   "topic": "potegi-pierwiastki-logarytmy",
   "title": "Potęgi, pierwiastki i logarytmy",
-  "minutes": 25,
-  "intro": "Potęgi, pierwiastki i logarytmy pojawiają się na każdej maturze – zwykle w pierwszych zadaniach zamkniętych. To łatwe punkty, jeśli znasz kilka wzorów i pilnujesz znaków. Logarytm to po prostu „pytanie o wykładnik”.",
+  "minutes": 80,
+  "intro": "Trzy tematy, jedna myśl: potęga, pierwiastek i logarytm to trzy pytania o tę samą równość, np. $2^{3}=8$. Potęga pyta o wynik, pierwiastek o podstawę, a logarytm o wykładnik. Jeśli zrozumiesz, skąd biorą się reguły dla potęg, reguły dla logarytmów dostaniesz prawie za darmo.",
   "sections": [
     {
-      "type": "definition",
-      "title": "Potęga",
-      "term": "Potęga o wykładniku naturalnym",
-      "body": "$a^{n}=\\underbrace{a\\cdot a\\cdot\\ldots\\cdot a}_{n\\text{ razy}}$ – mnożymy liczbę $a$ (podstawę) przez siebie $n$ razy ($n$ to wykładnik).\n\nDodatkowo umawiamy się, że:\n- $a^{0}=1$ dla $a\\ne 0$,\n- $a^{-n}=\\dfrac{1}{a^{n}}$ dla $a\\ne 0$ – ujemny wykładnik oznacza **odwrotność**, a nie liczbę ujemną,\n- $a^{\\frac{m}{n}}=\\sqrt[n]{a^{m}}$ dla $a\\ge 0$ – wykładnik ułamkowy to pierwiastek."
+      "type": "text",
+      "id": "potegi",
+      "title": "Skąd biorą się wzory na potęgi?",
+      "body": "Potęga to skrócony zapis mnożenia: $2^{5}=2\\cdot 2\\cdot 2\\cdot 2\\cdot 2$. Wszystkie wzory wynikają z **liczenia czynników**.\n\n- **Mnożenie.** $2^{3}\\cdot 2^{4}$ to trzy dwójki i jeszcze cztery dwójki, razem siedem: $2^{3+4}=2^{7}$.\n- **Dzielenie.** W $\\dfrac{2^{7}}{2^{4}}$ cztery dwójki się skracają, zostają trzy: $2^{7-4}=2^{3}$.\n- **Potęga potęgi.** $\\left(2^{3}\\right)^{4}$ to cztery paczki po trzy dwójki: $2^{3\\cdot 4}=2^{12}$.\n- **Potęga iloczynu.** $(2\\cdot 5)^{3}$ to trzy dwójki i trzy piątki: $2^{3}\\cdot 5^{3}$.\n\nZauważ, że dodawania czynników nie da się tak policzyć. $2^{3}+2^{4}=8+16=24$ i nie jest to żadna potęga dwójki. **Dla sumy potęg wzoru nie ma** – można najwyżej wyłączyć wspólny czynnik: $2^{3}(1+2)$."
     },
     {
       "type": "formulas",
       "title": "Działania na potęgach",
       "items": [
-        { "name": "Mnożenie potęg o tej samej podstawie", "formula": "a^{m}\\cdot a^{n}=a^{m+n}", "note": "Wykładniki dodajemy." },
-        { "name": "Dzielenie potęg o tej samej podstawie", "formula": "a^{m}:a^{n}=a^{m-n}", "note": "Wykładniki odejmujemy ($a\\ne 0$)." },
-        { "name": "Potęga potęgi", "formula": "\\left(a^{m}\\right)^{n}=a^{m\\cdot n}", "note": "Wykładniki mnożymy." },
-        { "name": "Potęga iloczynu", "formula": "(a\\cdot b)^{n}=a^{n}\\cdot b^{n}" },
-        { "name": "Potęga ilorazu", "formula": "\\left(\\dfrac{a}{b}\\right)^{n}=\\dfrac{a^{n}}{b^{n}}", "note": "$b\\ne 0$" },
-        { "name": "Potęga o wykładniku ujemnym", "formula": "a^{-n}=\\dfrac{1}{a^{n}},\\qquad \\left(\\dfrac{a}{b}\\right)^{-n}=\\left(\\dfrac{b}{a}\\right)^{n}" },
-        { "name": "Potęga o wykładniku wymiernym", "formula": "a^{\\frac{m}{n}}=\\sqrt[n]{a^{m}}", "note": "Np. $8^{\\frac{2}{3}}=\\sqrt[3]{8^{2}}=\\sqrt[3]{64}=4$." }
+        {
+          "name": "Mnożenie potęg o tej samej podstawie",
+          "formula": "a^{m}\\cdot a^{n}=a^{m+n}"
+        },
+        {
+          "name": "Dzielenie potęg o tej samej podstawie",
+          "formula": "a^{m}:a^{n}=a^{m-n}",
+          "note": "$a\\ne 0$"
+        },
+        {
+          "name": "Potęga potęgi",
+          "formula": "\\left(a^{m}\\right)^{n}=a^{m\\cdot n}"
+        },
+        {
+          "name": "Potęga iloczynu i ilorazu",
+          "formula": "(a\\cdot b)^{n}=a^{n}\\cdot b^{n},\\qquad\\left(\\dfrac{a}{b}\\right)^{n}=\\dfrac{a^{n}}{b^{n}}"
+        }
       ]
     },
     {
-      "type": "definition",
-      "title": "Pierwiastek",
-      "term": "Pierwiastek kwadratowy",
-      "body": "$\\sqrt{a}=b$ oznacza, że $b\\ge 0$ i $b^{2}=a$. Pierwiastek kwadratowy liczymy tylko z liczb nieujemnych ($a\\ge 0$) i zawsze wychodzi liczba nieujemna, np. $\\sqrt{9}=3$ (a nie $-3$).\n\n**Pierwiastek trzeciego stopnia** $\\sqrt[3]{a}=b$ oznacza $b^{3}=a$. Istnieje także z liczb ujemnych, np. $\\sqrt[3]{-8}=-2$, bo $(-2)^{3}=-8$."
+      "type": "text",
+      "id": "wykladnik-ujemny",
+      "title": "Wykładnik zero, ujemny i ułamkowy",
+      "body": "Co może znaczyć $2^{0}$ albo $2^{-3}$? Nie da się wziąć „minus trzech dwójek”. Matematycy wybrali takie znaczenie, żeby **stare wzory działały dalej**. Zobacz, co się dzieje, gdy wykładnik maleje o $1$:\n\n- $2^{3}=8$, $2^{2}=4$, $2^{1}=2$ – za każdym razem dzielimy przez $2$.\n- Kolejny krok: $2^{0}=1$.\n- I dalej: $2^{-1}=\\dfrac{1}{2}$, $2^{-2}=\\dfrac{1}{4}$, $2^{-3}=\\dfrac{1}{8}$.\n\nWartości maleją, ale **nigdy nie stają się ujemne**.\n\nPodobnie z ułamkiem. Jeśli $9^{\\frac12}\\cdot 9^{\\frac12}$ ma być równe $9^{\\frac12+\\frac12}=9$, to $9^{\\frac12}$ musi być liczbą, która pomnożona przez siebie daje $9$. To $\\sqrt9=3$. Dlatego **mianownik wykładnika jest stopniem pierwiastka**."
+    },
+    {
+      "type": "formulas",
+      "title": "Rozszerzone wykładniki",
+      "items": [
+        {
+          "name": "Wykładnik zero i ujemny",
+          "formula": "a^{0}=1,\\qquad a^{-n}=\\dfrac{1}{a^{n}}",
+          "note": "$a\\ne 0$. Dla ułamka: $\\left(\\dfrac{a}{b}\\right)^{-n}=\\left(\\dfrac{b}{a}\\right)^{n}$."
+        },
+        {
+          "name": "Potęga o wykładniku wymiernym",
+          "formula": "a^{\\frac{m}{n}}=\\sqrt[n]{a^{m}}=\\left(\\sqrt[n]{a}\\right)^{m}",
+          "note": "$a>0$. Zwykle łatwiej najpierw spierwiastkować."
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "level": 1,
+      "title": "Przykład 1 – porządkowanie potęg",
+      "problem": "Zapisz $\\dfrac{9^{4}\\cdot 3^{-2}}{27}$ jako potęgę liczby $3$.",
+      "idea": "Wszystkie liczby są potęgami trójki, więc sprowadzamy je do wspólnej podstawy.",
+      "steps": [
+        {
+          "text": "$9^{4}=(3^{2})^{4}=3^{8}$, a $27=3^{3}$.",
+          "why": "Wzory na mnożenie i dzielenie działają tylko dla tej samej podstawy."
+        },
+        {
+          "text": "$\\dfrac{3^{8}\\cdot 3^{-2}}{3^{3}}=3^{8-2-3}=3^{3}$.",
+          "why": "Dodajemy wykładniki z licznika, odejmujemy wykładnik z mianownika."
+        }
+      ],
+      "answer": "$3^{3}$"
+    },
+    {
+      "type": "example",
+      "level": 1,
+      "title": "Przykład 2 – ujemny wykładnik ułamka",
+      "problem": "Oblicz $\\left(\\dfrac{2}{3}\\right)^{-2}+16^{\\frac{3}{4}}$.",
+      "idea": "Minus odwraca ułamek, a wykładnik $\\frac34$ to pierwiastek czwartego stopnia i trzecia potęga.",
+      "steps": [
+        {
+          "text": "$\\left(\\dfrac23\\right)^{-2}=\\left(\\dfrac32\\right)^{2}=\\dfrac94$.",
+          "why": "Odwrotnością $\\frac23$ jest $\\frac32$."
+        },
+        {
+          "text": "$16^{\\frac34}=\\left(\\sqrt[4]{16}\\right)^{3}=2^{3}=8$.",
+          "why": "Najpierw pierwiastek, bo $2^{4}=16$, a potem mała potęga."
+        },
+        {
+          "text": "$\\dfrac94+8=\\dfrac{41}{4}$.",
+          "why": "$8=\\frac{32}{4}$."
+        }
+      ],
+      "answer": "$\\dfrac{41}{4}$"
+    },
+    {
+      "type": "text",
+      "id": "notacja",
+      "title": "Notacja wykładnicza",
+      "body": "Bardzo duże i bardzo małe liczby zapisujemy jako iloczyn $a\\cdot 10^{k}$, gdzie $1\\le a<10$, a $k$ jest liczbą całkowitą.\n\n- $5\\,300\\,000=5{,}3\\cdot 10^{6}$ – przecinek przesunął się o $6$ miejsc.\n- $0{,}0008=8\\cdot 10^{-4}$ – liczba mniejsza od $1$ ma **ujemny** wykładnik.\n\nPrzy mnożeniu osobno mnożymy liczby, a osobno potęgi: $(3\\cdot 10^{5})\\cdot(4\\cdot 10^{-2})=12\\cdot 10^{3}=1{,}2\\cdot 10^{4}$."
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "$5^{3}\\cdot 5^{4}$ to",
+          "options": [
+            "$25^{7}$",
+            "$5^{7}$",
+            "$5^{12}$"
+          ],
+          "answer": 1,
+          "why": [
+            "Podstawa się nie zmienia – dopisujemy tylko kolejne piątki.",
+            "Trzy piątki i cztery piątki to siedem piątek.",
+            "Wykładniki mnożymy przy potędze potęgi, a nie przy mnożeniu potęg."
+          ]
+        },
+        {
+          "question": "$4^{-1}$ to",
+          "options": [
+            "$-4$",
+            "$3$",
+            "$\\dfrac14$"
+          ],
+          "answer": 2,
+          "why": [
+            "Minus w wykładniku nie daje liczby ujemnej.",
+            "$4-1=3$ – wykładnik nie oznacza odejmowania.",
+            "$4^{-1}$ jest odwrotnością liczby $4$."
+          ]
+        },
+        {
+          "question": "$8^{\\frac13}$ to",
+          "options": [
+            "$2$",
+            "$\\dfrac83$",
+            "$24$"
+          ],
+          "answer": 0,
+          "why": [
+            "$\\sqrt[3]{8}=2$, bo $2^{3}=8$.",
+            "Wykładnik nie jest mnożnikiem.",
+            "To $8\\cdot 3$. Mianownik wykładnika oznacza stopień pierwiastka."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "pierwiastki",
+      "title": "Pierwiastki – co wolno, a czego nie",
+      "body": "$\\sqrt{25}$ to liczba **nieujemna**, której kwadrat jest równy $25$, czyli $5$. Liczba $-5$ też ma kwadrat $25$, ale pierwiastkiem nazywamy tylko tę nieujemną. Stąd ważna równość $\\sqrt{x^{2}}=|x|$.\n\n**Mnożenie i dzielenie są bezpieczne.** $\\sqrt{4\\cdot 9}=\\sqrt{36}=6$ i $\\sqrt4\\cdot\\sqrt9=2\\cdot 3=6$. Dzięki temu można wyłączać czynnik: $\\sqrt{72}=\\sqrt{36\\cdot 2}=6\\sqrt2$.\n\n**Dodawanie nie jest.** $\\sqrt{9+16}=\\sqrt{25}=5$, a $\\sqrt9+\\sqrt{16}=7$. Geometrycznie: przeciwprostokątna jest krótsza niż suma przyprostokątnych – droga na skróty jest krótsza.\n\nSumę pierwiastków upraszczamy tylko wtedy, gdy są wielokrotnościami tego samego pierwiastka: $3\\sqrt2+4\\sqrt2=7\\sqrt2$, tak jak $3x+4x=7x$.\n\nPierwiastek trzeciego stopnia istnieje także dla liczb ujemnych: $\\sqrt[3]{-8}=-2$, bo $(-2)^{3}=-8$.",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          320,
+          210
+        ],
+        "items": [
+          {
+            "poly": [
+              [
+                60,
+                170
+              ],
+              [
+                240,
+                170
+              ],
+              [
+                60,
+                35
+              ]
+            ]
+          },
+          {
+            "text": "4",
+            "at": [
+              150,
+              194
+            ]
+          },
+          {
+            "text": "3",
+            "at": [
+              44,
+              108
+            ]
+          },
+          {
+            "text": "√(9+16) = 5",
+            "at": [
+              205,
+              92
+            ]
+          }
+        ],
+        "alt": "Trójkąt prostokątny o bokach 3, 4 i 5",
+        "caption": "Droga po przeciwprostokątnej (5) jest krótsza niż po dwóch bokach (3 + 4 = 7)."
+      }
+    },
+    {
+      "type": "text",
+      "id": "niewymiernosc",
+      "title": "Usuwanie niewymierności z mianownika",
+      "body": "Dzielenie przez $\\sqrt3$ jest niewygodne, dlatego chcemy mieć w mianowniku zwykłą liczbę. Pomysł: pomnożyć ułamek przez $1$ zapisane sprytnie.\n\n- **Jeden pierwiastek w mianowniku:** mnożymy przez $\\dfrac{\\sqrt3}{\\sqrt3}$, bo $\\sqrt3\\cdot\\sqrt3=3$.\n- **Suma lub różnica:** mnożymy przez to samo wyrażenie z **przeciwnym znakiem**. Wzór $(x-y)(x+y)=x^{2}-y^{2}$ zamienia pierwiastki na kwadraty.\n\nGdyby mianownik $\\sqrt5-2$ pomnożyć przez $\\sqrt5-2$, powstałoby $9-4\\sqrt5$ i pierwiastek by został. Dlatego znak musi być przeciwny."
     },
     {
       "type": "formulas",
       "title": "Działania na pierwiastkach",
       "items": [
-        { "name": "Pierwiastek iloczynu", "formula": "\\sqrt{a\\cdot b}=\\sqrt{a}\\cdot\\sqrt{b}", "note": "Dla $a,b\\ge 0$. Służy do wyłączania czynnika: $\\sqrt{50}=\\sqrt{25\\cdot 2}=5\\sqrt{2}$." },
-        { "name": "Pierwiastek ilorazu", "formula": "\\sqrt{\\dfrac{a}{b}}=\\dfrac{\\sqrt{a}}{\\sqrt{b}}", "note": "Dla $a\\ge 0$, $b>0$." },
-        { "name": "Pierwiastek z kwadratu", "formula": "\\sqrt{a^{2}}=|a|", "note": "Np. $\\sqrt{(-5)^{2}}=5$." },
-        { "name": "Usuwanie niewymierności z mianownika", "formula": "\\dfrac{1}{\\sqrt{a}}=\\dfrac{\\sqrt{a}}{a},\\qquad \\dfrac{1}{\\sqrt{a}-\\sqrt{b}}=\\dfrac{\\sqrt{a}+\\sqrt{b}}{a-b}", "note": "Mnożymy licznik i mianownik przez ten sam pierwiastek (albo przez „sprzężenie”)." }
+        {
+          "name": "Iloczyn i iloraz",
+          "formula": "\\sqrt{a\\cdot b}=\\sqrt{a}\\cdot\\sqrt{b},\\qquad\\sqrt{\\dfrac{a}{b}}=\\dfrac{\\sqrt{a}}{\\sqrt{b}}",
+          "note": "Dla $a\\ge 0$, a w ilorazie $b>0$."
+        },
+        {
+          "name": "Pierwiastek z kwadratu",
+          "formula": "\\sqrt{a^{2}}=|a|"
+        },
+        {
+          "name": "Usuwanie niewymierności",
+          "formula": "\\dfrac{1}{\\sqrt{a}}=\\dfrac{\\sqrt{a}}{a},\\qquad\\dfrac{1}{\\sqrt{a}-\\sqrt{b}}=\\dfrac{\\sqrt{a}+\\sqrt{b}}{a-b}"
+        }
       ]
+    },
+    {
+      "type": "example",
+      "level": 1,
+      "title": "Przykład 3 – upraszczanie sumy",
+      "problem": "Uprość $\\sqrt{48}+2\\sqrt{27}-\\sqrt{12}$.",
+      "idea": "Z każdej liczby wyciągamy największy kwadrat i sprawdzamy, czy zostaje ten sam pierwiastek.",
+      "steps": [
+        {
+          "text": "$\\sqrt{48}=\\sqrt{16\\cdot 3}=4\\sqrt3$, $2\\sqrt{27}=2\\cdot 3\\sqrt3=6\\sqrt3$, $\\sqrt{12}=2\\sqrt3$.",
+          "why": "$16$, $9$ i $4$ to kwadraty. W każdym przypadku pod pierwiastkiem zostaje $3$."
+        },
+        {
+          "text": "$4\\sqrt3+6\\sqrt3-2\\sqrt3=8\\sqrt3$.",
+          "why": "Dodajemy i odejmujemy współczynniki, jak przy wyrażeniach z $x$."
+        }
+      ],
+      "answer": "$8\\sqrt3$"
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 4 – różnica w mianowniku",
+      "problem": "Usuń niewymierność z mianownika: $\\dfrac{4}{3-\\sqrt5}$.",
+      "idea": "Rozszerzamy przez $3+\\sqrt5$, żeby skorzystać z różnicy kwadratów.",
+      "steps": [
+        {
+          "text": "$\\dfrac{4(3+\\sqrt5)}{(3-\\sqrt5)(3+\\sqrt5)}$",
+          "why": "Mnożymy licznik i mianownik przez to samo, więc wartość się nie zmienia."
+        },
+        {
+          "text": "Mianownik: $3^{2}-(\\sqrt5)^{2}=9-5=4$.",
+          "why": "Pierwiastek podniesiony do kwadratu znika."
+        },
+        {
+          "text": "$\\dfrac{4(3+\\sqrt5)}{4}=3+\\sqrt5$.",
+          "why": "Skracamy czwórki."
+        }
+      ],
+      "answer": "$3+\\sqrt5$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "$\\sqrt{20}$ to",
+          "options": [
+            "$2\\sqrt5$",
+            "$4\\sqrt5$",
+            "$10$"
+          ],
+          "answer": 0,
+          "why": [
+            "$20=4\\cdot 5$, a $\\sqrt4=2$.",
+            "Przed pierwiastek wychodzi $\\sqrt4=2$, a nie $4$.",
+            "To połowa liczby $20$, a nie jej pierwiastek."
+          ]
+        },
+        {
+          "question": "$\\sqrt{36+64}$ to",
+          "options": [
+            "$14$",
+            "$10$",
+            "$48$"
+          ],
+          "answer": 1,
+          "why": [
+            "Pierwiastka z sumy nie rozdzielamy na $6+8$.",
+            "$36+64=100$, a $\\sqrt{100}=10$.",
+            "To $6\\cdot 8$, a pod pierwiastkiem jest dodawanie."
+          ]
+        },
+        {
+          "question": "Żeby usunąć niewymierność z $\\dfrac{1}{\\sqrt7+2}$, mnożymy licznik i mianownik przez",
+          "options": [
+            "$\\sqrt7$",
+            "$\\sqrt7+2$",
+            "$\\sqrt7-2$"
+          ],
+          "answer": 2,
+          "why": [
+            "W mianowniku powstałoby $7+2\\sqrt7$ – pierwiastek zostaje.",
+            "Powstałoby $11+4\\sqrt7$ – pierwiastek zostaje.",
+            "$(\\sqrt7+2)(\\sqrt7-2)=7-4=3$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "logarytm",
+      "title": "Logarytm to pytanie o wykładnik",
+      "body": "Symbol $\\log_{2} 8$ czytaj jako pytanie: **do której potęgi trzeba podnieść $2$, żeby otrzymać $8$?** Odpowiedź: do trzeciej, więc $\\log_{2} 8=3$.\n\nĆwicz to na głos, aż stanie się odruchem:\n\n- $\\log_{3} 81=4$, bo $3^{4}=81$.\n- $\\log_{7} 1=0$, bo $7^{0}=1$.\n- $\\log_{10} 0{,}01=-2$, bo $10^{-2}=0{,}01$. Wynik może być ujemny.\n- $\\log_{4} 2=\\dfrac12$, bo $4^{\\frac12}=2$. Wynik może być ułamkiem.\n\nSkąd założenia? Podstawa $a$ musi być dodatnia i różna od $1$ (jedynka podniesiona do dowolnej potęgi daje zawsze $1$). Liczba logarytmowana musi być **dodatnia**, bo potęga liczby dodatniej nigdy nie jest zerem ani liczbą ujemną."
     },
     {
       "type": "definition",
       "title": "Logarytm",
       "term": "Logarytm",
-      "body": "$\\log_{a} b=c\\iff a^{c}=b$, gdzie $a>0$, $a\\ne 1$, $b>0$.\n\nCzytamy: „logarytm przy podstawie $a$ z liczby $b$”. Logarytm odpowiada na pytanie: **do jakiej potęgi trzeba podnieść $a$, żeby otrzymać $b$?**\n\nPrzykłady: $\\log_{2} 8=3$, bo $2^{3}=8$; $\\log_{3}\\dfrac{1}{9}=-2$, bo $3^{-2}=\\dfrac19$; $\\log_{5} 1=0$, bo $5^{0}=1$.\n\nGdy podstawy nie ma, chodzi o $10$: $\\log 1000=\\log_{10}1000=3$."
+      "body": "$\\log_{a} b=c$ oznacza dokładnie to samo, co $a^{c}=b$, gdzie $a>0$, $a\\ne 1$ i $b>0$.\n\nZapis $\\log b$ bez podstawy oznacza logarytm dziesiętny, czyli o podstawie $10$."
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "$\\log_{2} 16$ to pytanie",
+          "options": [
+            "ile to jest $16:2$",
+            "do której potęgi podnieść $2$, żeby otrzymać $16$",
+            "ile to jest $2^{16}$"
+          ],
+          "answer": 1,
+          "why": [
+            "Logarytm nie jest dzieleniem.",
+            "Odpowiedź: do czwartej.",
+            "$16$ jest wynikiem potęgowania, a nie wykładnikiem."
+          ]
+        },
+        {
+          "question": "$\\log_{10} 0{,}001$ to",
+          "options": [
+            "$-3$",
+            "$3$",
+            "$-2$"
+          ],
+          "answer": 0,
+          "why": [
+            "$10^{-3}=0{,}001$.",
+            "$10^{3}=1000$. Zgubiony minus.",
+            "$10^{-2}=0{,}01$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "wlasnosci-log",
+      "title": "Dlaczego suma logarytmów to logarytm iloczynu?",
+      "body": "Logarytmy **są wykładnikami**, więc zachowują się jak wykładniki.\n\nWeźmy $\\log_{2} 8=3$ i $\\log_{2} 4=2$. Pomnóżmy liczby: $8\\cdot 4=2^{3}\\cdot 2^{2}=2^{5}$. Wykładniki się dodały, więc $\\log_{2}(8\\cdot 4)=3+2$. To jest cały wzór:\n\n$$\\log_{a}(x\\cdot y)=\\log_{a} x+\\log_{a} y$$\n\nPrzy dzieleniu wykładniki się odejmują, więc różnica logarytmów to logarytm ilorazu. A potęga to wielokrotne mnożenie: $\\log_{a} x^{3}=\\log_{a} x+\\log_{a} x+\\log_{a} x=3\\log_{a} x$.\n\nWzoru na $\\log_{a}(x+y)$ **nie ma**, tak jak nie ma wzoru na sumę potęg."
     },
     {
       "type": "formulas",
       "title": "Własności logarytmów",
       "items": [
-        { "name": "Logarytm z jedynki i z podstawy", "formula": "\\log_{a} 1=0,\\qquad \\log_{a} a=1" },
-        { "name": "Logarytm iloczynu", "formula": "\\log_{a}(x\\cdot y)=\\log_{a} x+\\log_{a} y" },
-        { "name": "Logarytm ilorazu", "formula": "\\log_{a}\\dfrac{x}{y}=\\log_{a} x-\\log_{a} y" },
-        { "name": "Logarytm potęgi", "formula": "\\log_{a} x^{k}=k\\cdot\\log_{a} x", "note": "Wykładnik „schodzi” przed logarytm – i odwrotnie: $2\\log_{3} 5=\\log_{3} 25$." },
-        { "name": "Podstawa podniesiona do logarytmu", "formula": "a^{\\log_{a} b}=b" },
-        { "name": "Zamiana podstawy", "formula": "\\log_{a} b=\\dfrac{\\log_{c} b}{\\log_{c} a}" }
+        {
+          "name": "Logarytm z jedynki i z podstawy",
+          "formula": "\\log_{a} 1=0,\\qquad\\log_{a} a=1"
+        },
+        {
+          "name": "Logarytm iloczynu",
+          "formula": "\\log_{a}(x\\cdot y)=\\log_{a} x+\\log_{a} y"
+        },
+        {
+          "name": "Logarytm ilorazu",
+          "formula": "\\log_{a}\\dfrac{x}{y}=\\log_{a} x-\\log_{a} y"
+        },
+        {
+          "name": "Logarytm potęgi",
+          "formula": "\\log_{a} x^{k}=k\\cdot\\log_{a} x"
+        },
+        {
+          "name": "Podstawa podniesiona do logarytmu",
+          "formula": "a^{\\log_{a} b}=b"
+        }
       ]
     },
     {
       "type": "example",
-      "title": "Przykład 1 – potęgi",
-      "problem": "Oblicz $\\dfrac{2^{3}\\cdot 4^{-1}}{8^{2}}$.",
+      "level": 1,
+      "title": "Przykład 5 – logarytm z definicji",
+      "problem": "Oblicz $\\log_{4} 64$ oraz $\\log_{\\frac12} 8$.",
+      "idea": "Zamieniamy logarytm na równanie z potęgą.",
       "steps": [
-        "Sprowadzamy wszystko do podstawy $2$: $4=2^{2}$, $8=2^{3}$.",
-        "$4^{-1}=(2^{2})^{-1}=2^{-2}$ oraz $8^{2}=(2^{3})^{2}=2^{6}$.",
-        "Licznik: $2^{3}\\cdot 2^{-2}=2^{1}$.",
-        "Całość: $2^{1}:2^{6}=2^{1-6}=2^{-5}=\\dfrac{1}{32}$."
+        {
+          "text": "$4^{x}=64$. Ponieważ $4^{3}=64$, więc $\\log_{4} 64=3$.",
+          "why": "Szukamy wykładnika przy podstawie $4$."
+        },
+        {
+          "text": "$\\left(\\dfrac12\\right)^{x}=8$. Zapisujemy $2^{-x}=2^{3}$, więc $x=-3$.",
+          "why": "Ułamek $\\frac12$ to $2^{-1}$. Żeby z liczby mniejszej od $1$ zrobić ósemkę, trzeba ją odwrócić – stąd minus."
+        }
       ],
-      "answer": "$\\dfrac{1}{32}$"
+      "answer": "$3$ oraz $-3$"
     },
     {
       "type": "example",
-      "title": "Przykład 2 – pierwiastki",
-      "problem": "Zapisz w najprostszej postaci: $\\sqrt{72}+\\dfrac{6}{\\sqrt{2}}$.",
+      "level": 2,
+      "title": "Przykład 6 – łączenie logarytmów",
+      "problem": "Oblicz $\\log_{2} 12+2\\log_{2} 2-\\log_{2} 3$.",
+      "idea": "Sprowadzamy wszystko do jednego logarytmu.",
       "steps": [
-        "Wyłączamy czynnik spod pierwiastka: $\\sqrt{72}=\\sqrt{36\\cdot 2}=6\\sqrt{2}$.",
-        "Usuwamy niewymierność: $\\dfrac{6}{\\sqrt{2}}=\\dfrac{6\\sqrt{2}}{2}=3\\sqrt{2}$.",
-        "Dodajemy „podobne” pierwiastki jak wyrazy podobne: $6\\sqrt{2}+3\\sqrt{2}=9\\sqrt{2}$."
+        {
+          "text": "$2\\log_{2} 2=\\log_{2} 4$.",
+          "why": "Współczynnik staje się wykładnikiem: $2^{2}=4$."
+        },
+        {
+          "text": "$\\log_{2} 12+\\log_{2} 4-\\log_{2} 3=\\log_{2}\\dfrac{12\\cdot 4}{3}=\\log_{2} 16$.",
+          "why": "Plus to mnożenie, minus to dzielenie pod logarytmem."
+        },
+        {
+          "text": "$\\log_{2} 16=4$.",
+          "why": "Bo $2^{4}=16$."
+        }
       ],
-      "answer": "$9\\sqrt{2}$"
+      "answer": "$4$"
     },
     {
       "type": "example",
-      "title": "Przykład 3 – logarytmy",
-      "problem": "Oblicz $2\\log_{3} 6-\\log_{3} 4$.",
+      "level": 3,
+      "title": "Przykład 7 – dowód podzielności",
+      "problem": "Wykaż, że dla każdej liczby naturalnej $n\\ge 1$ liczba $5^{n+2}+5^{n+1}$ jest podzielna przez $30$.",
+      "idea": "Zamieniamy sumę na iloczyn, wyłączając największą możliwą potęgę.",
       "steps": [
-        "Wykładnik wchodzi do środka: $2\\log_{3} 6=\\log_{3} 6^{2}=\\log_{3} 36$.",
-        "Różnica logarytmów to logarytm ilorazu: $\\log_{3} 36-\\log_{3} 4=\\log_{3}\\dfrac{36}{4}=\\log_{3} 9$.",
-        "$\\log_{3} 9=2$, bo $3^{2}=9$."
+        {
+          "text": "$5^{n+2}+5^{n+1}=5^{n+1}(5+1)=6\\cdot 5^{n+1}$.",
+          "why": "$5^{n+2}=5^{n+1}\\cdot 5$, więc wspólnym czynnikiem jest $5^{n+1}$."
+        },
+        {
+          "text": "$6\\cdot 5^{n+1}=6\\cdot 5\\cdot 5^{n}=30\\cdot 5^{n}$.",
+          "why": "Wyjmujemy z potęgi jedną piątkę, żeby zobaczyć trzydziestkę."
+        },
+        {
+          "text": "$5^{n}$ jest liczbą całkowitą, więc cała liczba jest wielokrotnością $30$.",
+          "why": "To zdanie kończy dowód – bez niego uzasadnienie jest niepełne."
+        }
       ],
-      "answer": "$2$"
+      "answer": "$5^{n+2}+5^{n+1}=30\\cdot 5^{n}$, co kończy dowód."
+    },
+    {
+      "type": "example",
+      "level": 3,
+      "title": "Przykład 8 – ukryty kwadrat",
+      "problem": "Uprość $\\sqrt{11+6\\sqrt2}$.",
+      "idea": "Szukamy liczby postaci $a+b\\sqrt2$, której kwadrat jest pod pierwiastkiem.",
+      "steps": [
+        {
+          "text": "$(3+\\sqrt2)^{2}=9+6\\sqrt2+2=11+6\\sqrt2$.",
+          "why": "Podwojony iloczyn ma dać $6\\sqrt2$, więc $ab=3\\sqrt2$. Pasują $3$ i $\\sqrt2$, bo suma kwadratów to $9+2=11$."
+        },
+        {
+          "text": "$\\sqrt{(3+\\sqrt2)^{2}}=|3+\\sqrt2|=3+\\sqrt2$.",
+          "why": "Liczba jest dodatnia, więc wartość bezwzględna jej nie zmienia."
+        }
+      ],
+      "answer": "$3+\\sqrt2$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "$\\log_{3} 9$ to",
+          "options": [
+            "$3$",
+            "$2$",
+            "$27$"
+          ],
+          "answer": 1,
+          "why": [
+            "$3^{3}=27$, a nie $9$.",
+            "$3^{2}=9$.",
+            "Logarytm pyta o wykładnik, a nie o kolejną potęgę."
+          ]
+        },
+        {
+          "question": "$\\log_{5} 10+\\log_{5} 2{,}5$ to",
+          "options": [
+            "$2$",
+            "$\\log_{5} 12{,}5$",
+            "$25$"
+          ],
+          "answer": 0,
+          "why": [
+            "$10\\cdot 2{,}5=25=5^{2}$.",
+            "Suma logarytmów to logarytm iloczynu, a nie sumy.",
+            "To liczba pod logarytmem. Zostało policzyć $\\log_{5}25$."
+          ]
+        },
+        {
+          "question": "Która liczba nie istnieje?",
+          "options": [
+            "$\\log_{2}\\dfrac12$",
+            "$\\log_{3} 1$",
+            "$\\log_{2}(-4)$"
+          ],
+          "answer": 2,
+          "why": [
+            "Istnieje: $2^{-1}=\\frac12$, więc wynik to $-1$.",
+            "Istnieje i jest równa $0$.",
+            "Potęga dwójki nigdy nie jest ujemna, więc takiego wykładnika nie ma."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "funkcje",
+      "title": "Funkcja wykładnicza i logarytmiczna",
+      "body": "**Funkcja wykładnicza** to $f(x)=a^{x}$: zmienna stoi w **wykładniku**. Opisuje wszystko, co w równych odstępach czasu zmienia się tyle samo **razy**: bakterie, lokaty, rozpad substancji.\n\n- $a>1$ – rośnie coraz szybciej, $0<a<1$ – maleje i zbliża się do zera,\n- zawsze przechodzi przez punkt $(0,1)$, bo $a^{0}=1$,\n- przyjmuje tylko wartości dodatnie, więc nie ma miejsc zerowych.\n\n**Funkcja logarytmiczna** $g(x)=\\log_{a} x$ odwraca pytanie: znamy wynik potęgowania, szukamy wykładnika. Jej wykres to odbicie wykresu $a^{x}$ względem prostej $y=x$. Istnieje tylko dla $x>0$ i zawsze przechodzi przez punkt $(1,0)$.\n\nW zadaniach praktycznych wzór ma postać: wartość początkowa razy mnożnik do potęgi „ile razy minął okres”, np. $500\\cdot 2^{\\frac{t}{3}}$ przy podwajaniu co $3$ godziny.",
+      "graph": {
+        "x": [
+          -3,
+          6
+        ],
+        "y": [
+          -3,
+          6
+        ],
+        "curves": [
+          {
+            "f": "2^x"
+          },
+          {
+            "f": "x",
+            "style": "ghost"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 1,
+            "label": "(0, 1)",
+            "pos": "nw"
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 4,
+            "label": "(2, 4)",
+            "pos": "e"
+          }
+        ],
+        "alt": "Wykres funkcji wykładniczej 2 do potęgi x",
+        "caption": "Wykres y = 2ˣ. Każdy krok w prawo podwaja wartość."
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Wykres funkcji $y=5^{x}$ przecina oś $Oy$ w punkcie",
+          "options": [
+            "$(0,5)$",
+            "$(0,1)$",
+            "$(0,0)$"
+          ],
+          "answer": 1,
+          "why": [
+            "$5^{0}=1$, a nie $5$.",
+            "Każda liczba dodatnia do potęgi $0$ daje $1$.",
+            "Potęga liczby dodatniej nigdy nie jest zerem."
+          ]
+        },
+        {
+          "question": "Funkcja $y=\\left(\\dfrac13\\right)^{x}$ jest",
+          "options": [
+            "malejąca",
+            "rosnąca",
+            "stała"
+          ],
+          "answer": 0,
+          "why": [
+            "Podstawa jest między $0$ a $1$, więc każdy krok w prawo zmniejsza wartość trzy razy.",
+            "Rosnąca jest dla podstawy większej od $1$.",
+            "Stała byłaby dla podstawy równej $1$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "exam",
+      "id": "na-maturze",
+      "title": "Na maturze to wygląda tak",
+      "body": "Ten dział często **otwiera arkusz** – pierwsze zadania zamknięte to zwykle szybkie rachunki.\n\n- **Potęgi i pierwiastki (zwykle po 1 pkt):** sprowadzenie do wspólnej podstawy, wykładnik ujemny lub ułamkowy, usuwanie niewymierności.\n- **Logarytmy (zwykle 1 pkt):** suma lub różnica logarytmów, która po połączeniu daje liczbę całkowitą.\n- **Dowód podzielności (zwykle 2 pkt):** wyłączenie potęgi przed nawias i jedno zdanie wniosku.\n- **Zadanie z praktycznym wzorem:** wykładniczy wzrost, skala logarytmiczna. Wzór jest podany w treści, trzeba umieć go użyć.\n\nWzory na potęgi i logarytmy są w „Wybranych wzorach matematycznych”. Nie ma tam ostrzeżenia, że dla sum takich wzorów **nie ma**."
     },
     {
       "type": "traps",
+      "id": "pulapki",
       "title": "Typowe pułapki",
       "items": [
-        "$2^{-3}$ to $\\dfrac{1}{8}$, a **nie** $-8$. Minus w wykładniku oznacza odwrotność.",
-        "$-2^{2}=-4$, ale $(-2)^{2}=4$. Potęga dotyczy tylko tego, co stoi bezpośrednio przy niej.",
-        "$\\sqrt{a+b}\\ne\\sqrt{a}+\\sqrt{b}$. Sprawdź: $\\sqrt{9+16}=5$, a $\\sqrt9+\\sqrt{16}=7$.",
-        "$\\log_{a}(x+y)\\ne\\log_{a}x+\\log_{a}y$. Wzór na sumę logarytmów dotyczy **iloczynu**.",
-        "Przy dzieleniu potęg odejmujemy wykładniki w kolejności: licznik minus mianownik.",
-        "Zanim zastosujesz wzór na potęgi, sprowadź liczby do **tej samej podstawy** ($4=2^{2}$, $27=3^{3}$, $\\frac{1}{9}=3^{-2}$)."
+        "**Minus w wykładniku a wynik ujemny.** $2^{-3}=\\frac18$, a nie $-8$.",
+        "**Różne podstawy.** $8^{2}\\cdot 4^{3}$ – najpierw wspólna podstawa, potem wykładniki.",
+        "**Pierwiastek z sumy.** $\\sqrt{a^{2}+b^{2}}$ to nie $a+b$.",
+        "**$\\sqrt{x^{2}}=x$ bez zastanowienia.** Dla $x=-3$ wychodzi $3$, dlatego poprawnie jest $|x|$.",
+        "**Logarytm sumy.** $\\log(x+y)$ to nie $\\log x+\\log y$.",
+        "**Współczynnik przed logarytmem.** $2\\log_{6}3=\\log_{6}9$, a nie $\\log_{6}6$.",
+        "**Kwadrat różnicy z pierwiastkiem.** $(\\sqrt3-1)^{2}=4-2\\sqrt3$, a nie $2$.",
+        "**Kalkulator zamiast dowodu.** Przybliżenie niczego nie dowodzi, nawet gdy wychodzi „równo”."
       ]
     },
     {
       "type": "summary",
+      "id": "podsumowanie",
       "title": "Podsumowanie",
       "items": [
-        "Mnożenie potęg – dodaj wykładniki, dzielenie – odejmij, potęga potęgi – pomnóż.",
-        "$a^{-n}=\\frac{1}{a^{n}}$, $a^{0}=1$, $a^{\\frac{m}{n}}=\\sqrt[n]{a^{m}}$.",
-        "Wyłączaj kwadraty spod pierwiastka: $\\sqrt{50}=5\\sqrt2$.",
-        "$\\log_{a} b=c\\iff a^{c}=b$ – logarytm to wykładnik.",
-        "Suma logarytmów = logarytm iloczynu, różnica = logarytm ilorazu."
+        "Wzory na potęgi to liczenie czynników: mnożenie – dodawaj, dzielenie – odejmuj, potęga potęgi – mnóż wykładniki.",
+        "$a^{-n}$ to odwrotność, $a^{\\frac{m}{n}}$ to pierwiastek $n$-tego stopnia i potęga $m$.",
+        "Pierwiastki rozdzielaj tylko przy mnożeniu i dzieleniu.",
+        "Niewymierność usuwaj przez ten sam pierwiastek albo przez wyrażenie z przeciwnym znakiem.",
+        "$\\log_{a} b$ to wykładnik: $a^{\\log_{a} b}=b$.",
+        "Suma logarytmów – iloczyn, różnica – iloraz, współczynnik – wykładnik.",
+        "Podzielność dowodzimy, zamieniając sumę na iloczyn."
       ]
     }
   ]

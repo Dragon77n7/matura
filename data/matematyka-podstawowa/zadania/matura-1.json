@@ -1,0 +1,1578 @@
+{
+  "subjectId": "matematyka-podstawowa",
+  "test": "matura-1",
+  "tasks": [
+    {
+      "id": "mp-m1-01",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "wykladnik-ujemny",
+      "question": "Liczba $27^{\\frac{2}{3}}\\cdot 3^{-1}$ jest równa",
+      "options": [
+        "$1$",
+        "$3$",
+        "$6$",
+        "$-27$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Potraktowano $27^{\\frac23}$ jak $3$. To pierwiastek trzeciego stopnia, trzeba go jeszcze podnieść do kwadratu.",
+        "2": "Wykładnik ułamkowy to nie mnożenie: $27\\cdot\\frac23=18$.",
+        "3": "Ujemny wykładnik oznacza odwrotność, a nie liczbę ujemną."
+      },
+      "mistakeKinds": {
+        "0": "rachunek",
+        "2": "wzor",
+        "3": "znak"
+      },
+      "idea": "Obie liczby da się zapisać jako potęgi trójki.",
+      "steps": [
+        {
+          "text": "$27^{\\frac23}=(\\sqrt[3]{27})^{2}=3^{2}=9$",
+          "why": "Mianownik wykładnika to stopień pierwiastka, licznik – potęga."
+        },
+        {
+          "text": "$9\\cdot\\dfrac13=3$",
+          "why": "$3^{-1}$ to odwrotność trójki."
+        }
+      ],
+      "solution": "$3$, odpowiedź B.",
+      "trap": "Zmiana znaku liczby przy ujemnym wykładniku.",
+      "verify": "Na potęgach: $3^{2}\\cdot 3^{-1}=3^{1}=3$."
+    },
+    {
+      "id": "mp-m1-02",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "wlasnosci-log",
+      "question": "Liczba $\\log_{6}4+\\log_{6}9$ jest równa",
+      "options": [
+        "$\\log_{6}13$",
+        "$6$",
+        "$2$",
+        "$36$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Suma logarytmów to logarytm **iloczynu**, a nie sumy.",
+        "1": "$6$ to podstawa. Logarytm jest wykładnikiem.",
+        "3": "To liczba pod logarytmem. Trzeba jeszcze obliczyć $\\log_6 36$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "odczyt",
+        "3": "przypadek"
+      },
+      "idea": "Logarytmy mają tę samą podstawę, więc można je połączyć.",
+      "steps": [
+        {
+          "text": "$\\log_{6}4+\\log_{6}9=\\log_{6}(4\\cdot 9)=\\log_{6}36$",
+          "why": "Wzór na logarytm iloczynu."
+        },
+        {
+          "text": "$\\log_{6}36=2$",
+          "why": "Bo $6^{2}=36$."
+        }
+      ],
+      "solution": "$2$, odpowiedź C.",
+      "trap": "Dodanie liczb pod logarytmami.",
+      "verify": "$\\log_6 4\\approx 0{,}77$ i $\\log_6 9\\approx 1{,}23$ – razem $2$."
+    },
+    {
+      "id": "mp-m1-03",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "dowody",
+      "question": "Wykaż, że dla każdej liczby całkowitej $n$ liczba $(2n+3)^{2}-(2n-1)^{2}$ jest podzielna przez $8$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Przekształcenie wyrażenia do postaci $16n+8$ (lub równoważnej)."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie w postaci $8(2n+1)$ i uzasadnienie podzielności."
+        }
+      ],
+      "noPoints": [
+        "Sprawdzenie dla kilku wartości $n$.",
+        "Błąd w kwadracie sumy lub różnicy."
+      ],
+      "final": [],
+      "idea": "To różnica kwadratów. Chcemy pokazać, że da się z niej wyłączyć ósemkę.",
+      "steps": [
+        {
+          "text": "$(2n+3)^{2}-(2n-1)^{2}=4n^{2}+12n+9-(4n^{2}-4n+1)$",
+          "why": "Wzory skróconego mnożenia. Drugi kwadrat jest w nawiasie, bo go odejmujemy."
+        },
+        {
+          "text": "$=16n+8=8(2n+1)$",
+          "why": "$4n^{2}$ się skraca, a $12n+4n=16n$ i $9-1=8$."
+        },
+        {
+          "text": "$2n+1$ jest liczbą całkowitą, więc cała liczba jest podzielna przez $8$, co kończy dowód.",
+          "why": "Podzielność oznacza zapis: osiem razy liczba całkowita."
+        }
+      ],
+      "solution": "Wyrażenie jest równe $8(2n+1)$, gdzie $2n+1$ jest liczbą całkowitą.",
+      "trap": "Zgubienie zmiany znaków przy odejmowaniu nawiasu.",
+      "verify": "Dla $n=1$: $25-1=24=8\\cdot 3$."
+    },
+    {
+      "id": "mp-m1-04",
+      "topic": "procenty",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "odwrotne",
+      "question": "Po obniżce o $20\\%$ kurtka kosztuje $240$ zł. Cena kurtki przed obniżką była równa",
+      "options": [
+        "$288$ zł",
+        "$260$ zł",
+        "$192$ zł",
+        "$300$ zł"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Doliczono $20\\%$ od ceny **po** obniżce. Obniżka dotyczyła ceny początkowej.",
+        "1": "Dodano $20$ zł zamiast $20\\%$.",
+        "2": "Obniżono cenę jeszcze raz."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "odczyt",
+        "2": "odczyt"
+      },
+      "idea": "$240$ zł to $80\\%$ ceny początkowej, której szukamy.",
+      "steps": [
+        {
+          "text": "$0{,}8x=240$",
+          "why": "Po obniżce o $20\\%$ zostaje $80\\%$."
+        },
+        {
+          "text": "$x=240:0{,}8=300$",
+          "why": "Dzielimy przez $0{,}8$."
+        }
+      ],
+      "solution": "$300$ zł, odpowiedź D.",
+      "trap": "Liczenie procentu od niewłaściwej liczby.",
+      "verify": "$20\\%$ z $300$ to $60$, a $300-60=240$."
+    },
+    {
+      "id": "mp-m1-05",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "truefalse",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "wzory",
+      "question": "Oceń prawdziwość zdań. Każde dotyczy wszystkich liczb rzeczywistych $x$.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "$(2x+5)(2x-5)=4x^{2}-25$",
+          "answer": true,
+          "why": "To wzór na różnicę kwadratów: $(2x)^{2}-5^{2}$."
+        },
+        {
+          "text": "$(x-3)^{2}=x^{2}-9$",
+          "answer": false,
+          "why": "Brakuje środkowego wyrazu: $(x-3)^{2}=x^{2}-6x+9$."
+        }
+      ],
+      "mistakes": {
+        "0": "To wzór na różnicę kwadratów: $(2x)^{2}-5^{2}$.",
+        "1": "Brakuje środkowego wyrazu: $(x-3)^{2}=x^{2}-6x+9$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor"
+      },
+      "idea": "Pierwsze wyrażenie to iloczyn sumy i różnicy, drugie – kwadrat różnicy. To dwa różne wzory.",
+      "steps": [
+        {
+          "text": "$(2x+5)(2x-5)=4x^{2}-10x+10x-25=4x^{2}-25$. Prawda.",
+          "why": "Środkowe wyrazy się znoszą."
+        },
+        {
+          "text": "Dla $x=0$ lewa strona to $9$, a prawa $-9$. Fałsz.",
+          "why": "Jeden kontrprzykład wystarcza."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Mylenie $(a-b)^{2}$ z $a^{2}-b^{2}$.",
+      "verify": "Dla $x=5$: $15\\cdot 5=75=100-25$."
+    },
+    {
+      "id": "mp-m1-06",
+      "topic": "rownania-nierownosci",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wielomianowe",
+      "question": "Równanie $x(x-4)(x^{2}+1)=0$ ma w zbiorze liczb rzeczywistych dokładnie",
+      "options": [
+        "jedno rozwiązanie.",
+        "dwa rozwiązania.",
+        "trzy rozwiązania.",
+        "cztery rozwiązania."
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Pominięto $x=0$ albo $x=4$. Każdy czynnik sprawdzamy osobno.",
+        "2": "$x^{2}+1=0$ nie ma rozwiązań, bo $x^{2}\\ge 0$.",
+        "3": "$x^{2}+1=0$ nie daje liczb $1$ i $-1$. To byłoby $x^{2}-1=0$."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "2": "przypadek",
+        "3": "przypadek"
+      },
+      "idea": "Iloczyn jest zerem, gdy któryś czynnik jest zerem. Sprawdzamy trzy czynniki.",
+      "steps": [
+        {
+          "text": "$x=0$ lub $x=4$",
+          "why": "Z dwóch pierwszych czynników."
+        },
+        {
+          "text": "$x^{2}+1\\ge 1$, więc trzeci czynnik nigdy nie jest zerem.",
+          "why": "Kwadrat liczby rzeczywistej jest nieujemny."
+        }
+      ],
+      "solution": "Dwa rozwiązania, odpowiedź B.",
+      "trap": "Zapis $x^{2}=-1$, więc „$x=-1$”.",
+      "verify": "Dla $x=4$: $4\\cdot 0\\cdot 17=0$."
+    },
+    {
+      "id": "mp-m1-07",
+      "topic": "rownania-nierownosci",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "nierownosci",
+      "question": "Zbiorem wszystkich rozwiązań nierówności $\\dfrac{1-2x}{3}>5$ jest",
+      "options": [
+        "$(-\\infty,-7)$",
+        "$(-7,+\\infty)$",
+        "$(-\\infty,7)$",
+        "$(7,+\\infty)$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Nie odwrócono znaku nierówności przy dzieleniu przez liczbę ujemną.",
+        "2": "Zgubiony minus: $14:(-2)=-7$.",
+        "3": "Dwa błędy: znak liczby i kierunek nierówności."
+      },
+      "mistakeKinds": {
+        "1": "znak",
+        "2": "znak",
+        "3": "znak"
+      },
+      "idea": "Rozwiązujemy jak równanie, pilnując jednej różnicy: dzielenie przez liczbę ujemną odwraca znak.",
+      "steps": [
+        {
+          "text": "$1-2x>15$",
+          "why": "Mnożymy przez $3$, liczbę dodatnią, więc znak zostaje."
+        },
+        {
+          "text": "$-2x>14$",
+          "why": "Odejmujemy $1$."
+        },
+        {
+          "text": "$x<-7$",
+          "why": "Dzielimy przez $-2$ i odwracamy znak."
+        }
+      ],
+      "solution": "$(-\\infty,-7)$, odpowiedź A.",
+      "trap": "Pozostawienie znaku nierówności po dzieleniu przez $-2$.",
+      "verify": "Dla $x=-10$: $\\dfrac{21}{3}=7>5$."
+    },
+    {
+      "id": "mp-m1-08",
+      "topic": "rownania-nierownosci",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "uklady",
+      "question": "Rozwiązaniem układu równań $2x+y=7$ i $x-y=2$ jest para",
+      "options": [
+        "$x=1,\\ y=5$",
+        "$x=5,\\ y=3$",
+        "$x=3,\\ y=1$",
+        "$x=1,\\ y=3$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Spełnia tylko pierwsze równanie: $1-5=-4$.",
+        "1": "Spełnia tylko drugie równanie: $10+3=13$.",
+        "3": "Zamieniono niewiadome miejscami."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "przypadek",
+        "3": "odczyt"
+      },
+      "idea": "W jednym równaniu jest $+y$, w drugim $-y$. Po dodaniu stronami $y$ zniknie.",
+      "steps": [
+        {
+          "text": "$3x=9$, więc $x=3$.",
+          "why": "Dodajemy równania stronami."
+        },
+        {
+          "text": "$3-y=2$, więc $y=1$.",
+          "why": "Wstawiamy $x$ do drugiego równania."
+        }
+      ],
+      "solution": "$x=3$, $y=1$, odpowiedź C.",
+      "trap": "Sprawdzenie pary tylko w jednym równaniu.",
+      "verify": "$2\\cdot 3+1=7$ i $3-1=2$."
+    },
+    {
+      "id": "mp-m1-09",
+      "topic": "funkcja-liniowa",
+      "type": "matching",
+      "difficulty": 1,
+      "points": 2,
+      "lesson": "miejsce-zerowe",
+      "question": "Dana jest funkcja $f(x)=-2x+6$. Każdej wielkości przyporządkuj jej wartość.",
+      "scoring": "perItem",
+      "left": [
+        "miejsce zerowe funkcji $f$",
+        "wartość $f(-1)$"
+      ],
+      "right": [
+        "$3$",
+        "$8$",
+        "$4$",
+        "$-3$"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        "$-2x+6=0$ daje $x=3$.",
+        "$-2\\cdot(-1)+6=2+6=8$."
+      ],
+      "mistakes": {
+        "0": "$-2x+6=0$ daje $x=3$.",
+        "1": "$-2\\cdot(-1)+6=2+6=8$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "znak"
+      },
+      "idea": "Miejsce zerowe to argument, dla którego wynik jest zerem. W drugim pytaniu argument jest dany.",
+      "steps": [
+        {
+          "text": "$-2x+6=0$, więc $x=3$.",
+          "why": "Szukamy $x$."
+        },
+        {
+          "text": "$f(-1)=-2\\cdot(-1)+6=8$",
+          "why": "Iloczyn dwóch liczb ujemnych jest dodatni."
+        }
+      ],
+      "solution": "1 – A, 2 – B.",
+      "trap": "Zapis $-2\\cdot(-1)=-2$, który daje $4$.",
+      "verify": "$f(3)=-6+6=0$."
+    },
+    {
+      "id": "mp-m1-10",
+      "topic": "funkcja-kwadratowa",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "nierownosci",
+      "question": "Rozwiąż nierówność $x^{2}-2x-15\\le 0$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Wyznaczenie pierwiastków trójmianu: $-3$ i $5$."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie zbioru rozwiązań: $[-3,5]$."
+        }
+      ],
+      "noPoints": [
+        "Podanie samych pierwiastków bez zbioru rozwiązań.",
+        "Błędne pierwiastki, np. $3$ i $-5$."
+      ],
+      "final": [
+        "[-3,5]"
+      ],
+      "idea": "Szukamy argumentów, dla których parabola jest pod osią $Ox$ lub na niej.",
+      "steps": [
+        {
+          "text": "$\\Delta=(-2)^{2}-4\\cdot 1\\cdot(-15)=64$",
+          "why": "Potrzebne są miejsca zerowe."
+        },
+        {
+          "text": "$x_1=\\dfrac{2-8}{2}=-3$, $x_2=\\dfrac{2+8}{2}=5$",
+          "why": "Wzory na pierwiastki, $\\sqrt{64}=8$."
+        },
+        {
+          "text": "$x\\in[-3,5]$",
+          "why": "Ramiona w górę, więc pod osią jest **między** pierwiastkami. Znak $\\le$ dołącza końce."
+        }
+      ],
+      "solution": "Odpowiedź: $x\\in[-3,5]$.",
+      "solutionGraph": {
+        "x": [
+          -6,
+          8
+        ],
+        "y": [
+          -18,
+          8
+        ],
+        "curves": [
+          {
+            "f": "x^2-2x-15"
+          }
+        ],
+        "points": [
+          {
+            "x": -3,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 0
+          }
+        ],
+        "ranges": [
+          {
+            "from": -3,
+            "to": 5,
+            "closedLeft": true,
+            "closedRight": true
+          }
+        ],
+        "alt": "Parabola z miejscami zerowymi -3 i 5"
+      },
+      "trap": "Zapisanie dwóch przedziałów na zewnątrz pierwiastków.",
+      "verify": "Dla $x=0$: $-15\\le 0$, a $0$ leży w przedziale."
+    },
+    {
+      "id": "mp-m1-11",
+      "topic": "funkcja-kwadratowa",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "wartosci",
+      "question": "Na rysunku przedstawiono wykres funkcji kwadratowej $f$. Każdemu opisowi przyporządkuj właściwy zbiór.",
+      "graph": {
+        "x": [
+          -4,
+          6
+        ],
+        "y": [
+          -6,
+          6
+        ],
+        "curves": [
+          {
+            "f": "-(x-1)^2+4"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 4,
+            "label": "(1, 4)",
+            "pos": "ne"
+          },
+          {
+            "x": -1,
+            "y": 0,
+            "label": "−1",
+            "pos": "nw"
+          },
+          {
+            "x": 3,
+            "y": 0,
+            "label": "3",
+            "pos": "ne"
+          }
+        ],
+        "alt": "Parabola z ramionami w dół, wierzchołek (1, 4), miejsca zerowe -1 i 3"
+      },
+      "scoring": "perItem",
+      "left": [
+        "zbiór wartości funkcji $f$",
+        "najdłuższy przedział, w którym $f$ jest rosnąca"
+      ],
+      "right": [
+        "$(-\\infty,4]$",
+        "$(-\\infty,1]$",
+        "$[1,+\\infty)$",
+        "$[-1,3]$"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        "Wierzchołek ma drugą współrzędną $4$, a ramiona idą w dół.",
+        "Funkcja rośnie na lewo od wierzchołka, czyli do $x=1$."
+      ],
+      "mistakes": {
+        "0": "Wierzchołek ma drugą współrzędną $4$, a ramiona idą w dół.",
+        "1": "Funkcja rośnie na lewo od wierzchołka, czyli do $x=1$."
+      },
+      "mistakeKinds": {
+        "0": "odczyt",
+        "1": "odczyt"
+      },
+      "idea": "Zbiór wartości czytamy z osi pionowej, a monotoniczność z osi poziomej. Oba odczyty zaczynają się od wierzchołka.",
+      "steps": [
+        {
+          "text": "Wierzchołek: $(1,4)$, ramiona w dół.",
+          "why": "Najwyższy punkt wykresu."
+        },
+        {
+          "text": "Wartości: $(-\\infty,4]$.",
+          "why": "Najwyżej jest $4$, a w dół wykres nie ma końca."
+        },
+        {
+          "text": "Rośnie w $(-\\infty,1]$.",
+          "why": "Idąc od lewej, wspinamy się aż do wierzchołka."
+        }
+      ],
+      "solution": "1 – A, 2 – B.",
+      "trap": "Pomylenie osi: zbiór $[-1,3]$ to argumenty, dla których $f(x)\\ge 0$.",
+      "verify": "Wykres przechodzi przez $(0,3)$ i $(1,4)$ – w tym miejscu rośnie."
+    },
+    {
+      "id": "mp-m1-12",
+      "topic": "funkcja-kwadratowa",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "symetria",
+      "question": "Osią symetrii wykresu funkcji $f(x)=2(x-3)(x+7)$ jest prosta o równaniu",
+      "options": [
+        "$x=2$",
+        "$x=5$",
+        "$x=-4$",
+        "$x=-2$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Średnia to $\\frac{3+(-7)}{2}=-2$. Zgubiono minus.",
+        "1": "Policzono średnią z $3$ i $7$, a miejscem zerowym jest $-7$.",
+        "2": "To suma miejsc zerowych. Trzeba podzielić przez $2$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "znak",
+        "2": "przypadek"
+      },
+      "idea": "Oś symetrii leży dokładnie w połowie drogi między miejscami zerowymi.",
+      "steps": [
+        {
+          "text": "Miejsca zerowe: $3$ i $-7$.",
+          "why": "$x+7=0$ dla $x=-7$."
+        },
+        {
+          "text": "$\\dfrac{3+(-7)}{2}=-2$",
+          "why": "Średnia arytmetyczna miejsc zerowych."
+        }
+      ],
+      "solution": "$x=-2$, odpowiedź D.",
+      "trap": "Odczytanie $7$ zamiast $-7$.",
+      "verify": "Od $-7$ do $-2$ jest $5$ i od $-2$ do $3$ też $5$."
+    },
+    {
+      "id": "mp-m1-13",
+      "topic": "funkcja-liniowa",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "wspolczynniki",
+      "question": "Punkt $P=(4,0)$ należy do wykresu funkcji $f(x)=3x+b$. Oblicz $b$.",
+      "answer": [
+        "-12"
+      ],
+      "answerDisplay": "$b=-12$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "12",
+          "kind": "znak",
+          "text": "Zgubiony minus: $12+b=0$."
+        },
+        {
+          "value": "4",
+          "kind": "odczyt",
+          "text": "$4$ to argument, a nie wyraz wolny."
+        }
+      ],
+      "idea": "Punkt leży na wykresie, więc jego współrzędne spełniają wzór.",
+      "steps": [
+        {
+          "text": "$0=3\\cdot 4+b$",
+          "why": "Za $x$ wstawiamy $4$, a za $f(x)$ zero."
+        },
+        {
+          "text": "$b=-12$",
+          "why": "Odejmujemy $12$."
+        }
+      ],
+      "solution": "Odpowiedź: $b=-12$.",
+      "trap": "Zamiana współrzędnych punktu.",
+      "verify": "$3\\cdot 4-12=0$."
+    },
+    {
+      "id": "mp-m1-14",
+      "topic": "funkcja-kwadratowa",
+      "type": "open",
+      "difficulty": 3,
+      "points": 4,
+      "lesson": "optymalizacja",
+      "question": "Hotel ma $60$ pokoi. Przy cenie $200$ zł za noc wszystkie są zajęte. Każda podwyżka ceny o $10$ zł powoduje, że zajęte są o $2$ pokoje mniej. Jaką cenę za noc należy ustalić, aby dzienny przychód był największy? Oblicz ten przychód.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie ceny i liczby pokoi za pomocą jednej zmiennej, np. $200+10x$ i $60-2x$."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie funkcji przychodu $R(x)=-20x^{2}+200x+12000$ (lub równoważnej) z dziedziną."
+        },
+        {
+          "points": 1,
+          "text": "Wyznaczenie $x=5$ z uzasadnieniem, że to maksimum."
+        },
+        {
+          "points": 1,
+          "text": "Podanie ceny $250$ zł i przychodu $12\\,500$ zł."
+        }
+      ],
+      "noPoints": [
+        "Odgadnięcie ceny bez uzasadnienia, że przychód jest największy.",
+        "Podanie liczby podwyżek zamiast ceny."
+      ],
+      "final": [
+        "250",
+        "12\\,500"
+      ],
+      "idea": "Przychód to cena razy liczba zajętych pokoi. Gdy cena rośnie, pokoi jest mniej, więc gdzieś pośrodku jest najlepszy punkt.",
+      "steps": [
+        {
+          "text": "Po $x$ podwyżkach: cena $200+10x$, zajęte pokoje $60-2x$, gdzie $x\\in\\{0,1,\\ldots,30\\}$.",
+          "why": "Każda podwyżka to $10$ zł więcej i $2$ pokoje mniej. Liczba pokoi nie może być ujemna."
+        },
+        {
+          "text": "$R(x)=(200+10x)(60-2x)=-20x^{2}+200x+12000$",
+          "why": "Mnożymy: $-400x+600x=200x$."
+        },
+        {
+          "text": "$x=\\dfrac{-200}{2\\cdot(-20)}=5$",
+          "why": "Ramiona w dół, więc maksimum jest w wierzchołku. $5$ należy do dziedziny."
+        },
+        {
+          "text": "Cena: $200+50=250$, przychód: $250\\cdot 50=12500$.",
+          "why": "Zajętych jest $60-10=50$ pokoi."
+        }
+      ],
+      "solution": "Cena $250$ zł, przychód $12\\,500$ zł.",
+      "trap": "Zatrzymanie się na $x=5$.",
+      "verify": "Dla $x=4$: $240\\cdot 52=12480$, dla $x=6$: $260\\cdot 48=12480$. Oba są mniejsze."
+    },
+    {
+      "id": "mp-m1-15",
+      "topic": "ciagi",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "arytmetyczny",
+      "question": "W ciągu arytmetycznym $(a_n)$ dane są $a_3=7$ i $a_7=19$. Dziesiąty wyraz tego ciągu jest równy",
+      "options": [
+        "$28$",
+        "$31$",
+        "$22$",
+        "$36$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Dodano różnicę cztery razy zamiast trzy: od $a_7$ do $a_{10}$ są trzy kroki.",
+        "2": "To $a_8$.",
+        "3": "Błędna różnica: $12$ trzeba podzielić przez $4$ kroki."
+      },
+      "mistakeKinds": {
+        "1": "przypadek",
+        "2": "przypadek",
+        "3": "wzor"
+      },
+      "idea": "Od trzeciego do siódmego wyrazu są cztery jednakowe kroki.",
+      "steps": [
+        {
+          "text": "$4r=19-7=12$, więc $r=3$.",
+          "why": "$7-3=4$ kroki."
+        },
+        {
+          "text": "$a_{10}=19+3\\cdot 3=28$",
+          "why": "Od siódmego do dziesiątego wyrazu są trzy kroki."
+        }
+      ],
+      "solution": "$28$, odpowiedź A.",
+      "trap": "Zła liczba kroków.",
+      "verify": "Wyrazy: $7,10,13,16,19,22,25,28$."
+    },
+    {
+      "id": "mp-m1-16",
+      "topic": "ciagi",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "ciag",
+      "question": "Dany jest ciąg $a_n=n^{2}-5n$, określony dla $n\\ge 1$. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Trzeci wyraz tego ciągu jest równy $-6$.",
+          "answer": true,
+          "why": "$a_3=9-15=-6$."
+        },
+        {
+          "text": "Wszystkie wyrazy tego ciągu są ujemne.",
+          "answer": false,
+          "why": "$a_5=25-25=0$, a dalsze wyrazy są dodatnie."
+        }
+      ],
+      "mistakes": {
+        "0": "$a_3=9-15=-6$.",
+        "1": "$a_5=25-25=0$, a dalsze wyrazy są dodatnie."
+      },
+      "mistakeKinds": {
+        "0": "rachunek",
+        "1": "przypadek"
+      },
+      "idea": "Pierwsze zdanie to podstawienie, w drugim szukamy kontrprzykładu.",
+      "steps": [
+        {
+          "text": "$a_3=3^{2}-5\\cdot 3=-6$. Prawda.",
+          "why": "Wstawiamy $n=3$."
+        },
+        {
+          "text": "$a_5=5^{2}-5\\cdot 5=0$. Fałsz.",
+          "why": "Zero nie jest liczbą ujemną."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Sprawdzenie tylko kilku pierwszych wyrazów.",
+      "verify": "Kolejne wyrazy: $-4,-6,-6,-4,0,6$."
+    },
+    {
+      "id": "mp-m1-17",
+      "topic": "ciagi",
+      "type": "open",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "geometryczny",
+      "question": "Liczby $x$, $x+4$, $x+10$ są – w podanej kolejności – kolejnymi wyrazami ciągu geometrycznego. Oblicz $x$, iloraz tego ciągu oraz sumę tych trzech liczb.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie warunku $(x+4)^{2}=x(x+10)$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie $x=8$."
+        },
+        {
+          "points": 1,
+          "text": "Podanie ilorazu $\\dfrac32$ i sumy $38$."
+        }
+      ],
+      "noPoints": [
+        "Użycie warunku na ciąg arytmetyczny.",
+        "Podanie samego $x$ bez dalszych obliczeń (za trzeci punkt)."
+      ],
+      "final": [
+        "x=8",
+        "\\dfrac{3}{2}",
+        "38"
+      ],
+      "idea": "W ciągu geometrycznym kwadrat środkowego wyrazu jest iloczynem sąsiednich.",
+      "steps": [
+        {
+          "text": "$(x+4)^{2}=x(x+10)$",
+          "why": "Własność trzech kolejnych wyrazów."
+        },
+        {
+          "text": "$x^{2}+8x+16=x^{2}+10x$, więc $2x=16$ i $x=8$.",
+          "why": "$x^{2}$ się skraca."
+        },
+        {
+          "text": "Wyrazy: $8,12,18$. Iloraz: $\\dfrac{12}{8}=\\dfrac32$, suma: $8+12+18=38$.",
+          "why": "Dzielimy wyraz przez poprzedni."
+        }
+      ],
+      "solution": "$x=8$, iloraz $\\dfrac{3}{2}$, suma $38$",
+      "trap": "Zapis $(x+4)^{2}=x^{2}+16$.",
+      "verify": "$\\dfrac{18}{12}=\\dfrac32$ – ten sam iloraz."
+    },
+    {
+      "id": "mp-m1-18",
+      "topic": "trygonometria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "tozsamosci",
+      "question": "Kąt $\\alpha$ jest ostry i $\\cos\\alpha=\\dfrac{5}{13}$. Wtedy $\\operatorname{tg}\\alpha$ jest równy",
+      "options": [
+        "$\\dfrac{12}{13}$",
+        "$\\dfrac{12}{5}$",
+        "$\\dfrac{5}{12}$",
+        "$\\dfrac{8}{5}$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "To sinus tego kąta.",
+        "2": "Odwrócony iloraz: przyległa przez naprzeciw.",
+        "3": "Drugi bok policzono jako $13-5$ zamiast z twierdzenia Pitagorasa."
+      },
+      "mistakeKinds": {
+        "0": "pytanie",
+        "2": "wzor",
+        "3": "wzor"
+      },
+      "idea": "Wybieramy trójkąt o przyprostokątnej $5$ i przeciwprostokątnej $13$ i dorysowujemy trzeci bok.",
+      "steps": [
+        {
+          "text": "$\\sqrt{13^{2}-5^{2}}=\\sqrt{144}=12$",
+          "why": "Bok naprzeciw $\\alpha$."
+        },
+        {
+          "text": "$\\operatorname{tg}\\alpha=\\dfrac{12}{5}$",
+          "why": "Naprzeciw przez przyległą."
+        }
+      ],
+      "solution": "$\\dfrac{12}{5}$, odpowiedź B.",
+      "trap": "Podanie sinusa zamiast tangensa.",
+      "verify": "Cosinus jest mały, więc kąt jest duży, a tangens większy od $1$."
+    },
+    {
+      "id": "mp-m1-19",
+      "topic": "trygonometria",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "rozwarte",
+      "question": "Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "$\\sin 100^\\circ>0$",
+          "answer": true,
+          "why": "Sinus każdego kąta rozwartego jest dodatni."
+        },
+        {
+          "text": "$\\cos 100^\\circ\\cdot\\cos 80^\\circ>0$",
+          "answer": false,
+          "why": "$\\cos 100^\\circ<0$, a $\\cos 80^\\circ>0$, więc iloczyn jest ujemny."
+        }
+      ],
+      "mistakes": {
+        "0": "Sinus każdego kąta rozwartego jest dodatni.",
+        "1": "$\\cos 100^\\circ<0$, a $\\cos 80^\\circ>0$, więc iloczyn jest ujemny."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "znak"
+      },
+      "idea": "Nie trzeba znać wartości – wystarczą znaki, czyli położenie punktu na okręgu.",
+      "steps": [
+        {
+          "text": "Punkt dla $100^\\circ$ leży nad osią $Ox$, więc sinus jest dodatni. Prawda.",
+          "why": "Sinus to druga współrzędna."
+        },
+        {
+          "text": "$\\cos 100^\\circ=-\\cos 80^\\circ$, więc iloczyn to $-\\cos^{2}80^\\circ<0$. Fałsz.",
+          "why": "$100^\\circ=180^\\circ-80^\\circ$."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Założenie, że dla kąta rozwartego wszystkie funkcje są ujemne.",
+      "verify": "$\\cos 100^\\circ\\approx -0{,}17$, $\\cos 80^\\circ\\approx 0{,}17$."
+    },
+    {
+      "id": "mp-m1-20",
+      "topic": "trygonometria",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "pole-cosinusy",
+      "question": "Dwa boki trójkąta mają długości $4$ i $6$, a kąt między nimi ma miarę $60^\\circ$. Oblicz długość trzeciego boku i pole tego trójkąta.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie długości trzeciego boku: $2\\sqrt7$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie pola: $6\\sqrt3$."
+        }
+      ],
+      "noPoints": [
+        "Użycie twierdzenia Pitagorasa.",
+        "Pominięcie $\\dfrac12$ we wzorze na pole."
+      ],
+      "final": [
+        "2\\sqrt{7}",
+        "6\\sqrt{3}"
+      ],
+      "idea": "Znamy dwa boki i kąt między nimi. To dokładnie dane do twierdzenia cosinusów i do wzoru na pole z sinusem.",
+      "steps": [
+        {
+          "text": "$c^{2}=4^{2}+6^{2}-2\\cdot 4\\cdot 6\\cdot\\cos 60^\\circ=52-24=28$",
+          "why": "$\\cos 60^\\circ=\\frac12$, więc odejmujemy połowę z $48$."
+        },
+        {
+          "text": "$c=\\sqrt{28}=2\\sqrt7$",
+          "why": "$28=4\\cdot 7$."
+        },
+        {
+          "text": "$P=\\dfrac12\\cdot 4\\cdot 6\\cdot\\sin 60^\\circ=12\\cdot\\dfrac{\\sqrt3}{2}=6\\sqrt3$",
+          "why": "Wzór na pole z sinusem kąta między bokami."
+        }
+      ],
+      "solution": "Trzeci bok: $2\\sqrt{7}$, pole: $6\\sqrt{3}$.",
+      "trap": "Zamiana sinusa z cosinusem w jednym ze wzorów.",
+      "verify": "$2\\sqrt7\\approx 5{,}3$ – bok naprzeciw średniego kąta jest między $4$ a $6$."
+    },
+    {
+      "id": "mp-m1-21",
+      "topic": "planimetria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "katy-okrag",
+      "question": "Punkty $A$ i $B$ leżą na okręgu o środku $O$, a kąt $AOB$ ma miarę $130^\\circ$. Kąt $OAB$ ma miarę",
+      "options": [
+        "$50^\\circ$",
+        "$65^\\circ$",
+        "$25^\\circ$",
+        "$130^\\circ$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "To suma dwóch kątów przy cięciwie. Trzeba podzielić przez $2$.",
+        "1": "To kąt **wpisany** oparty na tym łuku. Kąt $OAB$ nie jest wpisany.",
+        "3": "To kąt środkowy."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "wzor",
+        "3": "odczyt"
+      },
+      "idea": "$OA$ i $OB$ to promienie, więc trójkąt $OAB$ jest równoramienny.",
+      "steps": [
+        {
+          "text": "$180^\\circ-130^\\circ=50^\\circ$",
+          "why": "Tyle mają razem kąty przy $A$ i $B$."
+        },
+        {
+          "text": "$50^\\circ:2=25^\\circ$",
+          "why": "Kąty przy podstawie są równe."
+        }
+      ],
+      "solution": "$25^\\circ$, odpowiedź C.",
+      "trap": "Automatyczne użycie twierdzenia o kącie wpisanym.",
+      "verify": "$130+25+25=180$."
+    },
+    {
+      "id": "mp-m1-22",
+      "topic": "planimetria",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "podobienstwo",
+      "question": "Boki trójkąta $T_1$ mają długości $6$, $8$, $10$. Trójkąt $T_2$ jest do niego podobny, a jego najkrótszy bok ma długość $9$. Każdej wielkości przyporządkuj jej wartość.",
+      "scoring": "perItem",
+      "left": [
+        "obwód trójkąta $T_2$",
+        "pole trójkąta $T_2$"
+      ],
+      "right": [
+        "$36$",
+        "$54$",
+        "$24$",
+        "$81$"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        "Obwód rośnie tak jak boki: $24\\cdot 1{,}5=36$.",
+        "Pole rośnie $1{,}5^{2}=2{,}25$ razy: $24\\cdot 2{,}25=54$."
+      ],
+      "mistakes": {
+        "0": "Obwód rośnie tak jak boki: $24\\cdot 1{,}5=36$.",
+        "1": "Pole rośnie $1{,}5^{2}=2{,}25$ razy: $24\\cdot 2{,}25=54$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor"
+      },
+      "idea": "Najpierw skala, potem dwa różne mnożenia: długości przez $k$, pola przez $k^{2}$.",
+      "steps": [
+        {
+          "text": "$k=\\dfrac96=1{,}5$",
+          "why": "Najkrótszy bok odpowiada najkrótszemu."
+        },
+        {
+          "text": "Obwód: $(6+8+10)\\cdot 1{,}5=36$.",
+          "why": "Obwód jest długością."
+        },
+        {
+          "text": "Pole $T_1$: $\\dfrac12\\cdot 6\\cdot 8=24$, więc pole $T_2$: $24\\cdot 2{,}25=54$.",
+          "why": "$T_1$ jest prostokątny, bo $36+64=100$."
+        }
+      ],
+      "solution": "1 – A, 2 – B.",
+      "trap": "Pomnożenie pola przez $1{,}5$.",
+      "verify": "Boki $T_2$: $9,12,15$. Pole: $\\dfrac12\\cdot 9\\cdot 12=54$."
+    },
+    {
+      "id": "mp-m1-23",
+      "topic": "planimetria",
+      "type": "open",
+      "difficulty": 3,
+      "points": 2,
+      "lesson": "dowody",
+      "question": "W trapezie $ABCD$ o podstawach $AB$ i $CD$ przekątne przecinają się w punkcie $S$. Wykaż, że trójkąty $ASD$ i $BSC$ mają równe pola.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Uzasadnienie, że trójkąty $ABD$ i $ABC$ mają równe pola."
+        },
+        {
+          "points": 1,
+          "text": "Odjęcie wspólnej części $ABS$ i wniosek."
+        }
+      ],
+      "noPoints": [
+        "Założenie, że trapez jest równoramienny.",
+        "Powołanie się na przystawanie trójkątów $ASD$ i $BSC$ (na ogół nie są przystające)."
+      ],
+      "final": [],
+      "idea": "Szukane trójkąty trudno porównać wprost. Są jednak kawałkami dwóch większych trójkątów o wspólnej podstawie $AB$.",
+      "steps": [
+        {
+          "text": "Trójkąty $ABD$ i $ABC$ mają wspólną podstawę $AB$ i równe wysokości, więc mają równe pola.",
+          "why": "Punkty $C$ i $D$ leżą na prostej równoległej do $AB$, czyli w tej samej odległości od niej."
+        },
+        {
+          "text": "Pole $ASD$ to pole $ABD$ minus pole $ABS$, a pole $BSC$ to pole $ABC$ minus pole $ABS$.",
+          "why": "Punkt $S$ leży na przekątnych $BD$ i $AC$, więc odcinki $AS$ i $BS$ dzielą te trójkąty."
+        },
+        {
+          "text": "Od równych pól odjęto to samo pole, więc wyniki są równe, co kończy dowód.",
+          "why": "To zwykłe odejmowanie od obu stron równości."
+        }
+      ],
+      "solution": "Oba pola są różnicą równych pól i pola wspólnego trójkąta $ABS$.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          340,
+          170
+        ],
+        "items": [
+          {
+            "poly": [
+              [
+                20,
+                140
+              ],
+              [
+                320,
+                140
+              ],
+              [
+                220,
+                30
+              ],
+              [
+                90,
+                30
+              ]
+            ]
+          },
+          {
+            "line": [
+              20,
+              140,
+              220,
+              30
+            ]
+          },
+          {
+            "line": [
+              320,
+              140,
+              90,
+              30
+            ]
+          },
+          {
+            "text": "A",
+            "at": [
+              12,
+              156
+            ]
+          },
+          {
+            "text": "B",
+            "at": [
+              328,
+              156
+            ]
+          },
+          {
+            "text": "C",
+            "at": [
+              228,
+              22
+            ]
+          },
+          {
+            "text": "D",
+            "at": [
+              82,
+              22
+            ]
+          },
+          {
+            "text": "S",
+            "at": [
+              162,
+              48
+            ]
+          }
+        ],
+        "alt": "Trapez ABCD z przekątnymi przecinającymi się w punkcie S"
+      },
+      "trap": "Dowód tylko dla szczególnego trapezu.",
+      "verify": "Dla $A=(0,0)$, $B=(6,0)$, $C=(3,3)$, $D=(0,3)$: $S=(2,2)$ i oba pola są równe $3$."
+    },
+    {
+      "id": "mp-m1-24",
+      "topic": "geometria-analityczna",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "proste",
+      "question": "Prosta przechodząca przez punkty $(1,2)$ i $(3,-4)$ ma równanie",
+      "options": [
+        "$y=3x-1$",
+        "$y=-3x-1$",
+        "$y=-\\dfrac{1}{3}x+\\dfrac{7}{3}$",
+        "$y=-3x+5$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Zgubiony minus we współczynniku. Prosta opada.",
+        "1": "Dobry współczynnik, ale dla $x=1$ wychodzi $-4$, a nie $2$.",
+        "2": "Odwrócony iloraz: zmianę $x$ podzielono przez zmianę $y$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "rachunek",
+        "2": "wzor"
+      },
+      "idea": "Najpierw nachylenie z dwóch punktów, potem wyraz wolny z jednego.",
+      "steps": [
+        {
+          "text": "$a=\\dfrac{-4-2}{3-1}=-3$",
+          "why": "Zmiana $y$ przez zmianę $x$."
+        },
+        {
+          "text": "$2=-3\\cdot 1+b$, więc $b=5$.",
+          "why": "Podstawiamy punkt $(1,2)$."
+        }
+      ],
+      "solution": "$y=-3x+5$, odpowiedź D.",
+      "trap": "Sprawdzenie tylko jednego punktu.",
+      "verify": "Dla $x=3$: $-9+5=-4$."
+    },
+    {
+      "id": "mp-m1-25",
+      "topic": "geometria-analityczna",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "okrag",
+      "question": "Każdemu okręgowi przyporządkuj jego równanie.",
+      "scoring": "perItem",
+      "left": [
+        "okrąg o środku $(2,-1)$ i promieniu $3$",
+        "okrąg o środku $(-2,1)$ przechodzący przez punkt $(1,1)$"
+      ],
+      "right": [
+        "$(x-2)^{2}+(y+1)^{2}=9$",
+        "$(x+2)^{2}+(y-1)^{2}=9$",
+        "$(x-2)^{2}+(y+1)^{2}=3$",
+        "$(x+2)^{2}+(y-1)^{2}=36$"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        "Znaki współrzędnych środka się odwracają, a po prawej stoi $3^{2}=9$.",
+        "Promień to odległość $(-2,1)$ od $(1,1)$, czyli $3$."
+      ],
+      "mistakes": {
+        "0": "Znaki współrzędnych środka się odwracają, a po prawej stoi $3^{2}=9$.",
+        "1": "Promień to odległość $(-2,1)$ od $(1,1)$, czyli $3$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "wzor"
+      },
+      "idea": "Oba okręgi mają ten sam promień, a różnią się środkiem.",
+      "steps": [
+        {
+          "text": "Środek $(2,-1)$, $r=3$: $(x-2)^{2}+(y+1)^{2}=9$.",
+          "why": "Podstawiamy do równania okręgu."
+        },
+        {
+          "text": "Promień drugiego: $1-(-2)=3$, więc $(x+2)^{2}+(y-1)^{2}=9$.",
+          "why": "Punkty leżą na jednej prostej poziomej."
+        }
+      ],
+      "solution": "1 – A, 2 – B.",
+      "trap": "Wpisanie $r$ zamiast $r^{2}$.",
+      "verify": "Punkt $(1,1)$: $(1+2)^{2}+0=9$."
+    },
+    {
+      "id": "mp-m1-26",
+      "topic": "geometria-analityczna",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "punkty",
+      "question": "Punkt $S=(1,2)$ jest środkiem odcinka $AB$, gdzie $A=(-3,5)$. Podaj **drugą** współrzędną punktu $B$.",
+      "answer": [
+        "-1"
+      ],
+      "answerDisplay": "$y_B=-1$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "3,5",
+          "kind": "odczyt",
+          "text": "To średnia z $5$ i $2$. Szukamy końca odcinka, a nie środka $AS$."
+        },
+        {
+          "value": "5",
+          "kind": "odczyt",
+          "text": "To pierwsza współrzędna punktu $B$ (albo druga współrzędna $A$)."
+        }
+      ],
+      "idea": "Od $A$ do $S$ i od $S$ do $B$ jest ten sam krok.",
+      "steps": [
+        {
+          "text": "$\\dfrac{5+y_B}{2}=2$",
+          "why": "Środek to średnia współrzędnych."
+        },
+        {
+          "text": "$y_B=4-5=-1$",
+          "why": "Mnożymy przez $2$ i odejmujemy $5$."
+        }
+      ],
+      "solution": "Odpowiedź: $y_B=-1$.",
+      "trap": "Podanie pierwszej współrzędnej.",
+      "verify": "Od $5$ do $2$ jest $3$ w dół, a $2-3=-1$."
+    },
+    {
+      "id": "mp-m1-27",
+      "topic": "stereometria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "obrotowe",
+      "question": "Walec ma promień podstawy $2$ i wysokość $5$. Pole powierzchni całkowitej tego walca jest równe",
+      "options": [
+        "$28\\pi$",
+        "$20\\pi$",
+        "$24\\pi$",
+        "$14\\pi$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "To pole boczne (albo objętość). Brakuje dwóch podstaw.",
+        "2": "Doliczono tylko jedną podstawę.",
+        "3": "Zgubiono dwójkę we wzorze na pole boczne i w liczbie podstaw."
+      },
+      "mistakeKinds": {
+        "1": "przypadek",
+        "2": "przypadek",
+        "3": "wzor"
+      },
+      "idea": "Powierzchnia całkowita to dwa koła i zwinięty prostokąt.",
+      "steps": [
+        {
+          "text": "$2\\cdot\\pi\\cdot 2^{2}=8\\pi$",
+          "why": "Dwie podstawy."
+        },
+        {
+          "text": "$2\\pi\\cdot 2\\cdot 5=20\\pi$",
+          "why": "Obwód podstawy razy wysokość."
+        },
+        {
+          "text": "$8\\pi+20\\pi=28\\pi$",
+          "why": "Dodajemy."
+        }
+      ],
+      "solution": "$28\\pi$, odpowiedź A.",
+      "trap": "Pominięcie jednej lub obu podstaw.",
+      "verify": "$2\\pi r(r+h)=2\\pi\\cdot 2\\cdot 7=28\\pi$."
+    },
+    {
+      "id": "mp-m1-28",
+      "topic": "stereometria",
+      "type": "open",
+      "difficulty": 3,
+      "points": 4,
+      "lesson": "katy",
+      "question": "Przekątna graniastosłupa prawidłowego czworokątnego ma długość $12$ i tworzy z płaszczyzną podstawy kąt $30^\\circ$. Oblicz objętość i pole powierzchni całkowitej tego graniastosłupa.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie wysokości: $6$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie przekątnej podstawy $6\\sqrt3$ i krawędzi podstawy $3\\sqrt6$ (lub pola podstawy $54$)."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie objętości: $324$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie pola powierzchni całkowitej: $108+72\\sqrt6$."
+        }
+      ],
+      "noPoints": [
+        "Zaznaczenie kąta między przekątną a krawędzią podstawy.",
+        "Potraktowanie przekątnej podstawy jako krawędzi."
+      ],
+      "final": [
+        "V=324",
+        "108+72\\sqrt{6}"
+      ],
+      "idea": "Przekątna bryły, jej rzut (przekątna podstawy) i wysokość tworzą trójkąt prostokątny z kątem $30^\\circ$. Podstawa jest kwadratem.",
+      "steps": [
+        {
+          "text": "$H=12\\cdot\\sin 30^\\circ=6$, przekątna podstawy: $12\\cdot\\cos 30^\\circ=6\\sqrt3$.",
+          "why": "Wysokość leży naprzeciw kąta, a rzut przy kącie."
+        },
+        {
+          "text": "$P_p=\\dfrac{(6\\sqrt3)^{2}}{2}=54$, więc $a=\\sqrt{54}=3\\sqrt6$.",
+          "why": "Pole kwadratu to połowa kwadratu przekątnej."
+        },
+        {
+          "text": "$V=54\\cdot 6=324$",
+          "why": "Pole podstawy razy wysokość."
+        },
+        {
+          "text": "$P_c=2\\cdot 54+4\\cdot 3\\sqrt6\\cdot 6=108+72\\sqrt6$",
+          "why": "Dwie podstawy i cztery prostokąty."
+        }
+      ],
+      "solution": "$V=324$, $P_c=108+72\\sqrt{6}$",
+      "trap": "Zaznaczenie kąta w złym miejscu.",
+      "verify": "$a^{2}+a^{2}+H^{2}=54+54+36=144=12^{2}$."
+    },
+    {
+      "id": "mp-m1-29",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "zliczanie",
+      "question": "Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Liczb trzycyfrowych parzystych jest $450$.",
+          "answer": true,
+          "why": "$9\\cdot 10\\cdot 5=450$."
+        },
+        {
+          "text": "Litery $K$, $O$, $T$ można ustawić w ciąg na $9$ sposobów (każdej używamy raz).",
+          "answer": false,
+          "why": "$3\\cdot 2\\cdot 1=6$, bo użytej litery nie można wziąć ponownie."
+        }
+      ],
+      "mistakes": {
+        "0": "$9\\cdot 10\\cdot 5=450$.",
+        "1": "$3\\cdot 2\\cdot 1=6$, bo użytej litery nie można wziąć ponownie."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "przypadek"
+      },
+      "idea": "W obu zdaniach działa reguła mnożenia, ale w drugim możliwości maleją.",
+      "steps": [
+        {
+          "text": "Setki: $9$, dziesiątki: $10$, jedności: $5$. $9\\cdot 10\\cdot 5=450$. Prawda.",
+          "why": "Pierwsza cyfra nie może być zerem, ostatnia jest parzysta."
+        },
+        {
+          "text": "$3\\cdot 2\\cdot 1=6$. Fałsz.",
+          "why": "KOT, KTO, OKT, OTK, TKO, TOK."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Obliczenie $3\\cdot 3$ zamiast $3\\cdot 2\\cdot 1$.",
+      "verify": "Wszystkich liczb trzycyfrowych jest $900$, a co druga jest parzysta."
+    },
+    {
+      "id": "mp-m1-30",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "open",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "prawdopodobienstwo",
+      "question": "Ze zbioru $\\{1,2,3,4,5,6,7,8\\}$ losujemy kolejno bez zwracania dwie liczby. Oblicz prawdopodobieństwo, że suma wylosowanych liczb jest podzielna przez $5$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie liczby wszystkich wyników: $56$."
+        },
+        {
+          "points": 1,
+          "text": "Wypisanie lub zliczenie wyników sprzyjających: $12$ (z kolejnością)."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie prawdopodobieństwa: $\\dfrac{3}{14}$."
+        }
+      ],
+      "noPoints": [
+        "Losowanie potraktowane jako „ze zwracaniem” ($64$ wyniki).",
+        "Niespójność: wszystkie pary z kolejnością, a sprzyjające bez kolejności ($\\dfrac{6}{56}$)."
+      ],
+      "final": [
+        "\\dfrac{3}{14}"
+      ],
+      "idea": "Suma dwóch różnych liczb od $1$ do $8$ może być równa $5$, $10$ lub $15$. Wypisujemy pary dla każdej z nich.",
+      "steps": [
+        {
+          "text": "Wszystkich wyników: $8\\cdot 7=56$.",
+          "why": "Za drugim razem zostaje siedem liczb."
+        },
+        {
+          "text": "Suma $5$: $\\{1,4\\},\\{2,3\\}$; suma $10$: $\\{2,8\\},\\{3,7\\},\\{4,6\\}$; suma $15$: $\\{7,8\\}$.",
+          "why": "Para $\\{5,5\\}$ odpada, bo losujemy bez zwracania."
+        },
+        {
+          "text": "$6\\cdot 2=12$ wyników sprzyjających",
+          "why": "Każdą parę można wylosować w dwóch kolejnościach."
+        },
+        {
+          "text": "$P=\\dfrac{12}{56}=\\dfrac{3}{14}$",
+          "why": "Skracamy przez $4$."
+        }
+      ],
+      "solution": "Odpowiedź: $\\dfrac{3}{14}$.",
+      "trap": "Pominięcie sumy $15$.",
+      "verify": "Bez kolejności: $\\dfrac{6}{28}=\\dfrac{3}{14}$ – to samo."
+    },
+    {
+      "id": "mp-m1-31",
+      "topic": "statystyka",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "srednia",
+      "question": "Średnia arytmetyczna sześciu liczb jest równa $8$. Jedną z tych liczb jest $3$. Po jej usunięciu średnia pozostałych pięciu liczb jest równa",
+      "options": [
+        "$5$",
+        "$9$",
+        "$7{,}5$",
+        "$8$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Odjęto $8-3$. Działamy na sumach, a nie na średnich.",
+        "2": "Podzielono $45$ przez $6$. Liczb zostało pięć.",
+        "3": "Usunięto liczbę mniejszą od średniej, więc średnia musi wzrosnąć."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "przypadek",
+        "3": "wzor"
+      },
+      "idea": "Średnia nie mówi wprost, co się stanie, ale suma – tak.",
+      "steps": [
+        {
+          "text": "Suma sześciu liczb: $6\\cdot 8=48$.",
+          "why": "Średnia razy liczba danych."
+        },
+        {
+          "text": "$48-3=45$, a $45:5=9$.",
+          "why": "Zostało pięć liczb."
+        }
+      ],
+      "solution": "$9$, odpowiedź B.",
+      "trap": "Odejmowanie od średniej.",
+      "verify": "$5\\cdot 9+3=48$."
+    },
+    {
+      "id": "mp-m1-32",
+      "topic": "statystyka",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "mediana",
+      "question": "Podaj medianę zestawu danych $11, 7, 3, 12, 8, 7$.",
+      "answer": [
+        "7,5"
+      ],
+      "answerDisplay": "$7{,}5$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "7",
+          "kind": "przypadek",
+          "text": "To jedna z dwóch środkowych liczb. Trzeba policzyć ich średnią."
+        },
+        {
+          "value": "8",
+          "kind": "przypadek",
+          "text": "To jedna z dwóch środkowych liczb albo średnia arytmetyczna."
+        }
+      ],
+      "idea": "Danych jest parzyście wiele, więc środek wypada między dwiema liczbami.",
+      "steps": [
+        {
+          "text": "$3,7,7,8,11,12$",
+          "why": "Porządkujemy."
+        },
+        {
+          "text": "$\\dfrac{7+8}{2}=7{,}5$",
+          "why": "Średnia trzeciej i czwartej liczby."
+        }
+      ],
+      "solution": "Odpowiedź: $7{,}5$.",
+      "trap": "Liczenie mediany bez porządkowania.",
+      "verify": "Trzy liczby są mniejsze od $7{,}5$ i trzy większe."
+    }
+  ]
+}

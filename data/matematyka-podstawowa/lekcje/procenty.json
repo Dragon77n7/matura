@@ -1,86 +1,433 @@
 {
   "topic": "procenty",
   "title": "Procenty",
-  "minutes": 20,
-  "intro": "Procenty to matematyka z życia: obniżki, podwyżki, lokaty, podatki. Na maturze najczęściej trzeba policzyć cenę po zmianie, cenę sprzed zmiany albo rozróżnić procenty od punktów procentowych.",
+  "minutes": 60,
+  "intro": "Cały dział opiera się na jednym pytaniu: **procent czego?** Kto wie, co jest całością ($100\\%$), ten rozwiąże każde zadanie. Zobaczysz też, dlaczego zamiast dodawać procenty, wygodniej **mnożyć**.",
   "sections": [
     {
+      "type": "text",
+      "id": "procent",
+      "title": "Procent to setna część – ale czego?",
+      "body": "Słowo *procent* pochodzi od „na sto”. $1\\%$ to jedna setna: $1\\%=\\dfrac{1}{100}=0{,}01$. Samo „$20\\%$” nic jeszcze nie znaczy – zawsze jest to $20\\%$ **czegoś**.\n\n$20\\%$ z $50$ zł to $10$ zł, a $20\\%$ z $5000$ zł to $1000$ zł. Ten sam procent, zupełnie inne kwoty.\n\nDlatego każde zadanie zaczynaj od pytania: **co jest tu całością?** Pomaga słowo stojące po „procent” albo po „od”: „procent **klasy**”, „wyższa **od ceny w A**”.\n\nProcent liczby to mnożenie: $20\\%$ z $50$ to $0{,}2\\cdot 50=10$."
+    },
+    {
       "type": "definition",
-      "title": "Czym jest procent",
+      "title": "Procent",
       "term": "Procent",
-      "body": "Procent to setna część całości: $1\\%=\\dfrac{1}{100}=0{,}01$.\n\nDlatego $p\\%$ liczby $x$ to $\\dfrac{p}{100}\\cdot x$. Na przykład $15\\%$ z $240$ to $0{,}15\\cdot 240=36$.\n\n**Najważniejszy trik:** zamiast liczyć osobno zmianę i dodawać, od razu mnóż przez odpowiednią liczbę:\n- podwyżka o $20\\%$ → mnożymy przez $1{,}2$ (zostaje $100\\%+20\\%=120\\%$),\n- obniżka o $20\\%$ → mnożymy przez $0{,}8$ (zostaje $100\\%-20\\%=80\\%$)."
+      "body": "$p\\%$ liczby $x$ to $\\dfrac{p}{100}\\cdot x$.\n\nZamiana na ułamek dziesiętny: przesuń przecinek o **dwa** miejsca w lewo. $35\\%=0{,}35$, $5\\%=0{,}05$, $120\\%=1{,}2$, $0{,}5\\%=0{,}005$."
+    },
+    {
+      "type": "text",
+      "id": "jaki-procent",
+      "title": "Jakim procentem jednej liczby jest druga?",
+      "body": "Dzielimy **część przez całość** i zamieniamy na procent. $12$ osób z $30$ to $\\dfrac{12}{30}=0{,}4=40\\%$.\n\nZmianę procentową liczymy tak samo, a całością jest zawsze **stan początkowy**:\n\n$$\\dfrac{\\text{zmiana}}{\\text{stan początkowy}}\\cdot 100\\%$$\n\nWzrost z $20$ do $25$ to $\\dfrac{5}{20}=25\\%$, a spadek z $25$ do $20$ to $\\dfrac{5}{25}=20\\%$. Ta sama różnica, inny procent – bo zmieniła się całość."
     },
     {
       "type": "formulas",
-      "title": "Wzory",
+      "title": "Podstawowe wzory",
       "items": [
-        { "name": "p procent liczby x", "formula": "\\dfrac{p}{100}\\cdot x" },
-        { "name": "Jakim procentem liczby a jest liczba b", "formula": "\\dfrac{b}{a}\\cdot 100\\%", "note": "Dzielimy przez liczbę, **od której** liczymy procent." },
-        { "name": "Wartość po podwyżce o p%", "formula": "x\\cdot\\left(1+\\dfrac{p}{100}\\right)" },
-        { "name": "Wartość po obniżce o p%", "formula": "x\\cdot\\left(1-\\dfrac{p}{100}\\right)" },
-        { "name": "Kolejne zmiany procentowe", "formula": "x\\cdot\\left(1+\\dfrac{p_1}{100}\\right)\\cdot\\left(1+\\dfrac{p_2}{100}\\right)", "note": "Zmiany **mnożymy**, a nie dodajemy (obniżka ma ujemne $p$)." },
-        { "name": "Procent składany (lokata)", "formula": "K_n=K\\cdot\\left(1+\\dfrac{p}{100}\\right)^{n}", "note": "$K$ – kapitał początkowy, $p$ – oprocentowanie w okresie, $n$ – liczba okresów (kapitalizacji)." }
+        {
+          "name": "$p$ procent liczby $x$",
+          "formula": "\\dfrac{p}{100}\\cdot x"
+        },
+        {
+          "name": "Jakim procentem liczby $a$ jest liczba $b$",
+          "formula": "\\dfrac{b}{a}\\cdot 100\\%",
+          "note": "W mianowniku stoi całość, czyli liczba po słowie „procentem”."
+        }
       ]
     },
     {
+      "type": "example",
+      "level": 1,
+      "title": "Przykład 1 – jaki to procent?",
+      "problem": "Z $80$ zadań w zbiorze rozwiązano $52$. Jaki procent zadań pozostał do rozwiązania?",
+      "idea": "Całością jest $80$ zadań, a częścią – te nierozwiązane.",
+      "steps": [
+        {
+          "text": "Zostało $80-52=28$ zadań.",
+          "why": "Pytanie dotyczy pozostałych, a nie rozwiązanych."
+        },
+        {
+          "text": "$\\dfrac{28}{80}=0{,}35=35\\%$.",
+          "why": "Część przez całość."
+        }
+      ],
+      "answer": "$35\\%$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "$7\\%$ to",
+          "options": [
+            "$0{,}7$",
+            "$0{,}07$",
+            "$7$"
+          ],
+          "answer": 1,
+          "why": [
+            "To $70\\%$.",
+            "$7$ setnych.",
+            "To $700\\%$."
+          ]
+        },
+        {
+          "question": "Liczba uczniów wzrosła z $40$ do $50$. To wzrost o",
+          "options": [
+            "$25\\%$",
+            "$20\\%$",
+            "$10\\%$"
+          ],
+          "answer": 0,
+          "why": [
+            "$\\frac{10}{40}=25\\%$ – dzielimy przez stan początkowy.",
+            "Podzielono przez nową liczbę: $\\frac{10}{50}$.",
+            "Przybyło $10$ osób, a nie $10\\%$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "podwyzki",
+      "title": "Podwyżka i obniżka jednym mnożeniem",
+      "body": "Podwyżkę o $20\\%$ można liczyć w dwóch krokach: policz $20\\%$, potem dodaj. Można też zauważyć, że po podwyżce płacimy $100\\%+20\\%=120\\%$ starej ceny, czyli **mnożymy przez $1{,}2$**.\n\n- wzrost o $20\\%$: mnożnik $1{,}2$,\n- spadek o $20\\%$: mnożnik $0{,}8$,\n- wzrost o $3\\%$: mnożnik $1{,}03$ (nie $1{,}3$!),\n- wzrost o $200\\%$: mnożnik $3$, bo $100\\%+200\\%=300\\%$.\n\nMnożnik to najważniejsze narzędzie w tym dziale. Dzięki niemu kolejne zmiany i zadania „wstecz” stają się zwykłym mnożeniem i dzieleniem."
+    },
+    {
+      "type": "text",
+      "id": "odwrotne",
+      "title": "Cena przed zmianą – liczenie wstecz",
+      "body": "Kurtka po obniżce o $20\\%$ kosztuje $160$ zł. Ile kosztowała wcześniej?\n\nKusi, żeby dodać $20\\%$ do $160$ zł: wyszłoby $192$ zł. Sprawdźmy: obniżka $192$ zł o $20\\%$ daje $153{,}60$ zł, a nie $160$ zł. Błąd wziął się stąd, że $20\\%$ liczono od **starej**, a nie nowej ceny.\n\nPoprawnie: nieznana stara cena $x$ została pomnożona przez $0{,}8$. Żeby cofnąć mnożenie, dzielimy:\n\n$$0{,}8x=160,\\qquad x=160:0{,}8=200$$\n\n**Zasada:** do przodu mnożymy przez mnożnik, wstecz przez niego dzielimy."
+    },
+    {
+      "type": "formulas",
+      "title": "Zmiany procentowe",
+      "items": [
+        {
+          "name": "Wartość po podwyżce o $p\\%$",
+          "formula": "x\\cdot\\left(1+\\dfrac{p}{100}\\right)"
+        },
+        {
+          "name": "Wartość po obniżce o $p\\%$",
+          "formula": "x\\cdot\\left(1-\\dfrac{p}{100}\\right)"
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "level": 1,
+      "title": "Przykład 2 – cena przed podwyżką",
+      "problem": "Po podwyżce o $15\\%$ abonament kosztuje $69$ zł. Ile kosztował wcześniej?",
+      "idea": "$69$ zł to $115\\%$ nieznanej ceny.",
+      "steps": [
+        {
+          "text": "$1{,}15x=69$.",
+          "why": "Stara cena została pomnożona przez $1{,}15$."
+        },
+        {
+          "text": "$x=69:1{,}15=60$.",
+          "why": "Dzielenie cofa mnożenie."
+        }
+      ],
+      "answer": "$60$ zł"
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 3 – roztwór",
+      "problem": "Ile wody trzeba dolać do $300$ g roztworu soli o stężeniu $12\\%$, żeby stężenie spadło do $9\\%$?",
+      "idea": "Ilość soli się nie zmienia – zmienia się tylko masa całości.",
+      "steps": [
+        {
+          "text": "Sól: $0{,}12\\cdot 300=36$ (g).",
+          "why": "$12\\%$ masy roztworu to sól."
+        },
+        {
+          "text": "Po dolaniu $w$ gramów wody: $0{,}09(300+w)=36$.",
+          "why": "Te same $36$ g to teraz $9\\%$ nowej masy."
+        },
+        {
+          "text": "$300+w=36:0{,}09=400$, więc $w=100$.",
+          "why": "Dzielimy przez $0{,}09$ i odejmujemy $300$."
+        }
+      ],
+      "answer": "$100$ g"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Spadek o $4\\%$ to pomnożenie przez",
+          "options": [
+            "$0{,}6$",
+            "$0{,}04$",
+            "$0{,}96$"
+          ],
+          "answer": 2,
+          "why": [
+            "To spadek o $40\\%$.",
+            "Zostałoby tylko $4\\%$ ceny.",
+            "$100\\%-4\\%=96\\%$."
+          ]
+        },
+        {
+          "question": "Po podwyżce o $25\\%$ towar kosztuje $100$ zł. Wcześniej kosztował",
+          "options": [
+            "$75$ zł",
+            "$80$ zł",
+            "$125$ zł"
+          ],
+          "answer": 1,
+          "why": [
+            "Odjęto $25\\%$ od nowej ceny. $75\\cdot 1{,}25=93{,}75$.",
+            "$100:1{,}25=80$.",
+            "To kolejna podwyżka, a nie powrót."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "kolejne",
+      "title": "Kilka zmian po kolei – dlaczego procentów się nie dodaje?",
+      "body": "Cena $100$ zł rośnie o $10\\%$, a potem spada o $10\\%$. Czy wraca do $100$ zł?\n\n- Po podwyżce: $100+10=110$ zł.\n- Obniżka to $10\\%$ ze **$110$** zł, czyli $11$ zł. Zostaje $99$ zł.\n\nDruga zmiana działa na inną całość niż pierwsza. Dlatego kolejne zmiany **mnożymy**: $1{,}1\\cdot 0{,}9=0{,}99$, czyli cena spadła o $1\\%$.\n\nTo samo z dwiema obniżkami po $50\\%$: $0{,}5\\cdot 0{,}5=0{,}25$. Cena nie spada do zera, tylko do jednej czwartej."
+    },
+    {
+      "type": "text",
+      "id": "lokaty",
+      "title": "Lokaty i procent składany",
+      "body": "Bank dopisuje odsetki do konta (to się nazywa **kapitalizacja**), a w następnym roku liczy odsetki już od większej kwoty. Co roku kwota jest więc mnożona przez ten sam mnożnik.\n\n$1000$ zł na $10\\%$: po roku $1000\\cdot 1{,}1$, po dwóch latach $1000\\cdot 1{,}1\\cdot 1{,}1$, po trzech $1000\\cdot 1{,}1^{3}=1331$ zł.\n\nGdyby odsetki były stałe, po trzech latach byłoby $1300$ zł. Dodatkowe $31$ zł to odsetki od odsetek. Stan konta w kolejnych latach tworzy **ciąg geometryczny**."
+    },
+    {
+      "type": "formulas",
+      "title": "Kolejne zmiany i lokaty",
+      "items": [
+        {
+          "name": "Kolejne zmiany procentowe",
+          "formula": "x\\cdot\\left(1+\\dfrac{p_1}{100}\\right)\\cdot\\left(1+\\dfrac{p_2}{100}\\right)",
+          "note": "Przy obniżce zamiast plusa piszemy minus."
+        },
+        {
+          "name": "Procent składany (lokata)",
+          "formula": "K_n=K\\cdot\\left(1+\\dfrac{p}{100}\\right)^{n}",
+          "note": "$n$ – liczba okresów kapitalizacji, $p$ – oprocentowanie **jednego** okresu. Przy kapitalizacji półrocznej bierzemy połowę rocznego."
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 4 – dwie zmiany",
+      "problem": "Cena akcji wzrosła o $60\\%$, a potem spadła o $40\\%$. Jak w sumie zmieniła się cena?",
+      "idea": "Mnożymy mnożniki i porównujemy z $1$.",
+      "steps": [
+        {
+          "text": "$1{,}6\\cdot 0{,}6=0{,}96$.",
+          "why": "Spadek działa na cenę po wzroście."
+        },
+        {
+          "text": "$0{,}96$ to $96\\%$, więc cena spadła o $4\\%$.",
+          "why": "Do całości brakuje $4\\%$."
+        }
+      ],
+      "answer": "Spadła o $4\\%$."
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 5 – kapitalizacja półroczna",
+      "problem": "Wpłacono $10000$ zł na rok, oprocentowanie roczne $6\\%$, odsetki dopisywane co pół roku. Ile będzie na lokacie po roku (bez podatku)?",
+      "idea": "W roku są dwa okresy, w każdym połowa rocznego oprocentowania.",
+      "steps": [
+        {
+          "text": "Oprocentowanie półroczne: $6\\%:2=3\\%$.",
+          "why": "$6\\%$ to stawka za cały rok."
+        },
+        {
+          "text": "$10000\\cdot 1{,}03^{2}=10000\\cdot 1{,}0609=10609$.",
+          "why": "Dwa okresy to dwa mnożenia przez $1{,}03$."
+        }
+      ],
+      "answer": "$10609$ zł"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Dwie kolejne podwyżki o $10\\%$ dają łącznie",
+          "options": [
+            "$21\\%$",
+            "$20\\%$",
+            "$100\\%$"
+          ],
+          "answer": 0,
+          "why": [
+            "$1{,}1\\cdot 1{,}1=1{,}21$.",
+            "Procentów od różnych kwot nie dodajemy.",
+            "$10\\cdot 10=100$, ale procentów tak się nie mnoży – mnożymy mnożniki."
+          ]
+        },
+        {
+          "question": "Kwota $K$ na $3$ lata, oprocentowanie $2\\%$, kapitalizacja roczna. Po tym czasie jest",
+          "options": [
+            "$K\\cdot 1{,}06$",
+            "$K\\cdot 1{,}02^{3}$",
+            "$K\\cdot 1{,}2^{3}$"
+          ],
+          "answer": 1,
+          "why": [
+            "To odsetki stałe, bez dopisywania do kapitału.",
+            "Trzy mnożenia przez $1{,}02$.",
+            "$1{,}2$ to wzrost o $20\\%$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "punkty",
+      "title": "Procenty a punkty procentowe",
+      "body": "Bezrobocie spadło z $10\\%$ do $8\\%$. O ile?\n\n- O **$2$ punkty procentowe** – to zwykła różnica $10-8$.\n- O **$20\\%$** – bo $2$ to jedna piąta z $10$.\n\nOba zdania są prawdziwe, ale „spadło o $2\\%$” – już nie. Punkt procentowy to jednostka, w której podajemy różnicę między dwiema wielkościami wyrażonymi w procentach."
+    },
+    {
       "type": "definition",
-      "title": "Punkty procentowe",
+      "title": "Punkt procentowy",
       "term": "Punkt procentowy",
-      "body": "Punkty procentowe (p.p.) opisują **różnicę dwóch procentów**.\n\nPrzykład: oprocentowanie lokaty wzrosło z $4\\%$ do $5\\%$.\n- Wzrosło o $1$ **punkt procentowy** ($5-4=1$).\n- Wzrosło o $25\\%$ (bo $\\dfrac{1}{4}=0{,}25$ – zmiana w stosunku do starej wartości)."
+      "body": "To jednostka różnicy między wartościami podanymi w procentach. Zmiana z $a\\%$ do $b\\%$ to zmiana o $b-a$ punktów procentowych, a względnie – o $\\dfrac{b-a}{a}\\cdot 100\\%$."
     },
     {
       "type": "example",
-      "title": "Przykład 1 – cena przed podwyżką",
-      "problem": "Po podwyżce o $15\\%$ książka kosztuje $92$ zł. Ile kosztowała przed podwyżką?",
+      "level": 2,
+      "title": "Przykład 6 – punkty procentowe",
+      "problem": "Oprocentowanie kredytu wzrosło z $5\\%$ do $6\\%$. O ile punktów procentowych i o ile procent wzrosło?",
+      "idea": "Liczymy osobno różnicę i zmianę względną.",
       "steps": [
-        "Oznaczamy starą cenę przez $x$. Po podwyżce: $1{,}15x$.",
-        "Równanie: $1{,}15x=92$.",
-        "$x=\\dfrac{92}{1{,}15}=80$ zł.",
-        "Sprawdzenie: $15\\%$ z $80$ to $12$, a $80+12=92$. Zgadza się."
+        {
+          "text": "Różnica: $6-5=1$ punkt procentowy.",
+          "why": "Odejmujemy wartości podane w procentach."
+        },
+        {
+          "text": "Zmiana względna: $\\dfrac{1}{5}=0{,}2=20\\%$.",
+          "why": "Przyrost dzielimy przez stan początkowy."
+        }
       ],
-      "answer": "$80$ zł"
+      "answer": "O $1$ punkt procentowy, czyli o $20\\%$."
     },
     {
       "type": "example",
-      "title": "Przykład 2 – lokata",
-      "problem": "Wpłacamy $2000$ zł na lokatę z oprocentowaniem $5\\%$ w skali roku, kapitalizacja roczna. Ile będzie na lokacie po $2$ latach (bez podatku)?",
+      "level": 3,
+      "title": "Przykład 7 – nieznany procent",
+      "problem": "Cenę $500$ zł dwa razy obniżono o ten sam procent $p$. Nowa cena to $405$ zł. Oblicz $p$.",
+      "idea": "Dwa takie same mnożenia dają kwadrat mnożnika.",
       "steps": [
-        "Po roku: $2000\\cdot 1{,}05=2100$ zł.",
-        "Po drugim roku procent liczy się już od $2100$: $2100\\cdot 1{,}05=2205$ zł.",
-        "Wzorem: $K_2=2000\\cdot 1{,}05^{2}=2000\\cdot 1{,}1025=2205$ zł."
+        {
+          "text": "$500\\cdot k^{2}=405$, gdzie $k=1-\\dfrac{p}{100}$.",
+          "why": "Każda obniżka mnoży cenę przez to samo $k$."
+        },
+        {
+          "text": "$k^{2}=0{,}81$, więc $k=0{,}9$.",
+          "why": "Dzielimy przez $500$ i pierwiastkujemy. $k$ jest dodatnie, bo cena jest dodatnia."
+        },
+        {
+          "text": "$1-\\dfrac{p}{100}=0{,}9$, więc $p=10$.",
+          "why": "Do jedności brakuje $0{,}1$, czyli $10\\%$."
+        }
       ],
-      "answer": "$2205$ zł"
+      "answer": "$p=10$"
     },
     {
       "type": "example",
-      "title": "Przykład 3 – jakim procentem",
-      "problem": "W klasie jest $12$ dziewcząt i $18$ chłopców. Jaki procent klasy stanowią dziewczęta?",
+      "level": 3,
+      "title": "Przykład 8 – dwie grupy",
+      "problem": "W firmie $30\\%$ pracowników to kobiety. Pracę zdalną wykonuje $80\\%$ kobiet i $20\\%$ mężczyzn. Jaki procent osób pracujących zdalnie stanowią kobiety?",
+      "idea": "Przyjmujemy $100$ pracowników i pilnujemy, co jest całością w każdym zdaniu.",
       "steps": [
-        "Całość to cała klasa: $12+18=30$ osób.",
-        "$\\dfrac{12}{30}=0{,}4=40\\%$."
+        {
+          "text": "Kobiety: $30$, w tym zdalnie $0{,}8\\cdot 30=24$. Mężczyźni: $70$, w tym zdalnie $0{,}2\\cdot 70=14$.",
+          "why": "Procenty liczymy osobno w każdej grupie."
+        },
+        {
+          "text": "Zdalnie pracuje $24+14=38$ osób.",
+          "why": "To jest nowa całość."
+        },
+        {
+          "text": "$\\dfrac{24}{38}\\approx 0{,}63$, czyli około $63\\%$.",
+          "why": "Pytanie dotyczy osób pracujących zdalnie, więc dzielimy przez $38$, a nie przez $100$."
+        }
       ],
-      "answer": "$40\\%$"
+      "answer": "Około $63\\%$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Stopa procentowa wzrosła z $4\\%$ do $6\\%$. To wzrost o",
+          "options": [
+            "$2\\%$",
+            "$50$ punktów procentowych",
+            "$2$ punkty procentowe"
+          ],
+          "answer": 2,
+          "why": [
+            "$2\\%$ z $4\\%$ to tylko $0{,}08\\%$.",
+            "Wzrost względny to $50\\%$, ale różnica to tylko $2$ punkty.",
+            "$6-4=2$."
+          ]
+        },
+        {
+          "question": "Liczba $x$ to $50\\%$ liczby $y$. Wtedy $y$ to",
+          "options": [
+            "$150\\%$ liczby $x$",
+            "$200\\%$ liczby $x$",
+            "$50\\%$ liczby $x$"
+          ],
+          "answer": 1,
+          "why": [
+            "$y$ jest dwa razy większe od $x$, a nie półtora raza.",
+            "$x=0{,}5y$, więc $y=2x$.",
+            "Wtedy $y$ byłoby mniejsze od $x$, a jest odwrotnie."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "exam",
+      "id": "na-maturze",
+      "title": "Na maturze to wygląda tak",
+      "body": "Procenty rzadko mają osobne, duże zadanie, ale przewijają się przez cały arkusz.\n\n- **Zadania zamknięte (zwykle po 1 pkt):** podwyżka i obniżka, cena przed zmianą, „jakim procentem liczby $a$ jest $b$”.\n- **Lokaty:** wybór poprawnego wzoru na procent składany albo obliczenie kwoty po dwóch latach.\n- **W innych działach:** statystyka (diagramy procentowe), prawdopodobieństwo, geometria („pole wzrosło o $44\\%$”), zadania tekstowe z równaniem.\n\nWzór na procent składany jest w „Wybranych wzorach matematycznych”. O zamianę oprocentowania rocznego na półroczne lub kwartalne trzeba zadbać samodzielnie."
     },
     {
       "type": "traps",
+      "id": "pulapki",
       "title": "Typowe pułapki",
       "items": [
-        "Podwyżka o $10\\%$, a potem obniżka o $10\\%$ **nie** daje ceny początkowej: $1{,}1\\cdot 0{,}9=0{,}99$, czyli cena spada o $1\\%$.",
-        "Licząc cenę sprzed podwyżki, **nie** odejmuj procentu od nowej ceny ($92-15\\%$ to błąd). Ułóż równanie $1{,}15x=92$.",
-        "Zawsze ustal, **od czego** liczysz procent – to liczba, przez którą dzielisz.",
-        "Nie myl procentów z punktami procentowymi.",
-        "Przy procencie składanym odsetki doliczane są do kapitału – to potęga, a nie mnożenie przez $n$."
+        "**Procent bez całości.** Zawsze dopisz „procent czego”.",
+        "**$5\\%=0{,}5$.** Poprawnie $0{,}05$.",
+        "**Dodawanie kolejnych zmian.** Mnóż mnożniki.",
+        "**Cofanie obniżki tym samym procentem.** Obniżkę o $20\\%$ cofa podwyżka o $25\\%$.",
+        "**Liczenie wstecz od nowej ceny.** Dziel przez mnożnik.",
+        "**„O” i „do”.** Wzrost **o** $80\\%$ to wzrost **do** $180\\%$.",
+        "**Procenty i punkty procentowe.** Różnica dwóch procentów to punkty.",
+        "**Oprocentowanie roczne przy częstszej kapitalizacji.** Podziel je przez liczbę okresów w roku."
       ]
     },
     {
       "type": "summary",
+      "id": "podsumowanie",
       "title": "Podsumowanie",
       "items": [
+        "Najpierw ustal, co jest całością.",
         "$p\\%$ z $x$ to $\\frac{p}{100}\\cdot x$.",
-        "Podwyżka o $p\\%$ – mnóż przez $1+\\frac{p}{100}$, obniżka – przez $1-\\frac{p}{100}$.",
-        "Kilka zmian – mnożymy czynniki po kolei.",
-        "Cena sprzed zmiany – ułóż równanie.",
-        "Procent składany: $K\\cdot(1+\\frac{p}{100})^{n}$."
+        "Jaki procent? Część podzielona przez całość.",
+        "Zmiana procentowa: przyrost podzielony przez stan **początkowy**.",
+        "Wzrost i spadek to mnożenie przez $1\\pm\\frac{p}{100}$, a liczenie wstecz to dzielenie.",
+        "Kolejne zmiany – iloczyn mnożników. Lokata: $K\\left(1+\\frac{p}{100}\\right)^{n}$.",
+        "W trudnych zadaniach przyjmij wygodną liczbę, np. $100$ osób lub $100$ zł."
       ]
     }
   ]

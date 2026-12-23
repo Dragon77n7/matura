@@ -1,18 +1,18 @@
 {
   "subjectId": "matematyka-podstawowa",
   "topics": [
-    { "id": "potegi-pierwiastki-logarytmy", "name": "Potęgi, pierwiastki i logarytmy", "short": "Potęgi i logarytmy" },
-    { "id": "procenty", "name": "Procenty", "short": "Procenty" },
-    { "id": "wyrazenia-algebraiczne", "name": "Wyrażenia algebraiczne", "short": "Wyrażenia" },
-    { "id": "rownania-nierownosci", "name": "Równania i nierówności", "short": "Równania" },
-    { "id": "funkcja-liniowa", "name": "Funkcja liniowa", "short": "F. liniowa" },
-    { "id": "funkcja-kwadratowa", "name": "Funkcja kwadratowa", "short": "F. kwadratowa" },
-    { "id": "ciagi", "name": "Ciągi", "short": "Ciągi" },
-    { "id": "trygonometria", "name": "Trygonometria", "short": "Trygonometria" },
-    { "id": "planimetria", "name": "Planimetria", "short": "Planimetria" },
-    { "id": "geometria-analityczna", "name": "Geometria analityczna", "short": "Geom. analityczna" },
-    { "id": "stereometria", "name": "Stereometria", "short": "Stereometria" },
-    { "id": "kombinatoryka-prawdopodobienstwo", "name": "Kombinatoryka i prawdopodobieństwo", "short": "Prawdopodobieństwo" },
-    { "id": "statystyka", "name": "Statystyka", "short": "Statystyka" }
+    { "id": "potegi-pierwiastki-logarytmy", "name": "Potęgi, pierwiastki i logarytmy", "short": "Potęgi i logarytmy", "tasksFile": "zadania/potegi-pierwiastki-logarytmy.json" },
+    { "id": "procenty", "name": "Procenty", "short": "Procenty", "tasksFile": "zadania/procenty.json" },
+    { "id": "wyrazenia-algebraiczne", "name": "Wyrażenia algebraiczne", "short": "Wyrażenia", "tasksFile": "zadania/wyrazenia-algebraiczne.json" },
+    { "id": "rownania-nierownosci", "name": "Równania i nierówności", "short": "Równania", "tasksFile": "zadania/rownania-nierownosci.json" },
+    { "id": "funkcja-liniowa", "name": "Funkcja liniowa", "short": "F. liniowa", "tasksFile": "zadania/funkcja-liniowa.json" },
+    { "id": "funkcja-kwadratowa", "name": "Funkcja kwadratowa", "short": "F. kwadratowa", "tasksFile": "zadania/funkcja-kwadratowa.json" },
+    { "id": "ciagi", "name": "Ciągi", "short": "Ciągi", "tasksFile": "zadania/ciagi.json" },
+    { "id": "trygonometria", "name": "Trygonometria", "short": "Trygonometria", "tasksFile": "zadania/trygonometria.json" },
+    { "id": "planimetria", "name": "Planimetria", "short": "Planimetria", "tasksFile": "zadania/planimetria.json" },
+    { "id": "geometria-analityczna", "name": "Geometria analityczna", "short": "Geom. analityczna", "tasksFile": "zadania/geometria-analityczna.json" },
+    { "id": "stereometria", "name": "Stereometria", "short": "Stereometria", "tasksFile": "zadania/stereometria.json" },
+    { "id": "kombinatoryka-prawdopodobienstwo", "name": "Kombinatoryka i prawdopodobieństwo", "short": "Prawdopodobieństwo", "tasksFile": "zadania/kombinatoryka-prawdopodobienstwo.json" },
+    { "id": "statystyka", "name": "Statystyka", "short": "Statystyka", "tasksFile": "zadania/statystyka.json" }
   ]
 }

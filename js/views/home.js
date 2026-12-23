@@ -1,5 +1,6 @@
 // Ekran startowy: przedmioty, ostatni wynik, seria dni nauki.
-import { loadSubjects } from '../core/data.js';
+import { loadSubjects, loadSubject } from '../core/data.js';
+import { reviewQueue, dueNow } from '../core/review.js';
 import { getAttempts, getStreak } from '../core/storage.js';
 import { esc, formatDate, plural } from '../ui/dom.js';
 
@@ -8,6 +9,10 @@ export async function homeView(_params, root) {
   const attempts = getAttempts().filter((a) => a.mode === 'test').sort((a, b) => b.finishedAt - a.finishedAt);
   const last = attempts[0];
   const streak = getStreak();
+  // Zadania wczytujemy tylko wtedy, gdy jest już jakaś historia – pierwszy start strony pozostaje szybki.
+  const SUBJECT = 'matematyka-podstawowa';
+  const history = getAttempts(SUBJECT);
+  const due = history.length ? dueNow(reviewQueue(history, (await loadSubject(SUBJECT)).taskById)).length : 0;
 
   root.innerHTML = `
     <section class="hero">
@@ -15,17 +20,19 @@ export async function homeView(_params, root) {
       <p class="lead">Rozwiąż test diagnozujący, zobacz, które działy już umiesz, a które trzeba powtórzyć.
         Każdy dział ma lekcję z teorią, wzorami i przykładami, a zadania mają wskazówki i rozwiązania krok po kroku. Formuła 2023.</p>
       <div class="hero__actions">
-        <a class="btn btn--big" href="#/test/matematyka-podstawowa/diagnoza-1">Zacznij test diagnozujący</a>
+        <a class="btn btn--big" href="#/test/matematyka-podstawowa/diagnoza-2">Zacznij test diagnozujący</a>
         <a class="btn btn--ghost btn--big" href="#/przedmiot/matematyka-podstawowa">Lekcje i zadania</a>
         <a class="btn btn--ghost btn--big" href="#/wzory/matematyka-podstawowa">Wzory i definicje</a>
       </div>
     </section>
 
+    ${due ? `<a class="card due-card" href="#/powtorki/${SUBJECT}">🔁 Powtórki na dziś: <b>${due} ${plural(due, 'zadanie', 'zadania', 'zadań')}</b> ›</a>` : ''}
+
     ${last || streak ? `<section class="stats">
       ${last ? `<a class="stat card" href="#/wynik/${esc(last.id)}">
         <span class="stat__label">Ostatni test</span>
         <span class="stat__value">${last.percent}%</span>
-        <span class="stat__sub">${esc(formatDate(last.finishedAt, false))} · ${last.passed ? 'zdany próg 30%' : 'poniżej progu 30%'}</span>
+        <span class="stat__sub">${esc(formatDate(last.finishedAt, false))} · ${last.passed ? 'próg 30% osiągnięty' : 'poniżej progu 30%'}</span>
       </a>` : ''}
       <div class="stat card">
         <span class="stat__label">Seria nauki</span>

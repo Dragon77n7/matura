@@ -1,0 +1,1668 @@
+{
+  "subjectId": "matematyka-podstawowa",
+  "topic": "geometria-analityczna",
+  "tasks": [
+    {
+      "id": "mp-ga-01",
+      "topic": "geometria-analityczna",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "punkty",
+      "question": "Środkiem odcinka o końcach $A=(-2,4)$ i $B=(6,0)$ jest punkt",
+      "options": [
+        "$(2,2)$",
+        "$(4,-2)$",
+        "$(8,-4)$",
+        "$(2,-2)$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Współrzędne zostały odjęte zamiast dodane.",
+        "2": "Odjęto współrzędne i nie podzielono przez $2$.",
+        "3": "Błąd znaku w drugiej współrzędnej."
+      },
+      "mistakeKinds": {
+        "1": "znak",
+        "2": "wzor",
+        "3": "znak"
+      },
+      "hints": [
+        "$S=\\left(\\dfrac{x_A+x_B}{2},\\dfrac{y_A+y_B}{2}\\right)$ – średnie współrzędnych."
+      ],
+      "idea": "Środek leży w połowie drogi, i w poziomie, i w pionie. „W połowie” oznacza średnią.",
+      "steps": [
+        {
+          "text": "$\\dfrac{-2+6}{2}=2$",
+          "why": "Średnia pierwszych współrzędnych."
+        },
+        {
+          "text": "$\\dfrac{4+0}{2}=2$",
+          "why": "Średnia drugich współrzędnych."
+        }
+      ],
+      "solution": "$(2,2)$, odpowiedź A.",
+      "solutionGraph": {
+        "x": [
+          -4,
+          8
+        ],
+        "y": [
+          -2,
+          6
+        ],
+        "curves": [
+          {
+            "f": "-1/2*x+3",
+            "from": -2,
+            "to": 6
+          }
+        ],
+        "points": [
+          {
+            "x": -2,
+            "y": 4,
+            "label": "A",
+            "pos": "nw"
+          },
+          {
+            "x": 6,
+            "y": 0,
+            "label": "B",
+            "pos": "ne"
+          },
+          {
+            "x": 2,
+            "y": 2,
+            "label": "S",
+            "pos": "ne"
+          }
+        ],
+        "alt": "Odcinek AB ze środkiem S"
+      },
+      "trap": "Odejmowanie współrzędnych. Różnica daje długość kroku, a nie położenie.",
+      "verify": "Od $A$ do $S$: $4$ w prawo i $2$ w dół. Od $S$ do $B$ tyle samo."
+    },
+    {
+      "id": "mp-ga-04",
+      "topic": "geometria-analityczna",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "okrag",
+      "question": "Środkiem okręgu o równaniu $(x-2)^{2}+(y+5)^{2}=9$ jest punkt",
+      "options": [
+        "$(-2,5)$",
+        "$(2,-5)$",
+        "$(2,5)$",
+        "$(-2,-5)$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Odwrócone oba znaki. W równaniu odejmujemy współrzędne środka.",
+        "2": "$y+5=y-(-5)$, więc druga współrzędna jest ujemna.",
+        "3": "Pierwsza współrzędna powinna być dodatnia: $x-2$ oznacza $2$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "2": "znak",
+        "3": "znak"
+      },
+      "hints": [
+        "Porównaj z $(x-a)^{2}+(y-b)^{2}=r^{2}$."
+      ],
+      "idea": "W równaniu okręgu współrzędne środka stoją z przeciwnym znakiem.",
+      "steps": [
+        {
+          "text": "$x-2$ oznacza $a=2$.",
+          "why": "Porównujemy ze wzorem, w którym jest minus."
+        },
+        {
+          "text": "$y+5=y-(-5)$ oznacza $b=-5$.",
+          "why": "Plus zapisujemy jako odejmowanie liczby ujemnej."
+        }
+      ],
+      "solution": "$(2,-5)$, odpowiedź B.",
+      "trap": "Przepisanie liczb razem ze znakami.",
+      "verify": "Dla środka oba nawiasy są zerami: $2-2=0$, $-5+5=0$."
+    },
+    {
+      "id": "mp-ga-05",
+      "topic": "geometria-analityczna",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "okrag",
+      "question": "Oblicz promień okręgu o równaniu $x^{2}+y^{2}=49$.",
+      "answer": [
+        "7"
+      ],
+      "answerDisplay": "$r=7$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "49",
+          "kind": "wzor",
+          "text": "Po prawej stronie stoi **kwadrat** promienia."
+        },
+        {
+          "value": "24,5",
+          "kind": "wzor",
+          "text": "Podzielono przez $2$ zamiast spierwiastkować."
+        }
+      ],
+      "hints": [
+        "$r^{2}=49$"
+      ],
+      "idea": "Równanie okręgu to twierdzenie Pitagorasa, więc po prawej stronie jest $r^{2}$.",
+      "steps": [
+        {
+          "text": "$r^{2}=49$, więc $r=7$.",
+          "why": "Promień jest dodatni."
+        }
+      ],
+      "solution": "Odpowiedź: $r=7$.",
+      "trap": "Odczytanie $49$ jako promienia.",
+      "verify": "Punkt $(7,0)$ leży na okręgu: $49+0=49$, i jest odległy od środka o $7$."
+    },
+    {
+      "id": "mp-ga-06",
+      "topic": "geometria-analityczna",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "symetrie",
+      "question": "Obrazem punktu $P=(3,-4)$ w symetrii względem osi $Ox$ jest punkt",
+      "options": [
+        "$(-3,-4)$",
+        "$(-3,4)$",
+        "$(3,4)$",
+        "$(-4,3)$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "To symetria względem osi $Oy$.",
+        "1": "To symetria względem punktu $(0,0)$ – zmieniły się oba znaki.",
+        "3": "Zamieniono współrzędne miejscami."
+      },
+      "mistakeKinds": {
+        "0": "odczyt",
+        "1": "odczyt",
+        "3": "odczyt"
+      },
+      "hints": [
+        "Oś $Ox$ to lustro. Która współrzędna się nie zmieni?"
+      ],
+      "idea": "Odbicie w poziomym lustrze zostawia położenie lewo–prawo, a odwraca górę i dół.",
+      "steps": [
+        {
+          "text": "Pierwsza współrzędna zostaje: $3$.",
+          "why": "Punkt porusza się pionowo."
+        },
+        {
+          "text": "Druga zmienia znak: $4$.",
+          "why": "Obraz jest tak samo daleko od osi, ale po drugiej stronie."
+        }
+      ],
+      "solution": "$(3,4)$, odpowiedź C.",
+      "trap": "Zmiana znaku tej współrzędnej, która nazywa się tak jak oś. Przy osi $Ox$ zmienia się $y$.",
+      "verify": "Środek odcinka łączącego $(3,-4)$ i $(3,4)$ to $(3,0)$ – leży na osi $Ox$."
+    },
+    {
+      "id": "mp-ga-07",
+      "topic": "geometria-analityczna",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "proste",
+      "question": "Punkt $(2,1)$ należy do prostej o równaniu",
+      "options": [
+        "$y=2x-1$",
+        "$y=-x+1$",
+        "$y=x+2$",
+        "$y=3x-5$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Dla $x=2$ wychodzi $3$.",
+        "1": "Dla $x=2$ wychodzi $-1$.",
+        "2": "Dla $x=2$ wychodzi $4$."
+      },
+      "mistakeKinds": {
+        "0": "rachunek",
+        "1": "rachunek",
+        "2": "odczyt"
+      },
+      "hints": [
+        "Wstaw $x=2$ do każdego równania."
+      ],
+      "idea": "Punkt leży na prostej, gdy jego współrzędne spełniają równanie.",
+      "steps": [
+        {
+          "text": "$3\\cdot 2-5=1$",
+          "why": "Wartość zgadza się z drugą współrzędną punktu."
+        }
+      ],
+      "solution": "$y=3x-5$, odpowiedź D.",
+      "trap": "Szukanie w równaniu liczb $2$ i $1$. Ich obecność nic nie znaczy.",
+      "verify": "Pozostałe proste dla $x=2$ dają $3$, $-1$ i $4$."
+    },
+    {
+      "id": "mp-ga-08",
+      "topic": "geometria-analityczna",
+      "type": "truefalse",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "proste",
+      "question": "Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Punkt $(1,5)$ leży na prostej $y=2x+3$.",
+          "answer": true,
+          "why": "$2\\cdot 1+3=5$."
+        },
+        {
+          "text": "Proste $y=3x+1$ i $y=-3x+1$ są równoległe.",
+          "answer": false,
+          "why": "Współczynniki $3$ i $-3$ są różne. Proste przecinają się w punkcie $(0,1)$."
+        }
+      ],
+      "mistakes": {
+        "0": "$2\\cdot 1+3=5$.",
+        "1": "Współczynniki $3$ i $-3$ są różne. Proste przecinają się w punkcie $(0,1)$."
+      },
+      "mistakeKinds": {
+        "0": "rachunek",
+        "1": "znak"
+      },
+      "hints": [
+        "Proste równoległe mają równe współczynniki kierunkowe."
+      ],
+      "idea": "Pierwsze zdanie sprawdzamy podstawieniem, drugie – porównaniem liczb stojących przy $x$.",
+      "steps": [
+        {
+          "text": "$2\\cdot 1+3=5$. Prawda.",
+          "why": "Współrzędne spełniają równanie."
+        },
+        {
+          "text": "$3\\ne -3$. Fałsz.",
+          "why": "Jedna prosta rośnie, a druga maleje."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Pominięcie znaku przy porównywaniu współczynników.",
+      "verify": "Obie proste przechodzą przez $(0,1)$, więc nie mogą być równoległe i różne."
+    },
+    {
+      "id": "mp-ga-09",
+      "topic": "geometria-analityczna",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "punkty",
+      "question": "Punkt $S=(4,1)$ jest środkiem odcinka $AB$, gdzie $A=(1,3)$. Podaj pierwszą współrzędną punktu $B$.",
+      "answer": [
+        "7"
+      ],
+      "answerDisplay": "$x_B=7$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "2,5",
+          "kind": "odczyt",
+          "text": "To środek odcinka $AS$. Szukany jest drugi **koniec**."
+        },
+        {
+          "value": "8",
+          "kind": "rachunek",
+          "text": "To $2\\cdot 4$. Trzeba jeszcze odjąć $1$."
+        }
+      ],
+      "hints": [
+        "$\\dfrac{1+x_B}{2}=4$"
+      ],
+      "idea": "Od $A$ do $S$ jest tyle samo co od $S$ do $B$. Można powtórzyć ten sam krok.",
+      "steps": [
+        {
+          "text": "$\\dfrac{1+x_B}{2}=4$",
+          "why": "Środek to średnia współrzędnych końców."
+        },
+        {
+          "text": "$1+x_B=8$, więc $x_B=7$.",
+          "why": "Mnożymy przez $2$ i odejmujemy $1$."
+        }
+      ],
+      "solution": "Odpowiedź: $x_B=7$.",
+      "trap": "Liczenie średniej ze znanych liczb. Tu średnia jest dana, a szukamy końca.",
+      "verify": "Krok od $1$ do $4$ to $3$, a $4+3=7$."
+    },
+    {
+      "id": "mp-ga-10",
+      "topic": "geometria-analityczna",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "proste",
+      "question": "Prosta równoległa do osi $Ox$ i przechodząca przez punkt $(3,-2)$ ma równanie",
+      "options": [
+        "$y=-2$",
+        "$x=3$",
+        "$y=3$",
+        "$x=-2$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "To prosta pionowa, równoległa do osi $Oy$.",
+        "2": "Wzięto pierwszą współrzędną zamiast drugiej.",
+        "3": "Prosta pionowa i zła współrzędna."
+      },
+      "mistakeKinds": {
+        "1": "odczyt",
+        "2": "odczyt",
+        "3": "odczyt"
+      },
+      "hints": [
+        "Na prostej poziomej wszystkie punkty mają tę samą wysokość."
+      ],
+      "idea": "Równoległa do osi $Ox$ znaczy pozioma. Stała jest wysokość, czyli $y$.",
+      "steps": [
+        {
+          "text": "Wszystkie punkty prostej mają drugą współrzędną równą $-2$, więc $y=-2$.",
+          "why": "Pierwsza współrzędna może być dowolna, dlatego nie ma jej w równaniu."
+        }
+      ],
+      "solution": "$y=-2$, odpowiedź A.",
+      "trap": "Skojarzenie „oś $Ox$, więc $x=$”.",
+      "verify": "Oś $Ox$ sama ma równanie $y=0$ – tej samej postaci."
+    },
+    {
+      "id": "mp-ga-02",
+      "topic": "geometria-analityczna",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "proste",
+      "question": "Proste o równaniach $y=2x+1$ oraz $y=ax-3$ są prostopadłe. Wtedy",
+      "extra": true,
+      "options": [
+        "$a=-\\dfrac{1}{2}$",
+        "$a=2$",
+        "$a=\\dfrac{1}{2}$",
+        "$a=-2$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "$a=2$ daje proste **równoległe**, a nie prostopadłe.",
+        "2": "Odwrotność jest dobra, ale brakuje zmiany znaku.",
+        "3": "Zmieniony znak, ale potrzebna też odwrotność liczby."
+      },
+      "mistakeKinds": {
+        "1": "wzor",
+        "2": "znak",
+        "3": "wzor"
+      },
+      "hints": [
+        "Proste prostopadłe: $a_1\\cdot a_2=-1$."
+      ],
+      "idea": "Obrót o kąt prosty odwraca „schodek” prostej i zmienia jego kierunek, stąd odwrotność ze zmienionym znakiem.",
+      "steps": [
+        {
+          "text": "$2\\cdot a=-1$",
+          "why": "Warunek prostopadłości prostych."
+        },
+        {
+          "text": "$a=-\\dfrac12$",
+          "why": "Dzielimy przez $2$."
+        }
+      ],
+      "solution": "$a=-\\dfrac{1}{2}$, odpowiedź A.",
+      "trap": "Wykonanie tylko jednej z dwóch zmian.",
+      "verify": "$2\\cdot\\left(-\\dfrac12\\right)=-1$."
+    },
+    {
+      "id": "mp-ga-03",
+      "topic": "geometria-analityczna",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "punkty",
+      "question": "Oblicz długość odcinka o końcach $A=(1,2)$ i $B=(4,6)$.",
+      "answer": [
+        "5"
+      ],
+      "answerDisplay": "$|AB|=5$",
+      "inputHint": "Wpisz liczbę (może być z pierwiastkiem, np. 2√5)",
+      "mistakes": [
+        {
+          "value": "25",
+          "kind": "wzor",
+          "text": "Zapomniany pierwiastek na końcu: $\\sqrt{25}=5$."
+        },
+        {
+          "value": "7",
+          "kind": "wzor",
+          "text": "Długość to nie suma różnic. Trzeba użyć wzoru z pierwiastkiem (Pitagoras)."
+        }
+      ],
+      "hints": [
+        "$|AB|=\\sqrt{(x_B-x_A)^{2}+(y_B-y_A)^{2}}$."
+      ],
+      "idea": "Odcinek jest przeciwprostokątną trójkąta o bokach poziomym i pionowym. Wzór na długość to twierdzenie Pitagorasa.",
+      "steps": [
+        {
+          "text": "W poziomie: $4-1=3$, w pionie: $6-2=4$.",
+          "why": "To przyprostokątne."
+        },
+        {
+          "text": "$|AB|=\\sqrt{3^{2}+4^{2}}=\\sqrt{25}=5$",
+          "why": "Pitagoras."
+        }
+      ],
+      "solution": "Odpowiedź: $|AB|=5$.",
+      "solutionGraph": {
+        "x": [
+          -1,
+          6
+        ],
+        "y": [
+          0,
+          7
+        ],
+        "curves": [
+          {
+            "f": "4/3*x+2/3",
+            "from": 1,
+            "to": 4
+          },
+          {
+            "f": "2",
+            "from": 1,
+            "to": 4,
+            "style": "ghost"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 2,
+            "label": "A",
+            "pos": "w"
+          },
+          {
+            "x": 4,
+            "y": 6,
+            "label": "B",
+            "pos": "ne"
+          }
+        ],
+        "alt": "Odcinek AB jako przeciwprostokątna",
+        "segments": [
+          {
+            "x1": 4,
+            "y1": 2,
+            "x2": 4,
+            "y2": 6
+          }
+        ]
+      },
+      "trap": "Dodanie $3+4$ zamiast użycia Pitagorasa.",
+      "verify": "Długość musi być większa od $4$ i mniejsza od $7$ – i jest."
+    },
+    {
+      "id": "mp-ga-11",
+      "topic": "geometria-analityczna",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "proste",
+      "question": "Wyznacz równanie prostej równoległej do prostej $y=-2x+7$ i przechodzącej przez punkt $P=(3,-1)$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie współczynnika kierunkowego $a=-2$ i podstawienie współrzędnych punktu $P$."
+        },
+        {
+          "points": 1,
+          "text": "Podanie równania $y=-2x+5$."
+        }
+      ],
+      "noPoints": [
+        "Współczynnik $\\dfrac12$ (prosta prostopadła).",
+        "Zamienione współrzędne punktu przy podstawianiu."
+      ],
+      "final": [
+        "y=-2x+5"
+      ],
+      "hints": [
+        "Równoległa ma ten sam współczynnik kierunkowy."
+      ],
+      "idea": "Kierunek bierzemy z danej prostej, a położenie z punktu.",
+      "steps": [
+        {
+          "text": "$y=-2x+b$",
+          "why": "Proste równoległe mają równe współczynniki przy $x$."
+        },
+        {
+          "text": "$-1=-2\\cdot 3+b$, więc $b=5$.",
+          "why": "Punkt $P$ leży na szukanej prostej, więc spełnia jej równanie."
+        },
+        {
+          "text": "$y=-2x+5$",
+          "why": "Zapisujemy pełne równanie."
+        }
+      ],
+      "solution": "Odpowiedź: $y=-2x+5$.",
+      "solutionGraph": {
+        "x": [
+          -2,
+          7
+        ],
+        "y": [
+          -5,
+          8
+        ],
+        "curves": [
+          {
+            "f": "-2x+5"
+          },
+          {
+            "f": "-2x+7",
+            "style": "ghost"
+          }
+        ],
+        "points": [
+          {
+            "x": 3,
+            "y": -1,
+            "label": "P",
+            "pos": "w"
+          }
+        ],
+        "alt": "Dwie proste równoległe, jedna przez punkt P"
+      },
+      "trap": "Pozostawienie $b=7$.",
+      "verify": "$-2\\cdot 3+5=-1$."
+    },
+    {
+      "id": "mp-ga-12",
+      "topic": "geometria-analityczna",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "przeciecie",
+      "question": "Proste $y=2x-3$ i $y=-x+6$ przecinają się w punkcie",
+      "options": [
+        "$(1,5)$",
+        "$(3,3)$",
+        "$(3,-3)$",
+        "$(9,-3)$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Ten punkt leży tylko na drugiej prostej.",
+        "2": "Dobra pierwsza współrzędna, błąd znaku w drugiej.",
+        "3": "Leży na drugiej prostej, ale dla pierwszej $2\\cdot 9-3=15$."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "2": "znak",
+        "3": "znak"
+      },
+      "hints": [
+        "W punkcie przecięcia obie proste mają tę samą wysokość."
+      ],
+      "idea": "Punkt wspólny spełnia oba równania, więc prawe strony muszą być równe.",
+      "steps": [
+        {
+          "text": "$2x-3=-x+6$, więc $3x=9$ i $x=3$.",
+          "why": "Przyrównujemy wartości $y$."
+        },
+        {
+          "text": "$y=2\\cdot 3-3=3$",
+          "why": "Wstawiamy do jednego z równań."
+        }
+      ],
+      "solution": "$(3,3)$, odpowiedź B.",
+      "trap": "Sprawdzenie odpowiedzi tylko w jednym równaniu.",
+      "verify": "$-3+6=3$ – druga prosta też się zgadza."
+    },
+    {
+      "id": "mp-ga-13",
+      "topic": "geometria-analityczna",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "okrag",
+      "question": "Odcinek o końcach $A=(-1,2)$ i $B=(5,10)$ jest średnicą okręgu. Równanie tego okręgu to",
+      "options": [
+        "$(x-2)^{2}+(y-6)^{2}=100$",
+        "$(x+2)^{2}+(y+6)^{2}=25$",
+        "$(x-2)^{2}+(y-6)^{2}=25$",
+        "$(x-2)^{2}+(y-6)^{2}=5$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "$100$ to kwadrat **średnicy**. Promień to $5$.",
+        "1": "Odwrócone znaki współrzędnych środka.",
+        "3": "Po prawej stronie ma być $r^{2}$, a nie $r$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "znak",
+        "3": "wzor"
+      },
+      "hints": [
+        "Środek okręgu to środek średnicy."
+      ],
+      "idea": "Okrąg opisują środek i promień. Oba wyznaczymy z końców średnicy.",
+      "steps": [
+        {
+          "text": "Środek: $\\left(\\dfrac{-1+5}{2},\\dfrac{2+10}{2}\\right)=(2,6)$.",
+          "why": "Średnie współrzędnych."
+        },
+        {
+          "text": "Średnica: $\\sqrt{6^{2}+8^{2}}=10$, więc $r=5$.",
+          "why": "Promień to połowa średnicy."
+        },
+        {
+          "text": "$(x-2)^{2}+(y-6)^{2}=25$",
+          "why": "Podstawiamy środek i $r^{2}$."
+        }
+      ],
+      "solution": "$(x-2)^{2}+(y-6)^{2}=25$, odpowiedź C.",
+      "trap": "Użycie średnicy zamiast promienia.",
+      "verify": "Punkt $A$: $(-3)^{2}+(-4)^{2}=9+16=25$."
+    },
+    {
+      "id": "mp-ga-14",
+      "topic": "geometria-analityczna",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "okrag",
+      "question": "Każdemu okręgowi przyporządkuj prawdziwe zdanie.",
+      "scoring": "perItem",
+      "left": [
+        "$(x-3)^{2}+y^{2}=4$",
+        "$x^{2}+(y-3)^{2}=4$",
+        "$(x-2)^{2}+(y-2)^{2}=4$"
+      ],
+      "right": [
+        "Środek leży na osi $Ox$.",
+        "Środek leży na osi $Oy$.",
+        "Okrąg jest styczny do obu osi.",
+        "Okrąg przechodzi przez punkt $(0,0)$."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "why": [
+        "Środek to $(3,0)$ – druga współrzędna jest zerem.",
+        "Środek to $(0,3)$ – pierwsza współrzędna jest zerem.",
+        "Środek $(2,2)$ jest odległy od obu osi o $2$, czyli o promień."
+      ],
+      "mistakes": {
+        "0": "Środek to $(3,0)$ – druga współrzędna jest zerem.",
+        "1": "Środek to $(0,3)$ – pierwsza współrzędna jest zerem.",
+        "2": "Środek $(2,2)$ jest odległy od obu osi o $2$, czyli o promień."
+      },
+      "mistakeKinds": {
+        "0": "odczyt",
+        "1": "odczyt",
+        "2": "odczyt"
+      },
+      "hints": [
+        "Odczytaj środek i promień każdego okręgu."
+      ],
+      "idea": "Wszystkie promienie są równe $2$. Różnice wynikają tylko z położenia środka.",
+      "steps": [
+        {
+          "text": "Pierwszy: środek $(3,0)$ – na osi $Ox$.",
+          "why": "Punkty osi $Ox$ mają $y=0$."
+        },
+        {
+          "text": "Drugi: środek $(0,3)$ – na osi $Oy$.",
+          "why": "Punkty osi $Oy$ mają $x=0$."
+        },
+        {
+          "text": "Trzeci: środek $(2,2)$, $r=2$ – styczny do obu osi.",
+          "why": "Odległość środka od każdej osi jest równa promieniowi."
+        }
+      ],
+      "solution": "1 – A, 2 – B, 3 – C.",
+      "trap": "Mylenie: „$x=0$” oznacza oś $Oy$, a nie $Ox$.",
+      "verify": "Punkt $(0,0)$ w trzecim okręgu: $4+4=8\\ne 4$, więc okrąg przez niego nie przechodzi."
+    },
+    {
+      "id": "mp-ga-15",
+      "topic": "geometria-analityczna",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "figury",
+      "question": "Oblicz pole trójkąta o wierzchołkach $A=(1,1)$, $B=(7,1)$, $C=(3,5)$.",
+      "answer": [
+        "12"
+      ],
+      "answerDisplay": "$P=12$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "24",
+          "kind": "wzor",
+          "text": "Pominięto $\\frac12$."
+        },
+        {
+          "value": "15",
+          "kind": "odczyt",
+          "text": "Jako wysokość wzięto $5$, czyli odległość $C$ od osi $Ox$, a nie od prostej $AB$."
+        }
+      ],
+      "hints": [
+        "Bok $AB$ jest poziomy."
+      ],
+      "idea": "Poziomy bok to wygodna podstawa. Wysokość jest wtedy pionowa i czytamy ją z drugich współrzędnych.",
+      "steps": [
+        {
+          "text": "$|AB|=7-1=6$",
+          "why": "Punkty mają tę samą drugą współrzędną."
+        },
+        {
+          "text": "Wysokość: $5-1=4$.",
+          "why": "Odległość $C$ od prostej $y=1$."
+        },
+        {
+          "text": "$P=\\dfrac12\\cdot 6\\cdot 4=12$",
+          "why": "Wzór na pole trójkąta."
+        }
+      ],
+      "solution": "Odpowiedź: $P=12$.",
+      "solutionGraph": {
+        "x": [
+          -1,
+          8
+        ],
+        "y": [
+          -1,
+          6
+        ],
+        "curves": [
+          {
+            "f": "1",
+            "from": 1,
+            "to": 7
+          },
+          {
+            "f": "2x-1",
+            "from": 1,
+            "to": 3
+          },
+          {
+            "f": "-x+8",
+            "from": 3,
+            "to": 7
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 1,
+            "label": "A",
+            "pos": "sw"
+          },
+          {
+            "x": 7,
+            "y": 1,
+            "label": "B",
+            "pos": "se"
+          },
+          {
+            "x": 3,
+            "y": 5,
+            "label": "C",
+            "pos": "n"
+          }
+        ],
+        "alt": "Trójkąt ABC z poziomym bokiem AB"
+      },
+      "trap": "Liczenie wysokości od osi zamiast od podstawy.",
+      "verify": "Prostokąt $6$ na $4$ ma pole $24$, a trójkąt zajmuje jego połowę."
+    },
+    {
+      "id": "mp-ga-16",
+      "topic": "geometria-analityczna",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "figury",
+      "question": "Dane są punkty $A=(-1,0)$, $B=(7,0)$, $C=(0,4)$. Oblicz długość środkowej trójkąta $ABC$ poprowadzonej z wierzchołka $C$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie środka boku $AB$: $(3,0)$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie długości środkowej: $5$."
+        }
+      ],
+      "noPoints": [
+        "Pomylenie środkowej z wysokością.",
+        "Zatrzymanie się na $\\sqrt{9+16}$ z błędnym wynikiem $3+4=7$."
+      ],
+      "final": [
+        "5"
+      ],
+      "hints": [
+        "Środkowa łączy wierzchołek ze środkiem przeciwległego boku."
+      ],
+      "idea": "Dwa znane wzory po kolei: najpierw środek boku $AB$, potem długość odcinka.",
+      "steps": [
+        {
+          "text": "Środek $AB$: $S=\\left(\\dfrac{-1+7}{2},0\\right)=(3,0)$.",
+          "why": "Z definicji środkowej."
+        },
+        {
+          "text": "$|CS|=\\sqrt{(3-0)^{2}+(0-4)^{2}}=\\sqrt{25}=5$",
+          "why": "Wzór na długość odcinka."
+        }
+      ],
+      "solution": "Odpowiedź: $|CS|=5$.",
+      "trap": "Obliczenie wysokości ($4$) zamiast środkowej.",
+      "verify": "Trójkąt o przyprostokątnych $3$ i $4$ ma przeciwprostokątną $5$."
+    },
+    {
+      "id": "mp-ga-17",
+      "topic": "geometria-analityczna",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "okrag",
+      "question": "Dany jest okrąg o równaniu $(x-1)^{2}+(y+2)^{2}=10$. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Punkt $(2,1)$ leży na tym okręgu.",
+          "answer": true,
+          "why": "$(2-1)^{2}+(1+2)^{2}=1+9=10$."
+        },
+        {
+          "text": "Promień tego okręgu jest równy $10$.",
+          "answer": false,
+          "why": "$r^{2}=10$, więc $r=\\sqrt{10}$."
+        }
+      ],
+      "mistakes": {
+        "0": "$(2-1)^{2}+(1+2)^{2}=1+9=10$.",
+        "1": "$r^{2}=10$, więc $r=\\sqrt{10}$."
+      },
+      "mistakeKinds": {
+        "0": "rachunek",
+        "1": "wzor"
+      },
+      "hints": [
+        "Podstaw współrzędne punktu do równania."
+      ],
+      "idea": "Równanie okręgu to test: podstawiamy punkt i sprawdzamy, czy wychodzi $r^{2}$.",
+      "steps": [
+        {
+          "text": "$1^{2}+3^{2}=10$. Prawda.",
+          "why": "Lewa strona jest równa prawej."
+        },
+        {
+          "text": "$r=\\sqrt{10}\\approx 3{,}16$. Fałsz.",
+          "why": "Po prawej stronie stoi kwadrat promienia."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Odczytanie $10$ jako promienia.",
+      "verify": "Odległość punktu $(2,1)$ od środka $(1,-2)$ to $\\sqrt{1+9}=\\sqrt{10}$."
+    },
+    {
+      "id": "mp-ga-18",
+      "topic": "geometria-analityczna",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "proste",
+      "question": "Współczynnik kierunkowy prostej o równaniu $2x-3y+6=0$ jest równy",
+      "options": [
+        "$2$",
+        "$-\\dfrac{2}{3}$",
+        "$\\dfrac{3}{2}$",
+        "$\\dfrac{2}{3}$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "To liczba przy $x$ w postaci **ogólnej**. Najpierw trzeba wyznaczyć $y$.",
+        "1": "Zgubiony minus: dzielimy przez $-3$ i oba minusy się znoszą.",
+        "2": "Odwrócony ułamek."
+      },
+      "mistakeKinds": {
+        "0": "odczyt",
+        "1": "znak",
+        "2": "wzor"
+      },
+      "hints": [
+        "Przekształć równanie do postaci $y=ax+b$."
+      ],
+      "idea": "Współczynnik kierunkowy widać dopiero wtedy, gdy po lewej stronie stoi samo $y$.",
+      "steps": [
+        {
+          "text": "$-3y=-2x-6$",
+          "why": "Przenosimy wyrazy bez $y$ na prawą stronę."
+        },
+        {
+          "text": "$y=\\dfrac23x+2$",
+          "why": "Dzielimy każdy wyraz przez $-3$."
+        }
+      ],
+      "solution": "$\\dfrac{2}{3}$, odpowiedź D.",
+      "trap": "Odczytywanie współczynnika z postaci ogólnej.",
+      "verify": "Punkty $(0,2)$ i $(3,4)$ leżą na prostej: trzy w prawo, dwa w górę."
+    },
+    {
+      "id": "mp-ga-19",
+      "topic": "geometria-analityczna",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "proste",
+      "question": "Proste $y=(2m-1)x+3$ oraz $y=5x-m$ są równoległe. Wyznacz $m$.",
+      "answer": [
+        "3"
+      ],
+      "answerDisplay": "$m=3$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "-3",
+          "kind": "odczyt",
+          "text": "Porównano wyrazy wolne: $3=-m$. O równoległości decydują liczby przy $x$."
+        },
+        {
+          "value": "2",
+          "kind": "znak",
+          "text": "$2m-1=5$ daje $2m=6$, a nie $4$."
+        }
+      ],
+      "hints": [
+        "Porównaj współczynniki przy $x$."
+      ],
+      "idea": "Litera $m$ występuje w dwóch miejscach, ale warunek równoległości dotyczy tylko jednego.",
+      "steps": [
+        {
+          "text": "$2m-1=5$, więc $2m=6$ i $m=3$.",
+          "why": "Równe współczynniki kierunkowe."
+        }
+      ],
+      "solution": "Odpowiedź: $m=3$.",
+      "trap": "Porównywanie wyrazów wolnych.",
+      "verify": "Dla $m=3$: $y=5x+3$ i $y=5x-3$ – równoległe i różne."
+    },
+    {
+      "id": "mp-ga-20",
+      "topic": "geometria-analityczna",
+      "type": "open",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "figury",
+      "question": "Punkty $A=(-2,1)$, $B=(4,3)$, $C=(6,7)$ są kolejnymi wierzchołkami równoległoboku $ABCD$. Wyznacz współrzędne wierzchołka $D$ i oblicz długość przekątnej $AC$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Wykorzystanie własności równoległoboku (wspólny środek przekątnych albo równe „kroki”)."
+        },
+        {
+          "points": 1,
+          "text": "Podanie $D=(0,5)$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie $|AC|=10$."
+        }
+      ],
+      "noPoints": [
+        "Punkt $D$ wyznaczony dla innej kolejności wierzchołków, np. $(12,9)$.",
+        "Punkt odczytany z rysunku bez uzasadnienia."
+      ],
+      "final": [
+        "0",
+        "5",
+        "10"
+      ],
+      "hints": [
+        "Przekątne równoległoboku mają wspólny środek."
+      ],
+      "idea": "Środek przekątnej $AC$ jest też środkiem $BD$. Znając $B$ i środek, znajdziemy $D$.",
+      "steps": [
+        {
+          "text": "Środek $AC$: $\\left(\\dfrac{-2+6}{2},\\dfrac{1+7}{2}\\right)=(2,4)$.",
+          "why": "Przekątne równoległoboku dzielą się na połowy."
+        },
+        {
+          "text": "$\\dfrac{4+x_D}{2}=2$ i $\\dfrac{3+y_D}{2}=4$, więc $D=(0,5)$.",
+          "why": "Punkt $(2,4)$ jest też środkiem $BD$."
+        },
+        {
+          "text": "$|AC|=\\sqrt{8^{2}+6^{2}}=\\sqrt{100}=10$",
+          "why": "Różnice współrzędnych: $6-(-2)=8$ i $7-1=6$."
+        }
+      ],
+      "solution": "Odpowiedź: $D=(0,\\ 5)$, $|AC|=10$.",
+      "solutionGraph": {
+        "x": [
+          -4,
+          8
+        ],
+        "y": [
+          -1,
+          9
+        ],
+        "curves": [
+          {
+            "f": "1/3*x+5/3",
+            "from": -2,
+            "to": 4
+          },
+          {
+            "f": "2x-5",
+            "from": 4,
+            "to": 6
+          },
+          {
+            "f": "1/3*x+5",
+            "from": 0,
+            "to": 6
+          },
+          {
+            "f": "2x+5",
+            "from": -2,
+            "to": 0
+          },
+          {
+            "f": "3/4*x+5/2",
+            "from": -2,
+            "to": 6,
+            "style": "ghost"
+          }
+        ],
+        "points": [
+          {
+            "x": -2,
+            "y": 1,
+            "label": "A",
+            "pos": "sw"
+          },
+          {
+            "x": 4,
+            "y": 3,
+            "label": "B",
+            "pos": "se"
+          },
+          {
+            "x": 6,
+            "y": 7,
+            "label": "C",
+            "pos": "ne"
+          },
+          {
+            "x": 0,
+            "y": 5,
+            "label": "D",
+            "pos": "nw"
+          }
+        ],
+        "alt": "Równoległobok ABCD z przekątną AC"
+      },
+      "trap": "Zła kolejność wierzchołków. $D$ leży naprzeciw $B$, a nie naprzeciw $A$.",
+      "alt": {
+        "title": "ten sam krok",
+        "steps": [
+          {
+            "text": "Od $B$ do $C$: $2$ w prawo i $4$ w górę. Taki sam krok z $A$ daje $(-2+2,1+4)=(0,5)$.",
+            "why": "Boki $BC$ i $AD$ są równoległe i równe."
+          }
+        ]
+      },
+      "verify": "Od $A$ do $B$: $6$ w prawo, $2$ w górę. Od $D$ do $C$: $6$ w prawo, $2$ w górę."
+    },
+    {
+      "id": "mp-ga-21",
+      "topic": "geometria-analityczna",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "okrag",
+      "question": "Okrąg $(x-3)^{2}+(y-2)^{2}=4$ ma z osiami układu współrzędnych łącznie",
+      "options": [
+        "jeden punkt wspólny.",
+        "dwa punkty wspólne.",
+        "trzy punkty wspólne.",
+        "zero punktów wspólnych."
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Do osi $Oy$ okrąg nie sięga: odległość środka to $3$, a promień $2$.",
+        "2": "Osi $Ox$ okrąg tylko dotyka, a do osi $Oy$ nie sięga.",
+        "3": "Środek jest odległy od osi $Ox$ dokładnie o promień – okrąg jej dotyka."
+      },
+      "mistakeKinds": {
+        "1": "odczyt",
+        "2": "odczyt",
+        "3": "odczyt"
+      },
+      "hints": [
+        "Porównaj odległości środka od osi z promieniem."
+      ],
+      "idea": "O liczbie punktów wspólnych decyduje porównanie: odległość środka od osi i promień.",
+      "steps": [
+        {
+          "text": "Środek $(3,2)$, promień $2$.",
+          "why": "Odczytujemy z równania."
+        },
+        {
+          "text": "Odległość od osi $Ox$: $2=r$ – styczność, jeden punkt.",
+          "why": "Odległość od osi $Ox$ to druga współrzędna."
+        },
+        {
+          "text": "Odległość od osi $Oy$: $3>r$ – brak punktów wspólnych.",
+          "why": "Okrąg jest za mały, żeby sięgnąć tej osi."
+        }
+      ],
+      "solution": "Jeden punkt, odpowiedź A.",
+      "solutionGraph": {
+        "x": [
+          -1,
+          7
+        ],
+        "y": [
+          -1,
+          6
+        ],
+        "curves": [
+          {
+            "f": "(2)+√(4-(x-(3))^2)",
+            "from": 1,
+            "to": 5
+          },
+          {
+            "f": "(2)-√(4-(x-(3))^2)",
+            "from": 1,
+            "to": 5
+          }
+        ],
+        "points": [
+          {
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "alt": "Okrąg styczny do osi Ox"
+      },
+      "trap": "Zamiana odległości: od osi $Ox$ liczymy $y$, a nie $x$.",
+      "verify": "Dla $y=0$: $(x-3)^{2}=0$, czyli tylko $x=3$. Dla $x=0$: $(y-2)^{2}=-5$ – brak."
+    },
+    {
+      "id": "mp-ga-22",
+      "topic": "geometria-analityczna",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "symetrie",
+      "question": "Obrazem okręgu $(x-2)^{2}+(y+1)^{2}=9$ w symetrii względem początku układu współrzędnych jest okrąg",
+      "options": [
+        "$(x-2)^{2}+(y-1)^{2}=9$",
+        "$(x+2)^{2}+(y+1)^{2}=9$",
+        "$(x+2)^{2}+(y-1)^{2}=9$",
+        "$(x-1)^{2}+(y+2)^{2}=9$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "To symetria względem osi $Ox$.",
+        "1": "To symetria względem osi $Oy$.",
+        "3": "Zamieniono współrzędne środka miejscami."
+      },
+      "mistakeKinds": {
+        "0": "odczyt",
+        "1": "odczyt",
+        "3": "odczyt"
+      },
+      "hints": [
+        "Gdzie znajdzie się środek okręgu?"
+      ],
+      "idea": "Symetria nie zmienia promienia, przenosi tylko środek. Wystarczy znaleźć obraz jednego punktu.",
+      "steps": [
+        {
+          "text": "Środek: $(2,-1)$, jego obraz: $(-2,1)$.",
+          "why": "Symetria względem $(0,0)$ zmienia oba znaki."
+        },
+        {
+          "text": "$(x+2)^{2}+(y-1)^{2}=9$",
+          "why": "Promień zostaje, więc prawa strona też."
+        }
+      ],
+      "solution": "$(x+2)^{2}+(y-1)^{2}=9$, odpowiedź C.",
+      "trap": "Zmiana tylko jednego znaku.",
+      "verify": "Środek odcinka łączącego $(2,-1)$ i $(-2,1)$ to $(0,0)$."
+    },
+    {
+      "id": "mp-ga-23",
+      "topic": "geometria-analityczna",
+      "type": "open",
+      "difficulty": 3,
+      "points": 4,
+      "lesson": "figury",
+      "question": "Dane są punkty $A=(1,2)$ i $B=(7,4)$. Punkt $C$ leży na osi $Ox$ i jest jednakowo odległy od punktów $A$ i $B$. Wyznacz współrzędne punktu $C$, wykaż, że trójkąt $ABC$ jest prostokątny, i oblicz jego pole.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie warunku $|AC|=|BC|$ z jedną niewiadomą."
+        },
+        {
+          "points": 1,
+          "text": "Wyznaczenie $C=(5,0)$."
+        },
+        {
+          "points": 1,
+          "text": "Uzasadnienie, że trójkąt jest prostokątny."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie pola: $10$."
+        }
+      ],
+      "noPoints": [
+        "Stwierdzenie „z rysunku widać, że kąt jest prosty”.",
+        "Punkt $C$ na osi $Oy$ zamiast na $Ox$."
+      ],
+      "final": [
+        "5",
+        "0",
+        "10"
+      ],
+      "hints": [
+        "Punkt na osi $Ox$ ma postać $(x,0)$.",
+        "Do sprawdzenia kąta prostego użyj twierdzenia odwrotnego do twierdzenia Pitagorasa."
+      ],
+      "idea": "Położenie $C$ opisuje jedna niewiadoma. Warunek równych odległości daje równanie, a dalej wystarczą długości boków.",
+      "steps": [
+        {
+          "text": "$C=(x,0)$. $|AC|^{2}=(x-1)^{2}+4$, $|BC|^{2}=(x-7)^{2}+16$.",
+          "why": "Wygodniej porównywać kwadraty odległości – bez pierwiastków."
+        },
+        {
+          "text": "$x^{2}-2x+5=x^{2}-14x+65$, więc $12x=60$ i $x=5$. Zatem $C=(5,0)$.",
+          "why": "$x^{2}$ się skraca."
+        },
+        {
+          "text": "$|AC|^{2}=16+4=20$, $|BC|^{2}=4+16=20$, $|AB|^{2}=36+4=40$.",
+          "why": "Podstawiamy $x=5$ i liczymy trzeci bok."
+        },
+        {
+          "text": "$20+20=40$, więc trójkąt jest prostokątny z kątem prostym przy $C$.",
+          "why": "Twierdzenie odwrotne do twierdzenia Pitagorasa."
+        },
+        {
+          "text": "$P=\\dfrac12\\cdot\\sqrt{20}\\cdot\\sqrt{20}=10$",
+          "why": "Przyprostokątne to $AC$ i $BC$."
+        }
+      ],
+      "solution": "$C=(5,\\ 0)$, trójkąt jest prostokątny (kąt prosty przy $C$), pole: $10$.",
+      "solutionGraph": {
+        "x": [
+          -1,
+          9
+        ],
+        "y": [
+          -2,
+          6
+        ],
+        "curves": [
+          {
+            "f": "1/3*x+5/3",
+            "from": 1,
+            "to": 7
+          },
+          {
+            "f": "-1/2*x+5/2",
+            "from": 1,
+            "to": 5
+          },
+          {
+            "f": "2x-10",
+            "from": 5,
+            "to": 7
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 2,
+            "label": "A",
+            "pos": "nw"
+          },
+          {
+            "x": 7,
+            "y": 4,
+            "label": "B",
+            "pos": "ne"
+          },
+          {
+            "x": 5,
+            "y": 0,
+            "label": "C",
+            "pos": "sw"
+          }
+        ],
+        "alt": "Trójkąt ABC z kątem prostym przy C"
+      },
+      "trap": "Założenie kąta prostego na podstawie rysunku.",
+      "verify": "Od $C$ do $A$: $4$ w lewo, $2$ w górę. Od $C$ do $B$: $2$ w prawo, $4$ w górę – ten sam „schodek” obrócony o $90^\\circ$."
+    },
+    {
+      "id": "mp-ga-24",
+      "topic": "geometria-analityczna",
+      "type": "open",
+      "difficulty": 3,
+      "points": 2,
+      "lesson": "figury",
+      "question": "Wykaż, że trójkąt o wierzchołkach $A=(-1,2)$, $B=(3,5)$, $C=(6,1)$ jest prostokątny i równoramienny.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie długości (lub ich kwadratów) wszystkich boków."
+        },
+        {
+          "points": 1,
+          "text": "Wskazanie dwóch równych boków oraz sprawdzenie $25+25=50$ z wnioskiem."
+        }
+      ],
+      "noPoints": [
+        "Uzasadnienie tylko jednej z dwóch własności.",
+        "Odczytanie własności z rysunku."
+      ],
+      "final": [],
+      "hints": [
+        "Oblicz kwadraty długości wszystkich boków."
+      ],
+      "idea": "Obie własności można odczytać z długości boków: dwa równe boki i twierdzenie odwrotne do twierdzenia Pitagorasa.",
+      "steps": [
+        {
+          "text": "$|AB|^{2}=4^{2}+3^{2}=25$, $|BC|^{2}=3^{2}+(-4)^{2}=25$, $|AC|^{2}=7^{2}+(-1)^{2}=50$",
+          "why": "Kwadraty wystarczą – pierwiastki nie są potrzebne."
+        },
+        {
+          "text": "$|AB|=|BC|=5$, więc trójkąt jest równoramienny.",
+          "why": "Dwa boki tej samej długości."
+        },
+        {
+          "text": "$25+25=50$, czyli $|AB|^{2}+|BC|^{2}=|AC|^{2}$. Trójkąt jest prostokątny, co kończy dowód.",
+          "why": "Twierdzenie odwrotne do twierdzenia Pitagorasa – kąt prosty leży naprzeciw najdłuższego boku."
+        }
+      ],
+      "solution": "$|AB|=|BC|=5$ oraz $|AB|^{2}+|BC|^{2}=|AC|^{2}$.",
+      "trap": "Oparcie się na rysunku.",
+      "verify": "Krok od $B$ do $A$: $(-4,-3)$, od $B$ do $C$: $(3,-4)$ – to ten sam krok obrócony o $90^\\circ$."
+    },
+    {
+      "id": "mp-ga-25",
+      "topic": "geometria-analityczna",
+      "type": "open",
+      "difficulty": 3,
+      "points": 3,
+      "lesson": "okrag",
+      "question": "Okrąg o środku $S=(2,3)$ przechodzi przez punkt $A=(6,6)$. Oblicz promień tego okręgu, wyznacz jego punkty wspólne z osią $Ox$ i oblicz długość cięciwy, którą okrąg wycina na tej osi.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie promienia $r=5$ (lub zapisanie równania okręgu)."
+        },
+        {
+          "points": 1,
+          "text": "Wyznaczenie punktów $(-2,0)$ i $(6,0)$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie długości cięciwy: $8$."
+        }
+      ],
+      "noPoints": [
+        "Podanie tylko jednego punktu wspólnego.",
+        "Wstawienie $x=0$ zamiast $y=0$."
+      ],
+      "final": [
+        "r=5",
+        "-2",
+        "6",
+        "8"
+      ],
+      "hints": [
+        "Na osi $Ox$ jest $y=0$."
+      ],
+      "idea": "Promień to odległość środka od punktu okręgu. Potem do równania wstawiamy $y=0$ i szukamy $x$.",
+      "steps": [
+        {
+          "text": "$r=|SA|=\\sqrt{4^{2}+3^{2}}=5$, więc $(x-2)^{2}+(y-3)^{2}=25$.",
+          "why": "Każdy punkt okręgu jest odległy od środka o promień."
+        },
+        {
+          "text": "Dla $y=0$: $(x-2)^{2}+9=25$, czyli $(x-2)^{2}=16$.",
+          "why": "Punkty osi $Ox$ mają drugą współrzędną równą zero."
+        },
+        {
+          "text": "$x-2=4$ lub $x-2=-4$, więc $x=6$ lub $x=-2$.",
+          "why": "Dwie liczby mają kwadrat $16$."
+        },
+        {
+          "text": "Długość cięciwy: $6-(-2)=8$.",
+          "why": "Odległość punktów na osi."
+        }
+      ],
+      "solution": "$r=5$, punkty $(-2,\\ 0)$ i $(6,\\ 0)$, długość cięciwy $8$.",
+      "solutionGraph": {
+        "x": [
+          -5,
+          9
+        ],
+        "y": [
+          -3,
+          9
+        ],
+        "curves": [
+          {
+            "f": "(3)+√(25-(x-(2))^2)",
+            "from": -3,
+            "to": 7
+          },
+          {
+            "f": "(3)-√(25-(x-(2))^2)",
+            "from": -3,
+            "to": 7
+          }
+        ],
+        "points": [
+          {
+            "x": -2,
+            "y": 0,
+            "label": "−2",
+            "pos": "sw"
+          },
+          {
+            "x": 6,
+            "y": 0,
+            "label": "6",
+            "pos": "se"
+          },
+          {
+            "x": 6,
+            "y": 6,
+            "label": "A",
+            "pos": "ne"
+          }
+        ],
+        "alt": "Okrąg przecinający oś Ox w punktach -2 i 6"
+      },
+      "trap": "Uwzględnienie tylko $x-2=4$.",
+      "alt": {
+        "title": "Pitagoras",
+        "steps": [
+          {
+            "text": "Odległość $S$ od osi to $3$, promień to $5$, więc połowa cięciwy to $\\sqrt{25-9}=4$, a cała: $8$.",
+            "why": "Prostopadła ze środka okręgu dzieli cięciwę na połowy."
+          }
+        ]
+      },
+      "verify": "Środek cięciwy to $(2,0)$ – dokładnie pod środkiem okręgu."
+    },
+    {
+      "id": "mp-ga-26",
+      "topic": "geometria-analityczna",
+      "type": "short",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "proste",
+      "question": "Prosta $y=2x+b$, gdzie $b>0$, tworzy z osiami układu współrzędnych trójkąt o polu $9$. Oblicz $b$.",
+      "answer": [
+        "6"
+      ],
+      "answerDisplay": "$b=6$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "-6",
+          "kind": "przypadek",
+          "text": "$b^{2}=36$ ma dwa rozwiązania, ale z treści $b>0$."
+        },
+        {
+          "value": "3",
+          "kind": "wzor",
+          "text": "Pominięto $\\frac12$ albo błędnie wyznaczono miejsce zerowe. Pole to $\\frac{b^{2}}{4}$."
+        },
+        {
+          "value": "36",
+          "kind": "rachunek",
+          "text": "To $b^{2}$. Trzeba spierwiastkować."
+        }
+      ],
+      "hints": [
+        "Punkty przecięcia z osiami to $(0,b)$ i $\\left(-\\dfrac b2,0\\right)$."
+      ],
+      "idea": "Trójkąt jest prostokątny, a jego przyprostokątne leżą na osiach. Wyrażamy je przez $b$ i zapisujemy pole.",
+      "steps": [
+        {
+          "text": "Przyprostokątne: $b$ oraz $\\dfrac b2$.",
+          "why": "Miejsce zerowe to $-\\frac b2$, ale długość jest dodatnia."
+        },
+        {
+          "text": "$\\dfrac12\\cdot b\\cdot\\dfrac b2=\\dfrac{b^{2}}{4}=9$",
+          "why": "Pole trójkąta prostokątnego."
+        },
+        {
+          "text": "$b^{2}=36$, więc $b=6$.",
+          "why": "Bierzemy wartość dodatnią zgodnie z treścią."
+        }
+      ],
+      "solution": "Odpowiedź: $b=6$.",
+      "trap": "Wstawienie $-\\frac b2$ jako długości i ujemne pole.",
+      "verify": "Przyprostokątne $6$ i $3$: $\\dfrac12\\cdot 6\\cdot 3=9$."
+    },
+    {
+      "id": "mp-ga-27",
+      "topic": "geometria-analityczna",
+      "type": "single",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "okrag",
+      "question": "Prosta przechodząca przez środek okręgu $(x+1)^{2}+(y-4)^{2}=5$ oraz przez punkt $(1,0)$ ma równanie",
+      "options": [
+        "$y=2x-2$",
+        "$y=-2x+2$",
+        "$y=-\\dfrac{1}{2}x+\\dfrac{1}{2}$",
+        "$y=-2x+4$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Środek to $(-1,4)$, a dla $x=-1$ ta prosta daje $-4$.",
+        "2": "Odwrócony iloraz przy obliczaniu współczynnika.",
+        "3": "Dobry współczynnik, ale punkt $(1,0)$ nie leży na tej prostej: wychodzi $2$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "2": "wzor",
+        "3": "rachunek"
+      },
+      "hints": [
+        "Najpierw odczytaj środek okręgu."
+      ],
+      "idea": "Zadanie składa się z dwóch znanych kroków: odczytania środka i wyznaczenia prostej przez dwa punkty.",
+      "steps": [
+        {
+          "text": "Środek: $(-1,4)$.",
+          "why": "$x+1=x-(-1)$."
+        },
+        {
+          "text": "$a=\\dfrac{0-4}{1-(-1)}=-2$",
+          "why": "Zmiana $y$ przez zmianę $x$."
+        },
+        {
+          "text": "$0=-2\\cdot 1+b$, więc $b=2$.",
+          "why": "Wstawiamy punkt $(1,0)$."
+        }
+      ],
+      "solution": "$y=-2x+2$, odpowiedź B.",
+      "trap": "Zły znak pierwszej współrzędnej środka.",
+      "verify": "Dla $x=-1$: $2+2=4$. Zgadza się."
+    },
+    {
+      "id": "mp-ga-28",
+      "topic": "geometria-analityczna",
+      "type": "truefalse",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "proste",
+      "question": "Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Dla każdej liczby $m$ prosta $y=mx-3m$ przechodzi przez punkt $(3,0)$.",
+          "answer": true,
+          "why": "$m\\cdot 3-3m=0$ dla każdego $m$."
+        },
+        {
+          "text": "Istnieje liczba $a$, dla której punkt $(a,a+1)$ leży w IV ćwiartce układu współrzędnych.",
+          "answer": false,
+          "why": "W IV ćwiartce $a>0$ i $a+1<0$, a to niemożliwe jednocześnie."
+        }
+      ],
+      "mistakes": {
+        "0": "$m\\cdot 3-3m=0$ dla każdego $m$.",
+        "1": "W IV ćwiartce $a>0$ i $a+1<0$, a to niemożliwe jednocześnie."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "przypadek"
+      },
+      "hints": [
+        "Zapisz warunki na współrzędne punktów IV ćwiartki."
+      ],
+      "idea": "Oba zdania dotyczą nieskończenie wielu przypadków, więc trzeba je sprawdzić ogólnie, z literą.",
+      "steps": [
+        {
+          "text": "Dla $x=3$: $y=3m-3m=0$. Prawda.",
+          "why": "Wynik nie zależy od $m$."
+        },
+        {
+          "text": "Potrzeba $a>0$ i $a<-1$ – sprzeczność. Fałsz.",
+          "why": "W IV ćwiartce pierwsza współrzędna jest dodatnia, a druga ujemna."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Sprawdzenie kilku wartości i uznanie tego za dowód.",
+      "verify": "Punkty $(a,a+1)$ tworzą prostą $y=x+1$, która przechodzi przez ćwiartki I, II i III."
+    }
+  ]
+}

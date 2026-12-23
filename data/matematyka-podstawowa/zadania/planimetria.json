@@ -1,0 +1,2059 @@
+{
+  "subjectId": "matematyka-podstawowa",
+  "topic": "planimetria",
+  "tasks": [
+    {
+      "id": "mp-pl-01",
+      "topic": "planimetria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "pola",
+      "question": "Pole trójkąta równobocznego o boku długości $6$ jest równe",
+      "options": [
+        "$9\\sqrt{3}$",
+        "$18\\sqrt{3}$",
+        "$36\\sqrt{3}$",
+        "$3\\sqrt{3}$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Podzielono przez $2$ zamiast przez $4$.",
+        "2": "Pominięto dzielenie przez $4$.",
+        "3": "$3\\sqrt{3}$ to wysokość tego trójkąta ($h=\\frac{a\\sqrt3}{2}$), a nie jego pole."
+      },
+      "mistakeKinds": {
+        "1": "wzor",
+        "2": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Wzór: $P=\\dfrac{a^{2}\\sqrt{3}}{4}$."
+      ],
+      "idea": "W trójkącie równobocznym jedna liczba – bok – wyznacza wszystko, także pole.",
+      "steps": [
+        {
+          "text": "$P=\\dfrac{6^{2}\\cdot\\sqrt3}{4}=\\dfrac{36\\sqrt3}{4}$",
+          "why": "Podstawiamy bok do wzoru."
+        },
+        {
+          "text": "$P=9\\sqrt3$",
+          "why": "Skracamy $36$ z $4$."
+        }
+      ],
+      "solution": "$9\\sqrt{3}$, odpowiedź A.",
+      "trap": "Pomylenie wzoru na pole ze wzorem na wysokość.",
+      "alt": {
+        "title": "przez wysokość",
+        "steps": [
+          {
+            "text": "$h=\\sqrt{6^{2}-3^{2}}=\\sqrt{27}=3\\sqrt3$",
+            "why": "Wysokość dzieli podstawę na połowy, więc działa twierdzenie Pitagorasa."
+          },
+          {
+            "text": "$P=\\dfrac12\\cdot 6\\cdot 3\\sqrt3=9\\sqrt3$",
+            "why": "Zwykły wzór na pole trójkąta."
+          }
+        ]
+      },
+      "verify": "$9\\sqrt3\\approx 15{,}6$ – mniej niż połowa kwadratu o boku $6$, czyli $18$."
+    },
+    {
+      "id": "mp-pl-04",
+      "topic": "planimetria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "trojkaty",
+      "question": "Dwa boki trójkąta mają długości $4$ i $9$. Trzeci bok może mieć długość",
+      "options": [
+        "$4$",
+        "$5$",
+        "$13$",
+        "$7$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "$4+4=8<9$ – krótsze boki się nie spotkają.",
+        "1": "$4+5=9$ – boki ułożą się na odcinku, a nie w trójkąt.",
+        "2": "$4+9=13$ – trójkąt „zgnieciony” do odcinka."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "2": "wzor"
+      },
+      "hints": [
+        "Suma dwóch krótszych boków musi być większa od najdłuższego."
+      ],
+      "idea": "Droga przez dwa boki musi być dłuższa niż trzeci bok, inaczej trójkąt się nie domknie.",
+      "steps": [
+        {
+          "text": "Trzeci bok $x$ spełnia: $x>9-4=5$ i $x<9+4=13$.",
+          "why": "To dwa warunki wynikające z nierówności trójkąta."
+        },
+        {
+          "text": "Z podanych liczb pasuje tylko $7$.",
+          "why": "Liczby $5$ i $13$ są na granicy, a tam trójkąta nie ma."
+        }
+      ],
+      "solution": "$7$, odpowiedź D.",
+      "trap": "Dopuszczenie równości.",
+      "verify": "$4+7=11>9$."
+    },
+    {
+      "id": "mp-pl-05",
+      "topic": "planimetria",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "trojkaty",
+      "question": "W trójkącie równoramiennym kąt między ramionami ma $40^\\circ$. Podaj miarę kąta przy podstawie (w stopniach).",
+      "answer": [
+        "70"
+      ],
+      "answerDisplay": "$70^\\circ$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "140",
+          "kind": "przypadek",
+          "text": "To suma **obu** kątów przy podstawie."
+        },
+        {
+          "value": "40",
+          "kind": "odczyt",
+          "text": "Równe są kąty przy podstawie, a nie kąt między ramionami."
+        }
+      ],
+      "hints": [
+        "Suma kątów trójkąta to $180^\\circ$."
+      ],
+      "idea": "Kąty przy podstawie są równe, a razem z kątem między ramionami dają $180^\\circ$.",
+      "steps": [
+        {
+          "text": "$180^\\circ-40^\\circ=140^\\circ$",
+          "why": "Tyle zostaje na dwa kąty przy podstawie."
+        },
+        {
+          "text": "$140^\\circ:2=70^\\circ$",
+          "why": "Oba są równe."
+        }
+      ],
+      "solution": "Odpowiedź: $70^\\circ$.",
+      "trap": "Zapomnienie o dzieleniu przez $2$.",
+      "verify": "$70+70+40=180$."
+    },
+    {
+      "id": "mp-pl-06",
+      "topic": "planimetria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "katy-okrag",
+      "question": "Trójkąt $ABC$ jest wpisany w okrąg, a bok $AB$ jest średnicą tego okręgu. Kąt $ACB$ ma miarę",
+      "options": [
+        "$60^\\circ$",
+        "$90^\\circ$",
+        "$180^\\circ$",
+        "zależną od położenia punktu $C$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Tak byłoby w trójkącie równobocznym, a ten nie ma boku będącego średnicą.",
+        "2": "To kąt **środkowy** oparty na półokręgu.",
+        "3": "Kąt wpisany oparty na półokręgu jest zawsze taki sam."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "odczyt",
+        "3": "wzor"
+      },
+      "hints": [
+        "Kąt środkowy oparty na tym samym łuku to kąt półpełny."
+      ],
+      "idea": "Średnica tworzy kąt środkowy $180^\\circ$. Kąt wpisany jest jego połową.",
+      "steps": [
+        {
+          "text": "Kąt środkowy oparty na półokręgu ma $180^\\circ$.",
+          "why": "Promienie do $A$ i $B$ leżą na jednej prostej."
+        },
+        {
+          "text": "Kąt wpisany: $180^\\circ:2=90^\\circ$.",
+          "why": "Twierdzenie o kącie wpisanym i środkowym."
+        }
+      ],
+      "solution": "$90^\\circ$, odpowiedź B.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          300,
+          210
+        ],
+        "items": [
+          {
+            "circle": [
+              150,
+              105,
+              85
+            ]
+          },
+          {
+            "poly": [
+              [
+                65,
+                105
+              ],
+              [
+                235,
+                105
+              ],
+              [
+                192.5,
+                31.4
+              ]
+            ]
+          },
+          {
+            "dot": [
+              150,
+              105
+            ]
+          },
+          {
+            "text": "A",
+            "at": [
+              52,
+              110
+            ]
+          },
+          {
+            "text": "B",
+            "at": [
+              248,
+              110
+            ]
+          },
+          {
+            "text": "C",
+            "at": [
+              200.5,
+              25.4
+            ]
+          },
+          {
+            "text": "O",
+            "at": [
+              150,
+              124
+            ]
+          }
+        ],
+        "alt": "Trójkąt oparty na średnicy"
+      },
+      "trap": "Przekonanie, że kąt zależy od miejsca $C$.",
+      "verify": "Działa też odwrotnie: środek okręgu opisanego na trójkącie prostokątnym to środek przeciwprostokątnej."
+    },
+    {
+      "id": "mp-pl-07",
+      "topic": "planimetria",
+      "type": "truefalse",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "czworokaty",
+      "question": "Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Przekątne każdego rombu są prostopadłe.",
+          "answer": true,
+          "why": "Przekątne rombu dzielą się na połowy pod kątem prostym."
+        },
+        {
+          "text": "Przekątne każdego równoległoboku są równe.",
+          "answer": false,
+          "why": "Są równe tylko w prostokącie. W „pochylonym” równoległoboku jedna jest dłuższa."
+        }
+      ],
+      "mistakes": {
+        "0": "Przekątne rombu dzielą się na połowy pod kątem prostym.",
+        "1": "Są równe tylko w prostokącie. W „pochylonym” równoległoboku jedna jest dłuższa."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor"
+      },
+      "hints": [
+        "Narysuj mocno pochylony równoległobok."
+      ],
+      "idea": "Słowo „każdy” oznacza, że wystarczy jeden kontrprzykład.",
+      "steps": [
+        {
+          "text": "Romb ma cztery równe boki, więc jego wierzchołki $B$ i $D$ są równo odległe od $A$ i od $C$. Prosta $AC$ jest symetralną $BD$. Prawda.",
+          "why": "Symetralna jest prostopadła do odcinka."
+        },
+        {
+          "text": "W rombie o kącie $60^\\circ$ i boku $1$ przekątne mają $1$ i $\\sqrt3$. Fałsz.",
+          "why": "Romb też jest równoległobokiem."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Przenoszenie własności prostokąta na każdy równoległobok.",
+      "verify": "Kwadrat spełnia oba zdania, ale to przypadek szczególny."
+    },
+    {
+      "id": "mp-pl-08",
+      "topic": "planimetria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "wycinki",
+      "question": "Pole wycinka koła o promieniu $6$ i kącie środkowym $60^\\circ$ jest równe",
+      "options": [
+        "$6\\pi$",
+        "$36\\pi$",
+        "$2\\pi$",
+        "$12\\pi$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "To pole całego koła. Wycinek jest jego częścią.",
+        "2": "To długość łuku tego wycinka, a nie pole.",
+        "3": "To obwód całego koła ($2\\pi r$)."
+      },
+      "mistakeKinds": {
+        "1": "przypadek",
+        "2": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Jaką częścią pełnego kąta jest $60^\\circ$?"
+      ],
+      "idea": "Wycinek to kawałek pizzy. Kąt mówi, jaką część całości bierzemy.",
+      "steps": [
+        {
+          "text": "$\\dfrac{60}{360}=\\dfrac16$",
+          "why": "Pełny kąt ma $360^\\circ$."
+        },
+        {
+          "text": "$P=\\dfrac16\\cdot\\pi\\cdot 6^{2}=6\\pi$",
+          "why": "Bierzemy szóstą część pola koła $36\\pi$."
+        }
+      ],
+      "solution": "$6\\pi$, odpowiedź A.",
+      "trap": "Pomylenie pola z długością łuku.",
+      "verify": "Sześć takich wycinków: $6\\cdot 6\\pi=36\\pi$ – całe koło."
+    },
+    {
+      "id": "mp-pl-09",
+      "topic": "planimetria",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "podobienstwo",
+      "question": "Trójkąty są podobne. Boki pierwszego mają długości $3$, $5$, $6$, a najdłuższy bok drugiego ma długość $18$. Oblicz długość najkrótszego boku drugiego trójkąta.",
+      "answer": [
+        "9"
+      ],
+      "answerDisplay": "$9$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "15",
+          "kind": "wzor",
+          "text": "Dodano $12$ do każdego boku. Podobieństwo to **mnożenie** przez skalę. Jeśli wyszło ze środkowego boku ($5\\cdot 3$), wybrano nie ten bok."
+        },
+        {
+          "value": "1",
+          "kind": "wzor",
+          "text": "Podzielono przez skalę. Drugi trójkąt jest większy, więc mnożymy."
+        }
+      ],
+      "hints": [
+        "Skala to stosunek najdłuższych boków."
+      ],
+      "idea": "Najdłuższy bok odpowiada najdłuższemu, a najkrótszy najkrótszemu. Wszystkie boki rosną tyle samo razy.",
+      "steps": [
+        {
+          "text": "Skala: $18:6=3$.",
+          "why": "Porównujemy odpowiadające sobie boki."
+        },
+        {
+          "text": "$3\\cdot 3=9$",
+          "why": "Najkrótszy bok też rośnie trzy razy."
+        }
+      ],
+      "solution": "Odpowiedź: $9$.",
+      "trap": "Dodawanie różnicy zamiast mnożenia przez skalę.",
+      "verify": "Boki $9,15,18$: $\\dfrac{9}{3}=\\dfrac{15}{5}=\\dfrac{18}{6}=3$."
+    },
+    {
+      "id": "mp-pl-10",
+      "topic": "planimetria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "okrag-styczne",
+      "question": "Z punktu $P$ poprowadzono styczną do okręgu o środku $O$ i promieniu $5$. Styczna dotyka okręgu w punkcie $A$, a $|PA|=12$. Odległość $|PO|$ jest równa",
+      "options": [
+        "$17$",
+        "$7$",
+        "$13$",
+        "$\\sqrt{119}$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Dodano długości. Punkty $P$, $A$, $O$ nie leżą na jednej prostej.",
+        "1": "Odjęto długości.",
+        "3": "Potraktowano $12$ jako przeciwprostokątną: $144-25$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Styczna jest prostopadła do promienia poprowadzonego do punktu styczności."
+      ],
+      "idea": "Styczna i promień tworzą kąt prosty. $PO$ jest przeciwprostokątną.",
+      "steps": [
+        {
+          "text": "Kąt $PAO$ jest prosty.",
+          "why": "Własność stycznej do okręgu."
+        },
+        {
+          "text": "$|PO|=\\sqrt{12^{2}+5^{2}}=\\sqrt{169}=13$",
+          "why": "Twierdzenie Pitagorasa."
+        }
+      ],
+      "solution": "$13$, odpowiedź C.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          330,
+          170
+        ],
+        "items": [
+          {
+            "circle": [
+              80,
+              90,
+              55
+            ]
+          },
+          {
+            "poly": [
+              [
+                80,
+                90
+              ],
+              [
+                104.8,
+                40.9
+              ],
+              [
+                290,
+                90
+              ]
+            ]
+          },
+          {
+            "dot": [
+              80,
+              90
+            ]
+          },
+          {
+            "text": "O",
+            "at": [
+              70,
+              106
+            ]
+          },
+          {
+            "text": "A",
+            "at": [
+              112,
+              30
+            ]
+          },
+          {
+            "text": "P",
+            "at": [
+              302,
+              95
+            ]
+          },
+          {
+            "text": "5",
+            "at": [
+              82,
+              62
+            ]
+          },
+          {
+            "text": "12",
+            "at": [
+              205,
+              55
+            ]
+          }
+        ],
+        "alt": "Promień i styczna tworzą kąt prosty"
+      },
+      "trap": "Kąt prosty umieszczony w niewłaściwym wierzchołku.",
+      "verify": "$25+144=169$."
+    },
+    {
+      "id": "mp-pl-02",
+      "topic": "planimetria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "katy-okrag",
+      "question": "Kąt środkowy ma miarę $140^{\\circ}$. Kąt wpisany w ten sam okrąg, oparty na tym samym łuku, ma miarę",
+      "options": [
+        "$70^{\\circ}$",
+        "$140^{\\circ}$",
+        "$280^{\\circ}$",
+        "$40^{\\circ}$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Kąt wpisany nie jest równy środkowemu – jest dwa razy mniejszy.",
+        "2": "Pomnożono przez $2$ zamiast podzielić.",
+        "3": "$40^{\\circ}$ to $180^{\\circ}-140^{\\circ}$ – to inne twierdzenie, nie pasuje tutaj."
+      },
+      "mistakeKinds": {
+        "1": "wzor",
+        "2": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Kąt wpisany jest dwa razy mniejszy od kąta środkowego opartego na tym samym łuku."
+      ],
+      "idea": "Oba kąty „patrzą” na ten sam łuk, ale wpisany z większej odległości, więc widzi go pod mniejszym kątem.",
+      "steps": [
+        {
+          "text": "$140^\\circ:2=70^\\circ$",
+          "why": "Twierdzenie o kącie wpisanym i środkowym."
+        }
+      ],
+      "solution": "$70^{\\circ}$, odpowiedź A.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          300,
+          220
+        ],
+        "items": [
+          {
+            "circle": [
+              150,
+              110,
+              90
+            ]
+          },
+          {
+            "line": [
+              150,
+              110,
+              65.4,
+              140.8
+            ]
+          },
+          {
+            "line": [
+              150,
+              110,
+              234.6,
+              140.8
+            ]
+          },
+          {
+            "line": [
+              165.6,
+              21.4,
+              65.4,
+              140.8
+            ]
+          },
+          {
+            "line": [
+              165.6,
+              21.4,
+              234.6,
+              140.8
+            ]
+          },
+          {
+            "dot": [
+              150,
+              110
+            ]
+          },
+          {
+            "text": "O",
+            "at": [
+              150,
+              100
+            ]
+          },
+          {
+            "text": "A",
+            "at": [
+              53.400000000000006,
+              148.8
+            ]
+          },
+          {
+            "text": "B",
+            "at": [
+              246.6,
+              148.8
+            ]
+          },
+          {
+            "text": "C",
+            "at": [
+              169.6,
+              13.399999999999999
+            ]
+          },
+          {
+            "text": "140°",
+            "at": [
+              150,
+              138
+            ]
+          },
+          {
+            "text": "70°",
+            "at": [
+              159.6,
+              55.4
+            ]
+          }
+        ],
+        "alt": "Kąt środkowy AOB i kąt wpisany ACB oparte na tym samym łuku AB"
+      },
+      "trap": "Mnożenie zamiast dzielenia.",
+      "verify": "Kąt środkowy zawsze jest większy."
+    },
+    {
+      "id": "mp-pl-03",
+      "topic": "planimetria",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "czworokaty",
+      "question": "Przekątna prostokąta ma długość $10$, a jeden z jego boków ma długość $6$. Oblicz pole tego prostokąta.",
+      "answer": [
+        "48"
+      ],
+      "answerDisplay": "$P=48$",
+      "inputHint": "Wpisz liczbę",
+      "mistakes": [
+        {
+          "value": "60",
+          "kind": "wzor",
+          "text": "Przekątna nie jest bokiem prostokąta. Najpierw oblicz drugi bok z twierdzenia Pitagorasa."
+        },
+        {
+          "value": "30",
+          "kind": "wzor",
+          "text": "Przekątna nie jest bokiem prostokąta – najpierw oblicz drugi bok ($b=8$)."
+        },
+        {
+          "value": "24",
+          "kind": "przypadek",
+          "text": "To pole jednego z trójkątów. Prostokąt składa się z dwóch."
+        }
+      ],
+      "hints": [
+        "Przekątna dzieli prostokąt na dwa trójkąty prostokątne – użyj twierdzenia Pitagorasa."
+      ],
+      "idea": "Do pola potrzebne są dwa boki, a znamy jeden. Drugi wyliczymy z przekątnej.",
+      "steps": [
+        {
+          "text": "$b=\\sqrt{10^{2}-6^{2}}=\\sqrt{64}=8$",
+          "why": "Przekątna jest przeciwprostokątną."
+        },
+        {
+          "text": "$P=6\\cdot 8=48$",
+          "why": "Pole prostokąta."
+        }
+      ],
+      "solution": "Odpowiedź: $P=48$.",
+      "trap": "Pomnożenie boku przez przekątną.",
+      "verify": "$36+64=100$."
+    },
+    {
+      "id": "mp-pl-11",
+      "topic": "planimetria",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "trojkaty",
+      "question": "Ramiona trójkąta równoramiennego mają długość $13$, a podstawa $10$. Oblicz wysokość opuszczoną na podstawę oraz pole trójkąta.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie wysokości: $12$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie pola: $60$."
+        }
+      ],
+      "noPoints": [
+        "Zapis $\\sqrt{13^{2}-10^{2}}$.",
+        "Pole policzone jako iloczyn podstawy i ramienia."
+      ],
+      "final": [
+        "h=12",
+        "P=60"
+      ],
+      "hints": [
+        "Wysokość dzieli podstawę na połowy."
+      ],
+      "idea": "Wysokość na podstawę trójkąta równoramiennego tworzy dwa jednakowe trójkąty prostokątne.",
+      "steps": [
+        {
+          "text": "$h=\\sqrt{13^{2}-5^{2}}=\\sqrt{144}=12$",
+          "why": "Przyprostokątna to połowa podstawy, czyli $5$."
+        },
+        {
+          "text": "$P=\\dfrac12\\cdot 10\\cdot 12=60$",
+          "why": "Podstawa jest cała, nie połowa."
+        }
+      ],
+      "solution": "Odpowiedź: $h=12$, $P=60$.",
+      "trap": "Wstawienie całej podstawy do twierdzenia Pitagorasa.",
+      "verify": "$25+144=169$."
+    },
+    {
+      "id": "mp-pl-12",
+      "topic": "planimetria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "podobienstwo",
+      "question": "W trójkącie $ABC$ punkt $D$ leży na boku $AC$, a punkt $E$ na boku $BC$, przy czym $DE\\parallel AB$. Wiadomo, że $|CD|=4$, $|DA|=6$ i $|AB|=15$. Długość odcinka $DE$ jest równa",
+      "options": [
+        "$10$",
+        "$6$",
+        "$9$",
+        "$\\dfrac{75}{2}$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Użyto proporcji $\\frac46$, czyli części do części. Potrzebna jest część do **całości**.",
+        "2": "Użyto odcinka $DA$ zamiast $CD$: $\\frac{6}{10}\\cdot 15$.",
+        "3": "Odwrócona skala: $DE$ musi być krótszy od $AB$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "odczyt",
+        "3": "wzor"
+      },
+      "hints": [
+        "Trójkąty $CDE$ i $CAB$ są podobne."
+      ],
+      "idea": "Prosta równoległa odcina mniejszy trójkąt o tym samym kształcie. Porównujemy cały bok $CA$ z jego częścią $CD$.",
+      "steps": [
+        {
+          "text": "$|CA|=4+6=10$, skala: $\\dfrac{4}{10}=\\dfrac25$.",
+          "why": "Bokowi $CD$ odpowiada cały bok $CA$."
+        },
+        {
+          "text": "$|DE|=\\dfrac25\\cdot 15=6$",
+          "why": "Ta sama skala działa dla trzeciego boku."
+        }
+      ],
+      "solution": "$6$, odpowiedź B.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          320,
+          200
+        ],
+        "items": [
+          {
+            "poly": [
+              [
+                30,
+                175
+              ],
+              [
+                290,
+                175
+              ],
+              [
+                120,
+                15
+              ]
+            ]
+          },
+          {
+            "line": [
+              84,
+              111,
+              188,
+              111
+            ]
+          },
+          {
+            "text": "A",
+            "at": [
+              22,
+              190
+            ]
+          },
+          {
+            "text": "B",
+            "at": [
+              298,
+              190
+            ]
+          },
+          {
+            "text": "C",
+            "at": [
+              120,
+              10
+            ]
+          },
+          {
+            "text": "D",
+            "at": [
+              72,
+              108
+            ]
+          },
+          {
+            "text": "E",
+            "at": [
+              202,
+              108
+            ]
+          },
+          {
+            "text": "4",
+            "at": [
+              90,
+              62
+            ]
+          },
+          {
+            "text": "6",
+            "at": [
+              45,
+              142
+            ]
+          },
+          {
+            "text": "15",
+            "at": [
+              160,
+              193
+            ]
+          }
+        ],
+        "alt": "Trójkąt ABC przecięty prostą DE równoległą do AB"
+      },
+      "trap": "Stosunek $4:6$ zamiast $4:10$.",
+      "verify": "$\\dfrac{6}{15}=\\dfrac{4}{10}$."
+    },
+    {
+      "id": "mp-pl-13",
+      "topic": "planimetria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "podobienstwo",
+      "question": "Trójkąt $T_2$ jest podobny do trójkąta $T_1$ w skali $3$. Pole trójkąta $T_1$ jest równe $5$. Pole trójkąta $T_2$ jest równe",
+      "options": [
+        "$15$",
+        "$30$",
+        "$45$",
+        "$135$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Pole rośnie $k^{2}$ razy, a nie $k$ razy.",
+        "1": "Pomnożono przez $6$. Kwadrat skali to $9$.",
+        "3": "Użyto $k^{3}$ – tak rośnie objętość."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Pole mnoży się przez kwadrat skali."
+      ],
+      "idea": "Powiększamy i podstawę, i wysokość trzy razy, więc pole rośnie $3\\cdot 3$ razy.",
+      "steps": [
+        {
+          "text": "$k^{2}=3^{2}=9$",
+          "why": "Stosunek pól to kwadrat skali."
+        },
+        {
+          "text": "$9\\cdot 5=45$",
+          "why": "Większy trójkąt ma dziewięć razy większe pole."
+        }
+      ],
+      "solution": "$45$, odpowiedź C.",
+      "trap": "Mnożenie pola przez samą skalę.",
+      "verify": "Kwadrat o boku $1$ powiększony trzy razy ma pole $9$."
+    },
+    {
+      "id": "mp-pl-14",
+      "topic": "planimetria",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "pola",
+      "question": "Każdej figurze przyporządkuj jej pole.",
+      "scoring": "perItem",
+      "left": [
+        "romb o przekątnych $6$ i $8$",
+        "trapez o podstawach $3$ i $7$ oraz wysokości $6$",
+        "równoległobok o bokach $5$ i $8$ oraz kącie $30^\\circ$"
+      ],
+      "right": [
+        "$20$",
+        "$24$",
+        "$30$",
+        "$48$"
+      ],
+      "answer": [
+        1,
+        2,
+        0
+      ],
+      "why": [
+        "$\\frac12\\cdot 6\\cdot 8=24$ – w rombie iloczyn przekątnych dzielimy przez $2$.",
+        "$\\frac{3+7}{2}\\cdot 6=30$.",
+        "$5\\cdot 8\\cdot\\sin 30^\\circ=20$."
+      ],
+      "mistakes": {
+        "0": "$\\frac12\\cdot 6\\cdot 8=24$ – w rombie iloczyn przekątnych dzielimy przez $2$.",
+        "1": "$\\frac{3+7}{2}\\cdot 6=30$.",
+        "2": "$5\\cdot 8\\cdot\\sin 30^\\circ=20$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "2": "wzor"
+      },
+      "hints": [
+        "Równoległobok to dwa jednakowe trójkąty."
+      ],
+      "idea": "Każda figura ma swój wzór. Warto pamiętać, skąd się bierze.",
+      "steps": [
+        {
+          "text": "Romb: $\\dfrac{6\\cdot 8}{2}=24$.",
+          "why": "Romb zajmuje połowę prostokąta o bokach równych przekątnym."
+        },
+        {
+          "text": "Trapez: $\\dfrac{(3+7)\\cdot 6}{2}=30$.",
+          "why": "Średnia podstaw razy wysokość."
+        },
+        {
+          "text": "Równoległobok: $5\\cdot 8\\cdot\\dfrac12=20$.",
+          "why": "Wysokość to $5\\sin 30^\\circ$."
+        }
+      ],
+      "solution": "1 – B, 2 – C, 3 – A.",
+      "trap": "Zapomnienie o połowie w rombie – wtedy wychodzi $48$.",
+      "verify": "Bok rombu to $5$, a jego pole $24$ jest mniejsze niż $25$ (kwadrat o tym boku)."
+    },
+    {
+      "id": "mp-pl-15",
+      "topic": "planimetria",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "katy-okrag",
+      "question": "Punkty $A$, $B$, $C$ leżą na okręgu o środku $O$. Kąt $OAB$ ma miarę $25^\\circ$. Oblicz miarę (w stopniach) kąta ostrego $ACB$.",
+      "answer": [
+        "65"
+      ],
+      "answerDisplay": "$65^\\circ$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "130",
+          "kind": "przypadek",
+          "text": "To kąt środkowy $AOB$. Kąt wpisany jest jego połową."
+        },
+        {
+          "value": "25",
+          "kind": "wzor",
+          "text": "Kąt $OAB$ nie jest wpisany – jego wierzchołek jest na okręgu, ale jedno ramię to promień."
+        },
+        {
+          "value": "50",
+          "kind": "przypadek",
+          "text": "To suma kątów $OAB$ i $OBA$."
+        }
+      ],
+      "hints": [
+        "Trójkąt $OAB$ jest równoramienny."
+      ],
+      "idea": "Promienie $OA$ i $OB$ są równe. To daje kąt środkowy, a z niego wpisany.",
+      "steps": [
+        {
+          "text": "Kąt $OBA$ też ma $25^\\circ$.",
+          "why": "Trójkąt $OAB$ jest równoramienny – dwa boki to promienie."
+        },
+        {
+          "text": "Kąt $AOB$: $180^\\circ-2\\cdot 25^\\circ=130^\\circ$.",
+          "why": "Suma kątów trójkąta."
+        },
+        {
+          "text": "Kąt $ACB$: $130^\\circ:2=65^\\circ$.",
+          "why": "Kąt wpisany oparty na tym samym łuku. Jest ostry, zgodnie z treścią."
+        }
+      ],
+      "solution": "Odpowiedź: $65^\\circ$.",
+      "trap": "Zatrzymanie się na kącie środkowym.",
+      "verify": "Kąty $25^\\circ$ i $65^\\circ$ dopełniają się do $90^\\circ$."
+    },
+    {
+      "id": "mp-pl-16",
+      "topic": "planimetria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "okrag-styczne",
+      "question": "W okręgu o promieniu $10$ cięciwa jest odległa od środka o $6$. Długość tej cięciwy jest równa",
+      "options": [
+        "$8$",
+        "$4$",
+        "$2\\sqrt{34}$",
+        "$16$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "To połowa cięciwy.",
+        "1": "Odjęto $10-6$. Potrzebne jest twierdzenie Pitagorasa.",
+        "2": "Dodano kwadraty zamiast odjąć. Promień jest przeciwprostokątną."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "wzor",
+        "2": "wzor"
+      },
+      "hints": [
+        "Odległość od środka to odcinek prostopadły do cięciwy, dzielący ją na połowy."
+      ],
+      "idea": "Promień, odległość i połowa cięciwy tworzą trójkąt prostokątny.",
+      "steps": [
+        {
+          "text": "Połowa cięciwy: $\\sqrt{10^{2}-6^{2}}=\\sqrt{64}=8$.",
+          "why": "Promień łączy środek z końcem cięciwy."
+        },
+        {
+          "text": "Cała cięciwa: $2\\cdot 8=16$.",
+          "why": "Prostopadła ze środka dzieli ją na dwie równe części."
+        }
+      ],
+      "solution": "$16$, odpowiedź D.",
+      "trap": "Podanie połowy cięciwy.",
+      "verify": "Cięciwa musi być krótsza od średnicy $20$."
+    },
+    {
+      "id": "mp-pl-17",
+      "topic": "planimetria",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "wycinki",
+      "question": "Z koła o promieniu $6$ wycięto wycinek o kącie środkowym $120^\\circ$. Oblicz długość łuku i obwód tego wycinka.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie długości łuku: $4\\pi$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie obwodu: $4\\pi+12$."
+        }
+      ],
+      "noPoints": [
+        "Użycie wzoru na pole wycinka.",
+        "Zapis $4\\pi+12=16\\pi$."
+      ],
+      "final": [
+        "4\\pi",
+        "4\\pi+12"
+      ],
+      "hints": [
+        "Brzeg wycinka to łuk i dwa promienie."
+      ],
+      "idea": "Kąt $120^\\circ$ to trzecia część pełnego kąta, więc łuk jest trzecią częścią okręgu. Obwód to także dwa promienie.",
+      "steps": [
+        {
+          "text": "Łuk: $\\dfrac{120}{360}\\cdot 2\\pi\\cdot 6=4\\pi$.",
+          "why": "Trzecia część obwodu $12\\pi$."
+        },
+        {
+          "text": "Obwód wycinka: $4\\pi+2\\cdot 6=4\\pi+12$.",
+          "why": "Dodajemy dwa promienie, które ograniczają wycinek."
+        }
+      ],
+      "solution": "Łuk: $4\\pi$, obwód: $4\\pi+12$.",
+      "trap": "Podanie samego łuku jako obwodu.",
+      "verify": "Trzy takie łuki: $3\\cdot 4\\pi=12\\pi$ – cały okrąg."
+    },
+    {
+      "id": "mp-pl-18",
+      "topic": "planimetria",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "pola",
+      "question": "Bok rombu ma długość $5$, a jedna z przekątnych $8$. Oblicz pole tego rombu.",
+      "answer": [
+        "24"
+      ],
+      "answerDisplay": "$P=24$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "48",
+          "kind": "wzor",
+          "text": "Zapomniano podzielić iloczyn przekątnych przez $2$."
+        },
+        {
+          "value": "12",
+          "kind": "przypadek",
+          "text": "Użyto połowy drugiej przekątnej ($3$) zamiast całej ($6$)."
+        },
+        {
+          "value": "40",
+          "kind": "wzor",
+          "text": "Pomnożono bok przez przekątną."
+        }
+      ],
+      "hints": [
+        "Przekątne rombu przecinają się w połowie pod kątem prostym."
+      ],
+      "idea": "Połowy przekątnych i bok tworzą trójkąt prostokątny, z którego wyznaczymy drugą przekątną.",
+      "steps": [
+        {
+          "text": "Połowa drugiej przekątnej: $\\sqrt{5^{2}-4^{2}}=3$.",
+          "why": "Bok rombu jest przeciwprostokątną."
+        },
+        {
+          "text": "Druga przekątna: $2\\cdot 3=6$.",
+          "why": "Policzyliśmy tylko połowę."
+        },
+        {
+          "text": "$P=\\dfrac{8\\cdot 6}{2}=24$",
+          "why": "Wzór na pole rombu."
+        }
+      ],
+      "solution": "Odpowiedź: $P=24$.",
+      "trap": "Gubienie dwójek przy połowach przekątnych.",
+      "verify": "Cztery trójkąty $3,4,5$ o polu $6$: $4\\cdot 6=24$."
+    },
+    {
+      "id": "mp-pl-19",
+      "topic": "planimetria",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "trojkaty",
+      "question": "Boki trójkąta mają długości $6$, $7$, $10$. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Ten trójkąt jest rozwartokątny.",
+          "answer": true,
+          "why": "$6^{2}+7^{2}=85<100=10^{2}$."
+        },
+        {
+          "text": "Największy kąt leży naprzeciw boku długości $7$.",
+          "answer": false,
+          "why": "Największy kąt leży naprzeciw **najdłuższego** boku, czyli $10$."
+        }
+      ],
+      "mistakes": {
+        "0": "$6^{2}+7^{2}=85<100=10^{2}$.",
+        "1": "Największy kąt leży naprzeciw **najdłuższego** boku, czyli $10$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "odczyt"
+      },
+      "hints": [
+        "Porównaj kwadrat najdłuższego boku z sumą kwadratów pozostałych."
+      ],
+      "idea": "Gdyby kąt naprzeciw $10$ był prosty, kwadraty byłyby równe. Tu najdłuższy bok jest „za długi”, więc kąt jest większy.",
+      "steps": [
+        {
+          "text": "$36+49=85$, a $10^{2}=100$. Bok jest dłuższy niż przy kącie prostym, więc kąt jest rozwarty. Prawda.",
+          "why": "Wynika z twierdzenia cosinusów: cosinus wychodzi ujemny."
+        },
+        {
+          "text": "Naprzeciw najdłuższego boku leży największy kąt. Fałsz.",
+          "why": "Im szerzej otwarte ramiona kąta, tym dłuższy bok naprzeciw."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Odwrócenie nierówności: gdy suma kwadratów jest większa, trójkąt jest ostrokątny.",
+      "verify": "Cosinus: $\\dfrac{85-100}{84}<0$."
+    },
+    {
+      "id": "mp-pl-20",
+      "topic": "planimetria",
+      "type": "open",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "czworokaty",
+      "question": "Trapez równoramienny ma podstawy długości $6$ i $14$ oraz ramiona długości $5$. Oblicz jego pole i długość przekątnej.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie wysokości $h=3$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie pola: $30$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie przekątnej: $\\sqrt{109}$."
+        }
+      ],
+      "noPoints": [
+        "Przyjęcie, że wysokość jest równa ramieniu.",
+        "Użycie $14$ zamiast $10$ przy przekątnej."
+      ],
+      "final": [
+        "P=30",
+        "d=\\sqrt{109}"
+      ],
+      "hints": [
+        "Opuść wysokości z końców krótszej podstawy."
+      ],
+      "idea": "Wysokości odcinają po bokach dwa jednakowe trójkąty prostokątne. Z nich dostajemy wysokość, a potem przekątną z większego trójkąta.",
+      "steps": [
+        {
+          "text": "Odcinek przy podstawie: $\\dfrac{14-6}{2}=4$.",
+          "why": "Różnica podstaw dzieli się na dwie równe części."
+        },
+        {
+          "text": "$h=\\sqrt{5^{2}-4^{2}}=3$",
+          "why": "Ramię jest przeciwprostokątną."
+        },
+        {
+          "text": "$P=\\dfrac{(6+14)\\cdot 3}{2}=30$",
+          "why": "Wzór na pole trapezu."
+        },
+        {
+          "text": "$d=\\sqrt{(14-4)^{2}+3^{2}}=\\sqrt{109}$",
+          "why": "Przekątna, wysokość i odcinek długości $10$ na dolnej podstawie tworzą trójkąt prostokątny."
+        }
+      ],
+      "solution": "Odpowiedź: $P=30$, $d=\\sqrt{109}$.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          340,
+          140
+        ],
+        "items": [
+          {
+            "poly": [
+              [
+                20,
+                110
+              ],
+              [
+                320,
+                110
+              ],
+              [
+                234,
+                45
+              ],
+              [
+                106,
+                45
+              ]
+            ]
+          },
+          {
+            "line": [
+              20,
+              110,
+              234,
+              45
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              234,
+              45,
+              234,
+              110
+            ],
+            "style": "ghost"
+          },
+          {
+            "text": "14",
+            "at": [
+              170,
+              128
+            ]
+          },
+          {
+            "text": "6",
+            "at": [
+              170,
+              36
+            ]
+          },
+          {
+            "text": "5",
+            "at": [
+              48,
+              72
+            ]
+          },
+          {
+            "text": "h",
+            "at": [
+              222,
+              84
+            ]
+          },
+          {
+            "text": "4",
+            "at": [
+              280,
+              102
+            ]
+          },
+          {
+            "text": "d",
+            "at": [
+              130,
+              88
+            ]
+          }
+        ],
+        "alt": "Trapez z wysokością i przekątną"
+      },
+      "trap": "Wzięcie całej różnicy podstaw ($8$) do twierdzenia Pitagorasa.",
+      "verify": "Prostokąt $10$ na $3$ ma pole $30$ – trapez po przełożeniu trójkąta właśnie nim się staje."
+    },
+    {
+      "id": "mp-pl-21",
+      "topic": "planimetria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "trojkaty",
+      "question": "Wysokość trójkąta równobocznego jest równa $6$. Promień okręgu wpisanego w ten trójkąt jest równy",
+      "options": [
+        "$2$",
+        "$3$",
+        "$4$",
+        "$2\\sqrt{3}$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Środek dzieli wysokość w stosunku $2:1$, a nie na połowy.",
+        "2": "To promień okręgu **opisanego**.",
+        "3": "Podstawiono wysokość zamiast boku do wzoru $r=\\frac{a\\sqrt3}{6}$ i źle skrócono."
+      },
+      "mistakeKinds": {
+        "1": "wzor",
+        "2": "odczyt",
+        "3": "wzor"
+      },
+      "hints": [
+        "$r=\\dfrac13h$"
+      ],
+      "idea": "W trójkącie równobocznym wysokości są też środkowymi, a środkowe przecinają się w stosunku $2:1$. Krótsza część to promień okręgu wpisanego.",
+      "steps": [
+        {
+          "text": "$r=\\dfrac13\\cdot 6=2$",
+          "why": "Od środka do boku jest jedna trzecia wysokości, a do wierzchołka dwie trzecie."
+        }
+      ],
+      "solution": "$2$, odpowiedź A.",
+      "trap": "Zamiana promieni okręgu wpisanego i opisanego.",
+      "verify": "$r+R=2+4=6$ – cała wysokość."
+    },
+    {
+      "id": "mp-pl-22",
+      "topic": "planimetria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "okrag-styczne",
+      "question": "Trójkąt prostokątny ma przyprostokątne $9$ i $12$. Promień okręgu opisanego na tym trójkącie jest równy",
+      "options": [
+        "$15$",
+        "$3$",
+        "$7{,}5$",
+        "$10{,}5$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "To średnica, czyli przeciwprostokątna.",
+        "1": "To promień okręgu **wpisanego**: $\\frac{9+12-15}{2}$.",
+        "3": "To średnia przyprostokątnych."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "odczyt",
+        "3": "wzor"
+      },
+      "hints": [
+        "Przeciwprostokątna jest średnicą okręgu opisanego."
+      ],
+      "idea": "Kąt prosty wpisany w okrąg opiera się na średnicy.",
+      "steps": [
+        {
+          "text": "$c=\\sqrt{9^{2}+12^{2}}=15$",
+          "why": "Twierdzenie Pitagorasa."
+        },
+        {
+          "text": "$R=15:2=7{,}5$",
+          "why": "Przeciwprostokątna to średnica."
+        }
+      ],
+      "solution": "$7{,}5$, odpowiedź C.",
+      "trap": "Podanie średnicy jako promienia.",
+      "verify": "Środek przeciwprostokątnej jest równo odległy od wszystkich trzech wierzchołków."
+    },
+    {
+      "id": "mp-pl-23",
+      "topic": "planimetria",
+      "type": "open",
+      "difficulty": 3,
+      "points": 4,
+      "lesson": "optymalizacja",
+      "question": "Z trójkąta prostokątnego o przyprostokątnych $6$ i $8$ wycinamy prostokąt tak, że jeden jego wierzchołek jest wierzchołkiem kąta prostego, a przeciwległy leży na przeciwprostokątnej. Wyznacz wymiary prostokąta o największym polu i oblicz to pole.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Uzależnienie drugiego boku od $x$: $y=6-\\dfrac34x$."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie funkcji pola $P(x)=-\\dfrac34x^{2}+6x$ (z dziedziną)."
+        },
+        {
+          "points": 1,
+          "text": "Wyznaczenie $x=4$ z uzasadnieniem, że to maksimum."
+        },
+        {
+          "points": 1,
+          "text": "Podanie drugiego boku $3$ i pola $12$."
+        }
+      ],
+      "noPoints": [
+        "Zgadnięcie wymiarów bez uzasadnienia, że pole jest największe.",
+        "Założenie, że największy jest kwadrat."
+      ],
+      "final": [
+        "4",
+        "3",
+        "12"
+      ],
+      "hints": [
+        "Oznacz bok prostokąta leżący na przyprostokątnej $8$ przez $x$.",
+        "Drugi bok wyznacz z podobieństwa trójkątów."
+      ],
+      "idea": "Pole zależy od dwóch boków, ale są one związane warunkiem „wierzchołek na przeciwprostokątnej”. Dzięki podobieństwu zostaje jedna niewiadoma i funkcja kwadratowa.",
+      "steps": [
+        {
+          "text": "Odcięty trójkąt o poziomej przyprostokątnej $8-x$ i pionowej $y$ jest podobny do całego: $\\dfrac{y}{6}=\\dfrac{8-x}{8}$, więc $y=6-\\dfrac34x$ dla $x\\in(0,8)$.",
+          "why": "Oba trójkąty są prostokątne i mają wspólny kąt ostry."
+        },
+        {
+          "text": "$P(x)=x\\left(6-\\dfrac34x\\right)=-\\dfrac34x^{2}+6x$",
+          "why": "Pole prostokąta zapisane jedną zmienną."
+        },
+        {
+          "text": "$x=\\dfrac{-6}{2\\cdot\\left(-\\frac34\\right)}=4$",
+          "why": "Ramiona są w dół, więc największa wartość jest w wierzchołku. $4$ należy do dziedziny."
+        },
+        {
+          "text": "$y=6-\\dfrac34\\cdot 4=3$, $P=4\\cdot 3=12$",
+          "why": "Wracamy do drugiego boku."
+        }
+      ],
+      "solution": "Boki $4$ i $3$, największe pole: $12$.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          340,
+          220
+        ],
+        "items": [
+          {
+            "poly": [
+              [
+                40,
+                190
+              ],
+              [
+                300,
+                190
+              ],
+              [
+                40,
+                15
+              ]
+            ]
+          },
+          {
+            "poly": [
+              [
+                40,
+                190
+              ],
+              [
+                170,
+                190
+              ],
+              [
+                170,
+                102.5
+              ],
+              [
+                40,
+                102.5
+              ]
+            ]
+          },
+          {
+            "text": "8",
+            "at": [
+              170,
+              210
+            ]
+          },
+          {
+            "text": "6",
+            "at": [
+              22,
+              105
+            ]
+          },
+          {
+            "text": "x",
+            "at": [
+              105,
+              182
+            ]
+          },
+          {
+            "text": "y",
+            "at": [
+              160,
+              150
+            ]
+          }
+        ],
+        "alt": "Prostokąt wpisany w trójkąt prostokątny"
+      },
+      "trap": "Traktowanie $x$ i $y$ jako niezależnych.",
+      "verify": "Pole trójkąta to $24$. Najlepszy prostokąt zajmuje dokładnie połowę."
+    },
+    {
+      "id": "mp-pl-24",
+      "topic": "planimetria",
+      "type": "open",
+      "difficulty": 3,
+      "points": 2,
+      "lesson": "dowody",
+      "question": "W trójkącie $ABC$ punkt $D$ leży na boku $AB$, przy czym $|AD|=|DC|=|DB|$. Wykaż, że kąt $ACB$ jest prosty.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zauważenie dwóch trójkątów równoramiennych i oznaczenie równych kątów."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie sumy kątów i wniosek $\\alpha+\\beta=90^\\circ$."
+        }
+      ],
+      "noPoints": [
+        "Sprawdzenie dla konkretnego trójkąta.",
+        "Przyjęcie bez uzasadnienia, że trójkąt jest prostokątny."
+      ],
+      "final": [],
+      "hints": [
+        "Odcinek $CD$ dzieli trójkąt na dwa trójkąty równoramienne."
+      ],
+      "idea": "Równe odcinki dają trójkąty równoramienne, a one równe kąty. Oznaczamy je literami i sumujemy kąty całego trójkąta.",
+      "steps": [
+        {
+          "text": "Trójkąt $ADC$ jest równoramienny ($|AD|=|DC|$), więc kąty $DAC$ i $DCA$ są równe. Oznaczmy je $\\alpha$.",
+          "why": "Kąty przy podstawie $AC$ są równe."
+        },
+        {
+          "text": "Trójkąt $BDC$ jest równoramienny ($|DB|=|DC|$), więc kąty $DBC$ i $DCB$ są równe. Oznaczmy je $\\beta$.",
+          "why": "Ta sama własność dla drugiego trójkąta."
+        },
+        {
+          "text": "Suma kątów trójkąta $ABC$: $\\alpha+\\beta+(\\alpha+\\beta)=180^\\circ$, więc $2(\\alpha+\\beta)=180^\\circ$.",
+          "why": "Kąt $ACB$ składa się z kątów $\\alpha$ i $\\beta$."
+        },
+        {
+          "text": "$\\alpha+\\beta=90^\\circ$, czyli kąt $ACB$ jest prosty, co kończy dowód.",
+          "why": "To właśnie suma $\\alpha+\\beta$."
+        }
+      ],
+      "solution": "Kąt $ACB$ ma miarę $\\alpha+\\beta=90^\\circ$.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          320,
+          180
+        ],
+        "items": [
+          {
+            "poly": [
+              [
+                30,
+                145
+              ],
+              [
+                290,
+                145
+              ],
+              [
+                225,
+                32.4
+              ]
+            ]
+          },
+          {
+            "line": [
+              160,
+              145,
+              225,
+              32.4
+            ]
+          },
+          {
+            "text": "A",
+            "at": [
+              20,
+              158
+            ]
+          },
+          {
+            "text": "B",
+            "at": [
+              300,
+              158
+            ]
+          },
+          {
+            "text": "C",
+            "at": [
+              230,
+              22
+            ]
+          },
+          {
+            "text": "D",
+            "at": [
+              160,
+              164
+            ]
+          },
+          {
+            "text": "α",
+            "at": [
+              72,
+              136
+            ]
+          },
+          {
+            "text": "α",
+            "at": [
+              196,
+              56
+            ]
+          },
+          {
+            "text": "β",
+            "at": [
+              262,
+              136
+            ]
+          },
+          {
+            "text": "β",
+            "at": [
+              226,
+              62
+            ]
+          }
+        ],
+        "alt": "Trójkąt podzielony na dwa równoramienne"
+      },
+      "trap": "Założenie na początku tego, co ma być udowodnione (kąt prosty).",
+      "alt": {
+        "title": "okrąg",
+        "steps": [
+          {
+            "text": "Punkty $A$, $B$, $C$ są równo odległe od $D$, więc leżą na okręgu o środku $D$, a $AB$ jest średnicą. Kąt wpisany oparty na średnicy jest prosty.",
+            "why": "Twierdzenie o kącie wpisanym opartym na półokręgu."
+          }
+        ]
+      },
+      "verify": "W trójkącie $3,4,5$ środek przeciwprostokątnej jest odległy o $2{,}5$ od wszystkich wierzchołków."
+    },
+    {
+      "id": "mp-pl-25",
+      "topic": "planimetria",
+      "type": "open",
+      "difficulty": 3,
+      "points": 3,
+      "lesson": "dowody",
+      "question": "Dany jest równoległobok $ABCD$. Punkt $E$ jest środkiem boku $BC$. Prosta $AE$ przecina prostą $DC$ w punkcie $F$. Wykaż, że $|DF|=2\\cdot|DC|$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Wskazanie równych boków $BE$, $CE$ i jednej pary równych kątów z uzasadnieniem."
+        },
+        {
+          "points": 1,
+          "text": "Uzasadnienie przystawania trójkątów $ABE$ i $FCE$ (z cechą)."
+        },
+        {
+          "points": 1,
+          "text": "Wniosek $|CF|=|AB|=|DC|$ i teza."
+        }
+      ],
+      "noPoints": [
+        "Stwierdzenie „trójkąty są przystające, bo widać”.",
+        "Dowód tylko dla prostokąta lub kwadratu."
+      ],
+      "final": [],
+      "hints": [
+        "Porównaj trójkąty $ABE$ i $FCE$."
+      ],
+      "idea": "Punkt $E$ jest środkiem boku, więc po obu jego stronach powstają trójkąty, które powinny być przystające. Z przystawania dostaniemy $|CF|=|AB|$.",
+      "steps": [
+        {
+          "text": "$|BE|=|CE|$",
+          "why": "$E$ jest środkiem $BC$."
+        },
+        {
+          "text": "Kąty $AEB$ i $FEC$ są równe jako wierzchołkowe, a kąty $ABE$ i $FCE$ jako naprzemianległe przy prostych równoległych $AB$ i $DF$.",
+          "why": "Bok $AB$ jest równoległy do $DC$, a więc i do prostej $DF$."
+        },
+        {
+          "text": "Trójkąty $ABE$ i $FCE$ są przystające (kąt–bok–kąt), więc $|CF|=|AB|$.",
+          "why": "Bok $BE$ (równy $CE$) i oba kąty przy nim są takie same."
+        },
+        {
+          "text": "$|AB|=|DC|$, więc $|DF|=|DC|+|CF|=2\\cdot|DC|$, co kończy dowód.",
+          "why": "Przeciwległe boki równoległoboku są równe, a $C$ leży między $D$ i $F$."
+        }
+      ],
+      "solution": "Z przystawania trójkątów $ABE$ i $FCE$ wynika $|CF|=|AB|=|DC|$.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          380,
+          180
+        ],
+        "items": [
+          {
+            "poly": [
+              [
+                20,
+                150
+              ],
+              [
+                180,
+                150
+              ],
+              [
+                215,
+                40
+              ],
+              [
+                55,
+                40
+              ]
+            ]
+          },
+          {
+            "line": [
+              20,
+              150,
+              375,
+              40
+            ]
+          },
+          {
+            "line": [
+              215,
+              40,
+              375,
+              40
+            ],
+            "style": "ghost"
+          },
+          {
+            "text": "A",
+            "at": [
+              12,
+              164
+            ]
+          },
+          {
+            "text": "B",
+            "at": [
+              186,
+              166
+            ]
+          },
+          {
+            "text": "C",
+            "at": [
+              215,
+              30
+            ]
+          },
+          {
+            "text": "D",
+            "at": [
+              50,
+              30
+            ]
+          },
+          {
+            "text": "E",
+            "at": [
+              212,
+              104
+            ]
+          },
+          {
+            "text": "F",
+            "at": [
+              370,
+              30
+            ]
+          }
+        ],
+        "alt": "Równoległobok i prosta AE przecinająca prostą DC w F"
+      },
+      "trap": "Powołanie się na przystawanie bez wskazania cechy.",
+      "verify": "Dla kwadratu o boku $2$: $E=(2,1)$, prosta $y=\\frac12x$, $F=(4,2)$, a $D=(0,2)$, więc $|DF|=4=2\\cdot 2$."
+    },
+    {
+      "id": "mp-pl-26",
+      "topic": "planimetria",
+      "type": "short",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "podobienstwo",
+      "question": "Wysokość opuszczona z wierzchołka kąta prostego dzieli przeciwprostokątną na odcinki długości $4$ i $9$. Oblicz długość tej wysokości.",
+      "answer": [
+        "6"
+      ],
+      "answerDisplay": "$h=6$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "36",
+          "kind": "rachunek",
+          "text": "To $h^{2}$. Trzeba spierwiastkować."
+        },
+        {
+          "value": "6,5",
+          "kind": "wzor",
+          "text": "To średnia (połowa przeciwprostokątnej). Wysokość to pierwiastek z iloczynu."
+        }
+      ],
+      "hints": [
+        "Wysokość dzieli trójkąt na dwa trójkąty podobne do siebie."
+      ],
+      "idea": "Oba małe trójkąty mają te same kąty, więc ich boki są proporcjonalne. Wysokość jest wspólna i pojawi się w proporcji dwa razy.",
+      "steps": [
+        {
+          "text": "Trójkąty są podobne, więc $\\dfrac{h}{4}=\\dfrac{9}{h}$.",
+          "why": "W jednym trójkącie $h$ jest dłuższą, a w drugim krótszą przyprostokątną."
+        },
+        {
+          "text": "$h^{2}=36$, więc $h=6$.",
+          "why": "Mnożymy na krzyż i bierzemy wartość dodatnią."
+        }
+      ],
+      "solution": "Odpowiedź: $h=6$.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          330,
+          170
+        ],
+        "items": [
+          {
+            "poly": [
+              [
+                20,
+                145
+              ],
+              [
+                310,
+                145
+              ],
+              [
+                109.2,
+                11.2
+              ]
+            ]
+          },
+          {
+            "line": [
+              109.2,
+              11.2,
+              109.2,
+              145
+            ],
+            "style": "ghost"
+          },
+          {
+            "text": "4",
+            "at": [
+              62,
+              162
+            ]
+          },
+          {
+            "text": "9",
+            "at": [
+              210,
+              162
+            ]
+          },
+          {
+            "text": "h",
+            "at": [
+              120,
+              90
+            ]
+          }
+        ],
+        "alt": "Wysokość z wierzchołka kąta prostego"
+      },
+      "trap": "Zła para odpowiadających boków w proporcji.",
+      "verify": "Przyprostokątne: $\\sqrt{16+36}$ i $\\sqrt{81+36}$, a $52+117=169=13^{2}$."
+    },
+    {
+      "id": "mp-pl-27",
+      "topic": "planimetria",
+      "type": "single",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "wycinki",
+      "question": "Kwadrat o boku $4$ jest wpisany w koło. Pole części koła leżącej poza kwadratem jest równe",
+      "options": [
+        "$16\\pi-16$",
+        "$8\\pi-16$",
+        "$4\\pi-16$",
+        "$32\\pi-16$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Jako promień wzięto bok kwadratu.",
+        "2": "Jako promień wzięto połowę boku – to koło wpisane, a wynik jest ujemny.",
+        "3": "Jako promień wzięto całą przekątną."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Przekątna kwadratu jest średnicą koła."
+      ],
+      "idea": "Szukane pole to różnica: koło minus kwadrat. Brakuje promienia, a daje go przekątna.",
+      "steps": [
+        {
+          "text": "Przekątna: $4\\sqrt2$, więc $R=2\\sqrt2$.",
+          "why": "Przeciwległe wierzchołki kwadratu leżą na średnicy."
+        },
+        {
+          "text": "Pole koła: $\\pi\\cdot(2\\sqrt2)^{2}=8\\pi$.",
+          "why": "$(2\\sqrt2)^{2}=4\\cdot 2=8$."
+        },
+        {
+          "text": "$8\\pi-16$",
+          "why": "Odejmujemy pole kwadratu."
+        }
+      ],
+      "solution": "$8\\pi-16$, odpowiedź B.",
+      "trap": "Pomylenie koła opisanego z wpisanym.",
+      "verify": "$8\\pi-16\\approx 9{,}1$ – mniej niż pole kwadratu, zgodnie z rysunkiem."
+    },
+    {
+      "id": "mp-pl-28",
+      "topic": "planimetria",
+      "type": "truefalse",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "dowody",
+      "question": "Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Każde dwa trójkąty równoramienne z kątem $100^\\circ$ są podobne.",
+          "answer": true,
+          "why": "Kąt rozwarty może być tylko między ramionami, więc pozostałe mają po $40^\\circ$."
+        },
+        {
+          "text": "Każde dwa trójkąty równoramienne z kątem $50^\\circ$ są podobne.",
+          "answer": false,
+          "why": "Kąt $50^\\circ$ może być przy podstawie albo między ramionami: $50,50,80$ lub $50,65,65$."
+        }
+      ],
+      "mistakes": {
+        "0": "Kąt rozwarty może być tylko między ramionami, więc pozostałe mają po $40^\\circ$.",
+        "1": "Kąt $50^\\circ$ może być przy podstawie albo między ramionami: $50,50,80$ lub $50,65,65$."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "przypadek"
+      },
+      "hints": [
+        "W którym wierzchołku może leżeć dany kąt?"
+      ],
+      "idea": "Trójkąty są podobne, gdy mają te same kąty. Sprawdzamy, czy jeden kąt wyznacza pozostałe.",
+      "steps": [
+        {
+          "text": "Dwa kąty po $100^\\circ$ się nie zmieszczą, więc kąty to zawsze $100^\\circ,40^\\circ,40^\\circ$. Prawda.",
+          "why": "Suma kątów to $180^\\circ$."
+        },
+        {
+          "text": "Są dwie możliwości: $50^\\circ,50^\\circ,80^\\circ$ oraz $50^\\circ,65^\\circ,65^\\circ$. Fałsz.",
+          "why": "Różne kąty – brak podobieństwa."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Rozważenie tylko jednego położenia kąta.",
+      "verify": "$50+65+65=180$ i $50+50+80=180$."
+    }
+  ]
+}

@@ -1,91 +1,599 @@
 {
   "topic": "funkcja-liniowa",
   "title": "Funkcja liniowa (i podstawy funkcji)",
-  "minutes": 30,
-  "intro": "Najpierw kilka pojęć, które dotyczą każdej funkcji – będą potrzebne także przy funkcji kwadratowej i ciągach. Potem funkcja liniowa: jej wykresem jest prosta, a cały „charakter” zapisany jest w dwóch liczbach $a$ i $b$.",
+  "minutes": 75,
+  "intro": "Funkcja liniowa opisuje wszystko, co zmienia się w **stałym tempie**: koszt taksówki, spalanie świecy, napełnianie basenu. Najpierw oswoisz samo pojęcie funkcji i czytanie wykresów, a potem zobaczysz, że w $y=ax+b$ każda litera ma prosty sens.",
   "sections": [
     {
-      "type": "definition",
-      "title": "Funkcja – podstawowe pojęcia",
-      "term": "Funkcja",
-      "body": "Funkcja $f$ przyporządkowuje **każdemu** argumentowi $x$ z dziedziny **dokładnie jedną** wartość $f(x)$.\n\n- **Dziedzina** – zbiór wszystkich argumentów $x$ (na wykresie: „cień” na osi $Ox$).\n- **Zbiór wartości** – wszystkie wartości $f(x)$ (na wykresie: „cień” na osi $Oy$).\n- **Miejsce zerowe** – argument, dla którego $f(x)=0$ (punkt przecięcia wykresu z osią $Ox$).\n- Funkcja **rosnąca** – gdy $x$ rośnie, $f(x)$ rośnie; **malejąca** – gdy $x$ rośnie, $f(x)$ maleje; **stała** – wartość się nie zmienia.\n- Punkt przecięcia z osią $Oy$ to $(0,f(0))$."
-    },
-    {
-      "type": "formulas",
-      "title": "Przesuwanie wykresu",
-      "items": [
-        { "name": "Przesunięcie w górę/dół", "formula": "y=f(x)+q", "note": "O $q$ jednostek w górę ($q>0$) lub w dół ($q<0$)." },
-        { "name": "Przesunięcie w prawo/lewo", "formula": "y=f(x-p)", "note": "O $p$ jednostek **w prawo** dla $p>0$ (uwaga na znak: $f(x-3)$ – w prawo o $3$)." },
-        { "name": "Odbicia symetryczne", "formula": "y=-f(x)\\ \\text{(względem osi }Ox),\\qquad y=f(-x)\\ \\text{(względem osi }Oy)" }
-      ]
+      "type": "text",
+      "id": "pojecia",
+      "title": "Funkcja jako maszyna",
+      "body": "Wrzucasz liczbę, wychodzi liczba. Dla funkcji $f(x)=2x+1$ po wrzuceniu $3$ dostajesz $7$. Zapis: $f(3)=7$.\n\n- **Argument** ($x$) – to, co wrzucasz. Wszystkie dozwolone argumenty tworzą **dziedzinę**.\n- **Wartość** ($y$) – to, co wychodzi. Wszystkie wartości tworzą **zbiór wartości**.\n\nNajważniejsza zasada: dla jednego argumentu maszyna daje **dokładnie jedną** wartość. Dlatego pionowa prosta może przeciąć wykres funkcji najwyżej raz.\n\nPunkt $(3,7)$ leży na wykresie, bo $f(3)=7$. Każdy punkt wykresu to para (argument, wartość)."
     },
     {
       "type": "definition",
-      "title": "Funkcja liniowa",
-      "term": "Funkcja liniowa",
-      "body": "Funkcja liniowa to $f(x)=ax+b$. Jej wykresem jest prosta.\n\n- $a$ – **współczynnik kierunkowy**: mówi, o ile zmienia się $y$, gdy $x$ wzrośnie o $1$. $a>0$ – funkcja rosnąca, $a<0$ – malejąca, $a=0$ – stała.\n- $b$ – **wyraz wolny**: wykres przecina oś $Oy$ w punkcie $(0,b)$.\n- Miejsce zerowe (dla $a\\ne 0$): $x_0=-\\dfrac{b}{a}$.\n- $a=\\operatorname{tg}\\alpha$, gdzie $\\alpha$ to kąt nachylenia prostej do osi $Ox$."
+      "title": "Czytanie wykresu",
+      "term": "Własności odczytywane z wykresu",
+      "body": "**Dziedzina** – cień wykresu na osi $Ox$ (od lewej do prawej). **Zbiór wartości** – cień na osi $Oy$ (od dołu do góry).\n\n**Miejsce zerowe** – argument, dla którego $f(x)=0$; tam wykres przecina oś $Ox$.\n\n**Funkcja rosnąca** w przedziale: idąc w prawo, wykres się wznosi. **Malejąca**: opada. **Stała**: jest poziomy.\n\n$f(x)>0$ tam, gdzie wykres jest **nad** osią $Ox$, a $f(x)<0$ – gdzie jest pod nią. Odpowiedź podajemy zawsze jako argumenty."
+    },
+    {
+      "type": "example",
+      "level": 1,
+      "title": "Przykład 1 – odczytywanie z wykresu",
+      "problem": "Na rysunku jest wykres funkcji $f$. Podaj dziedzinę, zbiór wartości, miejsce zerowe i przedział, w którym funkcja jest malejąca.",
+      "problemGraph": {
+        "x": [
+          -6,
+          7
+        ],
+        "y": [
+          -4,
+          6
+        ],
+        "curves": [
+          {
+            "f": "x+5",
+            "from": -4,
+            "to": -1
+          },
+          {
+            "f": "3-x",
+            "from": -1,
+            "to": 5
+          }
+        ],
+        "points": [
+          {
+            "x": -4,
+            "y": 1
+          },
+          {
+            "x": -1,
+            "y": 4
+          },
+          {
+            "x": 5,
+            "y": -2
+          }
+        ],
+        "alt": "Łamana przez punkty (-4, 1), (-1, 4), (5, -2)"
+      },
+      "idea": "Dziedzinę czytamy w poziomie, zbiór wartości w pionie.",
+      "steps": [
+        {
+          "text": "Dziedzina: $[-4,5]$. Zbiór wartości: $[-2,4]$.",
+          "why": "Wykres zaczyna się w $x=-4$, a kończy w $x=5$. Najniżej jest na wysokości $-2$, najwyżej na $4$."
+        },
+        {
+          "text": "Miejsce zerowe: $x=3$.",
+          "why": "Tam wykres przecina oś $Ox$."
+        },
+        {
+          "text": "Funkcja maleje w przedziale $[-1,5]$.",
+          "why": "Przedziały monotoniczności podajemy na osi $Ox$. Od $x=-1$ wykres opada aż do końca."
+        }
+      ],
+      "answer": "Dziedzina $[-4,5]$, wartości $[-2,4]$, miejsce zerowe $3$, malejąca w $[-1,5]$."
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "$f(4)=-1$ znaczy, że wykres przechodzi przez punkt",
+          "options": [
+            "$(-1,4)$",
+            "$(4,-1)$",
+            "$(4,0)$"
+          ],
+          "answer": 1,
+          "why": [
+            "Zamieniony argument z wartością.",
+            "Najpierw argument, potem wartość.",
+            "To byłoby miejsce zerowe."
+          ]
+        },
+        {
+          "question": "Zbiór wartości odczytujemy z osi",
+          "options": [
+            "$Oy$",
+            "$Ox$",
+            "dowolnej"
+          ],
+          "answer": 0,
+          "why": [
+            "Wartości to drugie współrzędne punktów wykresu.",
+            "Z osi $Ox$ czytamy dziedzinę.",
+            "Osie odpowiadają różnym rzeczom."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "wspolczynniki",
+      "title": "Co mówią a i b?",
+      "body": "We wzorze $y=ax+b$:\n\n- **$b$ – punkt startu.** Dla $x=0$ mamy $y=b$, więc wykres przecina oś $Oy$ w punkcie $(0,b)$.\n- **$a$ – tempo zmian.** Gdy $x$ rośnie o $1$, $y$ zmienia się o $a$. Zawsze o tyle samo – dlatego wykres jest **prosty**.\n\nW taksówce: $8$ zł za wejście to $b$, a $3$ zł za kilometr to $a$.\n\nZnak $a$ decyduje o kierunku: $a>0$ – funkcja rośnie, $a<0$ – maleje, $a=0$ – jest stała. Im większe $|a|$, tym prosta bardziej stroma."
+    },
+    {
+      "type": "widget",
+      "title": "Suwaki a i b",
+      "widget": "prosta",
+      "body": "Ustaw $b=0$ i zmieniaj $a$: prosta obraca się wokół początku układu. Potem zmieniaj samo $b$: prosta przesuwa się w górę i w dół, a nachylenie zostaje. Zielony „schodek” pokazuje, o ile zmienia się $y$ przy jednym kroku w prawo."
+    },
+    {
+      "type": "text",
+      "id": "miejsce-zerowe",
+      "title": "Przecięcia z osiami",
+      "body": "**Z osią $Oy$:** wstaw $x=0$. Wychodzi punkt $(0,b)$.\n\n**Z osią $Ox$:** wstaw $y=0$ i rozwiąż równanie. Dla $a\\ne 0$ wychodzi $x_0=-\\dfrac{b}{a}$.\n\nWzoru nie musisz pamiętać – to zwykłe rozwiązanie równania $ax+b=0$. Gdy $a=0$ i $b\\ne 0$, prosta jest pozioma i osi $Ox$ nie przecina."
+    },
+    {
+      "type": "text",
+      "id": "wzor-prostej",
+      "title": "Wzór prostej z dwóch punktów",
+      "body": "Przez dwa punkty przechodzi dokładnie jedna prosta. Jej tempo zmian to **ile w górę przez ile w prawo**:\n\n$$a=\\dfrac{y_B-y_A}{x_B-x_A}$$\n\nPotem wstawiamy współrzędne jednego punktu do $y=ax+b$ i obliczamy $b$.\n\nWażne: w liczniku i mianowniku odejmujemy w **tej samej kolejności**. Jeśli obie proste współrzędne $x$ są równe, prosta jest pionowa, np. $x=3$, i nie jest wykresem funkcji."
     },
     {
       "type": "formulas",
-      "title": "Wzory",
+      "title": "Funkcja liniowa – wzory",
       "items": [
-        { "name": "Postać kierunkowa prostej", "formula": "y=ax+b" },
-        { "name": "Współczynnik kierunkowy z dwóch punktów", "formula": "a=\\dfrac{y_B-y_A}{x_B-x_A}", "note": "Dla prostej przez punkty $A=(x_A,y_A)$ i $B=(x_B,y_B)$, $x_A\\ne x_B$." },
-        { "name": "Miejsce zerowe", "formula": "x_0=-\\dfrac{b}{a}" },
-        { "name": "Proste równoległe", "formula": "a_1=a_2", "note": "Ten sam kierunek, np. $y=2x+1$ i $y=2x-5$." },
-        { "name": "Proste prostopadłe", "formula": "a_1\\cdot a_2=-1", "note": "Współczynnik prostopadłej: odwrotność z przeciwnym znakiem, np. $2$ i $-\\frac12$." },
-        { "name": "Kąt nachylenia", "formula": "a=\\operatorname{tg}\\alpha" }
+        {
+          "name": "Postać kierunkowa prostej",
+          "formula": "y=ax+b"
+        },
+        {
+          "name": "Współczynnik kierunkowy z dwóch punktów",
+          "formula": "a=\\dfrac{y_B-y_A}{x_B-x_A}",
+          "note": "$x_A\\ne x_B$"
+        },
+        {
+          "name": "Miejsce zerowe",
+          "formula": "x_0=-\\dfrac{b}{a}",
+          "note": "$a\\ne 0$"
+        },
+        {
+          "name": "Proste równoległe",
+          "formula": "a_1=a_2"
+        },
+        {
+          "name": "Proste prostopadłe",
+          "formula": "a_1\\cdot a_2=-1"
+        },
+        {
+          "name": "Kąt nachylenia",
+          "formula": "a=\\operatorname{tg}\\alpha"
+        }
       ]
     },
     {
       "type": "example",
-      "title": "Przykład 1 – wzór prostej przez dwa punkty",
-      "problem": "Wyznacz wzór funkcji liniowej, której wykres przechodzi przez punkty $A=(1,2)$ i $B=(3,8)$.",
+      "level": 2,
+      "title": "Przykład 2 – wzór prostej przez dwa punkty",
+      "problem": "Wyznacz wzór funkcji liniowej, której wykres przechodzi przez $A=(-2,-1)$ i $B=(4,2)$.",
+      "idea": "Najpierw tempo zmian, potem punkt startu.",
+      "graph": {
+        "x": [
+          -4,
+          6
+        ],
+        "y": [
+          -4,
+          5
+        ],
+        "curves": [
+          {
+            "f": "1/2*x"
+          }
+        ],
+        "points": [
+          {
+            "x": -2,
+            "y": -1,
+            "label": "A",
+            "pos": "nw"
+          },
+          {
+            "x": 4,
+            "y": 2,
+            "label": "B",
+            "pos": "nw"
+          }
+        ],
+        "alt": "Wykres funkcji liniowej"
+      },
       "steps": [
-        "$a=\\dfrac{8-2}{3-1}=\\dfrac{6}{2}=3$.",
-        "Wstawiamy punkt $A$ do $y=3x+b$: $2=3\\cdot 1+b$, więc $b=-1$.",
-        "Sprawdzenie punktem $B$: $3\\cdot 3-1=8$. Zgadza się."
+        {
+          "text": "$a=\\dfrac{2-(-1)}{4-(-2)}=\\dfrac{3}{6}=\\dfrac12$",
+          "why": "Sześć kroków w prawo daje trzy w górę."
+        },
+        {
+          "text": "$2=\\dfrac12\\cdot 4+b$, więc $b=0$.",
+          "why": "Wstawiamy punkt $B$."
+        },
+        {
+          "text": "$y=\\dfrac12x$",
+          "why": "Prosta przechodzi przez początek układu."
+        }
       ],
-      "answer": "$y=3x-1$"
+      "answer": "$y=\\dfrac12x$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Dla $y=-2x+7$ przy wzroście $x$ o $1$ wartość",
+          "options": [
+            "rośnie o $7$",
+            "rośnie o $2$",
+            "maleje o $2$"
+          ],
+          "answer": 2,
+          "why": [
+            "$7$ to punkt startu, a nie tempo.",
+            "Współczynnik jest ujemny, więc wartość maleje.",
+            "Tempo zmian to $a=-2$."
+          ]
+        },
+        {
+          "question": "Miejsce zerowe funkcji $y=5x+10$ to",
+          "options": [
+            "$-2$",
+            "$2$",
+            "$10$"
+          ],
+          "answer": 0,
+          "why": [
+            "$5x=-10$.",
+            "Zgubiony minus.",
+            "To wyraz wolny."
+          ]
+        },
+        {
+          "question": "Prosta przez $(0,1)$ i $(2,5)$ ma współczynnik",
+          "options": [
+            "$\\dfrac12$",
+            "$2$",
+            "$4$"
+          ],
+          "answer": 1,
+          "why": [
+            "Odwrócony iloraz.",
+            "$\\frac{5-1}{2-0}=2$.",
+            "To sama zmiana $y$ – trzeba podzielić przez $2$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "rownoleglosc",
+      "title": "Proste równoległe i prostopadłe",
+      "body": "**Równoległe** są tak samo strome, więc mają równe współczynniki: $a_1=a_2$.\n\n**Prostopadłe** (warunek na współczynniki wykracza poza wymagania CKE, ale jest w tablicach wzorów)**:** wyobraź sobie schodek „$2$ w prawo, $1$ w górę” (współczynnik $\\frac12$). Obróć go o $90^\\circ$: powstaje „$1$ w lewo, $2$ w górę”, czyli współczynnik $-2$. Ułamek się odwrócił i zmienił znak. Stąd warunek $a_1\\cdot a_2=-1$.\n\n**Kąt nachylenia.** Schodek „ile w górę przez ile w prawo” to w trójkącie prostokątnym tangens kąta: $a=\\operatorname{tg}\\alpha$. Dla $45^\\circ$ mamy $a=1$.",
+      "graph": {
+        "x": [
+          -4,
+          5
+        ],
+        "y": [
+          -4,
+          5
+        ],
+        "curves": [
+          {
+            "f": "1/2*x"
+          },
+          {
+            "f": "-2x",
+            "style": "alt"
+          }
+        ],
+        "points": [
+          {
+            "x": 2,
+            "y": 1,
+            "label": "(2, 1)",
+            "pos": "se"
+          },
+          {
+            "x": -1,
+            "y": 2,
+            "label": "(−1, 2)",
+            "pos": "nw"
+          }
+        ],
+        "alt": "Dwie proste prostopadłe y = x/2 oraz y = -2x",
+        "caption": "Punkt (2, 1) po obrocie o 90° przechodzi na (−1, 2)."
+      }
     },
     {
       "type": "example",
-      "title": "Przykład 2 – prosta prostopadła",
-      "problem": "Wyznacz równanie prostej prostopadłej do $y=2x+1$, przechodzącej przez punkt $P=(2,1)$.",
+      "level": 2,
+      "title": "Przykład 3 – prosta prostopadła przez punkt",
+      "problem": "Napisz równanie prostej prostopadłej do $y=2x+3$, przechodzącej przez punkt $P=(4,1)$.",
+      "idea": "Kierunek bierzemy z prostopadłości, a $b$ z punktu.",
       "steps": [
-        "Prostopadła ma $a=-\\dfrac{1}{2}$ (bo $2\\cdot\\left(-\\frac12\\right)=-1$).",
-        "$y=-\\dfrac12x+b$. Wstawiamy $P$: $1=-1+b$, więc $b=2$."
+        {
+          "text": "$a=-\\dfrac12$",
+          "why": "Odwracamy $2$ i zmieniamy znak: $2\\cdot\\left(-\\frac12\\right)=-1$."
+        },
+        {
+          "text": "$1=-\\dfrac12\\cdot 4+b$, więc $b=3$.",
+          "why": "Punkt $P$ leży na szukanej prostej."
+        }
       ],
-      "answer": "$y=-\\dfrac{1}{2}x+2$"
+      "answer": "$y=-\\dfrac12x+3$",
+      "extra": true
+    },
+    {
+      "type": "text",
+      "id": "przeksztalcenia",
+      "title": "Przesuwanie i odbijanie wykresów",
+      "body": "Te zasady działają dla **każdej** funkcji:\n\n- $y=f(x)+q$ – w górę o $q$ (gdy $q<0$, w dół). Zmieniamy wartość, więc ruch jest pionowy.\n- $y=f(x-p)$ – w **prawo** o $p$. Zmieniamy argument, więc ruch jest poziomy.\n- $y=-f(x)$ – odbicie względem osi $Ox$ (ponad wymagania CKE).\n- $y=f(-x)$ – odbicie względem osi $Oy$ (ponad wymagania CKE).\n\nDlaczego $x-3$ to ruch w **prawo**? Żeby dostać tę samą wartość co kiedyś dla $x=0$, trzeba teraz wziąć $x=3$. Wszystko dzieje się więc trzy jednostki później, czyli dalej w prawo."
+    },
+    {
+      "type": "formulas",
+      "title": "Przekształcenia wykresu",
+      "items": [
+        {
+          "name": "Przesunięcie w pionie",
+          "formula": "y=f(x)+q",
+          "note": "$q>0$ – w górę, $q<0$ – w dół"
+        },
+        {
+          "name": "Przesunięcie w poziomie",
+          "formula": "y=f(x-p)",
+          "note": "$p>0$ – w prawo, $p<0$ – w lewo"
+        },
+        {
+          "name": "Odbicie względem osi $Ox$",
+          "formula": "y=-f(x)"
+        },
+        {
+          "name": "Odbicie względem osi $Oy$",
+          "formula": "y=f(-x)"
+        }
+      ]
     },
     {
       "type": "example",
-      "title": "Przykład 3 – zadanie z treścią",
-      "problem": "Taksówka pobiera $8$ zł za wejście i $3{,}50$ zł za każdy kilometr. Zapisz koszt $K$ jako funkcję liczby kilometrów $x$ i oblicz, ile km przejechano, jeśli kurs kosztował $43$ zł.",
+      "level": 2,
+      "title": "Przykład 4 – przesunięcie prostej",
+      "problem": "Wykres $y=3x-1$ przesunięto o $2$ jednostki w lewo i o $4$ w dół. Podaj wzór otrzymanej funkcji.",
+      "idea": "Najpierw argument (poziom), potem wartość (pion).",
       "steps": [
-        "Opłata stała to $b=8$, koszt kilometra to $a=3{,}5$: $K(x)=3{,}5x+8$.",
-        "$3{,}5x+8=43$, więc $3{,}5x=35$ i $x=10$."
+        {
+          "text": "W lewo o $2$: $y=3(x+2)-1=3x+5$.",
+          "why": "W lewo znaczy $p=-2$, czyli $x-(-2)=x+2$. Zmieniamy **każdy** $x$ we wzorze."
+        },
+        {
+          "text": "W dół o $4$: $y=3x+5-4=3x+1$.",
+          "why": "Odejmujemy od całej wartości."
+        }
       ],
-      "answer": "$K(x)=3{,}5x+8$, przejechano $10$ km"
+      "answer": "$y=3x+1$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Prosta równoległa do $y=-x+4$ to",
+          "options": [
+            "$y=-x-9$",
+            "$y=x+4$",
+            "$y=-4x+1$"
+          ],
+          "answer": 0,
+          "why": [
+            "Ten sam współczynnik $-1$.",
+            "Ten sam wyraz wolny, ale inny kierunek – te proste są prostopadłe.",
+            "Współczynnik $-4$ jest inny niż $-1$."
+          ]
+        },
+        {
+          "question": "Wykres $y=f(x+5)$ to wykres $y=f(x)$ przesunięty o $5$",
+          "options": [
+            "w prawo",
+            "w lewo",
+            "w górę"
+          ],
+          "answer": 1,
+          "why": [
+            "W prawo byłoby $f(x-5)$.",
+            "$x+5=x-(-5)$.",
+            "W górę byłoby $f(x)+5$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "zastosowania",
+      "title": "Stałe tempo w zadaniach tekstowych",
+      "body": "Słowa-klucze: „równomiernie”, „stała prędkość”, „za każdy kilometr”, „co minutę tyle samo”. Zawsze oznaczają funkcję liniową.\n\n1. Co jest zmienną (np. czas $t$ w godzinach)?\n2. Ile jest **na początku**? To $b$.\n3. O ile zmienia się w **jednostce**? To $a$ (ujemne, gdy ubywa).\n\nTypowe pytania i ich obrazy na wykresie:\n\n- „kiedy będzie zero?” – miejsce zerowe,\n- „kiedy będzie tyle samo?” – punkt przecięcia dwóch prostych,\n- „kiedy bardziej się opłaca?” – gdzie jedna prosta jest pod drugą."
+    },
+    {
+      "type": "example",
+      "level": 3,
+      "title": "Przykład 5 – dwie taryfy",
+      "problem": "Abonament P: $30$ zł miesięcznie i $0{,}20$ zł za minutę. Abonament R: $50$ zł i $0{,}10$ zł za minutę. Od ilu minut miesięcznie opłaca się abonament R?",
+      "idea": "Porównujemy dwie funkcje liniowe za pomocą nierówności.",
+      "steps": [
+        {
+          "text": "$P(x)=0{,}2x+30$, $R(x)=0{,}1x+50$",
+          "why": "Opłata stała jest wyrazem wolnym."
+        },
+        {
+          "text": "$0{,}1x+50<0{,}2x+30$",
+          "why": "R opłaca się, gdy kosztuje **mniej**."
+        },
+        {
+          "text": "$20<0{,}1x$, więc $x>200$.",
+          "why": "Dzielimy przez $0{,}1$."
+        }
+      ],
+      "answer": "Powyżej $200$ minut."
+    },
+    {
+      "type": "example",
+      "level": 3,
+      "title": "Przykład 6 – funkcja z parametrem",
+      "problem": "Dla jakich $m$ funkcja $f(x)=(m+3)x-2$ jest malejąca, a jej miejsce zerowe jest równe $-1$?",
+      "idea": "Dwa warunki – dwa osobne rachunki.",
+      "steps": [
+        {
+          "text": "Miejsce zerowe: $f(-1)=-(m+3)-2=0$, więc $m+3=-2$ i $m=-5$.",
+          "why": "Podstawiamy $x=-1$ i przyrównujemy do zera."
+        },
+        {
+          "text": "Malejąca: $m+3=-2<0$. Warunek spełniony.",
+          "why": "Sprawdzamy drugi warunek dla znalezionej liczby."
+        }
+      ],
+      "answer": "$m=-5$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Basen ma $500$ litrów i co minutę ubywa $20$ litrów. Ilość wody po $t$ minutach to",
+          "options": [
+            "$20t+500$",
+            "$500t-20$",
+            "$500-20t$"
+          ],
+          "answer": 2,
+          "why": [
+            "Wody ubywa, więc współczynnik jest ujemny.",
+            "Zamienione role liczb.",
+            "Start $500$, tempo $-20$."
+          ]
+        },
+        {
+          "question": "Pytanie „po jakim czasie koszty będą równe?” to na wykresie",
+          "options": [
+            "miejsce zerowe",
+            "punkt przecięcia dwóch prostych",
+            "punkt na osi $Oy$"
+          ],
+          "answer": 1,
+          "why": [
+            "Miejsce zerowe odpowiada wartości $0$.",
+            "Tam obie funkcje mają tę samą wartość.",
+            "To sytuacja na początku."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "level": 1,
+      "title": "Przykład 7 – odczyt ze wzoru",
+      "problem": "Dana jest funkcja $f(x)=-3x+12$. Podaj, czy jest rosnąca, gdzie przecina oś $Oy$ i jakie ma miejsce zerowe.",
+      "idea": "Każda informacja siedzi w innej części wzoru.",
+      "steps": [
+        {
+          "text": "$a=-3<0$, więc funkcja maleje.",
+          "why": "Każdy krok w prawo zmniejsza wartość o $3$."
+        },
+        {
+          "text": "Oś $Oy$ przecina w punkcie $(0,12)$.",
+          "why": "Dla $x=0$ zostaje sam wyraz wolny."
+        },
+        {
+          "text": "$-3x+12=0$, więc $x=4$.",
+          "why": "W miejscu zerowym wartość funkcji to $0$."
+        }
+      ],
+      "answer": "Malejąca, punkt $(0,12)$, miejsce zerowe $4$."
+    },
+    {
+      "type": "example",
+      "level": 3,
+      "title": "Przykład 8 – który abonament?",
+      "problem": "Taryfa A kosztuje $20$ zł miesięcznie i $0{,}30$ zł za minutę, a taryfa B $35$ zł i $0{,}10$ zł za minutę. Dla jakiej liczby minut taryfa B jest tańsza?",
+      "idea": "Koszt każdej taryfy to funkcja liniowa. Porównujemy je nierównością.",
+      "graph": {
+        "x": [
+          0,
+          150
+        ],
+        "y": [
+          0,
+          70
+        ],
+        "curves": [
+          {
+            "f": "20+0.3*x"
+          },
+          {
+            "f": "35+0.1*x",
+            "style": "ghost"
+          }
+        ],
+        "points": [
+          {
+            "x": 75,
+            "y": 42.5,
+            "label": "(75; 42,5)",
+            "pos": "nw"
+          }
+        ],
+        "xLabel": "minuty",
+        "yLabel": "zł",
+        "alt": "Dwie proste przecinające się dla 75 minut"
+      },
+      "steps": [
+        {
+          "text": "$A(x)=20+0{,}3x$, $B(x)=35+0{,}1x$",
+          "why": "Stała opłata to wyraz wolny, cena minuty to współczynnik."
+        },
+        {
+          "text": "$35+0{,}1x<20+0{,}3x$",
+          "why": "B ma być tańsza."
+        },
+        {
+          "text": "$15<0{,}2x$, więc $x>75$.",
+          "why": "Dzielimy przez $0{,}2$, liczbę dodatnią, więc znak się nie zmienia."
+        }
+      ],
+      "answer": "Powyżej $75$ minut."
+    },
+    {
+      "type": "exam",
+      "id": "na-maturze",
+      "title": "Na maturze to wygląda tak",
+      "body": "Funkcje to duży kawałek arkusza. Typowe zadania:\n\n- **Odczytywanie z wykresu (kilka zadań po 1 pkt):** dziedzina, zbiór wartości, przedziały monotoniczności, rozwiązanie $f(x)>0$.\n- **Wzór funkcji liniowej (zwykle 1–2 pkt):** z dwóch punktów, z miejsca zerowego, z warunku równoległości.\n- **Znaki współczynników:** dopasowanie wzoru do wykresu albo warunek na parametr $m$.\n- **Przesunięcia wykresów (zwykle 1 pkt).**\n- **Zadanie praktyczne:** dwie taryfy, spalanie, prędkość.\n\nRównanie prostej wraca też w geometrii analitycznej, więc dobrze opanowany współczynnik kierunkowy procentuje podwójnie."
     },
     {
       "type": "traps",
+      "id": "pulapki",
       "title": "Typowe pułapki",
       "items": [
-        "Wyraz wolny $b$ to punkt przecięcia z osią $Oy$, a **nie** miejsce zerowe.",
-        "We wzorze na $a$ różnicę $y$ dzielimy przez różnicę $x$ – nie odwrotnie – i odejmujemy w tej samej kolejności.",
-        "Prostopadła: odwrotność **i** zmiana znaku. Sama zmiana znaku albo sama odwrotność to błąd.",
-        "$f(x-3)$ przesuwa wykres w **prawo**, a nie w lewo."
+        "**Argument i wartość.** $f(2)=5$ to punkt $(2,5)$, a nie $(5,2)$.",
+        "**Przedziały monotoniczności** podajemy na osi $Ox$, nie na $Oy$.",
+        "**Odwrócony iloraz.** W liczniku jest zmiana $y$.",
+        "**Prostopadłość:** odwróć **i** zmień znak.",
+        "**$f(x-3)$ to ruch w prawo**, mimo minusa.",
+        "**Współczynnik nie zawsze stoi pierwszy.** W $y=4-\\frac12x$ jest równy $-\\frac12$.",
+        "**Wyraz wolny to nie miejsce zerowe.**",
+        "**Parametr:** zapisz wszystkie warunki z treści, a potem weź część wspólną."
       ]
     },
     {
       "type": "summary",
+      "id": "podsumowanie",
       "title": "Podsumowanie",
       "items": [
-        "$y=ax+b$: $a$ – nachylenie (znak mówi o monotoniczności), $b$ – przecięcie z $Oy$.",
-        "$a=\\frac{y_B-y_A}{x_B-x_A}$, miejsce zerowe $-\\frac{b}{a}$.",
-        "Równoległe: równe $a$. Prostopadłe: $a_1a_2=-1$.",
-        "Wzór prostej: policz $a$, potem wstaw punkt i wylicz $b$."
+        "Dziedzina – oś $Ox$, zbiór wartości – oś $Oy$.",
+        "$y=ax+b$: $b$ to start, $a$ to zmiana na jeden krok w prawo.",
+        "$a>0$ rośnie, $a<0$ maleje, $a=0$ stała.",
+        "Dwa punkty: najpierw $a$, potem $b$.",
+        "Równoległe: $a_1=a_2$. Prostopadłe: $a_1a_2=-1$.",
+        "Zmiana poza nawiasem – pion, w nawiasie – poziom (z odwrotnym znakiem).",
+        "Stałe tempo w zadaniu to funkcja liniowa."
       ]
     }
   ]

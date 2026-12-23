@@ -1,0 +1,1573 @@
+{
+  "subjectId": "matematyka-podstawowa",
+  "topic": "wyrazenia-algebraiczne",
+  "tasks": [
+    {
+      "id": "mp-wy-01",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "wzory",
+      "question": "Wyrażenie $(x-3)^{2}$ jest równe",
+      "options": [
+        "$x^{2}-9$",
+        "$x^{2}-6x+9$",
+        "$x^{2}+9$",
+        "$x^{2}-3x+9$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "$(a-b)^{2}$ to nie $a^{2}-b^{2}$. Wyrażenie $x^{2}-9$ to $(x-3)(x+3)$.",
+        "2": "Pominięto środkowy wyraz $-2ab$, czyli $-6x$.",
+        "3": "Zgubiona dwójka w wyrazie $-2ab$. Iloczyn $-3x$ pojawia się dwa razy."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Wzór skróconego mnożenia: $(a-b)^{2}=a^{2}-2ab+b^{2}$."
+      ],
+      "idea": "Kwadrat to mnożenie przez siebie: $(x-3)(x-3)$. Wzór skróconego mnożenia tylko skraca ten rachunek.",
+      "steps": [
+        {
+          "text": "Rozpoznajemy wzór $(a-b)^{2}=a^{2}-2ab+b^{2}$, gdzie $a=x$, $b=3$.",
+          "why": "Nazwanie $a$ i $b$ chroni przed pomyleniem wyrazów."
+        },
+        {
+          "text": "$a^{2}=x^{2}$, $2ab=2\\cdot x\\cdot 3=6x$, $b^{2}=9$.",
+          "why": "Liczymy każdy z trzech wyrazów osobno."
+        },
+        {
+          "text": "Wynik: $x^{2}-6x+9$.",
+          "why": "Minus stoi tylko przy środkowym wyrazie. Ostatni jest kwadratem, więc jest dodatni."
+        }
+      ],
+      "solution": "$x^{2}-6x+9$, odpowiedź B.",
+      "trap": "Pominięcie środkowego wyrazu. Kwadrat sumy lub różnicy ma **trzy** wyrazy.",
+      "alt": {
+        "title": "mnożenie nawiasów",
+        "steps": [
+          {
+            "text": "$(x-3)(x-3)=x^{2}-3x-3x+9=x^{2}-6x+9$.",
+            "why": "Każdy wyraz z pierwszego nawiasu mnożymy przez każdy z drugiego. Widać, skąd biorą się dwa razy $-3x$."
+          }
+        ]
+      },
+      "verify": "Podstaw $x=1$: $(1-3)^{2}=4$ oraz $1-6+9=4$."
+    },
+    {
+      "id": "mp-wy-04",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "dzialania",
+      "question": "Wyrażenie $2x(x-3)-x(x+1)$ jest równe",
+      "options": [
+        "$x^{2}-7x$",
+        "$x^{2}-5x$",
+        "$x^{2}-2x-3$",
+        "$3x^{2}-5x$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Minus przed $x(x+1)$ zadziałał tylko na $x^{2}$. Powinno być $-x^{2}-x$.",
+        "2": "W pierwszym nawiasie pomnożono $-3$ tylko przez $1$ zamiast przez $2x$.",
+        "3": "Wyrażenia dodano zamiast odjąć."
+      },
+      "mistakeKinds": {
+        "1": "znak",
+        "2": "rachunek",
+        "3": "znak"
+      },
+      "hints": [
+        "Wymnóż każdy nawias, a potem zmień znaki w tym, który odejmujesz."
+      ],
+      "idea": "Usuwamy nawiasy i łączymy wyrazy podobne. Najwięcej błędów robi minus przed drugim iloczynem.",
+      "steps": [
+        {
+          "text": "$2x(x-3)=2x^{2}-6x$.",
+          "why": "Czynnik przed nawiasem mnoży każdy składnik w środku."
+        },
+        {
+          "text": "$-x(x+1)=-x^{2}-x$.",
+          "why": "Odejmujemy cały iloczyn, więc zmieniają się oba znaki."
+        },
+        {
+          "text": "$2x^{2}-6x-x^{2}-x=x^{2}-7x$.",
+          "why": "Łączymy tylko wyrazy z tą samą potęgą $x$."
+        }
+      ],
+      "solution": "$x^{2}-7x$, odpowiedź A.",
+      "trap": "Zapis $-x^{2}+x$ po odjęciu nawiasu.",
+      "verify": "Dla $x=1$: $2\\cdot(-2)-2=-6$ oraz $1-7=-6$."
+    },
+    {
+      "id": "mp-wy-05",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "wartosc",
+      "question": "Oblicz wartość wyrażenia $x^{2}-2x$ dla $x=-3$.",
+      "answer": [
+        "15"
+      ],
+      "answerDisplay": "$15$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "3",
+          "kind": "znak",
+          "text": "Policzono $9-6$. Ale $-2\\cdot(-3)=+6$."
+        },
+        {
+          "value": "-3",
+          "kind": "znak",
+          "text": "Policzono $-9+6$. Kwadrat liczby $-3$ to $+9$."
+        },
+        {
+          "value": "-15",
+          "kind": "znak",
+          "text": "Oba znaki są błędne: $(-3)^{2}=9$ i $-2\\cdot(-3)=6$."
+        }
+      ],
+      "hints": [
+        "Liczbę ujemną wstawiaj w nawiasie."
+      ],
+      "idea": "Zamieniamy każdą literę $x$ na $(-3)$ i liczymy w dobrej kolejności.",
+      "steps": [
+        {
+          "text": "$(-3)^{2}-2\\cdot(-3)$",
+          "why": "Nawias przypomina, że do kwadratu podnosimy liczbę razem z minusem."
+        },
+        {
+          "text": "$=9+6=15$.",
+          "why": "Minus razy minus daje plus, i to dwa razy: w kwadracie i w iloczynie."
+        }
+      ],
+      "solution": "Odpowiedź: $15$.",
+      "trap": "Wstawianie liczby ujemnej bez nawiasu: $-3^{2}=-9$ to co innego niż $(-3)^{2}$.",
+      "alt": {
+        "title": "najpierw rozkład",
+        "steps": [
+          {
+            "text": "$x^{2}-2x=x(x-2)$, więc $(-3)\\cdot(-5)=15$.",
+            "why": "Po wyłączeniu $x$ jest mniej okazji do pomyłki."
+          }
+        ]
+      },
+      "verify": "Oba sposoby dają $15$."
+    },
+    {
+      "id": "mp-wy-06",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "rozklad",
+      "question": "Wyrażenie $x^{2}-25$ zapisane w postaci iloczynu to",
+      "options": [
+        "$(x-5)^{2}$",
+        "$(x-25)(x+25)$",
+        "$(x-5)(x+5)$",
+        "$x(x-25)$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "$(x-5)^{2}=x^{2}-10x+25$ – to kwadrat różnicy, a nie różnica kwadratów.",
+        "1": "Powstałoby $x^{2}-625$. W nawiasach mają być pierwiastki, czyli $5$.",
+        "3": "To $x^{2}-25x$. Liczba $25$ nie ma czynnika $x$, więc nie można go wyłączyć."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "rachunek",
+        "3": "wzor"
+      },
+      "hints": [
+        "$a^{2}-b^{2}=(a-b)(a+b)$"
+      ],
+      "idea": "Widzimy różnicę dwóch kwadratów, bo $25=5^{2}$. Do tego jest gotowy wzór.",
+      "steps": [
+        {
+          "text": "$x^{2}-25=x^{2}-5^{2}$.",
+          "why": "Zapisujemy $25$ jako kwadrat, żeby zobaczyć $b=5$."
+        },
+        {
+          "text": "$x^{2}-5^{2}=(x-5)(x+5)$.",
+          "why": "Przy mnożeniu nawiasów wyrazy $5x$ i $-5x$ się znoszą, dlatego nie ma środkowego wyrazu."
+        }
+      ],
+      "solution": "$(x-5)(x+5)$, odpowiedź C.",
+      "trap": "Mylenie różnicy kwadratów z kwadratem różnicy.",
+      "verify": "$(x-5)(x+5)=x^{2}+5x-5x-25=x^{2}-25$."
+    },
+    {
+      "id": "mp-wy-07",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "rozklad",
+      "question": "Po wyłączeniu wspólnego czynnika przed nawias wyrażenie $6x^{2}-9x$ ma postać",
+      "options": [
+        "$3x(2x-9)$",
+        "$3x(3x-3)$",
+        "$3x(2x+3)$",
+        "$3x(2x-3)$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Dziewiątki nie podzielono przez $3$. Po wymnożeniu wyszłoby $6x^{2}-27x$.",
+        "1": "Od współczynników odjęto $3$ zamiast je podzielić.",
+        "2": "Zgubiony minus przy drugim składniku."
+      },
+      "mistakeKinds": {
+        "0": "rachunek",
+        "1": "rachunek",
+        "2": "znak"
+      },
+      "hints": [
+        "Jaka największa liczba dzieli $6$ i $9$? Jaka litera jest w obu wyrazach?"
+      ],
+      "idea": "Szukamy największego czynnika wspólnego dla obu wyrazów: liczby $3$ i litery $x$.",
+      "steps": [
+        {
+          "text": "$6x^{2}=3x\\cdot 2x$ oraz $9x=3x\\cdot 3$.",
+          "why": "Każdy wyraz zapisujemy jako $3x$ razy coś."
+        },
+        {
+          "text": "$6x^{2}-9x=3x(2x-3)$.",
+          "why": "To rozdzielność mnożenia czytana od końca."
+        }
+      ],
+      "solution": "$3x(2x-3)$, odpowiedź D.",
+      "trap": "Odejmowanie czynnika zamiast dzielenia przez niego.",
+      "verify": "$3x\\cdot 2x-3x\\cdot 3=6x^{2}-9x$."
+    },
+    {
+      "id": "mp-wy-08",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "truefalse",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "dzialania",
+      "question": "Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Dla każdych liczb $a$, $b$ prawdziwa jest równość $-(a-b)=b-a$.",
+          "answer": true,
+          "why": "Minus zmienia oba znaki: $-a+b=b-a$."
+        },
+        {
+          "text": "Dla każdej liczby $x$ prawdziwa jest równość $2(x+3)=2x+3$.",
+          "answer": false,
+          "why": "Dwójka mnoży też trójkę: $2(x+3)=2x+6$."
+        }
+      ],
+      "mistakes": {
+        "0": "Minus zmienia oba znaki: $-a+b=b-a$.",
+        "1": "Dwójka mnoży też trójkę: $2(x+3)=2x+6$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "rachunek"
+      },
+      "hints": [
+        "Czynnik przed nawiasem działa na wszystko w nawiasie."
+      ],
+      "idea": "Oba zdania sprawdzają tę samą zasadę: to, co stoi przed nawiasem, dotyczy każdego składnika.",
+      "steps": [
+        {
+          "text": "$-(a-b)=-a+b=b-a$. Prawda.",
+          "why": "Minus przed nawiasem to mnożenie przez $-1$."
+        },
+        {
+          "text": "$2(x+3)=2x+6$, a nie $2x+3$. Fałsz.",
+          "why": "Dwa zestawy „$x$ i trzy” to dwa iksy i sześć."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Mnożenie tylko pierwszego składnika.",
+      "verify": "Dla $x=0$ druga równość dałaby $6=3$ (fałsz)."
+    },
+    {
+      "id": "mp-wy-09",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "wzory",
+      "question": "Dla każdej liczby rzeczywistej $x$ prawdziwa jest równość $(x+4)^{2}=x^{2}+bx+16$. Wyznacz $b$.",
+      "answer": [
+        "8"
+      ],
+      "answerDisplay": "$b=8$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "4",
+          "kind": "wzor",
+          "text": "Zgubiona dwójka: środkowy wyraz to $2\\cdot x\\cdot 4$."
+        },
+        {
+          "value": "0",
+          "kind": "wzor",
+          "text": "Pominięto środkowy wyraz $2ab$."
+        },
+        {
+          "value": "16",
+          "kind": "odczyt",
+          "text": "$16$ to ostatni wyraz ($4^{2}$), a $b$ stoi przy $x$."
+        }
+      ],
+      "hints": [
+        "$(a+b)^{2}=a^{2}+2ab+b^{2}$"
+      ],
+      "idea": "Rozwijamy lewą stronę i porównujemy liczby stojące przy $x$.",
+      "steps": [
+        {
+          "text": "$(x+4)^{2}=x^{2}+2\\cdot 4x+16=x^{2}+8x+16$.",
+          "why": "Podwojony iloczyn: $x$ razy $4$ występuje dwa razy."
+        },
+        {
+          "text": "Porównujemy współczynniki przy $x$: $b=8$.",
+          "why": "Równość ma zachodzić dla **każdego** $x$, więc obie strony muszą mieć takie same współczynniki."
+        }
+      ],
+      "solution": "Odpowiedź: $b=8$.",
+      "trap": "Mylenie litery $b$ z treści z literą $b$ ze wzoru. To dwie różne rzeczy.",
+      "verify": "Dla $x=1$: $25=1+8+16$."
+    },
+    {
+      "id": "mp-wy-10",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "dzialania",
+      "question": "Wyrażenie $(3x)^{2}\\cdot 2x$ jest równe",
+      "options": [
+        "$18x^{3}$",
+        "$6x^{3}$",
+        "$18x^{2}$",
+        "$12x^{3}$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Do kwadratu podniesiono tylko $x$. Nawias obejmuje też trójkę: $3^{2}=9$.",
+        "2": "$x^{2}\\cdot x=x^{3}$ – przy mnożeniu wykładniki się dodają.",
+        "3": "Policzono $3^{2}$ jako $6$."
+      },
+      "mistakeKinds": {
+        "1": "wzor",
+        "2": "rachunek",
+        "3": "rachunek"
+      },
+      "hints": [
+        "$(3x)^{2}=3^{2}\\cdot x^{2}$"
+      ],
+      "idea": "Najpierw potęga (razem z liczbą w nawiasie), potem mnożenie.",
+      "steps": [
+        {
+          "text": "$(3x)^{2}=9x^{2}$.",
+          "why": "Kwadrat to $3x\\cdot 3x$, więc trójka też występuje dwa razy."
+        },
+        {
+          "text": "$9x^{2}\\cdot 2x=18x^{3}$.",
+          "why": "Liczby mnożymy osobno, a przy literach dodajemy wykładniki: $2+1=3$."
+        }
+      ],
+      "solution": "$18x^{3}$, odpowiedź A.",
+      "trap": "Mylenie $(3x)^{2}$ z $3x^{2}$.",
+      "verify": "Dla $x=1$: $9\\cdot 2=18$."
+    },
+    {
+      "id": "mp-wy-02",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wzory",
+      "question": "Oceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Dla każdych liczb rzeczywistych $a$, $b$ prawdziwa jest równość $(a+b)^{2}=a^{2}+b^{2}$.",
+          "answer": false,
+          "why": "Brakuje wyrazu $2ab$. Kontrprzykład: $a=b=1$ daje $4$ po lewej i $2$ po prawej."
+        },
+        {
+          "text": "Dla każdych liczb rzeczywistych $a$, $b$ prawdziwa jest równość $a^{2}-b^{2}=(a-b)(a+b)$.",
+          "answer": true,
+          "why": "Po wymnożeniu wyrazy $ab$ i $-ab$ się znoszą."
+        },
+        {
+          "text": "Dla każdej liczby rzeczywistej $x$ prawdziwa jest równość $(2x+1)^{2}=4x^{2}+4x+1$.",
+          "answer": true,
+          "why": "$(2x)^{2}=4x^{2}$, a $2\\cdot 2x\\cdot 1=4x$."
+        }
+      ],
+      "mistakes": {
+        "0": "Brakuje wyrazu $2ab$. Kontrprzykład: $a=b=1$ daje $4$ po lewej i $2$ po prawej.",
+        "1": "Po wymnożeniu wyrazy $ab$ i $-ab$ się znoszą.",
+        "2": "$(2x)^{2}=4x^{2}$, a $2\\cdot 2x\\cdot 1=4x$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "2": "wzor"
+      },
+      "hints": [
+        "Sprawdź pierwsze zdanie dla $a=b=1$."
+      ],
+      "idea": "Równość „dla każdych liczb” obala jeden kontrprzykład. Potwierdza ją dopiero ogólne przekształcenie.",
+      "steps": [
+        {
+          "text": "Zdanie 1: $(a+b)^{2}=a^{2}+2ab+b^{2}$, a $2ab$ nie zawsze jest zerem. Fałsz.",
+          "why": "Dla $a=b=1$ mamy $(1+1)^{2}=4$, a $1^{2}+1^{2}=2$."
+        },
+        {
+          "text": "Zdanie 2: $(a-b)(a+b)=a^{2}+ab-ab-b^{2}=a^{2}-b^{2}$. Prawda.",
+          "why": "Wymnożenie nawiasów jest dowodem wzoru."
+        },
+        {
+          "text": "Zdanie 3: $(2x+1)^{2}=(2x)^{2}+2\\cdot 2x\\cdot 1+1=4x^{2}+4x+1$. Prawda.",
+          "why": "W roli $a$ występuje całe $2x$, więc do kwadratu idzie też dwójka."
+        }
+      ],
+      "solution": "1 – fałsz, 2 – prawda, 3 – prawda.",
+      "trap": "$(2x)^{2}$ to $4x^{2}$, a nie $2x^{2}$.",
+      "verify": "Zdanie 3 dla $x=1$: $9=4+4+1$."
+    },
+    {
+      "id": "mp-wy-11",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wzory",
+      "question": "Wyrażenie $(2x-3)(2x+3)-(2x-3)^{2}$ jest równe",
+      "options": [
+        "$12x$",
+        "$-12x$",
+        "$12x-18$",
+        "$-18$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Minus nie zadziałał na ostatni wyraz: powinno być $-9-9$, a nie $-9+9$.",
+        "1": "Minus zadziałał tylko na pierwszy wyraz rozwinięcia.",
+        "3": "W kwadracie zgubiono środkowy wyraz $-12x$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "znak",
+        "3": "wzor"
+      },
+      "hints": [
+        "Rozwinięcie kwadratu wpisz w nawiasie, bo je odejmujesz."
+      ],
+      "idea": "Pierwszy iloczyn to różnica kwadratów, drugi to kwadrat różnicy. Po odjęciu wyrazy $4x^{2}$ się skrócą.",
+      "steps": [
+        {
+          "text": "$(2x-3)(2x+3)=4x^{2}-9$.",
+          "why": "Wzór $(a-b)(a+b)=a^{2}-b^{2}$ dla $a=2x$, $b=3$."
+        },
+        {
+          "text": "$(2x-3)^{2}=4x^{2}-12x+9$.",
+          "why": "Środkowy wyraz: $2\\cdot 2x\\cdot 3=12x$."
+        },
+        {
+          "text": "$4x^{2}-9-(4x^{2}-12x+9)=4x^{2}-9-4x^{2}+12x-9=12x-18$.",
+          "why": "Odejmujemy cały nawias, więc zmieniamy wszystkie trzy znaki."
+        }
+      ],
+      "solution": "$12x-18$, odpowiedź C.",
+      "trap": "Opuszczenie nawiasu przy odejmowaniu.",
+      "alt": {
+        "title": "wyłączenie nawiasu",
+        "steps": [
+          {
+            "text": "$(2x-3)\\left[(2x+3)-(2x-3)\\right]=(2x-3)\\cdot 6=12x-18$.",
+            "why": "Czynnik $2x-3$ jest w obu składnikach, więc można go wyłączyć."
+          }
+        ]
+      },
+      "verify": "Dla $x=2$: $1\\cdot 7-1=6$ oraz $24-18=6$."
+    },
+    {
+      "id": "mp-wy-12",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wymierne",
+      "question": "Dla każdej liczby $x$ różnej od $2$ i $-2$ wyrażenie $\\dfrac{x^{2}-4x+4}{x^{2}-4}$ jest równe",
+      "options": [
+        "$-4x-1$",
+        "$\\dfrac{x-2}{x+2}$",
+        "$\\dfrac{x+2}{x-2}$",
+        "$1$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Skreślono $x^{2}$ i czwórki. Skracać można tylko **czynniki** iloczynu, nigdy składniki sumy.",
+        "2": "Skrócono niewłaściwy nawias. W liczniku jest $(x-2)^{2}$, więc jeden $(x-2)$ zostaje na górze.",
+        "3": "Licznik potraktowano jak $x^{2}-4$. Zawiera on jednak wyraz $-4x$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "znak",
+        "3": "wzor"
+      },
+      "hints": [
+        "Rozłóż licznik i mianownik na czynniki."
+      ],
+      "idea": "Skracać można tylko wspólny czynnik, więc najpierw zamieniamy sumy na iloczyny.",
+      "steps": [
+        {
+          "text": "Licznik: $x^{2}-4x+4=(x-2)^{2}$.",
+          "why": "To kwadrat różnicy: $2\\cdot x\\cdot 2=4x$ się zgadza."
+        },
+        {
+          "text": "Mianownik: $x^{2}-4=(x-2)(x+2)$.",
+          "why": "Różnica kwadratów."
+        },
+        {
+          "text": "$\\dfrac{(x-2)(x-2)}{(x-2)(x+2)}=\\dfrac{x-2}{x+2}$.",
+          "why": "Dzielimy licznik i mianownik przez $x-2$. Wolno, bo $x\\ne 2$, więc ten czynnik nie jest zerem."
+        }
+      ],
+      "solution": "$\\dfrac{x-2}{x+2}$, odpowiedź B.",
+      "trap": "Skreślanie składników, np. $x^{2}$ z góry i z dołu.",
+      "verify": "Dla $x=3$: $\\dfrac{9-12+4}{9-4}=\\dfrac{1}{5}$, a $\\dfrac{3-2}{3+2}=\\dfrac15$."
+    },
+    {
+      "id": "mp-wy-13",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wartosc",
+      "question": "Liczby $a$ i $b$ spełniają warunki $a+b=7$ oraz $ab=10$. Oblicz $a^{2}+b^{2}$.",
+      "answer": [
+        "29"
+      ],
+      "answerDisplay": "$29$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "49",
+          "kind": "wzor",
+          "text": "To $(a+b)^{2}$. Trzeba jeszcze odjąć $2ab$."
+        },
+        {
+          "value": "39",
+          "kind": "wzor",
+          "text": "Odjęto $ab$ zamiast $2ab$."
+        },
+        {
+          "value": "69",
+          "kind": "znak",
+          "text": "Dodano $2ab$ zamiast odjąć."
+        }
+      ],
+      "hints": [
+        "Podnieś równość $a+b=7$ do kwadratu."
+      ],
+      "idea": "Nie trzeba szukać $a$ i $b$. Wzór na $(a+b)^{2}$ zawiera dokładnie te trzy wielkości: sumę, iloczyn i sumę kwadratów.",
+      "steps": [
+        {
+          "text": "$(a+b)^{2}=a^{2}+2ab+b^{2}$, więc $a^{2}+b^{2}=(a+b)^{2}-2ab$.",
+          "why": "Przenosimy $2ab$, żeby po jednej stronie została szukana suma kwadratów."
+        },
+        {
+          "text": "$7^{2}-2\\cdot 10=49-20=29$.",
+          "why": "Podstawiamy znane wartości."
+        }
+      ],
+      "solution": "Odpowiedź: $29$.",
+      "trap": "Utożsamienie $a^{2}+b^{2}$ z $(a+b)^{2}$.",
+      "alt": {
+        "title": "odgadnięcie liczb",
+        "steps": [
+          {
+            "text": "Suma $7$ i iloczyn $10$ mają liczby $2$ i $5$. Wtedy $4+25=29$.",
+            "why": "Działa, gdy liczby są ładne. Metoda ze wzorem działa zawsze."
+          }
+        ]
+      },
+      "verify": "$2+5=7$, $2\\cdot 5=10$, $2^{2}+5^{2}=29$."
+    },
+    {
+      "id": "mp-wy-14",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wymierne",
+      "question": "Dla jakich wartości $x$ wyrażenie $\\dfrac{x+1}{x^{2}-5x}$ **nie ma** sensu liczbowego? Wpisz wszystkie wartości, oddzielając je średnikiem.",
+      "answer": [
+        "0",
+        "5"
+      ],
+      "answerDisplay": "$x=0$ lub $x=5$",
+      "inputHint": "np. 2; 7",
+      "mistakes": [
+        {
+          "value": "5",
+          "kind": "przypadek",
+          "text": "Zgubione $x=0$. Mianownik $x(x-5)$ jest zerem także dla $x=0$."
+        },
+        {
+          "value": "-1",
+          "kind": "dziedzina",
+          "text": "Dla $x=-1$ zerem jest **licznik**, a to dozwolone. Zabronione jest zero w mianowniku."
+        },
+        {
+          "value": "-1; 0; 5",
+          "kind": "dziedzina",
+          "text": "Zero w liczniku nie przeszkadza. Sprawdzamy tylko mianownik."
+        }
+      ],
+      "hints": [
+        "Kiedy mianownik jest równy zero?"
+      ],
+      "idea": "Przez zero nie dzielimy, więc trzeba znaleźć miejsca zerowe mianownika.",
+      "steps": [
+        {
+          "text": "$x^{2}-5x=x(x-5)$.",
+          "why": "W postaci iloczynu od razu widać, kiedy wyrażenie jest zerem."
+        },
+        {
+          "text": "$x(x-5)=0$, gdy $x=0$ lub $x=5$.",
+          "why": "Iloczyn jest zerem wtedy, gdy zerem jest choć jeden czynnik."
+        }
+      ],
+      "solution": "Odpowiedź: $x=0$ lub $x=5$.",
+      "trap": "Wykluczanie miejsca zerowego licznika. $\\frac{0}{6}=0$ to zwykła liczba.",
+      "verify": "$0-0=0$ oraz $25-25=0$. Dla $x=-1$ mianownik to $1+5=6$, więc wyrażenie istnieje."
+    },
+    {
+      "id": "mp-wy-15",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "rozklad",
+      "question": "Każdemu wyrażeniu przyporządkuj jego rozkład na czynniki.",
+      "scoring": "perItem",
+      "left": [
+        "$x^{2}-6x+9$",
+        "$x^{2}-9$",
+        "$x^{2}-9x$"
+      ],
+      "right": [
+        "$(x-3)(x+3)$",
+        "$x(x-9)$",
+        "$(x+3)^{2}$",
+        "$(x-3)^{2}$"
+      ],
+      "answer": [
+        3,
+        0,
+        1
+      ],
+      "why": [
+        "Kwadrat różnicy: $2\\cdot x\\cdot 3=6x$, $3^{2}=9$.",
+        "Różnica kwadratów, bo nie ma środkowego wyrazu.",
+        "W obu wyrazach jest $x$, więc wyłączamy go przed nawias."
+      ],
+      "mistakes": {
+        "0": "Kwadrat różnicy: $2\\cdot x\\cdot 3=6x$, $3^{2}=9$.",
+        "1": "Różnica kwadratów, bo nie ma środkowego wyrazu.",
+        "2": "W obu wyrazach jest $x$, więc wyłączamy go przed nawias."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "2": "wzor"
+      },
+      "hints": [
+        "Policz wyrazy i sprawdź, czy w każdym jest $x$."
+      ],
+      "idea": "Trzy podobne wyrażenia wymagają trzech metod. O wyborze decyduje budowa: liczba wyrazów i obecność $x$ w każdym z nich.",
+      "steps": [
+        {
+          "text": "$x^{2}-6x+9=(x-3)^{2}$.",
+          "why": "Trzy wyrazy, skrajne są kwadratami, a środkowy to podwojony iloczyn."
+        },
+        {
+          "text": "$x^{2}-9=(x-3)(x+3)$.",
+          "why": "Dwa kwadraty i minus."
+        },
+        {
+          "text": "$x^{2}-9x=x(x-9)$.",
+          "why": "Tu dziewiątka stoi przy $x$, więc nie jest kwadratem, tylko współczynnikiem."
+        }
+      ],
+      "solution": "1 – D, 2 – A, 3 – B.",
+      "trap": "Mylenie $9$ i $9x$. Jedna litera zmienia metodę.",
+      "verify": "Dla $x=1$: $4$, $-8$, $-8$. Prawe strony: $(-2)^{2}=4$, $-2\\cdot 4=-8$, $1\\cdot(-8)=-8$."
+    },
+    {
+      "id": "mp-wy-16",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "dowody",
+      "question": "Wykaż, że wartość wyrażenia $(x+2)^{2}-(x-1)(x+5)$ jest taka sama dla każdej liczby rzeczywistej $x$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Poprawne rozwinięcie obu iloczynów."
+        },
+        {
+          "points": 1,
+          "text": "Doprowadzenie do postaci $9$ i wniosek, że wartość nie zależy od $x$."
+        }
+      ],
+      "noPoints": [
+        "Sprawdzenie dla wybranych wartości $x$.",
+        "Rozwinięcie z błędem znaku, nawet jeśli $x$ się skrócił."
+      ],
+      "final": [],
+      "hints": [
+        "Uprość wyrażenie. Co powinno się stać z $x$?"
+      ],
+      "idea": "Jeżeli po uproszczeniu nie zostanie żaden $x$, to wartość nie może od niego zależeć.",
+      "steps": [
+        {
+          "text": "$(x+2)^{2}=x^{2}+4x+4$.",
+          "why": "Wzór na kwadrat sumy."
+        },
+        {
+          "text": "$(x-1)(x+5)=x^{2}+5x-x-5=x^{2}+4x-5$.",
+          "why": "Mnożymy każdy wyraz z każdym."
+        },
+        {
+          "text": "$x^{2}+4x+4-(x^{2}+4x-5)=4+5=9$.",
+          "why": "Wyrazy z $x$ się znoszą. Minus przed nawiasem zmienia $-5$ na $+5$."
+        },
+        {
+          "text": "Wyrażenie jest równe $9$ dla każdego $x$, co kończy dowód.",
+          "why": "W wyniku nie ma $x$, więc jego wartość nie ma znaczenia."
+        }
+      ],
+      "solution": "Wyrażenie jest zawsze równe $9$.",
+      "trap": "Podstawienie dwóch lub trzech liczb. To pokazuje, że **może** być stałe, ale nie dowodzi tego dla każdej liczby.",
+      "verify": "Dla $x=0$: $4+5=9$. Dla $x=1$: $9-0=9$."
+    },
+    {
+      "id": "mp-wy-17",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "wymierne",
+      "question": "Zapisz wyrażenie $\\dfrac{1}{x}+\\dfrac{2}{x+1}$ w postaci jednego ułamka. Podaj, dla jakich $x$ to wyrażenie ma sens.",
+      "extra": true,
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Podanie założeń $x\\ne 0$ i $x\\ne -1$."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie sumy jako $\\dfrac{3x+1}{x(x+1)}$ (lub z mianownikiem $x^{2}+x$)."
+        }
+      ],
+      "noPoints": [
+        "Dodanie liczników i mianowników osobno.",
+        "Założenie tylko o jednym mianowniku."
+      ],
+      "final": [
+        "\\dfrac{3x+1}{x(x+1)}"
+      ],
+      "hints": [
+        "Wspólny mianownik to iloczyn $x(x+1)$."
+      ],
+      "idea": "Dodajemy tak jak zwykłe ułamki: potrzebny jest wspólny mianownik. Wcześniej trzeba wykluczyć zera mianowników.",
+      "steps": [
+        {
+          "text": "Założenia: $x\\ne 0$ i $x+1\\ne 0$, czyli $x\\ne 0$ i $x\\ne -1$.",
+          "why": "Każdy mianownik musi być różny od zera."
+        },
+        {
+          "text": "$\\dfrac{1}{x}=\\dfrac{x+1}{x(x+1)}$ oraz $\\dfrac{2}{x+1}=\\dfrac{2x}{x(x+1)}$.",
+          "why": "Rozszerzamy każdy ułamek przez brakujący czynnik."
+        },
+        {
+          "text": "Suma: $\\dfrac{x+1+2x}{x(x+1)}=\\dfrac{3x+1}{x(x+1)}$.",
+          "why": "Mianownik wspólny, więc dodajemy same liczniki."
+        }
+      ],
+      "solution": "$\\dfrac{3x+1}{x(x+1)}$ dla $x\\ne 0$ i $x\\ne -1$",
+      "trap": "Dodawanie liczników i mianowników: $\\dfrac{3}{2x+1}$. Dla liczb $\\frac12+\\frac12$ dałoby to $\\frac24$ zamiast $1$.",
+      "verify": "Dla $x=1$: $1+\\dfrac{2}{2}=2$ oraz $\\dfrac{4}{1\\cdot 2}=2$."
+    },
+    {
+      "id": "mp-wy-18",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wartosc",
+      "question": "Dany jest wielomian $W(x)=x^{3}-2x^{2}+ax$. Jeżeli $W(2)=6$, to liczba $a$ jest równa",
+      "options": [
+        "$-3$",
+        "$6$",
+        "$-1$",
+        "$3$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Dla $a=-3$ byłoby $W(2)=-6$.",
+        "1": "Zapomniano podzielić przez $2$: w wielomianie jest $a\\cdot 2$.",
+        "2": "Pominięto wyraz $-2x^{2}$ i rozwiązano $8+2a=6$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "rachunek",
+        "2": "przypadek"
+      },
+      "hints": [
+        "Wstaw $x=2$ i przyrównaj do $6$."
+      ],
+      "idea": "Zapis $W(2)=6$ znaczy: po wstawieniu $x=2$ wychodzi $6$. To daje równanie z niewiadomą $a$.",
+      "steps": [
+        {
+          "text": "$W(2)=2^{3}-2\\cdot 2^{2}+2a=8-8+2a=2a$.",
+          "why": "Podstawiamy $2$ za każdy $x$. Litera $a$ zostaje."
+        },
+        {
+          "text": "$2a=6$, więc $a=3$.",
+          "why": "Dzielimy obie strony przez $2$."
+        }
+      ],
+      "solution": "$a=3$, odpowiedź D.",
+      "trap": "Czytanie $W(2)=6$ jako „$W(6)=2$”. W nawiasie stoi argument.",
+      "verify": "Dla $a=3$: $8-8+6=6$."
+    },
+    {
+      "id": "mp-wy-19",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wzory",
+      "question": "Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Dla każdych liczb rzeczywistych $x$, $y$ prawdziwa jest równość $(x-y)^{2}=(y-x)^{2}$.",
+          "answer": true,
+          "why": "$y-x=-(x-y)$, a liczby przeciwne mają ten sam kwadrat."
+        },
+        {
+          "text": "Dla każdej liczby rzeczywistej $x$ prawdziwa jest równość $\\sqrt{x^{2}}=x$.",
+          "answer": false,
+          "why": "Dla $x=-3$: $\\sqrt{9}=3$, a nie $-3$. Poprawnie: $\\sqrt{x^{2}}=|x|$."
+        }
+      ],
+      "mistakes": {
+        "0": "$y-x=-(x-y)$, a liczby przeciwne mają ten sam kwadrat.",
+        "1": "Dla $x=-3$: $\\sqrt{9}=3$, a nie $-3$. Poprawnie: $\\sqrt{x^{2}}=|x|$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "przypadek"
+      },
+      "hints": [
+        "Sprawdź drugie zdanie dla liczby ujemnej."
+      ],
+      "idea": "Kwadrat „gubi” znak. Pierwsze zdanie to wykorzystuje, a drugie o tym zapomina.",
+      "steps": [
+        {
+          "text": "$(y-x)^{2}=\\left(-(x-y)\\right)^{2}=(x-y)^{2}$. Prawda.",
+          "why": "Minus podniesiony do kwadratu znika."
+        },
+        {
+          "text": "Dla $x=-3$: $\\sqrt{(-3)^{2}}=\\sqrt{9}=3$, czyli wynik różni się od $x$. Fałsz.",
+          "why": "Jeden kontrprzykład wystarcza, żeby obalić zdanie „dla każdej liczby”."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Sprawdzanie tylko liczb dodatnich – dla nich druga równość działa.",
+      "verify": "Pierwsze zdanie dla $x=5$, $y=2$: $3^{2}=9$ i $(-3)^{2}=9$."
+    },
+    {
+      "id": "mp-wy-20",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wzory",
+      "question": "Liczba $101^{2}-99^{2}$ jest równa",
+      "options": [
+        "$4$",
+        "$400$",
+        "$200$",
+        "$2$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Policzono $(101-99)^{2}$. Różnica kwadratów to nie kwadrat różnicy.",
+        "2": "To sama suma $101+99$. Trzeba ją pomnożyć przez różnicę $2$.",
+        "3": "To $101-99$, czyli tylko jeden z dwóch czynników."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "przypadek",
+        "3": "wzor"
+      },
+      "hints": [
+        "Skorzystaj z $a^{2}-b^{2}=(a-b)(a+b)$."
+      ],
+      "idea": "Nie trzeba podnosić dużych liczb do kwadratu. Wzór zamienia zadanie na mnożenie $2$ przez $200$.",
+      "steps": [
+        {
+          "text": "$101^{2}-99^{2}=(101-99)(101+99)$.",
+          "why": "Wzór na różnicę kwadratów dla $a=101$, $b=99$."
+        },
+        {
+          "text": "$2\\cdot 200=400$.",
+          "why": "Liczby są dobrane tak, żeby suma była okrągła."
+        }
+      ],
+      "solution": "$400$, odpowiedź B.",
+      "trap": "Odejmowanie przed potęgowaniem.",
+      "alt": {
+        "title": "wprost",
+        "steps": [
+          {
+            "text": "$10201-9801=400$.",
+            "why": "Kwadraty można policzyć z $(100\\pm 1)^{2}$."
+          }
+        ]
+      },
+      "verify": "Obie metody dają $400$."
+    },
+    {
+      "id": "mp-wy-21",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "rozklad",
+      "question": "Wielomian $x^{3}+2x^{2}-9x-18$ jest równy iloczynowi",
+      "extra": true,
+      "options": [
+        "$(x+2)(x-3)(x+3)$",
+        "$(x-2)(x-3)(x+3)$",
+        "$(x+2)(x^{2}+9)$",
+        "$(x+2)(x-9)$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Wyraz wolny byłby równy $+18$, a jest $-18$.",
+        "2": "Z drugiej pary trzeba wyłączyć $-9$, więc w nawiasie jest $x^{2}-9$.",
+        "3": "Taki iloczyn ma stopień $2$, a wielomian ma stopień $3$."
+      },
+      "mistakeKinds": {
+        "1": "znak",
+        "2": "znak",
+        "3": "rachunek"
+      },
+      "hints": [
+        "Pogrupuj wyrazy po dwa."
+      ],
+      "idea": "Cztery wyrazy bez wspólnego czynnika to sygnał do grupowania. Obie pary mają ukryty ten sam nawias.",
+      "steps": [
+        {
+          "text": "$x^{3}+2x^{2}=x^{2}(x+2)$ oraz $-9x-18=-9(x+2)$.",
+          "why": "Z drugiej pary wyłączamy liczbę **ujemną**, żeby w nawiasie powstało to samo $x+2$."
+        },
+        {
+          "text": "$x^{2}(x+2)-9(x+2)=(x+2)(x^{2}-9)$.",
+          "why": "Wspólnym czynnikiem jest teraz cały nawias."
+        },
+        {
+          "text": "$x^{2}-9=(x-3)(x+3)$, więc wynik to $(x+2)(x-3)(x+3)$.",
+          "why": "Różnicę kwadratów rozkładamy do końca."
+        }
+      ],
+      "solution": "$(x+2)(x-3)(x+3)$, odpowiedź A.",
+      "trap": "Błąd znaku przy wyłączaniu $-9$.",
+      "verify": "Dla $x=0$: $-18$ oraz $2\\cdot(-3)\\cdot 3=-18$. Dla $x=1$: $-24$ oraz $3\\cdot(-2)\\cdot 4=-24$."
+    },
+    {
+      "id": "mp-wy-22",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "open",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "wzory",
+      "question": "Kwadratowa działka ma bok długości $x$ metrów, gdzie $x>4$. Jeden bok wydłużono o $4$ m, a sąsiedni skrócono o $4$ m, tworząc prostokąt.\n\na) O ile metrów kwadratowych zmieniło się pole działki?\nb) Oblicz $x$, jeśli pole prostokąta jest równe $84\\ \\text{m}^{2}$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie pola prostokąta: $(x+4)(x-4)$ lub $x^{2}-16$."
+        },
+        {
+          "points": 1,
+          "text": "Odpowiedź do a): pole zmalało o $16$."
+        },
+        {
+          "points": 1,
+          "text": "Rozwiązanie równania i podanie $x=10$ z odrzuceniem liczby ujemnej."
+        }
+      ],
+      "noPoints": [
+        "Obliczenie zmiany pola tylko dla jednej wybranej wartości $x$.",
+        "Pozostawienie odpowiedzi $x=-10$ jako poprawnej."
+      ],
+      "final": [
+        "16",
+        "x=10"
+      ],
+      "hints": [
+        "Nowe wymiary to $x+4$ i $x-4$."
+      ],
+      "idea": "Obwód się nie zmienia, więc można sądzić, że pole też. Wzór na różnicę kwadratów pokaże, że zawsze maleje, i to o tyle samo.",
+      "steps": [
+        {
+          "text": "Pole prostokąta: $(x+4)(x-4)=x^{2}-16$.",
+          "why": "Różnica kwadratów."
+        },
+        {
+          "text": "a) Pole kwadratu to $x^{2}$, więc zmalało o $x^{2}-(x^{2}-16)=16$ (metrów kwadratowych).",
+          "why": "Porównujemy oba pola. Wynik nie zależy od $x$."
+        },
+        {
+          "text": "b) $x^{2}-16=84$, więc $x^{2}=100$.",
+          "why": "Przenosimy $16$ na prawą stronę ze zmianą znaku."
+        },
+        {
+          "text": "$x=10$ (rozwiązanie $x=-10$ odrzucamy).",
+          "why": "$x$ jest długością i do tego $x>4$."
+        }
+      ],
+      "solution": "a) Pole zmalało o $16\\ \\text{m}^{2}$, b) $x=10$",
+      "trap": "Odpowiedź „pole się nie zmieniło, bo dodano i odjęto tyle samo”.",
+      "verify": "Dla $x=10$ boki to $14$ i $6$, pole $84$. Kwadrat ma pole $100$, a $100-84=16$."
+    },
+    {
+      "id": "mp-wy-03",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "open",
+      "difficulty": 3,
+      "points": 2,
+      "lesson": "dowody",
+      "question": "Wykaż, że dla każdej liczby rzeczywistej $x$ prawdziwa jest nierówność $x^{2}-4x+5>0$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie wyrażenia w postaci $(x-2)^{2}+1$ ALBO obliczenie $\\Delta=-4<0$.",
+          "auto": [
+            [
+              {
+                "form": "(x-2)^2+1"
+              }
+            ],
+            [
+              {
+                "claim": "Δ=-4"
+              }
+            ]
+          ]
+        },
+        {
+          "points": 1,
+          "text": "Pełne uzasadnienie: $(x-2)^{2}\\ge 0$, więc wyrażenie jest $\\ge 1>0$ ALBO $\\Delta<0$ i $a>0$, więc wykres leży nad osią $Ox$.",
+          "auto": [
+            [
+              {
+                "claim": "x^2-4x+5>0"
+              }
+            ],
+            [
+              {
+                "claim": "Δ<0"
+              },
+              {
+                "claim": "a>0"
+              }
+            ],
+            [
+              {
+                "claim": "Δ<0"
+              },
+              {
+                "text": [
+                  "ramiona w gór",
+                  "ramiona skierowane w gór",
+                  "nad osi",
+                  "powyżej osi"
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "noPoints": [
+        "Sprawdzenie nierówności dla kilku liczb.",
+        "Sama informacja $\\Delta<0$, bez wspomnienia o znaku $a$."
+      ],
+      "final": [],
+      "check": {
+        "target": "x^2-4x+5>0",
+        "env": {
+          "a": 1,
+          "b": -4,
+          "c": 5
+        }
+      },
+      "hints": [
+        "Spróbuj zapisać $x^{2}-4x+5$ jako kwadrat pewnego wyrażenia plus liczba.",
+        "$x^{2}-4x+4=(x-2)^{2}$."
+      ],
+      "idea": "Nie da się sprawdzić wszystkich liczb. Trzeba zapisać wyrażenie tak, żeby dodatniość była widoczna: kwadrat (nigdy ujemny) plus liczba dodatnia.",
+      "steps": [
+        {
+          "text": "Rozbijamy $5$ na $4+1$: $x^{2}-4x+5=x^{2}-4x+4+1$.",
+          "why": "Czwórki brakuje do pełnego kwadratu, bo $\\left(\\frac{4}{2}\\right)^{2}=4$."
+        },
+        {
+          "text": "Zwijamy wzór: $x^{2}-4x+4=(x-2)^{2}$, więc całość to $(x-2)^{2}+1$.",
+          "why": "Teraz $x$ występuje tylko w jednym miejscu, pod kwadratem."
+        },
+        {
+          "text": "$(x-2)^{2}\\ge 0$ dla każdego $x$, więc $(x-2)^{2}+1\\ge 1$.",
+          "why": "Kwadrat liczby rzeczywistej nigdy nie jest ujemny."
+        },
+        {
+          "text": "Liczba większa lub równa $1$ jest dodatnia, więc nierówność jest prawdziwa dla każdego $x$.",
+          "why": "To zdanie domyka dowód – wraca do tezy."
+        }
+      ],
+      "solution": "$x^{2}-4x+5=(x-2)^{2}+1\\ge 1>0$ dla każdej liczby rzeczywistej $x$.",
+      "solutionGraph": {
+        "x": [
+          -2,
+          6
+        ],
+        "y": [
+          -1,
+          8
+        ],
+        "curves": [
+          {
+            "f": "x^2-4x+5"
+          }
+        ],
+        "points": [
+          {
+            "x": 2,
+            "y": 1,
+            "label": "W = (2, 1)",
+            "pos": "se"
+          }
+        ],
+        "alt": "Parabola leżąca w całości nad osią Ox"
+      },
+      "trap": "Zapis „$x^{2}$ jest dodatnie, więc całość jest dodatnia”. Wyraz $-4x$ może być ujemny.",
+      "alt": {
+        "title": "wyróżnik",
+        "steps": [
+          {
+            "text": "$\\Delta=16-20=-4<0$, więc parabola nie przecina osi $Ox$.",
+            "why": "Ujemna delta oznacza brak miejsc zerowych."
+          },
+          {
+            "text": "$a=1>0$, więc ramiona są skierowane w górę i cała parabola leży nad osią $Ox$.",
+            "why": "Potrzebne są **oba** warunki. Sama delta nie mówi, czy wykres jest nad osią, czy pod nią."
+          }
+        ]
+      },
+      "verify": "Najmniejsza wartość jest dla $x=2$: $4-8+5=1$. Zgadza się z postacią $(x-2)^{2}+1$."
+    },
+    {
+      "id": "mp-wy-23",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "open",
+      "difficulty": 3,
+      "points": 2,
+      "lesson": "dowody",
+      "question": "Wykaż, że dla każdej liczby całkowitej $n$ liczba $n^{3}-n$ jest podzielna przez $6$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie liczby w postaci $(n-1)n(n+1)$."
+        },
+        {
+          "points": 1,
+          "text": "Uzasadnienie podzielności przez $2$ i przez $3$ oraz wniosek o podzielności przez $6$."
+        }
+      ],
+      "noPoints": [
+        "Sprawdzenie kilku wartości $n$.",
+        "Zdanie „iloczyn trzech liczb dzieli się przez $6$” bez słowa, że są **kolejne**."
+      ],
+      "final": [],
+      "hints": [
+        "Rozłóż wyrażenie na trzy czynniki.",
+        "Co wiadomo o trzech kolejnych liczbach całkowitych?"
+      ],
+      "idea": "Podzielność łatwiej zobaczyć w iloczynie. Po rozkładzie okaże się, że to iloczyn trzech kolejnych liczb.",
+      "steps": [
+        {
+          "text": "$n^{3}-n=n(n^{2}-1)=(n-1)n(n+1)$.",
+          "why": "Wyłączamy $n$, a potem stosujemy różnicę kwadratów."
+        },
+        {
+          "text": "To iloczyn trzech kolejnych liczb całkowitych.",
+          "why": "$n-1$, $n$, $n+1$ różnią się o $1$."
+        },
+        {
+          "text": "Wśród dwóch kolejnych liczb jedna jest parzysta, a wśród trzech kolejnych jedna dzieli się przez $3$.",
+          "why": "Co druga liczba jest parzysta, a co trzecia podzielna przez $3$."
+        },
+        {
+          "text": "Iloczyn dzieli się przez $2$ i przez $3$, a te liczby nie mają wspólnych dzielników większych od $1$. Dzieli się więc przez $6$, co kończy dowód.",
+          "why": "Brak wspólnych dzielników jest ważny: podzielność przez $2$ i przez $4$ nie daje jeszcze podzielności przez $8$."
+        }
+      ],
+      "solution": "$n^{3}-n=(n-1)n(n+1)$ – iloczyn trzech kolejnych liczb całkowitych, więc dzieli się przez $2$ i przez $3$, czyli przez $6$.",
+      "trap": "Zakończenie na samym rozkładzie. Trzeba wyjaśnić, **dlaczego** iloczyn dzieli się przez $6$.",
+      "verify": "Dla $n=2$: $6$, dla $n=3$: $24$, dla $n=4$: $60$. Wszystkie dzielą się przez $6$."
+    },
+    {
+      "id": "mp-wy-24",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "open",
+      "difficulty": 3,
+      "points": 3,
+      "lesson": "wartosc",
+      "question": "Liczba dodatnia $x$ spełnia warunek $x+\\dfrac{1}{x}=3$. Oblicz $x^{2}+\\dfrac{1}{x^{2}}$ oraz $x^{3}+\\dfrac{1}{x^{3}}$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Podniesienie warunku do kwadratu i poprawne rozwinięcie (z wyrazem $2$)."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie $x^{2}+\\dfrac{1}{x^{2}}=7$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie $x^{3}+\\dfrac{1}{x^{3}}=18$."
+        }
+      ],
+      "noPoints": [
+        "Zapis $x^{2}+\\dfrac{1}{x^{2}}=9$.",
+        "Wyniki przybliżone uzyskane z zaokrąglonej wartości $x$."
+      ],
+      "final": [
+        "7",
+        "18"
+      ],
+      "hints": [
+        "Podnieś obie strony warunku do kwadratu.",
+        "Pomnóż $\\left(x+\\dfrac{1}{x}\\right)\\left(x^{2}+\\dfrac{1}{x^{2}}\\right)$."
+      ],
+      "idea": "Obliczanie $x$ daje brzydkie pierwiastki. Szybciej jest przekształcać całą sumę, bo $x\\cdot\\frac1x=1$ i środkowe wyrazy się upraszczają.",
+      "steps": [
+        {
+          "text": "$\\left(x+\\dfrac{1}{x}\\right)^{2}=x^{2}+2\\cdot x\\cdot\\dfrac{1}{x}+\\dfrac{1}{x^{2}}=x^{2}+2+\\dfrac{1}{x^{2}}$.",
+          "why": "Podwojony iloczyn to zwykła dwójka, bo $x$ się skraca."
+        },
+        {
+          "text": "Lewa strona to $3^{2}=9$, więc $x^{2}+\\dfrac{1}{x^{2}}=9-2=7$.",
+          "why": "Odejmujemy dwójkę od obu stron."
+        },
+        {
+          "text": "$\\left(x+\\dfrac{1}{x}\\right)\\left(x^{2}+\\dfrac{1}{x^{2}}\\right)=x^{3}+\\dfrac{1}{x}+x+\\dfrac{1}{x^{3}}$.",
+          "why": "Mnożymy każdy z każdym. Pojawia się szukana suma i jeszcze raz znana suma $x+\\frac1x$."
+        },
+        {
+          "text": "$3\\cdot 7=\\left(x^{3}+\\dfrac{1}{x^{3}}\\right)+3$, więc $x^{3}+\\dfrac{1}{x^{3}}=21-3=18$.",
+          "why": "Odejmujemy znaną część."
+        }
+      ],
+      "solution": "$x^{2}+\\dfrac{1}{x^{2}}=7$ oraz $x^{3}+\\dfrac{1}{x^{3}}=18$",
+      "trap": "Odpowiedzi $9$ i $27$. Potęga sumy to nie suma potęg.",
+      "verify": "$x=\\dfrac{3+\\sqrt5}{2}\\approx 2{,}618$. Wtedy $x^{2}\\approx 6{,}854$, a $\\dfrac{1}{x^{2}}\\approx 0{,}146$. Suma to $7$."
+    },
+    {
+      "id": "mp-wy-25",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "open",
+      "difficulty": 3,
+      "points": 4,
+      "lesson": "dzialania",
+      "question": "Z prostokątnego arkusza tektury o wymiarach $30$ cm na $20$ cm wycięto w rogach cztery jednakowe kwadraty o boku $x$ cm, a powstałe ścianki zagięto do góry i sklejono. Powstało otwarte pudełko o wysokości $x$.\n\nZapisz objętość $V$ pudełka jako wielomian zmiennej $x$ (uporządkowany), podaj, jakie wartości może przyjmować $x$, oraz oblicz objętość i pole powierzchni pudełka (bez pokrywki) dla $x=5$.",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          340,
+          240
+        ],
+        "items": [
+          {
+            "poly": [
+              [
+                20,
+                30
+              ],
+              [
+                320,
+                30
+              ],
+              [
+                320,
+                220
+              ],
+              [
+                20,
+                220
+              ]
+            ]
+          },
+          {
+            "line": [
+              70,
+              30,
+              70,
+              220
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              270,
+              30,
+              270,
+              220
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              20,
+              80,
+              320,
+              80
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              20,
+              170,
+              320,
+              170
+            ],
+            "style": "ghost"
+          },
+          {
+            "text": "x",
+            "at": [
+              45,
+              22
+            ]
+          },
+          {
+            "text": "x",
+            "at": [
+              10,
+              60
+            ]
+          },
+          {
+            "text": "x",
+            "at": [
+              295,
+              22
+            ]
+          },
+          {
+            "text": "30 − 2x",
+            "at": [
+              170,
+              100
+            ]
+          },
+          {
+            "text": "20 − 2x",
+            "at": [
+              108,
+              130
+            ]
+          }
+        ],
+        "alt": "Arkusz z zaznaczonymi kwadratami w rogach"
+      },
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie objętości jako iloczynu $x(30-2x)(20-2x)$."
+        },
+        {
+          "points": 1,
+          "text": "Doprowadzenie do postaci $4x^{3}-100x^{2}+600x$."
+        },
+        {
+          "points": 1,
+          "text": "Podanie zakresu $x\\in(0,10)$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie $V=1000$ cm³ oraz pola $500$ cm²."
+        }
+      ],
+      "noPoints": [
+        "Wymiary dna pomniejszone tylko o $x$.",
+        "Zakres $x\\in(0,15)$ – wtedy krótszy bok mógłby być ujemny.",
+        "Pole z doliczoną pokrywką."
+      ],
+      "final": [
+        "4x^{3}-100x^{2}+600x",
+        "(0,10)",
+        "1000",
+        "500"
+      ],
+      "hints": [
+        "Od każdego wymiaru odpadają **dwa** kwadraty, po jednym z każdej strony.",
+        "Oba wymiary dna muszą być dodatnie."
+      ],
+      "idea": "Dno pudełka powstaje ze środka arkusza. Trzeba zapisać jego wymiary, pomnożyć przez wysokość i pamiętać, że długości są dodatnie.",
+      "steps": [
+        {
+          "text": "Wymiary dna: $30-2x$ i $20-2x$, wysokość: $x$. Zatem $V=x(30-2x)(20-2x)$.",
+          "why": "Kwadrat o boku $x$ wycięto z obu końców każdego boku."
+        },
+        {
+          "text": "$(30-2x)(20-2x)=600-60x-40x+4x^{2}=4x^{2}-100x+600$, więc $V(x)=4x^{3}-100x^{2}+600x$.",
+          "why": "Mnożymy nawiasy, potem wszystko przez $x$ i porządkujemy od najwyższej potęgi."
+        },
+        {
+          "text": "$x>0$, $30-2x>0$ i $20-2x>0$, czyli $x\\in(0,10)$.",
+          "why": "Decyduje krótszy bok: $20-2x>0$ daje $x<10$, a to mocniejszy warunek niż $x<15$."
+        },
+        {
+          "text": "Dla $x=5$: $V=5\\cdot 20\\cdot 10=1000$ (cm³).",
+          "why": "Wygodniej podstawić do postaci iloczynowej."
+        },
+        {
+          "text": "Pole pudełka to pole arkusza bez rogów: $30\\cdot 20-4\\cdot 5^{2}=600-100=500$ (cm²).",
+          "why": "Przy zaginaniu tektury nie ubywa, więc nie trzeba liczyć ścianek osobno."
+        }
+      ],
+      "solution": "$V(x)=4x^{3}-100x^{2}+600x$ dla $x\\in(0,10)$; dla $x=5$ objętość to $1000$ cm³, a pole $500$ cm².",
+      "trap": "Zapisanie dna jako $30-x$ na $20-x$. Wycinamy rogi z **obu** stron.",
+      "verify": "$V(5)=4\\cdot 125-100\\cdot 25+600\\cdot 5=500-2500+3000=1000$. Ścianki i dno: $200+2\\cdot 100+2\\cdot 50=500$."
+    },
+    {
+      "id": "mp-wy-26",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "single",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "wartosc",
+      "question": "Liczby rzeczywiste $a$ i $b$ spełniają warunki $(a-b)^{2}=5$ oraz $ab=3$. Wartość wyrażenia $(a+b)^{2}$ jest równa",
+      "options": [
+        "$8$",
+        "$11$",
+        "$-7$",
+        "$17$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Dodano samo $ab$. Kwadraty sumy i różnicy różnią się o $4ab$.",
+        "1": "Dodano $2ab$. To jest $a^{2}+b^{2}$, a nie $(a+b)^{2}$.",
+        "2": "Odjęto $4ab$. Do tego kwadrat nie może być ujemny."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "2": "znak"
+      },
+      "hints": [
+        "Czym różnią się rozwinięcia $(a+b)^{2}$ i $(a-b)^{2}$?"
+      ],
+      "idea": "Oba wzory zawierają te same kwadraty, a różnią się tylko znakiem przy $2ab$. Od jednego do drugiego jest więc $4ab$.",
+      "steps": [
+        {
+          "text": "$(a-b)^{2}=a^{2}-2ab+b^{2}=5$, więc $a^{2}+b^{2}=5+2\\cdot 3=11$.",
+          "why": "Przenosimy $2ab$, bo znamy $ab$."
+        },
+        {
+          "text": "$(a+b)^{2}=a^{2}+b^{2}+2ab=11+6=17$.",
+          "why": "Dodajemy podwojony iloczyn jeszcze raz."
+        }
+      ],
+      "solution": "$17$, odpowiedź D.",
+      "trap": "Zatrzymanie się na $11$.",
+      "alt": {
+        "title": "jednym wzorem",
+        "steps": [
+          {
+            "text": "$(a+b)^{2}=(a-b)^{2}+4ab=5+12=17$.",
+            "why": "Wynika z odjęcia stronami obu wzorów skróconego mnożenia."
+          }
+        ]
+      },
+      "verify": "Np. $a-b=\\sqrt5$ i $a+b=\\sqrt{17}$: wtedy $ab=\\dfrac{17-5}{4}=3$. Zgadza się."
+    },
+    {
+      "id": "mp-wy-27",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "truefalse",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "dowody",
+      "question": "Oceń prawdziwość zdań o liczbach naturalnych $n$.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Dla każdej liczby naturalnej $n$ liczba $n^{2}+n$ jest parzysta.",
+          "answer": true,
+          "why": "$n^{2}+n=n(n+1)$, a z dwóch kolejnych liczb jedna jest parzysta."
+        },
+        {
+          "text": "Dla każdej liczby naturalnej $n$ liczba $n^{2}+n+11$ jest pierwsza.",
+          "answer": false,
+          "why": "Dla $n=10$ otrzymujemy $121=11\\cdot 11$."
+        }
+      ],
+      "mistakes": {
+        "0": "$n^{2}+n=n(n+1)$, a z dwóch kolejnych liczb jedna jest parzysta.",
+        "1": "Dla $n=10$ otrzymujemy $121=11\\cdot 11$."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "przypadek"
+      },
+      "hints": [
+        "Spróbuj wyłączyć wspólny czynnik.",
+        "Dla jakiego $n$ wszystkie składniki drugiej sumy dzielą się przez $11$?"
+      ],
+      "idea": "W obu zdaniach próbowanie małych liczb daje „prawdę”. Trzeba albo uzasadnić ogólnie, albo poszukać sprytnego kontrprzykładu.",
+      "steps": [
+        {
+          "text": "$n^{2}+n=n(n+1)$. Jedna z dwóch kolejnych liczb jest parzysta, więc iloczyn też. Prawda.",
+          "why": "Rozkład na czynniki daje uzasadnienie dla każdego $n$ naraz."
+        },
+        {
+          "text": "Dla $n=10$: $100+10+11=121=11^{2}$. To nie jest liczba pierwsza. Fałsz.",
+          "why": "$10^{2}+10=10\\cdot 11$ dzieli się przez $11$, dlatego po dodaniu $11$ też."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Ocena na podstawie kilku prób. Drugie wyrażenie daje liczby pierwsze dla **wszystkich** $n$ od $0$ do $9$, a mimo to zdanie jest fałszywe.",
+      "verify": "$n=9$: $101$ (pierwsza), $n=10$: $121$ (złożona)."
+    }
+  ]
+}

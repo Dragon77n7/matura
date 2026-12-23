@@ -1,92 +1,2243 @@
 {
   "topic": "kombinatoryka-prawdopodobienstwo",
   "title": "Kombinatoryka i prawdopodobieństwo",
-  "minutes": 30,
-  "intro": "Kombinatoryka uczy liczyć możliwości bez wypisywania ich wszystkich. Prawdopodobieństwo klasyczne to po prostu stosunek liczby wyników „dobrych” do liczby wszystkich – więc najpierw trzeba umieć je policzyć.",
+  "minutes": 60,
+  "intro": "Najpierw nauczysz się **liczyć możliwości** bez wypisywania ich wszystkich, a potem użyjesz tego do prawdopodobieństwa. Na poziomie podstawowym nie potrzebujesz skomplikowanych wzorów: wystarczy reguła mnożenia, dodawanie przypadków i porządek w zapisie.",
   "sections": [
     {
       "type": "text",
+      "id": "zliczanie",
       "title": "Reguła mnożenia i dodawania",
-      "body": "**Reguła mnożenia**: jeśli wybór składa się z kilku kroków, a w kolejnych krokach mamy $n_1$, $n_2$, $\\ldots$ możliwości, to wszystkich wyników jest $n_1\\cdot n_2\\cdot\\ldots$\n\nPrzykład: obiad z $3$ zup i $4$ drugich dań można wybrać na $3\\cdot 4=12$ sposobów.\n\n**Reguła dodawania**: jeśli wynik jest z jednej **albo** z drugiej rozłącznej grupy, liczby możliwości dodajemy. Przykład: wybieramy jedną książkę z $5$ polskich lub $7$ angielskich: $5+7=12$ sposobów.\n\nCzęsto pomaga **drzewko** albo **tabela** (np. dwa rzuty kostką to tabela $6\\times 6$)."
+      "body": "Masz $3$ koszulki i $2$ pary spodni. Do **każdej** koszulki pasują dwie pary spodni, więc zestawów jest $3\\cdot 2=6$. To **reguła mnożenia**: gdy wybór składa się z etapów („i”), możliwości mnożymy.\n\nGdy wybieramy **albo** z jednej grupy, **albo** z drugiej, możliwości dodajemy. Na przykład z $3$ zup lub $4$ sałatek można wybrać jedną przystawkę na $3+4=7$ sposobów.\n\n**Sposób na zadania z cyframi:** narysuj kreski na kolejne cyfry i wpisz nad nimi liczbę możliwości.\n\n- Zacznij od miejsca z **największym ograniczeniem** (pierwsza cyfra nie może być zerem, ostatnia decyduje o parzystości).\n- Zapytaj, czy cyfry mogą się **powtarzać**. Jeśli nie, na każde następne miejsce jest o jedną mniej."
     },
     {
       "type": "formulas",
-      "title": "Wzory kombinatoryczne",
+      "title": "Zliczanie",
       "items": [
-        { "name": "Silnia", "formula": "n!=1\\cdot 2\\cdot\\ldots\\cdot n,\\qquad 0!=1" },
-        { "name": "Permutacje (ustawienia n elementów w kolejce)", "formula": "P_n=n!", "note": "Np. $4$ osoby w kolejce: $4!=24$." },
-        { "name": "Ciągi k-elementowe bez powtórzeń z n elementów", "formula": "n\\cdot(n-1)\\cdot\\ldots\\cdot(n-k+1)=\\dfrac{n!}{(n-k)!}", "note": "Kolejność ma znaczenie, elementy się nie powtarzają (np. kod z różnych cyfr)." },
-        { "name": "Ciągi k-elementowe z powtórzeniami", "formula": "n^{k}", "note": "Np. kod PIN z $4$ cyfr: $10^{4}$." },
-        { "name": "Kombinacje (podzbiory k-elementowe)", "formula": "\\binom{n}{k}=\\dfrac{n!}{k!\\,(n-k)!}", "note": "Kolejność nie ma znaczenia (np. wybór $2$ osób do delegacji)." }
+        {
+          "name": "Reguła mnożenia („i”)",
+          "formula": "m\\cdot n"
+        },
+        {
+          "name": "Reguła dodawania („albo”)",
+          "formula": "m+n",
+          "note": "Gdy przypadki nie mają części wspólnej."
+        },
+        {
+          "name": "Ustawienie n różnych elementów",
+          "formula": "n\\cdot(n-1)\\cdot\\ldots\\cdot 2\\cdot 1"
+        }
       ]
+    },
+    {
+      "type": "example",
+      "level": 1,
+      "title": "Przykład 1 – liczby parzyste",
+      "problem": "Ile jest parzystych liczb trzycyfrowych?",
+      "idea": "Ostatnia cyfra decyduje o parzystości, pierwsza nie może być zerem.",
+      "steps": [
+        {
+          "text": "Setki: $9$ możliwości, dziesiątki: $10$, jedności: $5$.",
+          "why": "Parzyste cyfry to $0,2,4,6,8$."
+        },
+        {
+          "text": "$9\\cdot 10\\cdot 5=450$",
+          "why": "Reguła mnożenia."
+        }
+      ],
+      "answer": "$450$"
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 2 – dwa przypadki",
+      "problem": "Ile jest parzystych liczb trzycyfrowych o **różnych** cyfrach?",
+      "idea": "Zero na końcu zmienia liczbę możliwości na początku, więc dzielimy na przypadki.",
+      "steps": [
+        {
+          "text": "Ostatnia cyfra $0$: $9\\cdot 8=72$ liczby.",
+          "why": "Setki: dowolna z dziewięciu, dziesiątki: jedna z ośmiu pozostałych."
+        },
+        {
+          "text": "Ostatnia cyfra $2,4,6,8$: $4\\cdot 8\\cdot 8=256$ liczb.",
+          "why": "Setki: bez zera i bez użytej cyfry ($8$), dziesiątki: bez dwóch użytych ($8$)."
+        },
+        {
+          "text": "$72+256=328$",
+          "why": "Przypadki są rozłączne, więc dodajemy."
+        }
+      ],
+      "answer": "$328$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Na ile sposobów można ustawić w kolejce $3$ osoby?",
+          "options": [
+            "$3$",
+            "$6$",
+            "$9$"
+          ],
+          "answer": 1,
+          "why": [
+            "Tyle jest możliwości tylko dla pierwszego miejsca.",
+            "$3\\cdot 2\\cdot 1=6$.",
+            "Ta sama osoba nie może stać na dwóch miejscach."
+          ]
+        },
+        {
+          "question": "Ile jest liczb dwucyfrowych o cyfrach ze zbioru $\\{0,1,2\\}$ (cyfry mogą się powtarzać)?",
+          "options": [
+            "$9$",
+            "$4$",
+            "$6$"
+          ],
+          "answer": 2,
+          "why": [
+            "Dopuszczono zero na początku.",
+            "Zero może być cyfrą jedności.",
+            "$2\\cdot 3=6$: $10,11,12,20,21,22$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "kolejnosc",
+      "title": "Czy kolejność ma znaczenie?",
+      "body": "Wybieramy dwie osoby spośród $5$.\n\n- Na **przewodniczącego i zastępcę**: role są różne, kolejność ma znaczenie, $5\\cdot 4=20$ sposobów.\n- Do **wspólnego dyżuru**: „Ola i Jan” to ta sama para co „Jan i Ola”. W liczbie $20$ każda para jest policzona dwa razy, więc par jest $20:2=10$.\n\nGdy masz wątpliwości, wypisz wszystko dla małych liczb, np. dla $3$ osób, i sprawdź, czy rachunek daje tyle samo."
     },
     {
       "type": "definition",
       "title": "Prawdopodobieństwo klasyczne",
-      "term": "Prawdopodobieństwo zdarzenia",
-      "body": "$\\Omega$ – zbiór wszystkich możliwych wyników doświadczenia (zdarzeń elementarnych), wszystkie **jednakowo prawdopodobne**. Zdarzenie $A$ to zbiór wyników sprzyjających.\n\n$$P(A)=\\dfrac{|A|}{|\\Omega|}$$\n\n$|A|$ – liczba wyników sprzyjających, $|\\Omega|$ – liczba wszystkich wyników. Zawsze $0\\le P(A)\\le 1$."
+      "term": "Prawdopodobieństwo w modelu klasycznym",
+      "body": "Jeśli wszystkie wyniki są **jednakowo możliwe**, to prawdopodobieństwo zdarzenia $A$ jest równe\n\n$$P(A)=\\dfrac{|A|}{|\\Omega|}$$\n\n$|\\Omega|$ (omega) to liczba wszystkich wyników, a $|A|$ – liczba wyników sprzyjających. Wynik zawsze leży między $0$ (niemożliwe) a $1$ (pewne)."
+    },
+    {
+      "type": "text",
+      "id": "prawdopodobienstwo",
+      "title": "Jak liczyć krok po kroku",
+      "body": "1. Ustal, co jest **jednym wynikiem** doświadczenia. Dla dwóch rzutów kostką to para $(a,b)$, gdzie $a$ to pierwszy rzut, a $b$ drugi.\n2. Policz wszystkie wyniki $|\\Omega|$.\n3. Policz sprzyjające $|A|$ – wypisując, z tabeli albo z reguły mnożenia.\n4. Podziel i skróć ułamek.\n\n**Dwie kostki:** wyników jest $36$, a nie $11$ możliwych sum. Sumy nie są jednakowo możliwe! Pary $(2,5)$ i $(5,2)$ to **różne** wyniki. Wygodna jest tabela $6\\times 6$, w której zaznaczasz pasujące pola.\n\n**Ze zwracaniem** – za każdym razem losujesz z tego samego zbioru. **Bez zwracania** – za drugim razem jest o jeden element mniej.",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          300,
+          290
+        ],
+        "items": [
+          {
+            "text": "I\\II",
+            "at": [
+              24,
+              24
+            ]
+          },
+          {
+            "text": "1",
+            "at": [
+              65,
+              24
+            ]
+          },
+          {
+            "text": "1",
+            "at": [
+              24,
+              65
+            ]
+          },
+          {
+            "text": "2",
+            "at": [
+              105,
+              24
+            ]
+          },
+          {
+            "text": "2",
+            "at": [
+              24,
+              105
+            ]
+          },
+          {
+            "text": "3",
+            "at": [
+              145,
+              24
+            ]
+          },
+          {
+            "text": "3",
+            "at": [
+              24,
+              145
+            ]
+          },
+          {
+            "text": "4",
+            "at": [
+              185,
+              24
+            ]
+          },
+          {
+            "text": "4",
+            "at": [
+              24,
+              185
+            ]
+          },
+          {
+            "text": "5",
+            "at": [
+              225,
+              24
+            ]
+          },
+          {
+            "text": "5",
+            "at": [
+              24,
+              225
+            ]
+          },
+          {
+            "text": "6",
+            "at": [
+              265,
+              24
+            ]
+          },
+          {
+            "text": "6",
+            "at": [
+              24,
+              265
+            ]
+          },
+          {
+            "poly": [
+              [
+                45,
+                40
+              ],
+              [
+                85,
+                40
+              ],
+              [
+                85,
+                80
+              ],
+              [
+                45,
+                80
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                40
+              ],
+              [
+                125,
+                40
+              ],
+              [
+                125,
+                80
+              ],
+              [
+                85,
+                80
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                125,
+                40
+              ],
+              [
+                165,
+                40
+              ],
+              [
+                165,
+                80
+              ],
+              [
+                125,
+                80
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                165,
+                40
+              ],
+              [
+                205,
+                40
+              ],
+              [
+                205,
+                80
+              ],
+              [
+                165,
+                80
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                205,
+                40
+              ],
+              [
+                245,
+                40
+              ],
+              [
+                245,
+                80
+              ],
+              [
+                205,
+                80
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                245,
+                40
+              ],
+              [
+                285,
+                40
+              ],
+              [
+                285,
+                80
+              ],
+              [
+                245,
+                80
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                45,
+                80
+              ],
+              [
+                85,
+                80
+              ],
+              [
+                85,
+                120
+              ],
+              [
+                45,
+                120
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                80
+              ],
+              [
+                125,
+                80
+              ],
+              [
+                125,
+                120
+              ],
+              [
+                85,
+                120
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                125,
+                80
+              ],
+              [
+                165,
+                80
+              ],
+              [
+                165,
+                120
+              ],
+              [
+                125,
+                120
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                165,
+                80
+              ],
+              [
+                205,
+                80
+              ],
+              [
+                205,
+                120
+              ],
+              [
+                165,
+                120
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                205,
+                80
+              ],
+              [
+                245,
+                80
+              ],
+              [
+                245,
+                120
+              ],
+              [
+                205,
+                120
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                245,
+                80
+              ],
+              [
+                285,
+                80
+              ],
+              [
+                285,
+                120
+              ],
+              [
+                245,
+                120
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                45,
+                120
+              ],
+              [
+                85,
+                120
+              ],
+              [
+                85,
+                160
+              ],
+              [
+                45,
+                160
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                120
+              ],
+              [
+                125,
+                120
+              ],
+              [
+                125,
+                160
+              ],
+              [
+                85,
+                160
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                125,
+                120
+              ],
+              [
+                165,
+                120
+              ],
+              [
+                165,
+                160
+              ],
+              [
+                125,
+                160
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                165,
+                120
+              ],
+              [
+                205,
+                120
+              ],
+              [
+                205,
+                160
+              ],
+              [
+                165,
+                160
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                205,
+                120
+              ],
+              [
+                245,
+                120
+              ],
+              [
+                245,
+                160
+              ],
+              [
+                205,
+                160
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                245,
+                120
+              ],
+              [
+                285,
+                120
+              ],
+              [
+                285,
+                160
+              ],
+              [
+                245,
+                160
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                45,
+                160
+              ],
+              [
+                85,
+                160
+              ],
+              [
+                85,
+                200
+              ],
+              [
+                45,
+                200
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                160
+              ],
+              [
+                125,
+                160
+              ],
+              [
+                125,
+                200
+              ],
+              [
+                85,
+                200
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                125,
+                160
+              ],
+              [
+                165,
+                160
+              ],
+              [
+                165,
+                200
+              ],
+              [
+                125,
+                200
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                165,
+                160
+              ],
+              [
+                205,
+                160
+              ],
+              [
+                205,
+                200
+              ],
+              [
+                165,
+                200
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                205,
+                160
+              ],
+              [
+                245,
+                160
+              ],
+              [
+                245,
+                200
+              ],
+              [
+                205,
+                200
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                245,
+                160
+              ],
+              [
+                285,
+                160
+              ],
+              [
+                285,
+                200
+              ],
+              [
+                245,
+                200
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                45,
+                200
+              ],
+              [
+                85,
+                200
+              ],
+              [
+                85,
+                240
+              ],
+              [
+                45,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                200
+              ],
+              [
+                125,
+                200
+              ],
+              [
+                125,
+                240
+              ],
+              [
+                85,
+                240
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                125,
+                200
+              ],
+              [
+                165,
+                200
+              ],
+              [
+                165,
+                240
+              ],
+              [
+                125,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                165,
+                200
+              ],
+              [
+                205,
+                200
+              ],
+              [
+                205,
+                240
+              ],
+              [
+                165,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                205,
+                200
+              ],
+              [
+                245,
+                200
+              ],
+              [
+                245,
+                240
+              ],
+              [
+                205,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                245,
+                200
+              ],
+              [
+                285,
+                200
+              ],
+              [
+                285,
+                240
+              ],
+              [
+                245,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                45,
+                240
+              ],
+              [
+                85,
+                240
+              ],
+              [
+                85,
+                280
+              ],
+              [
+                45,
+                280
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                85,
+                240
+              ],
+              [
+                125,
+                240
+              ],
+              [
+                125,
+                280
+              ],
+              [
+                85,
+                280
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                125,
+                240
+              ],
+              [
+                165,
+                240
+              ],
+              [
+                165,
+                280
+              ],
+              [
+                125,
+                280
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                165,
+                240
+              ],
+              [
+                205,
+                240
+              ],
+              [
+                205,
+                280
+              ],
+              [
+                165,
+                280
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                205,
+                240
+              ],
+              [
+                245,
+                240
+              ],
+              [
+                245,
+                280
+              ],
+              [
+                205,
+                280
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                245,
+                240
+              ],
+              [
+                285,
+                240
+              ],
+              [
+                285,
+                280
+              ],
+              [
+                245,
+                280
+              ]
+            ],
+            "style": "off"
+          }
+        ],
+        "alt": "Tabela wyników dwóch rzutów z zaznaczoną sumą 7"
+      }
     },
     {
       "type": "formulas",
-      "title": "Własności prawdopodobieństwa",
+      "title": "Prawdopodobieństwo",
       "items": [
-        { "name": "Prawdopodobieństwo klasyczne", "formula": "P(A)=\\dfrac{|A|}{|\\Omega|}" },
-        { "name": "Zdarzenie przeciwne", "formula": "P(A')=1-P(A)", "note": "Przydaje się przy „co najmniej jeden”: łatwiej policzyć „ani jednego”." },
-        { "name": "Suma zdarzeń", "formula": "P(A\\cup B)=P(A)+P(B)-P(A\\cap B)" },
-        { "name": "Zdarzenie pewne i niemożliwe", "formula": "P(\\Omega)=1,\\qquad P(\\varnothing)=0" }
+        {
+          "name": "Model klasyczny",
+          "formula": "P(A)=\\dfrac{|A|}{|\\Omega|}"
+        },
+        {
+          "name": "Zdarzenie przeciwne",
+          "formula": "P(A')=1-P(A)"
+        },
+        {
+          "name": "Zakres",
+          "formula": "0\\le P(A)\\le 1"
+        }
       ]
     },
     {
       "type": "example",
-      "title": "Przykład 1 – dwie kostki",
-      "problem": "Rzucamy dwa razy symetryczną kostką. Oblicz prawdopodobieństwo, że suma oczek wyniesie $7$.",
+      "level": 2,
+      "title": "Przykład 3 – dwie kostki",
+      "problem": "Rzucamy dwa razy kostką. Oblicz prawdopodobieństwo, że iloczyn oczek będzie równy $12$.",
+      "idea": "Wypisujemy pary.",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          300,
+          290
+        ],
+        "items": [
+          {
+            "text": "I\\II",
+            "at": [
+              24,
+              24
+            ]
+          },
+          {
+            "text": "1",
+            "at": [
+              65,
+              24
+            ]
+          },
+          {
+            "text": "1",
+            "at": [
+              24,
+              65
+            ]
+          },
+          {
+            "text": "2",
+            "at": [
+              105,
+              24
+            ]
+          },
+          {
+            "text": "2",
+            "at": [
+              24,
+              105
+            ]
+          },
+          {
+            "text": "3",
+            "at": [
+              145,
+              24
+            ]
+          },
+          {
+            "text": "3",
+            "at": [
+              24,
+              145
+            ]
+          },
+          {
+            "text": "4",
+            "at": [
+              185,
+              24
+            ]
+          },
+          {
+            "text": "4",
+            "at": [
+              24,
+              185
+            ]
+          },
+          {
+            "text": "5",
+            "at": [
+              225,
+              24
+            ]
+          },
+          {
+            "text": "5",
+            "at": [
+              24,
+              225
+            ]
+          },
+          {
+            "text": "6",
+            "at": [
+              265,
+              24
+            ]
+          },
+          {
+            "text": "6",
+            "at": [
+              24,
+              265
+            ]
+          },
+          {
+            "poly": [
+              [
+                45,
+                40
+              ],
+              [
+                85,
+                40
+              ],
+              [
+                85,
+                80
+              ],
+              [
+                45,
+                80
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                40
+              ],
+              [
+                125,
+                40
+              ],
+              [
+                125,
+                80
+              ],
+              [
+                85,
+                80
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                125,
+                40
+              ],
+              [
+                165,
+                40
+              ],
+              [
+                165,
+                80
+              ],
+              [
+                125,
+                80
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                165,
+                40
+              ],
+              [
+                205,
+                40
+              ],
+              [
+                205,
+                80
+              ],
+              [
+                165,
+                80
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                205,
+                40
+              ],
+              [
+                245,
+                40
+              ],
+              [
+                245,
+                80
+              ],
+              [
+                205,
+                80
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                245,
+                40
+              ],
+              [
+                285,
+                40
+              ],
+              [
+                285,
+                80
+              ],
+              [
+                245,
+                80
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                45,
+                80
+              ],
+              [
+                85,
+                80
+              ],
+              [
+                85,
+                120
+              ],
+              [
+                45,
+                120
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                80
+              ],
+              [
+                125,
+                80
+              ],
+              [
+                125,
+                120
+              ],
+              [
+                85,
+                120
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                125,
+                80
+              ],
+              [
+                165,
+                80
+              ],
+              [
+                165,
+                120
+              ],
+              [
+                125,
+                120
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                165,
+                80
+              ],
+              [
+                205,
+                80
+              ],
+              [
+                205,
+                120
+              ],
+              [
+                165,
+                120
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                205,
+                80
+              ],
+              [
+                245,
+                80
+              ],
+              [
+                245,
+                120
+              ],
+              [
+                205,
+                120
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                245,
+                80
+              ],
+              [
+                285,
+                80
+              ],
+              [
+                285,
+                120
+              ],
+              [
+                245,
+                120
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                45,
+                120
+              ],
+              [
+                85,
+                120
+              ],
+              [
+                85,
+                160
+              ],
+              [
+                45,
+                160
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                120
+              ],
+              [
+                125,
+                120
+              ],
+              [
+                125,
+                160
+              ],
+              [
+                85,
+                160
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                125,
+                120
+              ],
+              [
+                165,
+                120
+              ],
+              [
+                165,
+                160
+              ],
+              [
+                125,
+                160
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                165,
+                120
+              ],
+              [
+                205,
+                120
+              ],
+              [
+                205,
+                160
+              ],
+              [
+                165,
+                160
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                205,
+                120
+              ],
+              [
+                245,
+                120
+              ],
+              [
+                245,
+                160
+              ],
+              [
+                205,
+                160
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                245,
+                120
+              ],
+              [
+                285,
+                120
+              ],
+              [
+                285,
+                160
+              ],
+              [
+                245,
+                160
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                45,
+                160
+              ],
+              [
+                85,
+                160
+              ],
+              [
+                85,
+                200
+              ],
+              [
+                45,
+                200
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                160
+              ],
+              [
+                125,
+                160
+              ],
+              [
+                125,
+                200
+              ],
+              [
+                85,
+                200
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                125,
+                160
+              ],
+              [
+                165,
+                160
+              ],
+              [
+                165,
+                200
+              ],
+              [
+                125,
+                200
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                165,
+                160
+              ],
+              [
+                205,
+                160
+              ],
+              [
+                205,
+                200
+              ],
+              [
+                165,
+                200
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                205,
+                160
+              ],
+              [
+                245,
+                160
+              ],
+              [
+                245,
+                200
+              ],
+              [
+                205,
+                200
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                245,
+                160
+              ],
+              [
+                285,
+                160
+              ],
+              [
+                285,
+                200
+              ],
+              [
+                245,
+                200
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                45,
+                200
+              ],
+              [
+                85,
+                200
+              ],
+              [
+                85,
+                240
+              ],
+              [
+                45,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                200
+              ],
+              [
+                125,
+                200
+              ],
+              [
+                125,
+                240
+              ],
+              [
+                85,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                125,
+                200
+              ],
+              [
+                165,
+                200
+              ],
+              [
+                165,
+                240
+              ],
+              [
+                125,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                165,
+                200
+              ],
+              [
+                205,
+                200
+              ],
+              [
+                205,
+                240
+              ],
+              [
+                165,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                205,
+                200
+              ],
+              [
+                245,
+                200
+              ],
+              [
+                245,
+                240
+              ],
+              [
+                205,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                245,
+                200
+              ],
+              [
+                285,
+                200
+              ],
+              [
+                285,
+                240
+              ],
+              [
+                245,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                45,
+                240
+              ],
+              [
+                85,
+                240
+              ],
+              [
+                85,
+                280
+              ],
+              [
+                45,
+                280
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                240
+              ],
+              [
+                125,
+                240
+              ],
+              [
+                125,
+                280
+              ],
+              [
+                85,
+                280
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                125,
+                240
+              ],
+              [
+                165,
+                240
+              ],
+              [
+                165,
+                280
+              ],
+              [
+                125,
+                280
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                165,
+                240
+              ],
+              [
+                205,
+                240
+              ],
+              [
+                205,
+                280
+              ],
+              [
+                165,
+                280
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                205,
+                240
+              ],
+              [
+                245,
+                240
+              ],
+              [
+                245,
+                280
+              ],
+              [
+                205,
+                280
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                245,
+                240
+              ],
+              [
+                285,
+                240
+              ],
+              [
+                285,
+                280
+              ],
+              [
+                245,
+                280
+              ]
+            ],
+            "style": "off"
+          }
+        ],
+        "alt": "Tabela wyników z zaznaczonym iloczynem 12"
+      },
       "steps": [
-        "$|\\Omega|=6\\cdot 6=36$ (pary wyników).",
-        "Sprzyjające: $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$, czyli $|A|=6$.",
-        "$P(A)=\\dfrac{6}{36}=\\dfrac16$."
+        {
+          "text": "$|\\Omega|=36$",
+          "why": "$6\\cdot 6$ par."
+        },
+        {
+          "text": "$(2,6),(3,4),(4,3),(6,2)$ – cztery pary",
+          "why": "$12=2\\cdot 6=3\\cdot 4$, w obu kolejnościach. $1\\cdot 12$ odpada."
+        },
+        {
+          "text": "$P=\\dfrac{4}{36}=\\dfrac19$",
+          "why": "Skracamy."
+        }
       ],
-      "answer": "$\\dfrac{1}{6}$"
+      "answer": "$\\dfrac19$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Wyników doświadczenia „rzut monetą i rzut kostką” jest",
+          "options": [
+            "$12$",
+            "$8$",
+            "$36$"
+          ],
+          "answer": 0,
+          "why": [
+            "$2\\cdot 6=12$.",
+            "Dodano możliwości, a są to dwa etapy.",
+            "To dwie kostki."
+          ]
+        },
+        {
+          "question": "Z cyfr $1$–$9$ losujemy jedną. Prawdopodobieństwo cyfry nieparzystej to",
+          "options": [
+            "$\\dfrac12$",
+            "$\\dfrac59$",
+            "$\\dfrac49$"
+          ],
+          "answer": 1,
+          "why": [
+            "Nieparzystych jest więcej: $1,3,5,7,9$.",
+            "Pięć z dziewięciu.",
+            "To prawdopodobieństwo cyfry parzystej."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "przeciwne",
+      "title": "Zdarzenie przeciwne – „co najmniej jeden”",
+      "body": "Gdy w treści widzisz **„co najmniej jeden”**, prawie zawsze łatwiej policzyć zdarzenie przeciwne: **„ani jeden”**. Potem odejmujesz od $1$.\n\nUważaj na przeciwieństwa:\n\n- „co najmniej jeden” ↔ „żaden”,\n- „wszystkie” ↔ „co najmniej jeden nie”,\n- „większe od $4$” ↔ „mniejsze **lub równe** $4$”."
     },
     {
       "type": "example",
-      "title": "Przykład 2 – kod z różnych cyfr",
-      "problem": "Ile jest czterocyfrowych kodów (mogą zaczynać się od zera) złożonych z różnych cyfr?",
+      "level": 2,
+      "title": "Przykład 4 – co najmniej jedna szóstka",
+      "problem": "Rzucamy dwa razy kostką. Oblicz prawdopodobieństwo, że co najmniej raz wypadnie szóstka.",
+      "idea": "Liczymy „ani razu szóstka”.",
       "steps": [
-        "Pierwsza cyfra: $10$ możliwości, druga: $9$ (bez powtórzeń), trzecia: $8$, czwarta: $7$.",
-        "Reguła mnożenia: $10\\cdot 9\\cdot 8\\cdot 7=5040$."
+        {
+          "text": "Ani razu: $5\\cdot 5=25$ wyników z $36$.",
+          "why": "W każdym rzucie pasuje pięć liczb."
+        },
+        {
+          "text": "$1-\\dfrac{25}{36}=\\dfrac{11}{36}$",
+          "why": "Odejmujemy od jedynki."
+        }
       ],
-      "answer": "$5040$"
+      "answer": "$\\dfrac{11}{36}$"
+    },
+    {
+      "type": "text",
+      "id": "drzewa",
+      "title": "Drzewo stochastyczne",
+      "body": "Drzewo pokazuje kolejne etapy losowania. Na gałęziach piszesz prawdopodobieństwa.\n\n- **Wzdłuż gałęzi mnożysz** (jedno zdarzenie po drugim).\n- **Między gałęziami dodajesz** (różne drogi do tego samego celu).\n- Suma prawdopodobieństw gałęzi wychodzących z jednego punktu to $1$ – to szybka kontrola.\n\nRysunek poniżej: urna z $3$ kulami białymi i $2$ czarnymi, dwa losowania bez zwracania.",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          480,
+          200
+        ],
+        "items": [
+          {
+            "line": [
+              240,
+              15,
+              90,
+              85
+            ]
+          },
+          {
+            "text": "3/5",
+            "at": [
+              143,
+              45
+            ]
+          },
+          {
+            "text": "biała",
+            "at": [
+              90,
+              98
+            ]
+          },
+          {
+            "line": [
+              90,
+              106,
+              40,
+              170
+            ]
+          },
+          {
+            "text": "2/4",
+            "at": [
+              47,
+              138
+            ]
+          },
+          {
+            "text": "biała",
+            "at": [
+              40,
+              184
+            ]
+          },
+          {
+            "line": [
+              90,
+              106,
+              140,
+              170
+            ]
+          },
+          {
+            "text": "2/4",
+            "at": [
+              133,
+              138
+            ]
+          },
+          {
+            "text": "czarna",
+            "at": [
+              140,
+              184
+            ]
+          },
+          {
+            "line": [
+              240,
+              15,
+              390,
+              85
+            ]
+          },
+          {
+            "text": "2/5",
+            "at": [
+              337,
+              45
+            ]
+          },
+          {
+            "text": "czarna",
+            "at": [
+              390,
+              98
+            ]
+          },
+          {
+            "line": [
+              390,
+              106,
+              340,
+              170
+            ]
+          },
+          {
+            "text": "3/4",
+            "at": [
+              347,
+              138
+            ]
+          },
+          {
+            "text": "biała",
+            "at": [
+              340,
+              184
+            ]
+          },
+          {
+            "line": [
+              390,
+              106,
+              440,
+              170
+            ]
+          },
+          {
+            "text": "1/4",
+            "at": [
+              433,
+              138
+            ]
+          },
+          {
+            "text": "czarna",
+            "at": [
+              440,
+              184
+            ]
+          }
+        ],
+        "alt": "Drzewo dla dwóch losowań bez zwracania"
+      }
     },
     {
       "type": "example",
-      "title": "Przykład 3 – losowanie bez zwracania",
-      "problem": "W urnie są $3$ kule białe i $2$ czarne. Losujemy kolejno dwie kule bez zwracania. Oblicz prawdopodobieństwo, że obie będą białe.",
+      "level": 2,
+      "title": "Przykład 5 – kule różnych kolorów",
+      "problem": "Z urny z $3$ białymi i $2$ czarnymi kulami losujemy kolejno bez zwracania dwie. Oblicz prawdopodobieństwo, że będą różnych kolorów.",
+      "idea": "Dwie drogi: biała–czarna i czarna–biała.",
       "steps": [
-        "Wszystkie uporządkowane pary: $|\\Omega|=5\\cdot 4=20$.",
-        "Pary dwóch białych: $|A|=3\\cdot 2=6$.",
-        "$P(A)=\\dfrac{6}{20}=\\dfrac{3}{10}$."
+        {
+          "text": "$\\dfrac35\\cdot\\dfrac24+\\dfrac25\\cdot\\dfrac34=\\dfrac{6}{20}+\\dfrac{6}{20}$",
+          "why": "Wzdłuż gałęzi mnożymy, między gałęziami dodajemy."
+        },
+        {
+          "text": "$\\dfrac{12}{20}=\\dfrac35$",
+          "why": "Skracamy."
+        }
       ],
-      "answer": "$\\dfrac{3}{10}$"
+      "answer": "$\\dfrac35$"
+    },
+    {
+      "type": "example",
+      "level": 3,
+      "title": "Przykład 6 – warunek na liczby",
+      "problem": "Ze zbioru $\\{1,2,\\ldots,9\\}$ losujemy kolejno bez zwracania dwie liczby. Oblicz prawdopodobieństwo, że ich suma będzie parzysta.",
+      "idea": "Suma jest parzysta, gdy obie liczby są parzyste albo obie nieparzyste.",
+      "steps": [
+        {
+          "text": "Wszystkich par: $9\\cdot 8=72$.",
+          "why": "Bez zwracania."
+        },
+        {
+          "text": "Obie nieparzyste: $5\\cdot 4=20$, obie parzyste: $4\\cdot 3=12$.",
+          "why": "Nieparzystych jest pięć, parzystych cztery."
+        },
+        {
+          "text": "$\\dfrac{20+12}{72}=\\dfrac{32}{72}=\\dfrac49$",
+          "why": "Przypadki są rozłączne, więc dodajemy."
+        }
+      ],
+      "answer": "$\\dfrac49$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Zdarzenie przeciwne do „wypadły dwa orły” (dwa rzuty) to",
+          "options": [
+            "wypadły dwie reszki",
+            "wypadł dokładnie jeden orzeł",
+            "wypadła co najmniej jedna reszka"
+          ],
+          "answer": 2,
+          "why": [
+            "Pominięto wyniki z jednym orłem.",
+            "Pominięto dwie reszki.",
+            "To wszystkie pozostałe wyniki."
+          ]
+        },
+        {
+          "question": "W drzewie prawdopodobieństwa wzdłuż jednej drogi",
+          "options": [
+            "mnożymy",
+            "dodajemy",
+            "odejmujemy"
+          ],
+          "answer": 0,
+          "why": [
+            "Zdarzenia mają zajść jedno po drugim.",
+            "Dodajemy dopiero różne drogi.",
+            "Odejmujemy tylko od $1$, przy zdarzeniu przeciwnym."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "level": 3,
+      "title": "Przykład 7 – ile jest kul?",
+      "problem": "W urnie jest $8$ kul białych i pewna liczba czarnych. Prawdopodobieństwo wylosowania kuli czarnej jest równe $\\dfrac35$. Ile jest kul czarnych?",
+      "idea": "Niewiadoma pojawia się w liczniku i w mianowniku.",
+      "steps": [
+        {
+          "text": "$\\dfrac{x}{x+8}=\\dfrac35$",
+          "why": "Wszystkich kul jest $x+8$."
+        },
+        {
+          "text": "$5x=3x+24$, więc $x=12$.",
+          "why": "Mnożymy na krzyż."
+        }
+      ],
+      "answer": "$12$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Losujemy dwa razy bez zwracania z $6$ kart. Wszystkich wyników (z kolejnością) jest",
+          "options": [
+            "$36$",
+            "$30$",
+            "$11$"
+          ],
+          "answer": 1,
+          "why": [
+            "To losowanie ze zwracaniem.",
+            "$6\\cdot 5=30$.",
+            "Dodano możliwości z dwóch etapów."
+          ]
+        },
+        {
+          "question": "Prawdopodobieństwo może być równe",
+          "options": [
+            "$1{,}2$",
+            "$-0{,}1$",
+            "$0{,}01$"
+          ],
+          "answer": 2,
+          "why": [
+            "Nie może przekraczać $1$.",
+            "Nie może być ujemne.",
+            "Leży między $0$ a $1$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "exam",
+      "id": "na-maturze",
+      "title": "Na maturze to wygląda tak",
+      "body": "To zwykle kilka punktów, a zadania są do siebie podobne.\n\n- **Zliczanie (zwykle 1 pkt, czasem 2):** liczby o podanych cyfrach, kody, ustawienia.\n- **Prawdopodobieństwo (zwykle 1–2 pkt):** dwie kostki, losowanie dwóch liczb lub kul.\n\nW zadaniu otwartym punkt można dostać już za poprawne $|\\Omega|$ lub wypisanie wszystkich wyników sprzyjających. Dlatego zawsze zapisz: co jest wynikiem, ile jest wszystkich, które pasują.\n\nWzory na permutacje i kombinacje nie są potrzebne – wystarczy reguła mnożenia."
     },
     {
       "type": "traps",
+      "id": "pulapki",
       "title": "Typowe pułapki",
       "items": [
-        "Zastanów się, czy kolejność ma znaczenie, i licz $\\Omega$ i $A$ **w ten sam sposób**.",
-        "Wyniki $(1,6)$ i $(6,1)$ przy dwóch rzutach to dwa **różne** wyniki.",
-        "„Większa od 4” nie obejmuje $4$; „co najmniej 4” – obejmuje.",
-        "Liczba dwucyfrowa nie może zaczynać się od zera.",
-        "Prawdopodobieństwo nigdy nie jest większe od $1$ ani ujemne – jeśli wyszło inaczej, jest błąd."
+        "**Zero na początku liczby.** W liczbie nie może, w kodzie może.",
+        "**Mnożyć czy dodawać?** „I” – mnożę, „albo” – dodaję.",
+        "**$(2,5)$ i $(5,2)$ to dwa różne wyniki**, ale $(4,4)$ jest jeden.",
+        "**Ze zwracaniem czy bez?** Podkreśl to w treści.",
+        "**„Co najmniej”** to nie „dokładnie”.",
+        "**„Lub” z częścią wspólną** – wspólne elementy licz raz.",
+        "**Wynik większy od $1$** to sygnał błędu."
       ]
     },
     {
       "type": "summary",
+      "id": "podsumowanie",
       "title": "Podsumowanie",
       "items": [
-        "Kroki po kolei – mnożymy; rozłączne przypadki – dodajemy.",
-        "$P(A)=\\frac{|A|}{|\\Omega|}$.",
-        "„Co najmniej jeden” – policz zdarzenie przeciwne: $P(A)=1-P(A')$.",
-        "Przy dwóch rzutach / losowaniach rysuj tabelę albo drzewko."
+        "Etapy – mnożenie, rozłączne przypadki – dodawanie.",
+        "Zaczynaj od miejsca z największym ograniczeniem.",
+        "$P(A)=\\frac{|A|}{|\\Omega|}$, gdy wyniki są jednakowo możliwe.",
+        "Dwie kostki: $36$ par, najlepiej w tabeli.",
+        "„Co najmniej jeden” – licz „ani jeden” i odejmij od $1$.",
+        "Drzewo: wzdłuż gałęzi mnożę, między gałęziami dodaję."
       ]
     }
   ]

@@ -1,8 +1,8 @@
 // Ekran testu: wstęp → rozwiązywanie (jedno zadanie na ekranie) → samoocena zadań otwartych → zapis → wyniki.
-// Obsługuje limit czasu (przyda się w próbnych maturach).
+// Próbna matura (type: "mock") ma limit czasu i nie pokazuje działu ani trudności – tak jak prawdziwy arkusz.
 import { loadSubject } from '../core/data.js';
 import { checkTask, isEmpty } from '../core/checker.js';
-import { percentOf } from '../core/analysis.js';
+import { percentOf, isOpenTask } from '../core/analysis.js';
 import { saveAttempt, saveDraft, getDraft, clearDraft, newId } from '../core/storage.js';
 import { navigate } from '../router.js';
 import { esc, $, $$, plural, toast } from '../ui/dom.js';
@@ -24,6 +24,7 @@ export async function testView({ subject: subjectId, test: testId }, root) {
     return t;
   });
   const totalPoints = tasks.reduce((s, t) => s + t.points, 0);
+  const isMock = test.type === 'mock';
   let timer = null;
 
   // Stan testu. Zapisywany jako szkic po każdej zmianie.
@@ -32,8 +33,8 @@ export async function testView({ subject: subjectId, test: testId }, root) {
 
   // ---------- wstęp ----------
   function showIntro() {
-    const draft = getDraft();
-    const hasDraft = draft && draft.testId === testId && draft.subjectId === subjectId;
+    const draft = getDraft(subjectId, testId);
+    const hasDraft = !!draft;
     const openCount = tasks.filter((t) => t.type === 'open').length;
     root.innerHTML = `
       <nav class="crumbs"><a href="#/">Start</a> › <a href="#/przedmiot/${esc(subjectId)}">${esc(data.subject.name)}</a> › test</nav>
@@ -44,10 +45,15 @@ export async function testView({ subject: subjectId, test: testId }, root) {
           <li><b>${tasks.length}</b> ${plural(tasks.length, 'zadanie', 'zadania', 'zadań')}, razem <b>${totalPoints} pkt</b></li>
           <li>Czas: <b>${test.timeLimitMinutes ? test.timeLimitMinutes + ' min' : 'bez limitu'}</b></li>
           <li>Próg zdawalności matury: <b>${test.passPercent}%</b></li>
-          ${openCount ? `<li><b>${openCount}</b> ${plural(openCount, 'zadanie otwarte', 'zadania otwarte', 'zadań otwartych')} – ocenisz je samodzielnie według kryteriów</li>` : ''}
+          ${isMock ? (() => {
+            const open = tasks.filter(isOpenTask), sum = (list) => list.reduce((s, t) => s + t.points, 0);
+            return `<li>Zadania zamknięte: <b>${tasks.length - open.length}</b> za ${totalPoints - sum(open)} pkt, otwarte: <b>${open.length}</b> za ${sum(open)} pkt – jak w arkuszu CKE</li>`;
+          })() : ''}
+          ${openCount ? `<li><b>${openCount}</b> ${plural(openCount, 'zadanie z pełnym rozwiązaniem', 'zadania z pełnym rozwiązaniem', 'zadań z pełnym rozwiązaniem')} ocenisz na końcu według kryteriów</li>` : ''}
         </ul>
         <p class="muted small">Przygotuj kartkę, długopis i kalkulator prosty. Możesz korzystać z „Wybranych wzorów matematycznych” CKE.
-          Jeśli nie wiesz – zostaw zadanie puste zamiast zgadywać, wtedy diagnoza będzie dokładniejsza.</p>
+          ${isMock ? 'Zegar liczy czas od rozpoczęcia, także po zamknięciu strony. Po upływie czasu test sam się zakończy. Odpowiedzi zapisują się na bieżąco. Na maturze nie ma punktów ujemnych, więc w zadaniach zamkniętych zawsze coś zaznacz.'
+            : 'Jeśli nie wiesz – zostaw zadanie puste zamiast zgadywać, wtedy diagnoza będzie dokładniejsza.'}</p>
         <div class="row">
           ${hasDraft ? '<button class="btn btn--big" data-action="resume">Kontynuuj rozpoczęty test</button>' : ''}
           <button class="btn btn--big ${hasDraft ? 'btn--ghost' : ''}" data-action="start">${hasDraft ? 'Zacznij od nowa' : 'Rozpocznij test'}</button>
@@ -122,7 +128,7 @@ export async function testView({ subject: subjectId, test: testId }, root) {
   function drawTask() {
     const task = tasks[state.index];
     const topic = data.topicById.get(task.topic);
-    $('.task', root).innerHTML = taskMeta(task, state.index + 1, topic?.name) + taskBody(task, state.answers[task.id]);
+    $('.task', root).innerHTML = taskMeta(task, state.index + 1, isMock ? '' : topic?.name, { exam: isMock }) + taskBody(task, state.answers[task.id]);
     drawChrome();
   }
 
@@ -140,7 +146,8 @@ export async function testView({ subject: subjectId, test: testId }, root) {
 
   function finishSolving() {
     stopTimer();
-    state.solvedAt = Date.now();
+    // po powrocie do testu, którego czas minął, liczy się koniec limitu, a nie chwila powrotu
+    state.solvedAt = test.timeLimitMinutes ? Math.min(Date.now(), state.startedAt + test.timeLimitMinutes * 60000) : Date.now();
     if (tasks.some((t) => t.type === 'open')) showSelfScore();
     else saveAndShow();
   }
@@ -181,6 +188,7 @@ export async function testView({ subject: subjectId, test: testId }, root) {
       subjectId,
       testId,
       testName: test.name,
+      testType: test.type,
       mode: 'test',
       startedAt: state.startedAt,
       finishedAt: Date.now(),
@@ -195,7 +203,7 @@ export async function testView({ subject: subjectId, test: testId }, root) {
       passed: percent >= test.passPercent,
     };
     if (!saveAttempt(attempt)) toast('Nie udało się zapisać wyniku w przeglądarce.');
-    clearDraft();
+    clearDraft(subjectId, testId);
     state = null;
     navigate('/wynik/' + attempt.id);
   }
@@ -216,8 +224,8 @@ export async function testView({ subject: subjectId, test: testId }, root) {
         el.textContent = `⏱ ${fmtTime(elapsed)}`;
       }
     };
+    timer = setInterval(tick, 1000); // przed tick(), bo tick może od razu zakończyć test i zatrzymać zegar
     tick();
-    timer = setInterval(tick, 1000);
   }
   function stopTimer() { if (timer) clearInterval(timer); timer = null; }
 

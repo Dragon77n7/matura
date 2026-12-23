@@ -1,0 +1,1314 @@
+{
+  "subjectId": "matematyka-podstawowa",
+  "topic": "procenty",
+  "tasks": [
+    {
+      "id": "mp-pr-01",
+      "topic": "procenty",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "podwyzki",
+      "question": "Cena kurtki wynosiła $250$ zł. Po obniżce o $20\\%$ kurtka kosztuje",
+      "options": [
+        "$230$ zł",
+        "$200$ zł",
+        "$50$ zł",
+        "$220$ zł"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Odjęto $20$ złotych zamiast $20\\%$ ceny.",
+        "2": "$50$ zł to wysokość obniżki, a pytanie dotyczy nowej ceny.",
+        "3": "Obniżka $30$ zł to $12\\%$, a nie $20\\%$ z $250$ zł."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "pytanie",
+        "3": "rachunek"
+      },
+      "hints": [
+        "Ile procent starej ceny zostaje po obniżce o $20\\%$?"
+      ],
+      "idea": "Cała stara cena to $100\\%$. Po obniżce o $20\\%$ płacimy $80\\%$ starej ceny – i tyle wystarczy policzyć.",
+      "steps": [
+        {
+          "text": "Zostaje $100\\%-20\\%=80\\%$ ceny.",
+          "why": "Obniżka zabiera część z całości, a całość to zawsze $100\\%$."
+        },
+        {
+          "text": "$0{,}8\\cdot 250=200$ (zł).",
+          "why": "$80\\%$ to $\\frac{80}{100}=0{,}8$, a „procent liczby” obliczamy mnożeniem."
+        }
+      ],
+      "solution": "$200$ zł, odpowiedź B.",
+      "trap": "Odejmowanie procentów od złotówek ($250-20$). Procent musi być procentem **czegoś** – najpierw zamień go na kwotę.",
+      "alt": {
+        "title": "przez kwotę obniżki",
+        "steps": [
+          {
+            "text": "$20\\%$ z $250$ zł to $0{,}2\\cdot 250=50$ zł.",
+            "why": "Najpierw liczymy, ile ubyło."
+          },
+          {
+            "text": "$250-50=200$ zł.",
+            "why": "Potem odejmujemy od starej ceny."
+          }
+        ]
+      },
+      "verify": "$200:250=0{,}8$, czyli nowa cena to $80\\%$ starej. Zgadza się."
+    },
+    {
+      "id": "mp-pr-04",
+      "topic": "procenty",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "procent",
+      "question": "$15\\%$ liczby $80$ to",
+      "options": [
+        "$65$",
+        "$1{,}2$",
+        "$12$",
+        "$120$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Odjęto $80-15$. Procent liczby to jej część, a nie różnica.",
+        "1": "Przecinek przesunięty o jedno miejsce za dużo: $15\\%=0{,}15$, a nie $0{,}015$.",
+        "3": "Pomnożono przez $1{,}5$, czyli policzono $150\\%$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "rachunek",
+        "3": "rachunek"
+      },
+      "hints": [
+        "$15\\%=0{,}15$"
+      ],
+      "idea": "Procent to setna część. $15\\%$ liczby to $15$ takich setnych części.",
+      "steps": [
+        {
+          "text": "$1\\%$ z $80$ to $80:100=0{,}8$.",
+          "why": "Słowo procent znaczy „na sto” – dzielimy całość na sto równych części."
+        },
+        {
+          "text": "$15\\cdot 0{,}8=12$.",
+          "why": "Potrzebujemy piętnastu takich części."
+        }
+      ],
+      "solution": "$12$, odpowiedź C.",
+      "trap": "Błąd o rząd wielkości. Przed rachunkiem oszacuj: $10\\%$ z $80$ to $8$, więc $15\\%$ to trochę więcej.",
+      "alt": {
+        "title": "rozbicie na $10\\%$ i $5\\%$",
+        "steps": [
+          {
+            "text": "$10\\%$ z $80$ to $8$, a $5\\%$ to połowa z tego, czyli $4$. Razem $12$.",
+            "why": "$15\\%=10\\%+5\\%$ – to szybki sposób bez kalkulatora."
+          }
+        ]
+      },
+      "verify": "$12:80=0{,}15=15\\%$."
+    },
+    {
+      "id": "mp-pr-05",
+      "topic": "procenty",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "jaki-procent",
+      "question": "W klasie jest $30$ osób, w tym $12$ dziewcząt. Ile procent klasy stanowią dziewczęta?",
+      "answer": [
+        "40"
+      ],
+      "answerDisplay": "$40\\%$",
+      "inputHint": "np. 25",
+      "mistakes": [
+        {
+          "value": "250",
+          "kind": "wzor",
+          "text": "Podzielono odwrotnie: $30:12$. W mianowniku musi być całość, czyli cała klasa."
+        },
+        {
+          "value": "60",
+          "kind": "pytanie",
+          "text": "Tyle procent stanowią chłopcy: $18:30$."
+        },
+        {
+          "value": "12",
+          "kind": "wzor",
+          "text": "$12$ to liczba osób. Byłoby to $12\\%$ tylko wtedy, gdyby klasa miała $100$ osób."
+        }
+      ],
+      "hints": [
+        "Podziel część przez całość."
+      ],
+      "idea": "Pytanie „ile procent” to pytanie, jaką częścią całości są dziewczęta. Całością jest klasa.",
+      "steps": [
+        {
+          "text": "$\\dfrac{12}{30}=0{,}4$.",
+          "why": "Część dzielimy przez całość. Słowo po „procent” (klasy) wskazuje całość."
+        },
+        {
+          "text": "$0{,}4\\cdot 100\\%=40\\%$.",
+          "why": "$100\\%$ to po prostu $1$, więc mnożenie zmienia tylko zapis."
+        }
+      ],
+      "solution": "Odpowiedź: $40\\%$.",
+      "trap": "Odwrócenie ułamka. Dziewcząt jest mniej niż połowa, więc wynik musi być mniejszy od $50\\%$.",
+      "verify": "$40\\%$ z $30$ to $0{,}4\\cdot 30=12$."
+    },
+    {
+      "id": "mp-pr-06",
+      "topic": "procenty",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "odwrotne",
+      "question": "Liczba $14$ stanowi $20\\%$ pewnej liczby. Tą liczbą jest",
+      "options": [
+        "$2{,}8$",
+        "$16{,}8$",
+        "$280$",
+        "$70$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "To $20\\%$ **z** $14$. W zadaniu to $14$ jest częścią, a szukamy całości.",
+        "1": "To $14$ powiększone o $20\\%$.",
+        "2": "Pomnożono $14\\cdot 20$ i nie podzielono przez $100$ jak trzeba."
+      },
+      "mistakeKinds": {
+        "0": "pytanie",
+        "1": "pytanie",
+        "2": "rachunek"
+      },
+      "hints": [
+        "$20\\%$ to jedna piąta."
+      ],
+      "idea": "Znamy część i szukamy całości – to pytanie odwrotne do zwykłego „oblicz procent liczby”.",
+      "steps": [
+        {
+          "text": "Niech $x$ będzie szukaną liczbą. Wtedy $0{,}2\\cdot x=14$.",
+          "why": "Zdanie „$14$ stanowi $20\\%$ liczby $x$” zapisujemy słowo po słowie."
+        },
+        {
+          "text": "$x=14:0{,}2=70$.",
+          "why": "Dzielenie odwraca mnożenie."
+        }
+      ],
+      "solution": "$70$, odpowiedź D.",
+      "trap": "Liczenie $20\\%$ z $14$. Zapytaj: czy $14$ to część, czy całość?",
+      "alt": {
+        "title": "przez ułamek",
+        "steps": [
+          {
+            "text": "$20\\%=\\frac15$, więc całość to $5\\cdot 14=70$.",
+            "why": "Jeśli jedna piąta to $14$, pięć piątych to pięć razy więcej."
+          }
+        ]
+      },
+      "verify": "$0{,}2\\cdot 70=14$."
+    },
+    {
+      "id": "mp-pr-07",
+      "topic": "procenty",
+      "type": "truefalse",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "podwyzki",
+      "question": "Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "$25\\%$ liczby $60$ to tyle samo, co $60\\%$ liczby $25$.",
+          "answer": true,
+          "why": "$0{,}25\\cdot 60=15$ i $0{,}6\\cdot 25=15$."
+        },
+        {
+          "text": "Jeśli liczba dodatnia wzrosła o $200\\%$, to jest dwa razy większa niż na początku.",
+          "answer": false,
+          "why": "Było $100\\%$, doszło $200\\%$, razem $300\\%$ – liczba jest **trzy** razy większa."
+        }
+      ],
+      "mistakes": {
+        "0": "$0{,}25\\cdot 60=15$ i $0{,}6\\cdot 25=15$.",
+        "1": "Było $100\\%$, doszło $200\\%$, razem $300\\%$ – liczba jest **trzy** razy większa."
+      },
+      "mistakeKinds": {
+        "0": "rachunek",
+        "1": "wzor"
+      },
+      "hints": [
+        "„Wzrosła o” to nie to samo, co „wzrosła do”."
+      ],
+      "idea": "Pierwsze zdanie sprawdza rachunek, drugie – rozumienie słówka „o”.",
+      "steps": [
+        {
+          "text": "$0{,}25\\cdot 60=15$ oraz $0{,}6\\cdot 25=15$. Prawda.",
+          "why": "W obu przypadkach liczymy $\\frac{25\\cdot 60}{100}$. Mnożenie nie zależy od kolejności."
+        },
+        {
+          "text": "Po wzroście o $200\\%$ mamy $100\\%+200\\%=300\\%$. Fałsz.",
+          "why": "Wzrost dodaje się do tego, co już było. Dwa razy więcej to wzrost o $100\\%$."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Mylenie „o $200\\%$” z „do $200\\%$”. „Do” podaje wynik, „o” – przyrost.",
+      "verify": "Weź liczbę $10$. Wzrost o $200\\%$ to dodanie $20$, czyli wynik $30=3\\cdot 10$."
+    },
+    {
+      "id": "mp-pr-08",
+      "topic": "procenty",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "podwyzki",
+      "question": "Bilet kosztował $80$ zł. Cenę podniesiono o $35\\%$. Ile kosztuje bilet po podwyżce? Podaj wynik w złotych.",
+      "answer": [
+        "108"
+      ],
+      "answerDisplay": "$108$ zł",
+      "inputHint": "np. 95",
+      "mistakes": [
+        {
+          "value": "28",
+          "kind": "pytanie",
+          "text": "To kwota podwyżki. Trzeba ją dodać do starej ceny."
+        },
+        {
+          "value": "115",
+          "kind": "wzor",
+          "text": "Dodano $35$ złotych zamiast $35\\%$ ceny."
+        },
+        {
+          "value": "52",
+          "kind": "znak",
+          "text": "Odjęto podwyżkę zamiast ją dodać."
+        }
+      ],
+      "hints": [
+        "Nowa cena to $135\\%$ starej."
+      ],
+      "idea": "Podwyżka o $35\\%$ oznacza, że płacimy całą starą cenę i jeszcze $35\\%$, czyli razem $135\\%$.",
+      "steps": [
+        {
+          "text": "$100\\%+35\\%=135\\%=1{,}35$.",
+          "why": "Liczba $1$ to stara cena, a $0{,}35$ to dopłata."
+        },
+        {
+          "text": "$1{,}35\\cdot 80=108$.",
+          "why": "Jednym mnożeniem dostajemy od razu nową cenę."
+        }
+      ],
+      "solution": "Odpowiedź: $108$ zł.",
+      "trap": "Zatrzymanie się na kwocie $28$ zł. Pytanie dotyczy nowej ceny.",
+      "verify": "$108-80=28$, a $28:80=0{,}35$. Wzrost rzeczywiście wynosi $35\\%$."
+    },
+    {
+      "id": "mp-pr-09",
+      "topic": "procenty",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "punkty",
+      "question": "Poparcie dla pewnego kandydata wzrosło z $20\\%$ do $25\\%$. Oznacza to, że poparcie wzrosło",
+      "options": [
+        "o $5$ punktów procentowych",
+        "o $5\\%$",
+        "o $25$ punktów procentowych",
+        "o $20\\%$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "$5\\%$ z $20\\%$ to tylko $1$ punkt, więc poparcie wyniosłoby $21\\%$.",
+        "2": "Do $25\\%$, a nie o $25$ punktów. Różnica to $25-20=5$.",
+        "3": "Przyrost podzielono przez nową wartość ($5:25$). Dzielimy przez starą: $5:20=25\\%$."
+      },
+      "mistakeKinds": {
+        "1": "wzor",
+        "2": "odczyt",
+        "3": "wzor"
+      },
+      "hints": [
+        "Różnica dwóch wielkości podanych w procentach ma specjalną nazwę."
+      ],
+      "idea": "Gdy porównujemy dwa procenty, trzeba odróżnić zwykłą różnicę (punkty procentowe) od zmiany względnej (procenty).",
+      "steps": [
+        {
+          "text": "Różnica: $25-20=5$ punktów procentowych.",
+          "why": "Punkt procentowy to jednostka różnicy między wielkościami wyrażonymi w procentach."
+        },
+        {
+          "text": "Zmiana względna: $\\dfrac{5}{20}=0{,}25=25\\%$.",
+          "why": "Przyrost porównujemy ze stanem początkowym. Mówimy więc: wzrost o $5$ punktów procentowych albo o $25\\%$."
+        }
+      ],
+      "solution": "O $5$ punktów procentowych, odpowiedź A.",
+      "trap": "Skrót „wzrosło o $5\\%$” – częsty nawet w mediach, ale nieprawdziwy.",
+      "verify": "Na $100$ osób: było $20$ zwolenników, jest $25$. Przybyło $5$ ze $100$, ale zwolenników jest o jedną czwartą więcej."
+    },
+    {
+      "id": "mp-pr-10",
+      "topic": "procenty",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "jaki-procent",
+      "question": "Cenę roweru obniżono z $250$ zł do $210$ zł. O ile procent obniżono cenę?",
+      "answer": [
+        "16"
+      ],
+      "answerDisplay": "$16\\%$",
+      "inputHint": "np. 25",
+      "mistakes": [
+        {
+          "value": "40",
+          "kind": "pytanie",
+          "text": "To kwota obniżki w złotych, a nie procent."
+        },
+        {
+          "value": "84",
+          "kind": "pytanie",
+          "text": "$210:250=84\\%$ – tyle procent starej ceny **zostało**."
+        }
+      ],
+      "hints": [
+        "Ile złotych ubyło? Jaka to część **starej** ceny?"
+      ],
+      "idea": "Zmianę procentową liczymy zawsze względem tego, co było na początku.",
+      "steps": [
+        {
+          "text": "Obniżka: $250-210=40$ (zł).",
+          "why": "Najpierw wielkość zmiany w złotych."
+        },
+        {
+          "text": "$\\dfrac{40}{250}=0{,}16=16\\%$.",
+          "why": "W mianowniku jest stara cena, bo to od niej liczymy obniżkę."
+        }
+      ],
+      "solution": "Odpowiedź: $16\\%$.",
+      "trap": "Dzielenie przez nową cenę $210$. „Obniżono cenę” – którą? Starą.",
+      "verify": "$16\\%$ z $250$ to $40$, a $250-40=210$."
+    },
+    {
+      "id": "mp-pr-02",
+      "topic": "procenty",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "kolejne",
+      "question": "Cenę towaru podniesiono o $10\\%$, a następnie nową cenę obniżono o $10\\%$. Po tych dwóch zmianach cena towaru jest",
+      "options": [
+        "taka sama jak na początku.",
+        "o $1\\%$ niższa niż na początku.",
+        "o $1\\%$ wyższa niż na początku.",
+        "o $10\\%$ niższa niż na początku."
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Procenty się nie znoszą, bo liczone są od różnych kwot.",
+        "2": "Obniżka jest liczona od większej kwoty, więc jest większa od podwyżki. Cena spada.",
+        "3": "Uwzględniono tylko obniżkę, bez wcześniejszej podwyżki."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "znak",
+        "3": "przypadek"
+      },
+      "hints": [
+        "Przyjmij cenę początkową $100$ zł."
+      ],
+      "idea": "Obie zmiany mają tyle samo procent, ale liczone są od innych kwot: podwyżka od starej ceny, obniżka od wyższej, nowej.",
+      "steps": [
+        {
+          "text": "Niech $x$ oznacza cenę początkową. Po podwyżce: $1{,}1x$.",
+          "why": "Dodanie $10\\%$ to pomnożenie przez $1{,}1$."
+        },
+        {
+          "text": "Po obniżce: $0{,}9\\cdot 1{,}1x=0{,}99x$.",
+          "why": "Obniżamy **nową** cenę, więc mnożymy to, co już mamy."
+        },
+        {
+          "text": "$0{,}99x$ to $99\\%$ ceny początkowej – o $1\\%$ mniej.",
+          "why": "$1-0{,}99=0{,}01$."
+        }
+      ],
+      "solution": "O $1\\%$ niższa, odpowiedź B.",
+      "trap": "Dodawanie procentów: $+10-10=0$. Wolno to robić tylko wtedy, gdy oba procenty są od tej samej kwoty.",
+      "alt": {
+        "title": "konkretna cena",
+        "steps": [
+          {
+            "text": "$100$ zł po podwyżce to $110$ zł, a po obniżce $110-11=99$ zł.",
+            "why": "$10\\%$ ze $110$ zł to $11$ zł, a nie $10$ zł."
+          }
+        ]
+      },
+      "verify": "Odwróć kolejność: $1{,}1\\cdot 0{,}9$ daje to samo co $0{,}9\\cdot 1{,}1$. Wynik $0{,}99$ nie zależy od kolejności."
+    },
+    {
+      "id": "mp-pr-03",
+      "topic": "procenty",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "jaki-procent",
+      "question": "Liczba $a$ stanowi $40\\%$ liczby $b$, gdzie $b>0$. Ile procent liczby $a$ stanowi liczba $b$? Wpisz samą liczbę procent.",
+      "answer": [
+        "250"
+      ],
+      "answerDisplay": "$250\\%$",
+      "inputHint": "np. 120",
+      "mistakes": [
+        {
+          "value": "160",
+          "kind": "wzor",
+          "text": "Dodano $100\\%+60\\%$. Zależności „w drugą stronę” nie uzyskuje się przez dodawanie."
+        },
+        {
+          "value": "60",
+          "kind": "wzor",
+          "text": "To $100\\%-40\\%$: o tyle procent $a$ jest mniejsze od $b$."
+        },
+        {
+          "value": "140",
+          "kind": "wzor",
+          "text": "Dodano $40\\%$ do $100\\%$, a przecież procent liczony od $a$ to co innego niż od $b$."
+        }
+      ],
+      "hints": [
+        "Zapisz $a=0{,}4b$ i oblicz $\\dfrac{b}{a}$."
+      ],
+      "idea": "Zmienia się punkt odniesienia: teraz całością ($100\\%$) jest $a$. Trzeba policzyć iloraz $\\frac{b}{a}$.",
+      "steps": [
+        {
+          "text": "$a=0{,}4b$.",
+          "why": "Zapis zdania z treści."
+        },
+        {
+          "text": "$\\dfrac{b}{a}=\\dfrac{b}{0{,}4b}=\\dfrac{1}{0{,}4}=2{,}5$.",
+          "why": "Liczba $b$ się skraca (jest różna od zera), dlatego jej wartość nie jest potrzebna."
+        },
+        {
+          "text": "$2{,}5=250\\%$.",
+          "why": "Zamiana liczby na procent to pomnożenie przez $100\\%$."
+        }
+      ],
+      "solution": "Odpowiedź: $250\\%$.",
+      "trap": "Założenie, że odpowiedź to $60\\%$ albo $140\\%$. Przy zmianie punktu odniesienia zawsze dzielimy.",
+      "verify": "Weź $b=100$, wtedy $a=40$. $100$ to $2{,}5$ raza tyle co $40$, czyli $250\\%$."
+    },
+    {
+      "id": "mp-pr-11",
+      "topic": "procenty",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "odwrotne",
+      "question": "Po obniżce o $15\\%$ plecak kosztuje $136$ zł. Ile złotych kosztował przed obniżką?",
+      "answer": [
+        "160"
+      ],
+      "answerDisplay": "$160$ zł",
+      "inputHint": "np. 150",
+      "mistakes": [
+        {
+          "value": "156,4",
+          "kind": "wzor",
+          "text": "Dodano $15\\%$ z $136$ zł. Obniżka była jednak liczona od starej, wyższej ceny."
+        },
+        {
+          "value": "151",
+          "kind": "wzor",
+          "text": "Dodano $15$ złotych zamiast procentów."
+        },
+        {
+          "value": "115,6",
+          "kind": "pytanie",
+          "text": "Jeszcze raz odjęto $15\\%$ zamiast wrócić do ceny początkowej."
+        }
+      ],
+      "hints": [
+        "$136$ zł to ile procent starej ceny?"
+      ],
+      "idea": "Znamy cenę **po** zmianie. Nieznana stara cena to $100\\%$, a $136$ zł to jej $85\\%$.",
+      "steps": [
+        {
+          "text": "Stara cena: $x$. Po obniżce: $0{,}85x=136$.",
+          "why": "Zostało $100\\%-15\\%=85\\%$ starej ceny."
+        },
+        {
+          "text": "$x=136:0{,}85=160$.",
+          "why": "Dzielimy obie strony przez $0{,}85$."
+        }
+      ],
+      "solution": "Odpowiedź: $160$ zł.",
+      "trap": "„Oddanie” $15\\%$ od nowej ceny. $15\\%$ z $136$ to nie to samo, co $15\\%$ z $160$.",
+      "verify": "$15\\%$ ze $160$ to $24$, a $160-24=136$."
+    },
+    {
+      "id": "mp-pr-12",
+      "topic": "procenty",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "kolejne",
+      "question": "Cena działki wzrosła najpierw o $20\\%$, a po roku jeszcze o $50\\%$. W sumie cena wzrosła o",
+      "options": [
+        "$70\\%$",
+        "$30\\%$",
+        "$80\\%$",
+        "$180\\%$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Dodano procenty. Druga podwyżka była jednak liczona od wyższej kwoty.",
+        "1": "To różnica procentów – nie ma tu sensu.",
+        "3": "Cena wzrosła **do** $180\\%$ początkowej, czyli **o** $80\\%$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "3": "pytanie"
+      },
+      "hints": [
+        "Pomnóż współczynniki $1{,}2$ i $1{,}5$."
+      ],
+      "idea": "Kolejne zmiany procentowe to kolejne mnożenia. Dopiero iloczyn mówi, jaka była zmiana łączna.",
+      "steps": [
+        {
+          "text": "$1{,}2\\cdot 1{,}5=1{,}8$.",
+          "why": "Druga podwyżka działa na cenę już powiększoną."
+        },
+        {
+          "text": "$1{,}8=180\\%$, a to o $80\\%$ więcej niż $100\\%$.",
+          "why": "Pytanie „o ile wzrosła” wymaga odjęcia stanu początkowego."
+        }
+      ],
+      "solution": "$80\\%$, odpowiedź C.",
+      "trap": "Odpowiedź $70\\%$. Podwyżki liczone od różnych kwot trzeba mnożyć.",
+      "verify": "Cena $100\\to 120\\to 180$. Przyrost to $80$ ze $100$."
+    },
+    {
+      "id": "mp-pr-13",
+      "topic": "procenty",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "podwyzki",
+      "question": "Każdej zmianie przyporządkuj liczbę, przez którą trzeba pomnożyć cenę początkową.",
+      "scoring": "perItem",
+      "left": [
+        "wzrost o $5\\%$",
+        "spadek o $5\\%$",
+        "wzrost o $50\\%$"
+      ],
+      "right": [
+        "$0{,}5$",
+        "$0{,}95$",
+        "$1{,}05$",
+        "$1{,}5$"
+      ],
+      "answer": [
+        2,
+        1,
+        3
+      ],
+      "why": [
+        "$100\\%+5\\%=105\\%=1{,}05$.",
+        "$100\\%-5\\%=95\\%=0{,}95$.",
+        "$100\\%+50\\%=150\\%=1{,}5$."
+      ],
+      "mistakes": {
+        "0": "$100\\%+5\\%=105\\%=1{,}05$.",
+        "1": "$100\\%-5\\%=95\\%=0{,}95$.",
+        "2": "$100\\%+50\\%=150\\%=1{,}5$."
+      },
+      "mistakeKinds": {
+        "0": "rachunek",
+        "1": "rachunek",
+        "2": "rachunek"
+      },
+      "hints": [
+        "Zacznij od $100\\%$ i dodaj lub odejmij zmianę."
+      ],
+      "idea": "Mnożnik mówi, jaka część starej ceny jest nową ceną. Wzrost daje liczbę większą od $1$, spadek – mniejszą.",
+      "steps": [
+        {
+          "text": "Wzrost o $5\\%$: $1+0{,}05=1{,}05$.",
+          "why": "$5\\%$ to pięć setnych, więc cyfra $5$ stoi na drugim miejscu po przecinku."
+        },
+        {
+          "text": "Spadek o $5\\%$: $1-0{,}05=0{,}95$.",
+          "why": "Zostaje $95$ setnych."
+        },
+        {
+          "text": "Wzrost o $50\\%$: $1+0{,}5=1{,}5$.",
+          "why": "$50\\%$ to połowa."
+        }
+      ],
+      "solution": "1 – C, 2 – B, 3 – D.",
+      "trap": "Zapisanie $5\\%$ jako $0{,}5$. To byłoby $50\\%$ – dziesięć razy za dużo.",
+      "verify": "Sprawdź na $100$ zł: $105$, $95$ i $150$ zł."
+    },
+    {
+      "id": "mp-pr-14",
+      "topic": "procenty",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "odwrotne",
+      "question": "Do $200$ g roztworu soli o stężeniu $10\\%$ dolano $50$ g wody. Oblicz stężenie procentowe otrzymanego roztworu.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie masy soli: $20$ g."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie stężenia: $\\dfrac{20}{250}=8\\%$."
+        }
+      ],
+      "noPoints": [
+        "Obliczenie $\\dfrac{20}{230}$ lub innego ułamka ze złą masą roztworu.",
+        "Podanie samej masy nowego roztworu."
+      ],
+      "final": [
+        "8"
+      ],
+      "hints": [
+        "Ile gramów soli jest w roztworze? Czy ta ilość się zmieniła?"
+      ],
+      "idea": "Dolanie wody nie zmienia ilości soli, a zmienia masę całości. Stężenie to udział soli w całości, więc liczymy go od nowa.",
+      "steps": [
+        {
+          "text": "Masa soli: $0{,}1\\cdot 200=20$ (g).",
+          "why": "Stężenie $10\\%$ znaczy, że sól to $10\\%$ masy roztworu."
+        },
+        {
+          "text": "Masa nowego roztworu: $200+50=250$ (g).",
+          "why": "Dolana woda zwiększa całość, ale soli jest nadal $20$ g."
+        },
+        {
+          "text": "Stężenie: $\\dfrac{20}{250}=0{,}08=8\\%$.",
+          "why": "Część (sól) dzielimy przez całość (cały roztwór)."
+        }
+      ],
+      "solution": "Odpowiedź: $8\\%$.",
+      "trap": "Dzielenie soli przez samą **wodę**. W mianowniku jest cały roztwór, razem z solą.",
+      "verify": "Roztwór rozcieńczono, więc stężenie musi być mniejsze niż $10\\%$. $8\\%$ z $250$ g to $20$ g soli."
+    },
+    {
+      "id": "mp-pr-15",
+      "topic": "procenty",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "odwrotne",
+      "question": "Cena brutto drukarki, zawierająca $23\\%$ podatku VAT, jest równa $492$ zł. Oblicz cenę netto (bez podatku) oraz kwotę podatku.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie zależności $1{,}23x=492$ (lub równoważnej)."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie ceny netto $400$ zł i podatku $92$ zł."
+        }
+      ],
+      "noPoints": [
+        "Obliczenie $23\\%$ z ceny brutto.",
+        "Podanie samej kwoty podatku bez rachunku."
+      ],
+      "final": [
+        "400",
+        "92"
+      ],
+      "hints": [
+        "VAT dolicza się do ceny **netto**, więc cena brutto to $123\\%$ ceny netto."
+      ],
+      "idea": "Podatek liczony jest od ceny netto. To netto jest więc całością ($100\\%$), a brutto – $123\\%$.",
+      "steps": [
+        {
+          "text": "Cena netto: $x$. Wtedy $1{,}23x=492$.",
+          "why": "Do $100\\%$ ceny netto dodajemy $23\\%$ podatku."
+        },
+        {
+          "text": "$x=492:1{,}23=400$ (zł).",
+          "why": "Dzielimy obie strony przez $1{,}23$."
+        },
+        {
+          "text": "Podatek: $492-400=92$ (zł).",
+          "why": "To różnica między ceną z podatkiem i bez."
+        }
+      ],
+      "solution": "Cena netto $400$ zł, podatek $92$ zł.",
+      "trap": "Policzenie $23\\%$ z $492$ zł ($113{,}16$ zł). Podatek nie jest liczony od ceny brutto.",
+      "verify": "$23\\%$ z $400$ to $92$, a $400+92=492$."
+    },
+    {
+      "id": "mp-pr-16",
+      "topic": "procenty",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "lokaty",
+      "question": "Kwotę $5000$ zł wpłacono na lokatę o rocznym oprocentowaniu $4\\%$. Odsetki są kapitalizowane (doliczane) co rok. Po dwóch latach, bez uwzględniania podatku, na lokacie będzie",
+      "options": [
+        "$5000\\cdot 1{,}08$ zł",
+        "$5000\\cdot 1{,}04\\cdot 2$ zł",
+        "$5000\\cdot 0{,}04^{2}$ zł",
+        "$5000\\cdot 1{,}04^{2}$ zł"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Tak byłoby, gdyby w drugim roku odsetki liczono tylko od kwoty początkowej. Tu odsetki też „pracują”.",
+        "1": "Pomnożenie przez $2$ podwoiłoby całą kwotę, a nie okres oszczędzania.",
+        "2": "Zgubiona jedynka: $0{,}04$ to same odsetki. Wyszłoby $8$ zł."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "2": "wzor"
+      },
+      "hints": [
+        "Co roku kwota jest mnożona przez $1{,}04$."
+      ],
+      "idea": "Kapitalizacja oznacza, że odsetki dopisuje się do kwoty i w następnym roku odsetki liczy się już od większej sumy.",
+      "steps": [
+        {
+          "text": "Po pierwszym roku: $5000\\cdot 1{,}04$.",
+          "why": "Zostaje cała kwota i dochodzi $4\\%$."
+        },
+        {
+          "text": "Po drugim roku: $5000\\cdot 1{,}04\\cdot 1{,}04=5000\\cdot 1{,}04^{2}$.",
+          "why": "Drugie mnożenie działa na kwotę już powiększoną."
+        }
+      ],
+      "solution": "$5000\\cdot 1{,}04^{2}$ zł, odpowiedź D.",
+      "trap": "Dodawanie odsetek z obu lat: $2\\cdot 4\\%=8\\%$. To model oprocentowania prostego.",
+      "verify": "$5000\\cdot 1{,}04^{2}=5408$ zł. To trochę więcej niż $5400$ zł: różnica $8$ zł to „odsetki od odsetek” ($4\\%$ z $200$ zł)."
+    },
+    {
+      "id": "mp-pr-17",
+      "topic": "procenty",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "lokaty",
+      "question": "Na lokatę z roczną kapitalizacją odsetek i oprocentowaniem $5\\%$ w skali roku wpłacono $2000$ zł. Ile złotych będzie na lokacie po dwóch latach (bez uwzględniania podatku)?",
+      "answer": [
+        "2205"
+      ],
+      "answerDisplay": "$2205$ zł",
+      "inputHint": "np. 2150",
+      "mistakes": [
+        {
+          "value": "2200",
+          "kind": "wzor",
+          "text": "Dwa razy doliczono po $100$ zł. W drugim roku odsetki liczy się już od $2100$ zł."
+        },
+        {
+          "value": "205",
+          "kind": "pytanie",
+          "text": "To same odsetki. Pytanie dotyczy całej kwoty na lokacie."
+        },
+        {
+          "value": "4200",
+          "kind": "wzor",
+          "text": "Pomnożono przez $2$ zamiast podnieść $1{,}05$ do kwadratu."
+        }
+      ],
+      "hints": [
+        "Policz stan lokaty rok po roku."
+      ],
+      "idea": "Każdy rok to pomnożenie przez $1{,}05$. Dwa lata to dwa mnożenia.",
+      "steps": [
+        {
+          "text": "Po roku: $2000\\cdot 1{,}05=2100$.",
+          "why": "Doszło $5\\%$ z $2000$, czyli $100$ zł."
+        },
+        {
+          "text": "Po dwóch latach: $2100\\cdot 1{,}05=2205$.",
+          "why": "Teraz $5\\%$ liczymy z $2100$, więc odsetki są o $5$ zł większe."
+        }
+      ],
+      "solution": "Odpowiedź: $2205$ zł.",
+      "trap": "Doliczanie co roku tej samej kwoty.",
+      "verify": "$2000\\cdot 1{,}1025=2205$, a $1{,}05^{2}=1{,}1025$."
+    },
+    {
+      "id": "mp-pr-18",
+      "topic": "procenty",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "kolejne",
+      "question": "Cenę towaru podniesiono o $25\\%$. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Aby wrócić do ceny początkowej, nową cenę trzeba obniżyć o $20\\%$.",
+          "answer": true,
+          "why": "$1{,}25\\cdot 0{,}8=1$, więc obniżka o $20\\%$ dokładnie cofa podwyżkę."
+        },
+        {
+          "text": "Jeśli nową cenę obniżymy o $25\\%$, wrócimy do ceny początkowej.",
+          "answer": false,
+          "why": "$1{,}25\\cdot 0{,}75=0{,}9375$ – cena będzie niższa od początkowej."
+        }
+      ],
+      "mistakes": {
+        "0": "$1{,}25\\cdot 0{,}8=1$, więc obniżka o $20\\%$ dokładnie cofa podwyżkę.",
+        "1": "$1{,}25\\cdot 0{,}75=0{,}9375$ – cena będzie niższa od początkowej."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor"
+      },
+      "hints": [
+        "Przyjmij cenę początkową $100$ zł."
+      ],
+      "idea": "Podwyżka i jej cofnięcie to ta sama kwota, ale liczona jako procent dwóch różnych cen.",
+      "steps": [
+        {
+          "text": "Dla ceny $100$ zł nowa cena to $125$ zł. Trzeba zdjąć $25$ zł.",
+          "why": "Wygodnie jest pracować na konkretnej kwocie, bo procent zmiany nie zależy od ceny."
+        },
+        {
+          "text": "$\\dfrac{25}{125}=0{,}2=20\\%$. Zdanie 1 jest prawdziwe.",
+          "why": "Obniżkę liczymy od nowej ceny, $125$ zł."
+        },
+        {
+          "text": "$25\\%$ ze $125$ zł to $31{,}25$ zł, więc zostaje $93{,}75$ zł. Zdanie 2 jest fałszywe.",
+          "why": "Ten sam procent od większej kwoty daje większą zmianę."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Przekonanie, że taki sam procent „w dół” cofa zmianę.",
+      "verify": "$125\\cdot 0{,}8=100$. Wracamy do początku."
+    },
+    {
+      "id": "mp-pr-19",
+      "topic": "procenty",
+      "type": "open",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "kolejne",
+      "question": "Buty kosztują w dwóch sklepach po $200$ zł. Sklep A obniżył cenę o $40\\%$. Sklep B obniżył cenę o $30\\%$, a potem nową cenę jeszcze o $10\\%$. Oblicz cenę butów w każdym sklepie. O ile procent cena w sklepie B jest wyższa od ceny w sklepie A?",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie ceny w sklepie A: $120$ zł."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie ceny w sklepie B: $126$ zł."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie, o ile procent cena w B jest wyższa: $5\\%$."
+        }
+      ],
+      "noPoints": [
+        "Połączenie obniżek w sklepie B w jedną, o $40\\%$.",
+        "Podzielenie różnicy przez cenę w sklepie B lub przez $200$ zł."
+      ],
+      "final": [
+        "120",
+        "126",
+        "5"
+      ],
+      "hints": [
+        "W sklepie B druga obniżka liczona jest od ceny po pierwszej.",
+        "„Wyższa od ceny w A” – całością jest cena w sklepie A."
+      ],
+      "idea": "Wygląda na to, że $30\\%+10\\%=40\\%$ i ceny są równe. Tak nie jest, bo druga obniżka dotyczy mniejszej kwoty.",
+      "steps": [
+        {
+          "text": "Sklep A: $0{,}6\\cdot 200=120$ (zł).",
+          "why": "Zostaje $60\\%$ ceny."
+        },
+        {
+          "text": "Sklep B: $0{,}7\\cdot 200=140$, potem $0{,}9\\cdot 140=126$ (zł).",
+          "why": "Druga obniżka to $10\\%$ ze $140$ zł, czyli $14$ zł, a nie $20$ zł."
+        },
+        {
+          "text": "Różnica: $126-120=6$ zł. Procentowo: $\\dfrac{6}{120}=0{,}05=5\\%$.",
+          "why": "Porównujemy z ceną w sklepie A, więc to ona jest w mianowniku."
+        }
+      ],
+      "solution": "Sklep A: $120$ zł, sklep B: $126$ zł, o $5\\%$.",
+      "trap": "Odpowiedź „$2\\%$” z różnicy $40\\%-38$ albo dzielenie przez $200$. Słowo po „od” wskazuje całość.",
+      "verify": "$120\\cdot 1{,}05=126$."
+    },
+    {
+      "id": "mp-pr-20",
+      "topic": "procenty",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "jaki-procent",
+      "question": "Liczba dodatnia $a$ jest o $25\\%$ większa od liczby $b$. Wynika stąd, że liczba $b$ jest mniejsza od liczby $a$ o",
+      "options": [
+        "$20\\%$",
+        "$25\\%$",
+        "$75\\%$",
+        "$80\\%$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Procent w drugą stronę liczony jest od innej liczby, więc nie może być taki sam.",
+        "2": "To $100\\%-25\\%$. Działanie nie odpowiada żadnej z zależności.",
+        "3": "$b$ **stanowi** $80\\%$ liczby $a$, czyli jest mniejsze o $20\\%$."
+      },
+      "mistakeKinds": {
+        "1": "wzor",
+        "2": "wzor",
+        "3": "pytanie"
+      },
+      "hints": [
+        "Przyjmij $b=100$."
+      ],
+      "idea": "Różnica między liczbami jest jedna, ale raz porównujemy ją z $b$, a raz z $a$.",
+      "steps": [
+        {
+          "text": "$a=1{,}25b$, więc $b=\\dfrac{a}{1{,}25}=0{,}8a$.",
+          "why": "Dzielenie przez $1{,}25$ to mnożenie przez $0{,}8$."
+        },
+        {
+          "text": "$b$ to $80\\%$ liczby $a$, więc jest o $20\\%$ mniejsze.",
+          "why": "Do całości brakuje $100\\%-80\\%$."
+        }
+      ],
+      "solution": "$20\\%$, odpowiedź A.",
+      "trap": "Odwracanie zdania bez zmiany liczby. Punkt odniesienia się zmienił, więc procent też.",
+      "verify": "$b=100$, $a=125$. Różnica $25$ to $\\dfrac{25}{125}=0{,}2$ liczby $a$."
+    },
+    {
+      "id": "mp-pr-21",
+      "topic": "procenty",
+      "type": "open",
+      "difficulty": 3,
+      "points": 3,
+      "lesson": "kolejne",
+      "question": "Cenę laptopa wynoszącą $4000$ zł podniesiono o $p\\%$, a następnie nową cenę obniżono o $p\\%$. Laptop kosztuje teraz $3840$ zł. Oblicz $p$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie równania, np. $4000\\left(1+\\dfrac{p}{100}\\right)\\left(1-\\dfrac{p}{100}\\right)=3840$."
+        },
+        {
+          "points": 1,
+          "text": "Przekształcenie do postaci $x^{2}=0{,}04$ lub $p^{2}=400$."
+        },
+        {
+          "points": 1,
+          "text": "Podanie odpowiedzi $p=20$ (z odrzuceniem wartości ujemnej)."
+        }
+      ],
+      "noPoints": [
+        "Odpowiedź $p=4$.",
+        "Odgadnięcie $p=20$ i sprawdzenie bez równania nie daje kompletu punktów, jeśli nie uzasadniono, że innych rozwiązań nie ma."
+      ],
+      "final": [
+        "20"
+      ],
+      "hints": [
+        "Po obu zmianach cena to $4000\\left(1+\\dfrac{p}{100}\\right)\\left(1-\\dfrac{p}{100}\\right)$.",
+        "Skorzystaj ze wzoru na różnicę kwadratów."
+      ],
+      "idea": "Dwie zmiany to dwa mnożenia. Wzór $(1+x)(1-x)=1-x^{2}$ zamienia zadanie na proste równanie kwadratowe.",
+      "steps": [
+        {
+          "text": "Niech $x=\\dfrac{p}{100}$. Wtedy $4000(1+x)(1-x)=3840$.",
+          "why": "Oznaczenie skraca zapis i chroni przed ułamkami w ułamkach."
+        },
+        {
+          "text": "$1-x^{2}=\\dfrac{3840}{4000}=0{,}96$, więc $x^{2}=0{,}04$.",
+          "why": "Lewa strona to różnica kwadratów, a obie strony dzielimy przez $4000$."
+        },
+        {
+          "text": "$x=0{,}2$ lub $x=-0{,}2$. Bierzemy $x=0{,}2$.",
+          "why": "Cenę podniesiono, więc $p$ jest dodatnie."
+        },
+        {
+          "text": "$p=100\\cdot 0{,}2=20$.",
+          "why": "Wracamy do pierwotnej niewiadomej."
+        }
+      ],
+      "solution": "Odpowiedź: $p=20$.",
+      "trap": "Szukanie $p$ z różnicy cen: $160$ zł to $4\\%$ z $4000$ zł. To łączny efekt obu zmian, a nie $p$.",
+      "verify": "$4000\\cdot 1{,}2=4800$, a $4800\\cdot 0{,}8=3840$."
+    },
+    {
+      "id": "mp-pr-22",
+      "topic": "procenty",
+      "type": "short",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "kolejne",
+      "question": "Pole kwadratu wzrosło o $44\\%$. O ile procent wzrosła długość jego boku?",
+      "answer": [
+        "20"
+      ],
+      "answerDisplay": "$20\\%$",
+      "inputHint": "np. 15",
+      "mistakes": [
+        {
+          "value": "22",
+          "kind": "wzor",
+          "text": "Podzielono $44\\%$ przez $2$. Pole zależy od **kwadratu** boku, więc trzeba pierwiastkować."
+        },
+        {
+          "value": "44",
+          "kind": "wzor",
+          "text": "Pole i bok nie zmieniają się o tyle samo procent."
+        },
+        {
+          "value": "12",
+          "kind": "rachunek",
+          "text": "$\\sqrt{144}=12$, ale potrzebny jest $\\sqrt{1{,}44}=1{,}2$, czyli wzrost o $20\\%$."
+        }
+      ],
+      "hints": [
+        "Jeśli bok rośnie $k$ razy, to pole rośnie $k^{2}$ razy."
+      ],
+      "idea": "Łączymy procenty z geometrią: pole kwadratu to $a^{2}$, więc mnożnik pola jest kwadratem mnożnika boku.",
+      "steps": [
+        {
+          "text": "Pole pomnożono przez $1{,}44$.",
+          "why": "Wzrost o $44\\%$ to $144\\%$ poprzedniej wartości."
+        },
+        {
+          "text": "Jeśli bok pomnożono przez $k$, to $(ka)^{2}=k^{2}a^{2}$, więc $k^{2}=1{,}44$.",
+          "why": "Oba boki kwadratu rosną jednocześnie, dlatego mnożnik działa dwa razy."
+        },
+        {
+          "text": "$k=\\sqrt{1{,}44}=1{,}2$, czyli bok wzrósł o $20\\%$.",
+          "why": "$k$ jest dodatnie, bo długość jest dodatnia."
+        }
+      ],
+      "solution": "Odpowiedź: $20\\%$.",
+      "trap": "Dzielenie procentu przez dwa. Działa tylko w przybliżeniu przy bardzo małych zmianach.",
+      "verify": "Bok $10\\to 12$, pole $100\\to 144$. Przyrost pola to $44\\%$."
+    },
+    {
+      "id": "mp-pr-23",
+      "topic": "procenty",
+      "type": "open",
+      "difficulty": 3,
+      "points": 4,
+      "lesson": "odwrotne",
+      "question": "Zmieszano roztwór soli o stężeniu $20\\%$ z roztworem o stężeniu $50\\%$ i otrzymano $600$ g roztworu o stężeniu $30\\%$. Ile gramów każdego roztworu użyto?",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie równania opisującego masę: $x+y=600$."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie równania opisującego sól: $0{,}2x+0{,}5y=180$."
+        },
+        {
+          "points": 1,
+          "text": "Poprawna metoda rozwiązania układu (doprowadzenie do równania z jedną niewiadomą)."
+        },
+        {
+          "points": 1,
+          "text": "Wynik: $400$ g i $200$ g, z podaniem, którego roztworu ile."
+        }
+      ],
+      "noPoints": [
+        "Równanie z samymi stężeniami, np. $20x+50y=30$.",
+        "Odwrócenie odpowiedzi ($200$ g roztworu $20\\%$)."
+      ],
+      "final": [
+        "400",
+        "200"
+      ],
+      "hints": [
+        "Oznacz masy roztworów przez $x$ i $y$. Pierwsze równanie opisuje masę całości, drugie – masę soli."
+      ],
+      "idea": "Dwie niewiadome wymagają dwóch równań. Przy mieszaniu zachowują się dwie rzeczy: łączna masa i łączna ilość soli.",
+      "steps": [
+        {
+          "text": "$x$ – masa roztworu $20\\%$, $y$ – masa roztworu $50\\%$. Masa całości: $x+y=600$.",
+          "why": "Przy mieszaniu nic nie znika."
+        },
+        {
+          "text": "Masa soli: $0{,}2x+0{,}5y=0{,}3\\cdot 600$, czyli $0{,}2x+0{,}5y=180$.",
+          "why": "Sól z obu roztworów trafia do mieszaniny."
+        },
+        {
+          "text": "Z pierwszego: $x=600-y$. Podstawiamy: $0{,}2(600-y)+0{,}5y=180$, czyli $120+0{,}3y=180$.",
+          "why": "Podstawienie usuwa jedną niewiadomą."
+        },
+        {
+          "text": "$0{,}3y=60$, więc $y=200$ i $x=600-200=400$.",
+          "why": "Dzielimy przez $0{,}3$, a potem wracamy do pierwszego równania."
+        }
+      ],
+      "solution": "$400$ g roztworu $20\\%$ i $200$ g roztworu $50\\%$.",
+      "trap": "Uśrednianie stężeń: $\\frac{20+50}{2}=35$. Średnia działa tylko przy równych masach.",
+      "alt": {
+        "title": "z proporcji odległości",
+        "steps": [
+          {
+            "text": "$30\\%$ leży $10$ punktów od $20\\%$ i $20$ punktów od $50\\%$.",
+            "why": "Im bliżej składnika jest wynik, tym więcej tego składnika użyto."
+          },
+          {
+            "text": "Masy są więc w stosunku $20:10=2:1$. Zatem $400$ g i $200$ g.",
+            "why": "Dzielimy $600$ g na $3$ równe części."
+          }
+        ]
+      },
+      "verify": "Sól: $0{,}2\\cdot 400+0{,}5\\cdot 200=80+100=180$ g, a $180:600=0{,}3$."
+    },
+    {
+      "id": "mp-pr-24",
+      "topic": "procenty",
+      "type": "open",
+      "difficulty": 3,
+      "points": 2,
+      "lesson": "kolejne",
+      "question": "Wykaż, że jeśli cenę dodatnią podniesiemy o $p\\%$, a potem nową cenę obniżymy o $p\\%$ (gdzie $p>0$), to cena końcowa będzie niższa od początkowej.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie ceny końcowej w postaci $c\\left(1-\\dfrac{p^{2}}{10000}\\right)$ (lub równoważnej)."
+        },
+        {
+          "points": 1,
+          "text": "Uzasadnienie, że jest ona mniejsza od $c$, z powołaniem się na $c>0$ i $p>0$."
+        }
+      ],
+      "noPoints": [
+        "Sprawdzenie na przykładach liczbowych.",
+        "Zdanie „obniżka jest od większej kwoty” bez żadnego zapisu – to dobra intuicja, ale niepełny dowód."
+      ],
+      "final": [],
+      "hints": [
+        "Zapisz cenę końcową wzorem i skorzystaj z różnicy kwadratów."
+      ],
+      "idea": "Przykład z liczbami nie wystarczy – cena i $p$ są dowolne. Potrzebny jest wzór ogólny, z którego wynik będzie widać dla każdego $p$.",
+      "steps": [
+        {
+          "text": "Niech $c>0$ będzie ceną początkową. Cena końcowa: $c\\left(1+\\dfrac{p}{100}\\right)\\left(1-\\dfrac{p}{100}\\right)$.",
+          "why": "Każda zmiana to pomnożenie aktualnej ceny."
+        },
+        {
+          "text": "Ze wzoru $(a+b)(a-b)=a^{2}-b^{2}$: cena końcowa to $c\\left(1-\\dfrac{p^{2}}{10000}\\right)=c-\\dfrac{cp^{2}}{10000}$.",
+          "why": "Dzięki temu widać, ile dokładnie ubyło."
+        },
+        {
+          "text": "$c>0$ i $p>0$, więc $\\dfrac{cp^{2}}{10000}>0$. Od $c$ odejmujemy liczbę dodatnią, zatem cena końcowa jest mniejsza od $c$. Koniec dowodu.",
+          "why": "Tu wykorzystujemy oba założenia. Dla $p=0$ ceny byłyby równe."
+        }
+      ],
+      "solution": "Cena końcowa to $c-\\dfrac{cp^{2}}{10000}<c$, bo $c>0$ i $p>0$.",
+      "trap": "Pokazanie, że dla $p=10$ cena spada o $1\\%$. To tylko jeden przypadek.",
+      "verify": "Dla $p=10$ wzór daje $c\\cdot 0{,}99$, a dla $p=50$: $c\\cdot 0{,}75$. Obie wartości są mniejsze od $c$."
+    },
+    {
+      "id": "mp-pr-25",
+      "topic": "procenty",
+      "type": "single",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "jaki-procent",
+      "question": "Liczba $b$ stanowi $150\\%$ liczby dodatniej $a$, a liczba $c$ stanowi $40\\%$ liczby $b$. Liczba $c$ stanowi",
+      "options": [
+        "$190\\%$ liczby $a$",
+        "$110\\%$ liczby $a$",
+        "$60\\%$ liczby $a$",
+        "$375\\%$ liczby $a$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Dodano procenty, a są one liczone od różnych liczb.",
+        "1": "Odjęto procenty: $150-40$.",
+        "3": "Podzielono $1{,}5$ przez $0{,}4$ zamiast pomnożyć."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Zapisz $b=1{,}5a$ i podstaw do $c=0{,}4b$."
+      ],
+      "idea": "„Procent z procentu” to mnożenie. Trzeba wyrazić $c$ bezpośrednio przez $a$.",
+      "steps": [
+        {
+          "text": "$b=1{,}5a$ oraz $c=0{,}4b$.",
+          "why": "Każde zdanie zamieniamy na równość."
+        },
+        {
+          "text": "$c=0{,}4\\cdot 1{,}5a=0{,}6a$.",
+          "why": "Podstawiamy pierwszą zależność do drugiej, żeby zniknęło $b$."
+        },
+        {
+          "text": "$0{,}6=60\\%$.",
+          "why": "Zamieniamy liczbę na procent."
+        }
+      ],
+      "solution": "$60\\%$ liczby $a$, odpowiedź C.",
+      "trap": "Dodawanie lub odejmowanie procentów o różnych całościach.",
+      "verify": "$a=100$, $b=150$, $c=60$."
+    },
+    {
+      "id": "mp-pr-26",
+      "topic": "procenty",
+      "type": "truefalse",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "jaki-procent",
+      "question": "Dziewczęta stanowią $60\\%$ uczniów pewnej szkoły. Okulary nosi $50\\%$ dziewcząt i $25\\%$ chłopców. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Okulary nosi $40\\%$ wszystkich uczniów szkoły.",
+          "answer": true,
+          "why": "$0{,}5\\cdot 60\\%+0{,}25\\cdot 40\\%=30\\%+10\\%=40\\%$."
+        },
+        {
+          "text": "Wśród uczniów noszących okulary dziewczęta stanowią $60\\%$.",
+          "answer": false,
+          "why": "Na $40$ osób w okularach przypada $30$ dziewcząt, a $\\frac{30}{40}=75\\%$."
+        }
+      ],
+      "mistakes": {
+        "0": "$0{,}5\\cdot 60\\%+0{,}25\\cdot 40\\%=30\\%+10\\%=40\\%$.",
+        "1": "Na $40$ osób w okularach przypada $30$ dziewcząt, a $\\frac{30}{40}=75\\%$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "pytanie"
+      },
+      "hints": [
+        "Przyjmij, że w szkole jest $100$ uczniów."
+      ],
+      "idea": "Procenty odnoszą się do trzech różnych całości: całej szkoły, dziewcząt i osób w okularach. Konkretna liczba $100$ uczniów porządkuje sytuację.",
+      "steps": [
+        {
+          "text": "Na $100$ uczniów: $60$ dziewcząt i $40$ chłopców.",
+          "why": "Procenty nie zależą od wielkości szkoły, więc można wybrać wygodną liczbę."
+        },
+        {
+          "text": "W okularach: $0{,}5\\cdot 60=30$ dziewcząt i $0{,}25\\cdot 40=10$ chłopców, razem $40$ osób. Zdanie 1 jest prawdziwe.",
+          "why": "Każdy procent liczymy z właściwej grupy."
+        },
+        {
+          "text": "Udział dziewcząt w tej grupie: $\\dfrac{30}{40}=0{,}75=75\\%$. Zdanie 2 jest fałszywe.",
+          "why": "Teraz całością są osoby w okularach."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Uśrednienie $50\\%$ i $25\\%$ do $37{,}5\\%$. Grupy nie są równe, więc trzeba uwzględnić ich wielkość.",
+      "verify": "Bez okularów jest $30$ dziewcząt i $30$ chłopców, razem $60$. $40+60=100$ – zgadza się."
+    }
+  ]
+}

@@ -1,90 +1,999 @@
 {
   "topic": "stereometria",
   "title": "Stereometria",
-  "minutes": 35,
-  "intro": "Stereometria to geometria brył: graniastosłupów, ostrosłupów, walców, stożków i kul. Prawie każde zadanie sprowadza się do znalezienia trójkąta prostokątnego wewnątrz bryły i zastosowania Pitagorasa albo trygonometrii.",
+  "minutes": 80,
+  "intro": "Stereometria to geometria brył. Najważniejsza umiejętność: znaleźć w bryle odpowiedni **trójkąt prostokątny** i narysować go osobno, na płasko. Wtedy zadanie przestrzenne zamienia się w zwykłe zadanie z planimetrii.",
   "sections": [
     {
+      "type": "text",
+      "id": "graniastoslupy",
+      "title": "Graniastosłupy – podstawa razy wysokość",
+      "body": "Wyobraź sobie podstawę jako warstwę kartek. Układając kartki na sobie, budujesz graniastosłup. Dlatego objętość to **pole podstawy razy wysokość**: $V=P_p\\cdot H$.\n\n**Pole powierzchni** to suma pól wszystkich ścian: dwie podstawy i ściany boczne. Pole boczne graniastosłupa prostego to obwód podstawy razy wysokość – wystarczy „rozwinąć” boki w jeden długi prostokąt.\n\n**Prawidłowy** znaczy: podstawa jest wielokątem foremnym (trójkąt równoboczny, kwadrat, sześciokąt foremny), a krawędzie boczne są do niej prostopadłe.\n\nSześciokąt foremny to sześć trójkątów równobocznych o tym samym boku."
+    },
+    {
       "type": "definition",
-      "title": "Podstawowe pojęcia",
-      "term": "Graniastosłup i ostrosłup",
-      "body": "- **Graniastosłup** ma dwie równoległe, jednakowe podstawy i ściany boczne będące prostokątami (w graniastosłupie prostym). Przykłady: sześcian, prostopadłościan.\n- **Ostrosłup** ma jedną podstawę i ściany boczne będące trójkątami, które schodzą się w wierzchołku.\n- **Prawidłowy** – podstawą jest wielokąt foremny (np. kwadrat, trójkąt równoboczny), a w ostrosłupie spodek wysokości leży w środku podstawy.\n- $P_p$ – pole podstawy, $P_b$ – pole powierzchni bocznej, $P_c$ – pole powierzchni całkowitej, $V$ – objętość."
+      "title": "Graniastosłup i ostrosłup",
+      "term": "Co mają w środku",
+      "body": "**Graniastosłup** ma dwie jednakowe, równoległe podstawy. O podstawie $n$-kątnej: $2n$ wierzchołków, $3n$ krawędzi, $n+2$ ściany.\n\n**Ostrosłup** ma jedną podstawę i wierzchołek. O podstawie $n$-kątnej: $n+1$ wierzchołków, $2n$ krawędzi, $n+1$ ścian.\n\n**Wysokość** to odcinek prostopadły do podstawy. W ostrosłupie prawidłowym pada na **środek** podstawy."
     },
     {
       "type": "formulas",
       "title": "Wielościany",
       "items": [
-        { "name": "Graniastosłup", "formula": "V=P_p\\cdot H,\\qquad P_c=2P_p+P_b" },
-        { "name": "Sześcian o krawędzi a", "formula": "V=a^{3},\\qquad P_c=6a^{2},\\qquad d=a\\sqrt{3}", "note": "Przekątna ściany: $a\\sqrt2$." },
-        { "name": "Prostopadłościan", "formula": "V=abc,\\qquad P_c=2(ab+bc+ac),\\qquad d=\\sqrt{a^{2}+b^{2}+c^{2}}" },
-        { "name": "Ostrosłup", "formula": "V=\\dfrac{1}{3}P_p\\cdot H,\\qquad P_c=P_p+P_b", "note": "Uwaga na $\\frac13$ – to najczęściej zapominany element." }
+        {
+          "name": "Graniastosłup",
+          "formula": "V=P_p\\cdot H,\\qquad P_c=2P_p+P_b"
+        },
+        {
+          "name": "Ostrosłup",
+          "formula": "V=\\dfrac13P_p\\cdot H,\\qquad P_c=P_p+P_b"
+        },
+        {
+          "name": "Przekątna prostopadłościanu",
+          "formula": "d=\\sqrt{a^{2}+b^{2}+c^{2}}"
+        },
+        {
+          "name": "Sześcian",
+          "formula": "V=a^{3},\\qquad P_c=6a^{2},\\qquad d=a\\sqrt{3}"
+        }
       ]
+    },
+    {
+      "type": "example",
+      "level": 1,
+      "title": "Przykład 1 – graniastosłup sześciokątny",
+      "problem": "Graniastosłup prawidłowy sześciokątny ma krawędź podstawy $2$ i wysokość $5$. Oblicz jego objętość.",
+      "idea": "Podstawa to sześć trójkątów równobocznych.",
+      "steps": [
+        {
+          "text": "$P_p=6\\cdot\\dfrac{2^{2}\\sqrt3}{4}=6\\sqrt3$",
+          "why": "Każdy trójkąt ma pole $\\sqrt3$."
+        },
+        {
+          "text": "$V=6\\sqrt3\\cdot 5=30\\sqrt3$",
+          "why": "Podstawa razy wysokość."
+        }
+      ],
+      "answer": "$30\\sqrt3$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Graniastosłup pięciokątny ma krawędzi",
+          "options": [
+            "$10$",
+            "$15$",
+            "$7$"
+          ],
+          "answer": 1,
+          "why": [
+            "Tyle ma ostrosłup pięciokątny.",
+            "$3\\cdot 5$: dwie podstawy i krawędzie boczne.",
+            "To liczba ścian."
+          ]
+        },
+        {
+          "question": "Przekątna prostopadłościanu o krawędziach $2$, $3$, $6$ ma długość",
+          "options": [
+            "$7$",
+            "$11$",
+            "$\\sqrt{13}$"
+          ],
+          "answer": 0,
+          "why": [
+            "$\\sqrt{4+9+36}=7$.",
+            "Dodano krawędzie.",
+            "To przekątna podstawy o bokach $2$ i $3$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "ostroslupy",
+      "title": "Ostrosłupy – dwa różne trójkąty",
+      "body": "Ostrosłup zajmuje **trzecią część** graniastosłupa o tej samej podstawie i wysokości, stąd $\\frac13$ we wzorze.\n\nW ostrosłupie prawidłowym czworokątnym o krawędzi podstawy $a$ są dwa ważne trójkąty prostokątne, oba z wysokością $H$:\n\n- **do ściany bocznej:** $H$, połowa boku $\\dfrac a2$, wysokość ściany $h$,\n- **do krawędzi bocznej:** $H$, połowa **przekątnej** $\\dfrac{a\\sqrt2}{2}$, krawędź boczna $b$.\n\nNajczęstszy błąd to pomylenie tych dwóch trójkątów. Zapytaj siebie: czy dochodzę do **środka boku**, czy do **wierzchołka** podstawy?",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          320,
+          240
+        ],
+        "items": [
+          {
+            "line": [
+              40,
+              205,
+              110,
+              150
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              110,
+              150,
+              280,
+              150
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              110,
+              150,
+              160,
+              25
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              40,
+              205,
+              210,
+              205
+            ]
+          },
+          {
+            "line": [
+              210,
+              205,
+              280,
+              150
+            ]
+          },
+          {
+            "line": [
+              40,
+              205,
+              160,
+              25
+            ]
+          },
+          {
+            "line": [
+              210,
+              205,
+              160,
+              25
+            ]
+          },
+          {
+            "line": [
+              280,
+              150,
+              160,
+              25
+            ]
+          },
+          {
+            "line": [
+              160,
+              25,
+              160,
+              178
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              160,
+              178,
+              245,
+              178
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              160,
+              25,
+              245,
+              178
+            ],
+            "style": "sin"
+          },
+          {
+            "text": "a",
+            "at": [
+              125,
+              222
+            ]
+          },
+          {
+            "text": "H",
+            "at": [
+              150,
+              115
+            ]
+          },
+          {
+            "text": "h",
+            "at": [
+              216,
+              108
+            ]
+          },
+          {
+            "text": "b",
+            "at": [
+              85,
+              110
+            ]
+          },
+          {
+            "text": "",
+            "at": [
+              226,
+              172
+            ]
+          }
+        ],
+        "alt": "Ostrosłup prawidłowy czworokątny z wysokością i wysokością ściany bocznej"
+      }
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 2 – pole powierzchni ostrosłupa",
+      "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $10$ i wysokość $12$. Oblicz objętość i pole powierzchni całkowitej.",
+      "problemGraph": {
+        "kind": "figure",
+        "box": [
+          320,
+          240
+        ],
+        "items": [
+          {
+            "line": [
+              40,
+              205,
+              110,
+              150
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              110,
+              150,
+              280,
+              150
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              110,
+              150,
+              160,
+              25
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              40,
+              205,
+              210,
+              205
+            ]
+          },
+          {
+            "line": [
+              210,
+              205,
+              280,
+              150
+            ]
+          },
+          {
+            "line": [
+              40,
+              205,
+              160,
+              25
+            ]
+          },
+          {
+            "line": [
+              210,
+              205,
+              160,
+              25
+            ]
+          },
+          {
+            "line": [
+              280,
+              150,
+              160,
+              25
+            ]
+          },
+          {
+            "line": [
+              160,
+              25,
+              160,
+              178
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              160,
+              178,
+              245,
+              178
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              160,
+              25,
+              245,
+              178
+            ],
+            "style": "sin"
+          },
+          {
+            "text": "10",
+            "at": [
+              125,
+              222
+            ]
+          },
+          {
+            "text": "12",
+            "at": [
+              150,
+              115
+            ]
+          },
+          {
+            "text": "h",
+            "at": [
+              216,
+              108
+            ]
+          },
+          {
+            "text": "",
+            "at": [
+              85,
+              110
+            ]
+          },
+          {
+            "text": "",
+            "at": [
+              226,
+              172
+            ]
+          }
+        ],
+        "alt": "Ostrosłup prawidłowy czworokątny z wysokością i wysokością ściany bocznej"
+      },
+      "idea": "Do ścian potrzebna jest wysokość ściany.",
+      "steps": [
+        {
+          "text": "$V=\\dfrac13\\cdot 100\\cdot 12=400$",
+          "why": "Wysokość ostrosłupa jest dana."
+        },
+        {
+          "text": "$h=\\sqrt{12^{2}+5^{2}}=13$",
+          "why": "Trójkąt do środka boku: połowa krawędzi to $5$."
+        },
+        {
+          "text": "$P_c=100+4\\cdot\\dfrac12\\cdot 10\\cdot 13=360$",
+          "why": "Podstawa i cztery trójkąty."
+        }
+      ],
+      "answer": "$V=400$, $P_c=360$"
+    },
+    {
+      "type": "text",
+      "id": "katy",
+      "title": "Kąty w bryłach",
+      "body": "**Kąt prostej z płaszczyzną** to kąt między prostą a jej **rzutem**, czyli „cieniem” przy świetle padającym z góry:\n\n- przekątna prostopadłościanu – jej rzutem jest przekątna podstawy,\n- krawędź boczna ostrosłupa – jej rzutem jest połowa przekątnej podstawy,\n- tworząca stożka – jej rzutem jest promień.\n\n**Kąt między dwiema ścianami** (kąt dwuścienny): w każdej ścianie rysujesz odcinek prostopadły do wspólnej krawędzi i mierzysz kąt między nimi. Dla ściany bocznej i podstawy ostrosłupa prawidłowego to kąt między wysokością ściany a odcinkiem do środka podstawy.\n\nPlan: znajdź kąt na rysunku, **przerysuj trójkąt na płasko**, podpisz boki i użyj sinusa, cosinusa lub tangensa.",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          320,
+          230
+        ],
+        "items": [
+          {
+            "line": [
+              50,
+              190,
+              110,
+              150
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              110,
+              150,
+              270,
+              150
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              110,
+              150,
+              110,
+              40
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              50,
+              190,
+              210,
+              190
+            ]
+          },
+          {
+            "line": [
+              210,
+              190,
+              270,
+              150
+            ]
+          },
+          {
+            "line": [
+              50,
+              190,
+              50,
+              80
+            ]
+          },
+          {
+            "line": [
+              210,
+              190,
+              210,
+              80
+            ]
+          },
+          {
+            "line": [
+              270,
+              150,
+              270,
+              40
+            ]
+          },
+          {
+            "line": [
+              50,
+              80,
+              210,
+              80
+            ]
+          },
+          {
+            "line": [
+              210,
+              80,
+              270,
+              40
+            ]
+          },
+          {
+            "line": [
+              50,
+              80,
+              110,
+              40
+            ]
+          },
+          {
+            "line": [
+              110,
+              40,
+              270,
+              40
+            ]
+          },
+          {
+            "line": [
+              50,
+              190,
+              270,
+              150
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              50,
+              190,
+              270,
+              40
+            ],
+            "style": "sin"
+          },
+          {
+            "text": "a",
+            "at": [
+              130,
+              208
+            ]
+          },
+          {
+            "text": "b",
+            "at": [
+              254,
+              180
+            ]
+          },
+          {
+            "text": "H",
+            "at": [
+              284,
+              98
+            ]
+          },
+          {
+            "text": "d",
+            "at": [
+              150,
+              108
+            ]
+          },
+          {
+            "text": "e",
+            "at": [
+              178,
+              158
+            ]
+          }
+        ],
+        "alt": "Prostopadłościan z podpisanymi krawędziami"
+      }
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 3 – kąt przekątnej",
+      "problem": "Prostopadłościan ma podstawę $3$ na $4$. Jego przekątna tworzy z podstawą kąt $60^\\circ$. Oblicz objętość.",
+      "idea": "Rzutem przekątnej jest przekątna podstawy.",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          340,
+          200
+        ],
+        "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+        "items": [
+          {
+            "poly": [
+              [
+                40,
+                165
+              ],
+              [
+                255,
+                165
+              ],
+              [
+                255,
+                35
+              ]
+            ]
+          },
+          {
+            "path": "M241 165V151H255",
+            "style": "thin"
+          },
+          {
+            "path": "M88 165A48 48 0 0 0 81 140",
+            "style": "thin"
+          },
+          {
+            "text": "H",
+            "at": [
+              270.2,
+              105
+            ]
+          },
+          {
+            "text": "5",
+            "at": [
+              150,
+              188
+            ]
+          },
+          {
+            "text": "d",
+            "at": [
+              132,
+              88
+            ]
+          },
+          {
+            "text": "60°",
+            "at": [
+              105,
+              157
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Przekątna podstawy: $\\sqrt{9+16}=5$.",
+          "why": "Twierdzenie Pitagorasa."
+        },
+        {
+          "text": "$H=5\\cdot\\operatorname{tg}60^\\circ=5\\sqrt3$",
+          "why": "Wysokość naprzeciw kąta, rzut przy kącie."
+        },
+        {
+          "text": "$V=3\\cdot 4\\cdot 5\\sqrt3=60\\sqrt3$",
+          "why": "Trzy wymiary."
+        }
+      ],
+      "answer": "$60\\sqrt3$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Rzutem krawędzi bocznej ostrosłupa prawidłowego czworokątnego na podstawę jest",
+          "options": [
+            "bok podstawy",
+            "połowa boku",
+            "połowa przekątnej podstawy"
+          ],
+          "answer": 2,
+          "why": [
+            "Wysokość pada na środek podstawy, a nie na jej wierzchołek.",
+            "To rzut wysokości ściany bocznej.",
+            "Od środka do wierzchołka kwadratu."
+          ]
+        },
+        {
+          "question": "Ostrosłup ma pole podstawy $30$ i wysokość $4$. Jego objętość to",
+          "options": [
+            "$120$",
+            "$40$",
+            "$60$"
+          ],
+          "answer": 1,
+          "why": [
+            "Brakuje $\\frac13$.",
+            "$\\frac13\\cdot 30\\cdot 4=40$.",
+            "Użyto $\\frac12$ – to czynnik z pola trójkąta."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "obrotowe",
+      "title": "Walec, stożek i kula",
+      "body": "Te bryły powstają przez **obrót** figury wokół osi:\n\n- **walec** – z prostokąta; bok na osi to wysokość, drugi to promień,\n- **stożek** – z trójkąta prostokątnego; przeciwprostokątna to **tworząca** $l$,\n- **kula** – z półkola.\n\n**Przekrój osiowy** to przecięcie przez oś: w walcu prostokąt o bokach $2r$ i $h$, w stożku trójkąt równoramienny o podstawie $2r$ i ramionach $l$, w kuli koło.\n\nW stożku zawsze działa $r^{2}+h^{2}=l^{2}$. **Kąt rozwarcia** stożka to kąt między ramionami przekroju osiowego.\n\nPowierzchnia boczna walca po rozwinięciu to prostokąt ($2\\pi r$ na $h$), a stożka – wycinek koła o promieniu $l$ i łuku $2\\pi r$.",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          280,
+          220
+        ],
+        "items": [
+          {
+            "path": "M40 180A100 24 0 0 0 240 180"
+          },
+          {
+            "path": "M40 180A100 24 0 0 1 240 180",
+            "style": "ghost"
+          },
+          {
+            "line": [
+              40,
+              180,
+              140,
+              20
+            ]
+          },
+          {
+            "line": [
+              240,
+              180,
+              140,
+              20
+            ]
+          },
+          {
+            "line": [
+              140,
+              20,
+              140,
+              180
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              140,
+              180,
+              240,
+              180
+            ],
+            "style": "ghost"
+          },
+          {
+            "text": "r",
+            "at": [
+              188,
+              172
+            ]
+          },
+          {
+            "text": "h",
+            "at": [
+              128,
+              115
+            ]
+          },
+          {
+            "text": "l",
+            "at": [
+              206,
+              92
+            ]
+          }
+        ],
+        "alt": "Stożek z promieniem, wysokością i tworzącą"
+      }
     },
     {
       "type": "formulas",
       "title": "Bryły obrotowe",
       "items": [
-        { "name": "Walec", "formula": "V=\\pi r^{2}H,\\qquad P_b=2\\pi rH,\\qquad P_c=2\\pi r^{2}+2\\pi rH" },
-        { "name": "Stożek", "formula": "V=\\dfrac{1}{3}\\pi r^{2}H,\\qquad P_b=\\pi rl,\\qquad P_c=\\pi r^{2}+\\pi rl", "note": "$l$ – tworząca; $r^{2}+H^{2}=l^{2}$." },
-        { "name": "Kula", "formula": "V=\\dfrac{4}{3}\\pi r^{3},\\qquad P=4\\pi r^{2}" }
+        {
+          "name": "Walec",
+          "formula": "V=\\pi r^{2}h,\\qquad P_b=2\\pi rh"
+        },
+        {
+          "name": "Stożek",
+          "formula": "V=\\dfrac13\\pi r^{2}h,\\qquad P_b=\\pi rl"
+        },
+        {
+          "name": "Kula",
+          "formula": "V=\\dfrac43\\pi r^{3},\\qquad P=4\\pi r^{2}"
+        },
+        {
+          "name": "Zależność w stożku",
+          "formula": "r^{2}+h^{2}=l^{2}"
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 4 – przekrój osiowy stożka",
+      "problem": "Przekrojem osiowym stożka jest trójkąt równoboczny o boku $6$. Oblicz objętość i pole powierzchni całkowitej.",
+      "idea": "Bok trójkąta to i tworząca, i średnica.",
+      "steps": [
+        {
+          "text": "$l=6$, $r=3$, $h=\\dfrac{6\\sqrt3}{2}=3\\sqrt3$",
+          "why": "Wysokość stożka to wysokość trójkąta równobocznego."
+        },
+        {
+          "text": "$V=\\dfrac13\\pi\\cdot 9\\cdot 3\\sqrt3=9\\sqrt3\\pi$",
+          "why": "Podstawiamy do wzoru."
+        },
+        {
+          "text": "$P_c=\\pi\\cdot 9+\\pi\\cdot 3\\cdot 6=27\\pi$",
+          "why": "Podstawa i powierzchnia boczna."
+        }
+      ],
+      "answer": "$V=9\\sqrt3\\pi$, $P_c=27\\pi$"
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 5 – przetapianie",
+      "problem": "Metalową kulę o promieniu $3$ przetopiono na walec o promieniu podstawy $2$. Jaką wysokość ma walec?",
+      "idea": "Przy przetapianiu nie zmienia się objętość.",
+      "steps": [
+        {
+          "text": "$V=\\dfrac43\\pi\\cdot 27=36\\pi$",
+          "why": "Objętość kuli."
+        },
+        {
+          "text": "$\\pi\\cdot 2^{2}\\cdot h=36\\pi$, więc $h=9$.",
+          "why": "Objętość walca jest taka sama."
+        }
+      ],
+      "answer": "$h=9$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Stożek ma promień $6$ i wysokość $8$. Jego tworząca ma długość",
+          "options": [
+            "$10$",
+            "$14$",
+            "$\\sqrt{28}$"
+          ],
+          "answer": 0,
+          "why": [
+            "$\\sqrt{36+64}=10$.",
+            "Długości nie dodajemy.",
+            "Odjęto kwadraty. Tworząca jest najdłuższa."
+          ]
+        },
+        {
+          "question": "Przekrój osiowy walca o promieniu $4$ i wysokości $7$ ma pole",
+          "options": [
+            "$28$",
+            "$112\\pi$",
+            "$56$"
+          ],
+          "answer": 2,
+          "why": [
+            "Bokiem przekroju jest średnica, a nie promień.",
+            "To objętość walca.",
+            "$2\\cdot 4\\cdot 7=56$."
+          ]
+        }
       ]
     },
     {
       "type": "text",
-      "title": "Kąty w bryłach",
-      "body": "Kąt nachylenia odcinka (np. krawędzi bocznej, przekątnej) do płaszczyzny podstawy to kąt między tym odcinkiem a jego **rzutem** na podstawę. Szukamy trójkąta prostokątnego, w którym:\n- jedną przyprostokątną jest **wysokość** bryły (pionowo),\n- drugą – rzut odcinka na podstawę (poziomo),\n- przeciwprostokątną – sam odcinek.\n\nPotem korzystamy z $\\sin$, $\\cos$ lub $\\operatorname{tg}$."
+      "id": "podobne",
+      "title": "Bryły podobne",
+      "body": "Powiększ bryłę $k$ razy. Każda długość rośnie $k$ razy, ale:\n\n- **pola** powierzchni rosną $k^{2}$ razy (dwa wymiary),\n- **objętości** rosną $k^{3}$ razy (trzy wymiary).\n\nDlatego dwa razy wyższa szklanka tego samego kształtu mieści **osiem** razy więcej wody."
+    },
+    {
+      "type": "formulas",
+      "title": "Bryły podobne w skali k",
+      "items": [
+        {
+          "name": "Pola powierzchni",
+          "formula": "\\dfrac{P_2}{P_1}=k^{2}"
+        },
+        {
+          "name": "Objętości",
+          "formula": "\\dfrac{V_2}{V_1}=k^{3}"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Krawędź sześcianu zwiększono trzy razy. Objętość wzrosła",
+          "options": [
+            "$9$ razy",
+            "$27$ razy",
+            "$3$ razy"
+          ],
+          "answer": 1,
+          "why": [
+            "Tyle razy wzrosło pole powierzchni.",
+            "$3^{3}=27$.",
+            "Tyle razy wzrosły długości."
+          ]
+        },
+        {
+          "question": "Pola powierzchni dwóch kul są w stosunku $1:25$. Promienie są w stosunku",
+          "options": [
+            "$1:5$",
+            "$1:25$",
+            "$1:125$"
+          ],
+          "answer": 0,
+          "why": [
+            "Pole to kwadrat skali, więc skala to $\\sqrt{25}=5$.",
+            "To stosunek pól, a nie długości.",
+            "To stosunek objętości."
+          ]
+        }
+      ]
     },
     {
       "type": "example",
-      "title": "Przykład 1 – ostrosłup prawidłowy czworokątny",
-      "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $6$ i wysokość $4$. Oblicz objętość i pole powierzchni całkowitej.",
+      "level": 3,
+      "title": "Przykład 6 – woda w stożku",
+      "problem": "Naczynie ma kształt stożka stojącego na wierzchołku. Wlano wodę do połowy wysokości. Jaką część objętości naczynia zajmuje woda?",
+      "idea": "Woda tworzy mniejszy stożek podobny do naczynia.",
       "steps": [
-        "$P_p=6^{2}=36$, $V=\\dfrac13\\cdot 36\\cdot 4=48$.",
-        "Wysokość ściany bocznej $h$: trójkąt z wysokością bryły $4$ i połową krawędzi podstawy $3$: $h=\\sqrt{16+9}=5$.",
-        "Jedna ściana: $\\dfrac12\\cdot 6\\cdot 5=15$, cztery ściany: $P_b=60$.",
-        "$P_c=36+60=96$."
+        {
+          "text": "Skala: $k=\\dfrac12$.",
+          "why": "Wysokość wody to połowa wysokości naczynia, a kąt rozwarcia jest ten sam."
+        },
+        {
+          "text": "$k^{3}=\\dfrac18$",
+          "why": "Objętości mnożą się przez sześcian skali."
+        }
       ],
-      "answer": "$V=48$, $P_c=96$"
+      "answer": "Tylko $\\dfrac18$ objętości."
+    },
+    {
+      "type": "text",
+      "id": "optymalizacja",
+      "title": "Największa powierzchnia bryły",
+      "body": "Tak samo jak w planimetrii: oznacz jedną krawędź literą, wyraź drugą z warunku (suma krawędzi, obwód, pole), zapisz funkcję i jej dziedzinę. Na poziomie podstawowym otrzymasz funkcję **kwadratową**, więc wystarczy wierzchołek paraboli.\n\nZawsze policz krawędzie na rysunku. Graniastosłup czworokątny ma ich $12$: cztery na dole, cztery na górze i cztery boczne."
+    },
+    {
+      "type": "text",
+      "id": "dowody",
+      "title": "Dowody i zadania z literami",
+      "body": "Gdy zamiast liczb są litery, postępuj tak samo jak z liczbami: zapisz wzory, podstaw i uprość. W dowodach ze wzorami przydają się wzory skróconego mnożenia oraz $d^{2}=a^{2}+b^{2}+c^{2}$."
     },
     {
       "type": "example",
-      "title": "Przykład 2 – walec",
-      "problem": "Przekrój osiowy walca jest kwadratem o boku $4$. Oblicz objętość walca.",
+      "level": 3,
+      "title": "Przykład 7 – ostrosłup trójkątny",
+      "problem": "Ostrosłup prawidłowy trójkątny ma krawędź podstawy $6$, a jego krawędzie boczne są nachylone do podstawy pod kątem $45^\\circ$. Oblicz jego objętość.",
+      "idea": "Rzut krawędzi bocznej to $\\frac23$ wysokości trójkąta podstawy.",
       "steps": [
-        "Przekrój osiowy to prostokąt $2r\\times H$. Kwadrat o boku $4$: $2r=4$ i $H=4$, więc $r=2$.",
-        "$V=\\pi\\cdot 2^{2}\\cdot 4=16\\pi$."
+        {
+          "text": "Wysokość podstawy: $\\dfrac{6\\sqrt3}{2}=3\\sqrt3$, a rzut krawędzi: $\\dfrac23\\cdot 3\\sqrt3=2\\sqrt3$.",
+          "why": "Wysokość ostrosłupa pada na środek trójkąta równobocznego."
+        },
+        {
+          "text": "$H=2\\sqrt3$",
+          "why": "Kąt $45^\\circ$ – przyprostokątne są równe."
+        },
+        {
+          "text": "$V=\\dfrac13\\cdot\\dfrac{36\\sqrt3}{4}\\cdot 2\\sqrt3=\\dfrac13\\cdot 9\\sqrt3\\cdot 2\\sqrt3=18$",
+          "why": "$\\sqrt3\\cdot\\sqrt3=3$."
+        }
       ],
-      "answer": "$16\\pi$"
+      "answer": "$V=18$"
     },
     {
-      "type": "example",
-      "title": "Przykład 3 – kąt w sześcianie",
-      "problem": "Oblicz tangens kąta nachylenia przekątnej sześcianu do płaszczyzny podstawy.",
-      "steps": [
-        "Trójkąt: krawędź pionowa $a$, przekątna podstawy $a\\sqrt2$, przekątna sześcianu.",
-        "Kąt leży przy przekątnej podstawy, naprzeciw krawędzi pionowej: $\\operatorname{tg}\\alpha=\\dfrac{a}{a\\sqrt2}=\\dfrac{1}{\\sqrt2}=\\dfrac{\\sqrt2}{2}$."
-      ],
-      "answer": "$\\operatorname{tg}\\alpha=\\dfrac{\\sqrt{2}}{2}$"
+      "type": "exam",
+      "id": "na-maturze",
+      "title": "Na maturze to wygląda tak",
+      "body": "Stereometria to zwykle kilka punktów, w tym często zadanie otwarte za 2–4 punkty.\n\n- **Podstawienie do wzoru (zwykle 1 pkt):** objętość lub pole prostej bryły.\n- **Rozpoznanie kąta (zwykle 1 pkt):** który odcinek jest rzutem.\n- **Zadanie wieloetapowe (zwykle 2–4 pkt):** kąt nachylenia, twierdzenie Pitagorasa, na końcu objętość.\n- **Bryły podobne lub przetapianie (zwykle 1 pkt).**\n\nWzory są w „Wybranych wzorach matematycznych”. Punkty zdobywa się za **znalezienie właściwego trójkąta**, dlatego narysuj go osobno i podpisz."
     },
     {
       "type": "traps",
+      "id": "pulapki",
       "title": "Typowe pułapki",
       "items": [
-        "Ostrosłup i stożek: objętość ma czynnik $\\frac13$.",
-        "Wysokość ściany bocznej to nie to samo co wysokość bryły.",
-        "W stożku tworząca $l$ to nie wysokość: $H=\\sqrt{l^{2}-r^{2}}$.",
-        "Przekątna ściany sześcianu to $a\\sqrt2$, a przekątna sześcianu – $a\\sqrt3$.",
-        "Pole powierzchni całkowitej obejmuje **podstawy** – nie zapomnij o nich."
+        "**Brak $\\frac13$** w ostrosłupie i stożku – albo niepotrzebne $\\frac13$ w graniastosłupie.",
+        "**Tworząca to nie wysokość** stożka.",
+        "**Średnica zamiast promienia.**",
+        "**Wysokość ściany bocznej to nie wysokość ostrosłupa.**",
+        "**Połowa boku czy połowa przekątnej?** Zależy, dokąd prowadzi odcinek.",
+        "**Pole boczne czy całkowite?** Przeczytaj pytanie.",
+        "**Jednostki objętości:** $1$ litr to $1000$ cm³, a $1$ m³ to $1000$ litrów.",
+        "**Objętości: $k^{3}$**, a nie $k^{2}$."
       ]
     },
     {
       "type": "summary",
+      "id": "podsumowanie",
       "title": "Podsumowanie",
       "items": [
-        "Graniastosłup i walec: $V=P_p\\cdot H$.",
-        "Ostrosłup i stożek: $V=\\frac13P_p\\cdot H$.",
+        "Graniastosłup i walec: podstawa razy wysokość. Ostrosłup i stożek: jedna trzecia tego.",
+        "Szukaj trójkąta prostokątnego i rysuj go osobno.",
+        "Kąt prostej z płaszczyzną to kąt z jej rzutem.",
+        "Stożek: $r^{2}+h^{2}=l^{2}$, $P_b=\\pi rl$.",
         "Kula: $V=\\frac43\\pi r^{3}$, $P=4\\pi r^{2}$.",
-        "W każdej bryle szukaj trójkąta prostokątnego."
+        "Skala $k$: pola razy $k^{2}$, objętości razy $k^{3}$."
       ]
     }
   ]

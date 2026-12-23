@@ -1,0 +1,1482 @@
+{
+  "subjectId": "matematyka-podstawowa",
+  "topic": "potegi-pierwiastki-logarytmy",
+  "tasks": [
+    {
+      "id": "mp-ppl-01",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "potegi",
+      "question": "Liczba $\\dfrac{2^{5}\\cdot 2^{-3}}{2^{4}}$ jest równa",
+      "options": [
+        "$\\dfrac{1}{4}$",
+        "$4$",
+        "$\\dfrac{1}{8}$",
+        "$16$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Zgubiony minus w wykładniku: wychodzi $2^{-2}$, a nie $2^{2}$.",
+        "2": "To $2^{-3}$. W wykładniku trzeba policzyć $5+(-3)-4$, a to jest $-2$.",
+        "3": "Zgubiony minus przy trójce: $5+3-4=4$ daje $2^{4}=16$."
+      },
+      "mistakeKinds": {
+        "1": "znak",
+        "2": "rachunek",
+        "3": "znak"
+      },
+      "hints": [
+        "Wszystkie potęgi mają podstawę $2$ – pracuj na samych wykładnikach."
+      ],
+      "idea": "Podstawa jest wszędzie taka sama, więc zamiast liczyć duże liczby, dodajemy i odejmujemy wykładniki.",
+      "steps": [
+        {
+          "text": "Licznik: $2^{5}\\cdot 2^{-3}=2^{5+(-3)}=2^{2}$.",
+          "why": "Przy mnożeniu dopisujemy kolejne dwójki do iloczynu, a wykładnik ujemny je „zabiera”. Dlatego wykładniki się dodają."
+        },
+        {
+          "text": "Dzielimy: $\\dfrac{2^{2}}{2^{4}}=2^{2-4}=2^{-2}$.",
+          "why": "Dwie dwójki z licznika skracają się z dwiema z mianownika, a w mianowniku zostają jeszcze dwie."
+        },
+        {
+          "text": "$2^{-2}=\\dfrac{1}{2^{2}}=\\dfrac{1}{4}$.",
+          "why": "Minus w wykładniku oznacza odwrotność, a nie liczbę ujemną."
+        }
+      ],
+      "solution": "$\\dfrac{1}{4}$, odpowiedź A.",
+      "trap": "Odejmowanie i dodawanie wykładników w pamięci. Zapisz całe działanie: $5+(-3)-4$, dopiero potem licz.",
+      "alt": {
+        "title": "policzenie potęg",
+        "steps": [
+          {
+            "text": "$\\dfrac{32\\cdot\\frac{1}{8}}{16}=\\dfrac{4}{16}=\\dfrac{1}{4}$.",
+            "why": "Przy małych liczbach można policzyć każdą potęgę osobno."
+          }
+        ]
+      },
+      "verify": "Licznik to $32\\cdot\\dfrac{1}{8}=4$, a mianownik $16$. Wynik musi być mniejszy od $1$ – i jest."
+    },
+    {
+      "id": "mp-ppl-04",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "logarytm",
+      "question": "Liczba $\\log_{2} 32$ jest równa",
+      "options": [
+        "$16$",
+        "$5$",
+        "$30$",
+        "$\\dfrac{1}{5}$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "$32:2=16$. Logarytm to nie dzielenie, tylko pytanie o wykładnik.",
+        "2": "$32-2=30$. Odejmowanie nie ma tu nic do rzeczy.",
+        "3": "To $\\log_{32} 2$ – zamienione miejscami podstawa i liczba logarytmowana."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Do której potęgi trzeba podnieść $2$, żeby otrzymać $32$?"
+      ],
+      "idea": "Logarytm jest odpowiedzią na pytanie: „do jakiej potęgi podnieść podstawę?”. Tu podstawą jest $2$, a celem $32$.",
+      "steps": [
+        {
+          "text": "Szukamy takiego $x$, że $2^{x}=32$.",
+          "why": "To definicja: $\\log_{2} 32=x$ znaczy dokładnie tyle, co $2^{x}=32$."
+        },
+        {
+          "text": "Mnożymy kolejne dwójki: $2\\cdot 2\\cdot 2\\cdot 2\\cdot 2=32$. Dwójek jest pięć, więc $x=5$.",
+          "why": "Wykładnik mówi, ile razy podstawa występuje w iloczynie."
+        }
+      ],
+      "solution": "$\\log_{2} 32=5$, odpowiedź B.",
+      "trap": "Dzielenie $32$ przez $2$. Przeczytaj logarytm na głos jako pytanie: „dwa do której daje trzydzieści dwa?”.",
+      "verify": "Podstaw wynik do definicji: $2^{5}=32$. Zgadza się."
+    },
+    {
+      "id": "mp-ppl-05",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "wykladnik-ujemny",
+      "question": "Liczba $3^{-2}$ jest równa",
+      "options": [
+        "$-9$",
+        "$-6$",
+        "$\\dfrac{1}{9}$",
+        "$\\dfrac{1}{6}$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Minus z wykładnika został przepisany przed wynik. Oznacza on odwrotność, a nie liczbę ujemną.",
+        "1": "Pomnożono podstawę przez wykładnik: $3\\cdot(-2)$. Potęgowanie to nie mnożenie przez wykładnik.",
+        "3": "Odwrotność jest dobra, ale $3^{2}=9$, a nie $3\\cdot 2=6$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "$a^{-n}=\\dfrac{1}{a^{n}}$"
+      ],
+      "idea": "Trzeba wiedzieć, co znaczy ujemny wykładnik. Podpowiada to prawidłowość: każde zmniejszenie wykładnika o $1$ to dzielenie przez podstawę.",
+      "steps": [
+        {
+          "text": "Schodzimy w dół: $3^{2}=9$, $3^{1}=3$, $3^{0}=1$.",
+          "why": "Każda następna liczba jest trzy razy mniejsza od poprzedniej."
+        },
+        {
+          "text": "Idziemy dalej: $3^{-1}=\\dfrac{1}{3}$, $3^{-2}=\\dfrac{1}{9}$.",
+          "why": "Dzielenie jedynki przez $3$ daje ułamek, a nie liczbę ujemną. Stąd bierze się wzór $a^{-n}=\\dfrac{1}{a^{n}}$."
+        }
+      ],
+      "solution": "$3^{-2}=\\dfrac{1}{9}$, odpowiedź C.",
+      "trap": "Wynik ujemny. Potęga liczby dodatniej jest **zawsze** dodatnia, niezależnie od wykładnika.",
+      "verify": "$3^{-2}\\cdot 3^{2}=3^{0}=1$. Rzeczywiście $\\dfrac{1}{9}\\cdot 9=1$."
+    },
+    {
+      "id": "mp-ppl-06",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "pierwiastki",
+      "question": "Oblicz $\\sqrt{16+9}$.",
+      "answer": [
+        "5"
+      ],
+      "answerDisplay": "$5$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "7",
+          "kind": "wzor",
+          "text": "Policzono $\\sqrt{16}+\\sqrt{9}=4+3$. Pierwiastka z sumy nie wolno rozdzielać."
+        },
+        {
+          "value": "12",
+          "kind": "wzor",
+          "text": "Policzono $4\\cdot 3$. Pod pierwiastkiem jest dodawanie, a nie mnożenie."
+        },
+        {
+          "value": "25",
+          "kind": "pytanie",
+          "text": "To wartość pod pierwiastkiem. Trzeba ją jeszcze spierwiastkować."
+        }
+      ],
+      "hints": [
+        "Kreska pierwiastka działa jak nawias."
+      ],
+      "idea": "Zadanie sprawdza kolejność działań: najpierw to, co pod pierwiastkiem, potem pierwiastek.",
+      "steps": [
+        {
+          "text": "Dodajemy pod pierwiastkiem: $16+9=25$.",
+          "why": "Kreska nad liczbami zastępuje nawias: $\\sqrt{(16+9)}$."
+        },
+        {
+          "text": "$\\sqrt{25}=5$.",
+          "why": "Szukamy liczby nieujemnej, której kwadrat to $25$."
+        }
+      ],
+      "solution": "Odpowiedź: $5$.",
+      "trap": "Rozdzielenie pierwiastka na składniki. Wolno tak zrobić przy **mnożeniu** i dzieleniu, nigdy przy dodawaniu.",
+      "verify": "To znane twierdzenie Pitagorasa dla trójkąta $3$, $4$, $5$. Przeciwprostokątna ma $5$, a nie $3+4=7$ – byłby to odcinek, nie trójkąt."
+    },
+    {
+      "id": "mp-ppl-07",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "truefalse",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "pierwiastki",
+      "question": "Oceń prawdziwość podanych równości.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "$\\sqrt{9}+\\sqrt{16}=\\sqrt{25}$",
+          "answer": false,
+          "why": "Lewa strona to $3+4=7$, a prawa to $5$. Pierwiastków nie dodaje się pod wspólnym znakiem."
+        },
+        {
+          "text": "$\\sqrt{4}\\cdot\\sqrt{9}=\\sqrt{36}$",
+          "answer": true,
+          "why": "$2\\cdot 3=6$ i $\\sqrt{36}=6$. Przy mnożeniu można łączyć pierwiastki."
+        }
+      ],
+      "mistakes": {
+        "0": "Lewa strona to $3+4=7$, a prawa to $5$. Pierwiastków nie dodaje się pod wspólnym znakiem.",
+        "1": "$2\\cdot 3=6$ i $\\sqrt{36}=6$. Przy mnożeniu można łączyć pierwiastki."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor"
+      },
+      "hints": [
+        "Policz osobno lewą i prawą stronę."
+      ],
+      "idea": "Porównujemy dwie podobnie wyglądające reguły: dla sumy (nieprawdziwą) i dla iloczynu (prawdziwą).",
+      "steps": [
+        {
+          "text": "Zdanie 1: $\\sqrt{9}+\\sqrt{16}=3+4=7$, a $\\sqrt{25}=5$. Fałsz.",
+          "why": "Pierwiastek z sumy jest mniejszy niż suma pierwiastków (dla liczb dodatnich)."
+        },
+        {
+          "text": "Zdanie 2: $\\sqrt{4}\\cdot\\sqrt{9}=2\\cdot 3=6$ oraz $\\sqrt{36}=6$. Prawda.",
+          "why": "Kwadrat iloczynu to iloczyn kwadratów: $(2\\cdot 3)^{2}=4\\cdot 9$. Dlatego przy mnożeniu pierwiastki się łączą."
+        }
+      ],
+      "solution": "1 – fałsz, 2 – prawda.",
+      "trap": "Przenoszenie reguły dla mnożenia na dodawanie. W razie wątpliwości sprawdź ją na małych liczbach.",
+      "verify": "Weź jeszcze prostszy przykład: $\\sqrt{1}+\\sqrt{1}=2$, a $\\sqrt{2}\\approx 1{,}41$. Reguła dla sumy rzeczywiście nie działa."
+    },
+    {
+      "id": "mp-ppl-08",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "wykladnik-ujemny",
+      "question": "Oblicz $27^{\\frac{2}{3}}$.",
+      "answer": [
+        "9"
+      ],
+      "answerDisplay": "$9$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "18",
+          "kind": "wzor",
+          "text": "Pomnożono $27\\cdot\\frac{2}{3}$. Wykładnik to nie mnożnik."
+        },
+        {
+          "value": "3",
+          "kind": "przypadek",
+          "text": "To $\\sqrt[3]{27}$. Zabrakło jeszcze podniesienia do kwadratu (licznik wykładnika)."
+        },
+        {
+          "value": "81",
+          "kind": "rachunek",
+          "text": "To $27\\cdot 3=3^{4}$. Poprawnie: $(\\sqrt[3]{27})^{2}=3^{2}$."
+        }
+      ],
+      "hints": [
+        "Mianownik wykładnika to stopień pierwiastka, licznik – potęga."
+      ],
+      "idea": "Wykładnik ułamkowy łączy pierwiastek z potęgą. Najwygodniej zacząć od pierwiastka, bo liczby są wtedy mniejsze.",
+      "steps": [
+        {
+          "text": "Mianownik $3$ to pierwiastek trzeciego stopnia: $\\sqrt[3]{27}=3$.",
+          "why": "$27^{\\frac13}$ to liczba, która podniesiona do trzeciej potęgi daje $27^{1}$. To właśnie pierwiastek sześcienny."
+        },
+        {
+          "text": "Licznik $2$ to kwadrat: $3^{2}=9$.",
+          "why": "$27^{\\frac23}=\\left(27^{\\frac13}\\right)^{2}$, bo $\\frac13\\cdot 2=\\frac23$."
+        }
+      ],
+      "solution": "Odpowiedź: $9$.",
+      "trap": "Mnożenie podstawy przez ułamek z wykładnika. Zapisz najpierw zamianę: $a^{\\frac{m}{n}}=\\left(\\sqrt[n]{a}\\right)^{m}$.",
+      "alt": {
+        "title": "wspólna podstawa",
+        "steps": [
+          {
+            "text": "$27=3^{3}$, więc $27^{\\frac23}=3^{3\\cdot\\frac23}=3^{2}=9$.",
+            "why": "Przy potędze potęgi mnożymy wykładniki, a trójki się skracają."
+          }
+        ]
+      },
+      "verify": "Wykładnik $\\frac23$ jest między $0$ a $1$, więc wynik musi leżeć między $1$ a $27$. Do tego $9^{3}=729=27^{2}$."
+    },
+    {
+      "id": "mp-ppl-09",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "notacja",
+      "question": "Średnica pewnej bakterii jest równa $0{,}00045$ m. Ta liczba zapisana w notacji wykładniczej to",
+      "options": [
+        "$4{,}5\\cdot 10^{4}$",
+        "$4{,}5\\cdot 10^{-3}$",
+        "$4{,}5\\cdot 10^{-5}$",
+        "$4{,}5\\cdot 10^{-4}$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Zgubiony minus: $4{,}5\\cdot 10^{4}=45000$, a bakteria nie ma średnicy 45 km.",
+        "1": "To $0{,}0045$. Policzono tylko zera po przecinku, a przecinek trzeba przesunąć o $4$ miejsca.",
+        "2": "To $0{,}000045$. Policzono wszystkie cyfry po przecinku – przecinek ma jednak stanąć **za** czwórką."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "rachunek",
+        "2": "rachunek"
+      },
+      "hints": [
+        "O ile miejsc trzeba przesunąć przecinek, żeby powstało $4{,}5$?"
+      ],
+      "idea": "Notacja wykładnicza to iloczyn liczby z przedziału $[1,10)$ i potęgi dziesiątki. Szukamy, o ile miejsc przesunął się przecinek.",
+      "steps": [
+        {
+          "text": "Pierwszy czynnik to $4{,}5$.",
+          "why": "Musi być większy lub równy $1$ i mniejszy od $10$, więc przecinek stoi po pierwszej cyfrze różnej od zera."
+        },
+        {
+          "text": "Od $0{,}00045$ do $4{,}5$ przecinek idzie o $4$ miejsca w prawo, więc wykładnik to $-4$.",
+          "why": "Przesunięcie w prawo o $4$ miejsca to pomnożenie przez $10^{4}$. Żeby wartość się nie zmieniła, trzeba pomnożyć przez $10^{-4}$."
+        }
+      ],
+      "solution": "$4{,}5\\cdot 10^{-4}$, odpowiedź D.",
+      "trap": "Liczenie zer zamiast miejsc. Postaw palec na przecinku i licz kolejne przeskoki aż za pierwszą cyfrę niezerową.",
+      "verify": "$4{,}5\\cdot 10^{-4}=4{,}5:10000=0{,}00045$. Mała liczba ma ujemny wykładnik – zgadza się."
+    },
+    {
+      "id": "mp-ppl-10",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "logarytm",
+      "question": "Oblicz $\\log_{5} 1+\\log_{5} 5$.",
+      "answer": [
+        "1"
+      ],
+      "answerDisplay": "$1$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "2",
+          "kind": "wzor",
+          "text": "Przyjęto $\\log_{5}1=1$. A przecież $5^{1}=5$; jedynkę daje dopiero $5^{0}$."
+        },
+        {
+          "value": "6",
+          "kind": "wzor",
+          "text": "Dodano same liczby $1+5$, bez logarytmów."
+        },
+        {
+          "value": "0",
+          "kind": "rachunek",
+          "text": "$\\log_{5}1=0$, ale $\\log_{5}5=1$, więc suma nie jest zerem."
+        }
+      ],
+      "hints": [
+        "$5$ do której potęgi daje $1$?"
+      ],
+      "idea": "To dwa najważniejsze logarytmy „od ręki”: z jedynki i z samej podstawy. Oba wynikają z definicji.",
+      "steps": [
+        {
+          "text": "$\\log_{5} 1=0$.",
+          "why": "Bo $5^{0}=1$. Każda liczba dodatnia podniesiona do potęgi $0$ daje $1$."
+        },
+        {
+          "text": "$\\log_{5} 5=1$.",
+          "why": "Bo $5^{1}=5$."
+        },
+        {
+          "text": "Suma: $0+1=1$.",
+          "why": "Dodajemy wartości logarytmów."
+        }
+      ],
+      "solution": "Odpowiedź: $1$.",
+      "trap": "Przekonanie, że logarytm z jedynki to jeden. Zawsze zadaj pytanie o **wykładnik**.",
+      "alt": {
+        "title": "jeden logarytm",
+        "steps": [
+          {
+            "text": "$\\log_{5} 1+\\log_{5} 5=\\log_{5}(1\\cdot 5)=\\log_{5} 5=1$.",
+            "why": "Suma logarytmów o tej samej podstawie to logarytm iloczynu."
+          }
+        ]
+      },
+      "verify": "Obie metody dają $1$. Do tego $5^{1}=5$, czyli $1\\cdot 5$."
+    },
+    {
+      "id": "mp-ppl-02",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wlasnosci-log",
+      "question": "Liczba $\\log_{3} 54-\\log_{3} 2$ jest równa",
+      "options": [
+        "$3$",
+        "$27$",
+        "$\\log_{3} 52$",
+        "$2$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "$27$ to liczba pod logarytmem po podzieleniu. Trzeba jeszcze policzyć $\\log_{3}27$.",
+        "2": "Różnica logarytmów to logarytm **ilorazu**, a nie różnicy: $54:2$, nie $54-2$.",
+        "3": "$3^{2}=9$, a nie $27$. Poprawnie: $3^{3}=27$."
+      },
+      "mistakeKinds": {
+        "1": "pytanie",
+        "2": "wzor",
+        "3": "rachunek"
+      },
+      "hints": [
+        "Różnicę logarytmów o tej samej podstawie zamień na logarytm ilorazu."
+      ],
+      "idea": "Żadnego z tych logarytmów osobno nie da się ładnie policzyć. Razem tak – trzeba je połączyć w jeden.",
+      "steps": [
+        {
+          "text": "$\\log_{3} 54-\\log_{3} 2=\\log_{3}\\dfrac{54}{2}=\\log_{3} 27$.",
+          "why": "Logarytmy to wykładniki. Przy dzieleniu potęg wykładniki się odejmuje, dlatego różnica logarytmów odpowiada dzieleniu liczb."
+        },
+        {
+          "text": "$\\log_{3} 27=3$.",
+          "why": "Bo $3^{3}=27$."
+        }
+      ],
+      "solution": "$3$, odpowiedź A.",
+      "trap": "Zapis $\\log_{3}(54-2)$. Zapamiętaj sens: minus między logarytmami to dzielenie pod logarytmem.",
+      "alt": {
+        "title": "rozbicie liczby 54",
+        "steps": [
+          {
+            "text": "$54=27\\cdot 2$, więc $\\log_{3} 54=\\log_{3} 27+\\log_{3} 2=3+\\log_{3} 2$.",
+            "why": "Logarytm iloczynu to suma logarytmów."
+          },
+          {
+            "text": "Po odjęciu $\\log_{3} 2$ zostaje $3$.",
+            "why": "Nieznana wartość $\\log_{3}2$ skraca się i nie trzeba jej liczyć."
+          }
+        ]
+      },
+      "verify": "$\\log_{3}54$ leży między $3$ a $4$ (bo $27<54<81$), a $\\log_{3}2$ między $0$ a $1$. Różnica bliska $3$ jest możliwa."
+    },
+    {
+      "id": "mp-ppl-03",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "logarytm",
+      "question": "Oblicz wartość wyrażenia $\\log_{2} 8+\\log_{5}\\dfrac{1}{25}+\\sqrt[3]{-27}$.",
+      "answer": [
+        "-2"
+      ],
+      "answerDisplay": "$-2$",
+      "inputHint": "np. -4",
+      "mistakes": [
+        {
+          "value": "2",
+          "kind": "znak",
+          "text": "Prawdopodobnie zgubiony minus przy logarytmie ułamka albo przy pierwiastku. Policz: $3+(-2)+(-3)$."
+        },
+        {
+          "value": "4",
+          "kind": "znak",
+          "text": "Przyjęto $\\sqrt[3]{-27}=3$. Pierwiastek trzeciego stopnia z liczby ujemnej jest ujemny."
+        },
+        {
+          "value": "8",
+          "kind": "znak",
+          "text": "Zgubione oba minusy: $3+2+3$."
+        }
+      ],
+      "hints": [
+        "Policz każdy składnik osobno.",
+        "$\\dfrac{1}{25}=5^{-2}$ oraz $(-3)^{3}=-27$."
+      ],
+      "idea": "Trzy niezależne rachunki. Największym zagrożeniem są znaki: logarytm z ułamka może być ujemny, a pierwiastek sześcienny z liczby ujemnej istnieje.",
+      "steps": [
+        {
+          "text": "$\\log_{2} 8=3$.",
+          "why": "Bo $2^{3}=8$."
+        },
+        {
+          "text": "$\\log_{5}\\dfrac{1}{25}=-2$.",
+          "why": "$\\dfrac{1}{25}=5^{-2}$, a logarytm to wykładnik."
+        },
+        {
+          "text": "$\\sqrt[3]{-27}=-3$.",
+          "why": "$(-3)\\cdot(-3)\\cdot(-3)=-27$. Przy nieparzystym stopniu pierwiastek z liczby ujemnej istnieje."
+        },
+        {
+          "text": "Suma: $3+(-2)+(-3)=-2$.",
+          "why": "Liczby ujemne zapisujemy w nawiasach, żeby żaden minus nie zginął."
+        }
+      ],
+      "solution": "Odpowiedź: $-2$.",
+      "trap": "Przekonanie, że „logarytm nie może być ujemny”. Ujemna nie może być **liczba logarytmowana**; wynik może.",
+      "verify": "Sprawdź każdy składnik w drugą stronę: $2^{3}=8$, $5^{-2}=\\dfrac{1}{25}$, $(-3)^{3}=-27$."
+    },
+    {
+      "id": "mp-ppl-11",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "pierwiastki",
+      "question": "Liczba $\\sqrt{50}-\\sqrt{18}$ jest równa",
+      "options": [
+        "$\\sqrt{32}$",
+        "$2\\sqrt{2}$",
+        "$8\\sqrt{2}$",
+        "$2$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Odjęto liczby pod pierwiastkiem: $50-18$. Pierwiastków nie wolno tak łączyć.",
+        "2": "Dodano zamiast odjąć: $5\\sqrt2+3\\sqrt2$.",
+        "3": "Zgubiony czynnik $\\sqrt{2}$: $5\\sqrt2-3\\sqrt2$ to $2\\sqrt2$, a nie $2$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "znak",
+        "3": "rachunek"
+      },
+      "hints": [
+        "Wyłącz przed pierwiastek największy kwadrat: $50=25\\cdot 2$."
+      ],
+      "idea": "Różnych pierwiastków nie da się odjąć wprost. Po wyłączeniu czynnika okazuje się, że oba są wielokrotnościami $\\sqrt2$.",
+      "steps": [
+        {
+          "text": "$\\sqrt{50}=\\sqrt{25\\cdot 2}=5\\sqrt{2}$.",
+          "why": "Pierwiastek z iloczynu to iloczyn pierwiastków, a $\\sqrt{25}=5$."
+        },
+        {
+          "text": "$\\sqrt{18}=\\sqrt{9\\cdot 2}=3\\sqrt{2}$.",
+          "why": "Szukamy kwadratu, przez który dzieli się $18$ – to $9$."
+        },
+        {
+          "text": "$5\\sqrt{2}-3\\sqrt{2}=2\\sqrt{2}$.",
+          "why": "$\\sqrt2$ zachowuje się jak litera: $5x-3x=2x$."
+        }
+      ],
+      "solution": "$2\\sqrt{2}$, odpowiedź B.",
+      "trap": "Odejmowanie pod pierwiastkiem. Dodawać i odejmować można tylko **wielokrotności tego samego** pierwiastka.",
+      "verify": "W przybliżeniu: $\\sqrt{50}\\approx 7{,}07$, $\\sqrt{18}\\approx 4{,}24$, różnica około $2{,}83$. A $2\\sqrt2\\approx 2{,}83$."
+    },
+    {
+      "id": "mp-ppl-12",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "potegi",
+      "question": "Liczba $8^{5}\\cdot 4^{-3}$ jest równa",
+      "options": [
+        "$2^{2}$",
+        "$32^{2}$",
+        "$2^{9}$",
+        "$2^{21}$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Dodano wykładniki $5+(-3)$, choć podstawy $8$ i $4$ są różne. Najpierw trzeba je ujednolicić.",
+        "1": "Pomnożono podstawy i dodano wykładniki. Taka reguła nie istnieje.",
+        "3": "Zgubiony minus: $15+6$ zamiast $15-6$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "3": "znak"
+      },
+      "hints": [
+        "Zapisz $8$ i $4$ jako potęgi dwójki."
+      ],
+      "idea": "Reguły dodawania wykładników działają tylko dla **tej samej podstawy**. Liczby $8$ i $4$ są potęgami dwójki, więc da się ją uzyskać.",
+      "steps": [
+        {
+          "text": "$8^{5}=\\left(2^{3}\\right)^{5}=2^{15}$.",
+          "why": "Pięć razy bierzemy po trzy dwójki, czyli $15$ dwójek. Dlatego wykładniki się mnoży."
+        },
+        {
+          "text": "$4^{-3}=\\left(2^{2}\\right)^{-3}=2^{-6}$.",
+          "why": "Ta sama reguła: $2\\cdot(-3)=-6$."
+        },
+        {
+          "text": "$2^{15}\\cdot 2^{-6}=2^{9}$.",
+          "why": "Teraz podstawy są równe, więc dodajemy wykładniki: $15+(-6)=9$."
+        }
+      ],
+      "solution": "$2^{9}$, odpowiedź C.",
+      "trap": "Dodawanie wykładników przy różnych podstawach. Zanim użyjesz wzoru, sprawdź, czy podstawy są identyczne.",
+      "verify": "$8^{5}=32768$, $4^{3}=64$, a $32768:64=512=2^{9}$."
+    },
+    {
+      "id": "mp-ppl-13",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "wykladnik-ujemny",
+      "question": "Każdemu wyrażeniu przyporządkuj jego wartość.",
+      "scoring": "perItem",
+      "left": [
+        "$9^{-\\frac{1}{2}}$",
+        "$\\log_{9} 3$",
+        "$27^{\\frac{1}{3}}$"
+      ],
+      "right": [
+        "$3$",
+        "$\\dfrac{1}{3}$",
+        "$-3$",
+        "$\\dfrac{1}{2}$"
+      ],
+      "answer": [
+        1,
+        3,
+        0
+      ],
+      "why": [
+        "$9^{\\frac12}=\\sqrt9=3$, a minus oznacza odwrotność: $\\dfrac13$.",
+        "$9^{\\frac12}=3$, więc szukany wykładnik to $\\dfrac12$.",
+        "$\\sqrt[3]{27}=3$, bo $3^{3}=27$."
+      ],
+      "mistakes": {
+        "0": "$9^{\\frac12}=\\sqrt9=3$, a minus oznacza odwrotność: $\\dfrac13$.",
+        "1": "$9^{\\frac12}=3$, więc szukany wykładnik to $\\dfrac12$.",
+        "2": "$\\sqrt[3]{27}=3$, bo $3^{3}=27$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "wzor",
+        "2": "wzor"
+      },
+      "hints": [
+        "Wykładnik $\\frac12$ to pierwiastek, a minus w wykładniku to odwrotność."
+      ],
+      "idea": "W każdym wyrażeniu ukryta jest liczba $3$ lub $9$, ale pytania są różne: raz o wartość potęgi, raz o wykładnik.",
+      "steps": [
+        {
+          "text": "$9^{-\\frac12}=\\dfrac{1}{\\sqrt{9}}=\\dfrac{1}{3}$.",
+          "why": "Rozdzielamy dwie informacje: minus – odwrotność, $\\frac12$ – pierwiastek kwadratowy."
+        },
+        {
+          "text": "$\\log_{9} 3=\\dfrac{1}{2}$.",
+          "why": "Pytamy: do której potęgi podnieść $9$, żeby dostać $3$? Trójka to pierwiastek z dziewiątki, czyli potęga $\\frac12$."
+        },
+        {
+          "text": "$27^{\\frac13}=\\sqrt[3]{27}=3$.",
+          "why": "Mianownik wykładnika jest stopniem pierwiastka."
+        }
+      ],
+      "solution": "1 – B, 2 – D, 3 – A.",
+      "trap": "Odpowiedź $-3$ dla $9^{-\\frac12}$. Minus w wykładniku nigdy nie daje minusa w wyniku.",
+      "verify": "Podnieś wyniki z powrotem: $3^{3}=27$, a $\\left(\\dfrac13\\right)^{2}=\\dfrac19=9^{-1}$."
+    },
+    {
+      "id": "mp-ppl-14",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "niewymiernosc",
+      "question": "Liczba $\\dfrac{6}{\\sqrt{3}}$ jest równa",
+      "options": [
+        "$2$",
+        "$3\\sqrt{3}$",
+        "$6\\sqrt{3}$",
+        "$2\\sqrt{3}$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Podzielono $6$ przez $3$, pomijając pierwiastek w mianowniku.",
+        "1": "$3\\sqrt3\\cdot\\sqrt3=9$, a powinno wyjść $6$.",
+        "2": "Pomnożono licznik przez $\\sqrt3$, ale zapomniano o mianowniku, który stał się równy $3$."
+      },
+      "mistakeKinds": {
+        "0": "rachunek",
+        "1": "rachunek",
+        "2": "przypadek"
+      },
+      "hints": [
+        "Pomnóż licznik i mianownik przez $\\sqrt{3}$."
+      ],
+      "idea": "Usuwamy pierwiastek z mianownika. Pomaga to, że $\\sqrt3\\cdot\\sqrt3=3$.",
+      "steps": [
+        {
+          "text": "Rozszerzamy ułamek przez $\\sqrt3$: $\\dfrac{6}{\\sqrt3}=\\dfrac{6\\cdot\\sqrt3}{\\sqrt3\\cdot\\sqrt3}$.",
+          "why": "Mnożymy przez $\\frac{\\sqrt3}{\\sqrt3}$, czyli przez $1$. Wartość się nie zmienia, zmienia się tylko zapis."
+        },
+        {
+          "text": "$\\dfrac{6\\sqrt3}{3}=2\\sqrt3$.",
+          "why": "W mianowniku jest zwykła liczba, więc skracamy: $6:3=2$."
+        }
+      ],
+      "solution": "$2\\sqrt{3}$, odpowiedź D.",
+      "trap": "Zatrzymanie się na $6\\sqrt3$. Cokolwiek robisz z licznikiem, zrób też z mianownikiem.",
+      "alt": {
+        "title": "rozbicie szóstki",
+        "steps": [
+          {
+            "text": "$6=2\\cdot 3=2\\cdot\\sqrt3\\cdot\\sqrt3$, więc $\\dfrac{6}{\\sqrt3}=2\\sqrt3$.",
+            "why": "Jeden $\\sqrt3$ skraca się z mianownikiem."
+          }
+        ]
+      },
+      "verify": "Mnożymy wynik przez mianownik: $2\\sqrt3\\cdot\\sqrt3=2\\cdot 3=6$. Wraca licznik."
+    },
+    {
+      "id": "mp-ppl-15",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "niewymiernosc",
+      "question": "Wykaż, że liczba $\\dfrac{1}{\\sqrt{5}-2}-\\sqrt{5}$ jest całkowita.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Poprawne usunięcie niewymierności: $\\dfrac{1}{\\sqrt5-2}=\\sqrt5+2$."
+        },
+        {
+          "points": 1,
+          "text": "Doprowadzenie wyrażenia do postaci $2$ i zapisanie wniosku, że jest to liczba całkowita."
+        }
+      ],
+      "noPoints": [
+        "Obliczenie wartości na kalkulatorze.",
+        "Pomnożenie przez $\\sqrt5+2$ samego mianownika."
+      ],
+      "final": [],
+      "hints": [
+        "Pomnóż licznik i mianownik ułamka przez $\\sqrt{5}+2$."
+      ],
+      "idea": "Trzeba tak przekształcić wyrażenie, żeby pierwiastki się skróciły. W mianowniku pomoże wzór na różnicę kwadratów.",
+      "steps": [
+        {
+          "text": "Rozszerzamy ułamek: $\\dfrac{1}{\\sqrt5-2}=\\dfrac{\\sqrt5+2}{(\\sqrt5-2)(\\sqrt5+2)}$.",
+          "why": "Wybieramy ten sam mianownik z przeciwnym znakiem, bo $(a-b)(a+b)=a^{2}-b^{2}$, a kwadraty usuwają pierwiastek."
+        },
+        {
+          "text": "Mianownik: $(\\sqrt5)^{2}-2^{2}=5-4=1$, więc ułamek jest równy $\\sqrt5+2$.",
+          "why": "Dzielenie przez $1$ nic nie zmienia."
+        },
+        {
+          "text": "Całe wyrażenie: $\\sqrt5+2-\\sqrt5=2$. To liczba całkowita, co kończy dowód.",
+          "why": "Pierwiastki się zniosły i została zwykła dwójka. Wniosek trzeba zapisać słowami."
+        }
+      ],
+      "solution": "Wyrażenie jest równe $2$, a $2$ jest liczbą całkowitą.",
+      "trap": "Sprawdzenie na kalkulatorze, że wychodzi $2$. Kalkulator zaokrągla, więc to nie jest dowód – potrzebne są dokładne przekształcenia.",
+      "verify": "$\\sqrt5\\approx 2{,}236$, więc $\\dfrac{1}{0{,}236}\\approx 4{,}236$, a po odjęciu $2{,}236$ zostaje $2$. Przybliżenie potwierdza wynik dowodu."
+    },
+    {
+      "id": "mp-ppl-16",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "logarytm",
+      "question": "Rozwiąż równanie $\\log_{2} x=-3$.",
+      "answer": [
+        "1/8"
+      ],
+      "answerDisplay": "$x=\\dfrac{1}{8}$",
+      "inputHint": "np. 3/4",
+      "mistakes": [
+        {
+          "value": "-6",
+          "kind": "wzor",
+          "text": "Pomnożono $2\\cdot(-3)$. Z definicji mamy potęgę: $x=2^{-3}$."
+        },
+        {
+          "value": "-8",
+          "kind": "znak",
+          "text": "$2^{-3}$ to odwrotność ósemki, a nie liczba przeciwna. Do tego liczba logarytmowana musi być dodatnia."
+        },
+        {
+          "value": "8",
+          "kind": "znak",
+          "text": "Zgubiony minus w wykładniku: $2^{3}=8$, a $2^{-3}=\\frac18$."
+        },
+        {
+          "value": "9",
+          "kind": "wzor",
+          "text": "Zamieniona podstawa z wykładnikiem: $(-3)^{2}=9$."
+        }
+      ],
+      "hints": [
+        "Zapisz równość z logarytmem jako równość z potęgą."
+      ],
+      "idea": "Logarytm i potęga to dwa zapisy tej samej zależności. Zamiana na potęgę od razu podaje $x$.",
+      "steps": [
+        {
+          "text": "Z definicji: $\\log_{2} x=-3$ oznacza $x=2^{-3}$.",
+          "why": "Logarytm to wykładnik, do którego podnosimy podstawę, żeby otrzymać liczbę logarytmowaną."
+        },
+        {
+          "text": "$x=\\dfrac{1}{2^{3}}=\\dfrac{1}{8}$.",
+          "why": "Wykładnik ujemny to odwrotność."
+        },
+        {
+          "text": "Sprawdzamy warunek $x>0$: spełniony.",
+          "why": "Logarytm istnieje tylko dla liczb dodatnich."
+        }
+      ],
+      "solution": "Odpowiedź: $x=\\dfrac{1}{8}$.",
+      "trap": "Pomylenie podstawy z wykładnikiem. Podstawa logarytmu jest też podstawą potęgi.",
+      "verify": "$\\log_{2}\\dfrac18=-3$, bo $2^{-3}=\\dfrac18$."
+    },
+    {
+      "id": "mp-ppl-17",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wlasnosci-log",
+      "question": "Oceń prawdziwość podanych równości.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "$\\log_{2}(4+4)=\\log_{2} 4+\\log_{2} 4$",
+          "answer": false,
+          "why": "Lewa strona: $\\log_{2}8=3$. Prawa: $2+2=4$. Logarytm sumy to nie suma logarytmów."
+        },
+        {
+          "text": "$\\log_{2}(4\\cdot 4)=2\\log_{2} 4$",
+          "answer": true,
+          "why": "Lewa strona: $\\log_{2}16=4$. Prawa: $2\\cdot 2=4$."
+        }
+      ],
+      "mistakes": {
+        "0": "Lewa strona: $\\log_{2}8=3$. Prawa: $2+2=4$. Logarytm sumy to nie suma logarytmów.",
+        "1": "Lewa strona: $\\log_{2}16=4$. Prawa: $2\\cdot 2=4$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor"
+      },
+      "hints": [
+        "Policz wartość każdej strony."
+      ],
+      "idea": "Liczby są tak małe, że nie trzeba ufać pamięci do wzorów – wystarczy policzyć obie strony.",
+      "steps": [
+        {
+          "text": "Zdanie 1: $\\log_{2}(4+4)=\\log_{2} 8=3$, a $\\log_{2} 4+\\log_{2} 4=2+2=4$. Fałsz.",
+          "why": "Suma logarytmów odpowiada mnożeniu liczb, bo przy mnożeniu potęg dodaje się wykładniki."
+        },
+        {
+          "text": "Zdanie 2: $\\log_{2} 16=4$ i $2\\log_{2} 4=2\\cdot 2=4$. Prawda.",
+          "why": "$4\\cdot 4=4^{2}$, a wykładnik można wystawić przed logarytm."
+        }
+      ],
+      "solution": "1 – fałsz, 2 – prawda.",
+      "trap": "Rozdzielanie logarytmu na składniki sumy. Wzór istnieje tylko dla iloczynu, ilorazu i potęgi.",
+      "verify": "Zmień liczby: $\\log_{2}(2+2)=2$, a $\\log_{2}2+\\log_{2}2=2$ – tu przypadkiem się zgadza! Jeden pasujący przykład nie dowodzi wzoru, ale jeden niepasujący go obala."
+    },
+    {
+      "id": "mp-ppl-18",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "pierwiastki",
+      "question": "Oblicz wartość wyrażenia $\\left(2\\sqrt{3}-1\\right)^{2}+4\\sqrt{3}$. Wynik podaj w najprostszej postaci.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Poprawne rozwinięcie kwadratu: $12-4\\sqrt3+1$."
+        },
+        {
+          "points": 1,
+          "text": "Wynik: $13$."
+        }
+      ],
+      "noPoints": [
+        "Rozwinięcie bez podwojonego iloczynu.",
+        "Sam wynik $13$ z kalkulatora, bez przekształceń."
+      ],
+      "final": [
+        "13"
+      ],
+      "hints": [
+        "Skorzystaj ze wzoru $(a-b)^{2}=a^{2}-2ab+b^{2}$."
+      ],
+      "idea": "Kwadrat różnicy ma trzy wyrazy, a środkowy zawiera pierwiastek. Składnik $4\\sqrt3$ został dodany właśnie po to, żeby się z nim skrócić.",
+      "steps": [
+        {
+          "text": "$\\left(2\\sqrt3-1\\right)^{2}=(2\\sqrt3)^{2}-2\\cdot 2\\sqrt3\\cdot 1+1^{2}$.",
+          "why": "$a=2\\sqrt3$, $b=1$. Podwojony iloczyn jest konieczny, bo $(a-b)(a-b)$ daje dwa takie same wyrazy $-ab$."
+        },
+        {
+          "text": "$(2\\sqrt3)^{2}=4\\cdot 3=12$, więc kwadrat jest równy $12-4\\sqrt3+1=13-4\\sqrt3$.",
+          "why": "Do kwadratu podnosimy **oba** czynniki: $2^{2}=4$ i $(\\sqrt3)^{2}=3$."
+        },
+        {
+          "text": "$13-4\\sqrt3+4\\sqrt3=13$.",
+          "why": "Wyrazy przeciwne się znoszą."
+        }
+      ],
+      "solution": "Odpowiedź: $13$.",
+      "trap": "Zapis $(2\\sqrt3-1)^{2}=12-1$ albo $12+1$, bez wyrazu środkowego. Kwadrat różnicy zawsze ma trzy składniki.",
+      "verify": "$2\\sqrt3\\approx 3{,}46$, więc $2{,}46^{2}\\approx 6{,}07$, a $4\\sqrt3\\approx 6{,}93$. Razem około $13$."
+    },
+    {
+      "id": "mp-ppl-19",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wlasnosci-log",
+      "question": "Liczba $2\\log_{6} 3+\\log_{6} 4$ jest równa",
+      "options": [
+        "$\\log_{6} 24$",
+        "$2$",
+        "$36$",
+        "$\\log_{6} 13$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Policzono $2\\cdot 3\\cdot 4$. Liczba przed logarytmem wchodzi jako **wykładnik**: $3^{2}$, a nie $2\\cdot 3$.",
+        "2": "$36$ to liczba pod logarytmem. Zostało policzyć $\\log_{6}36$.",
+        "3": "Dodano $9+4$. Suma logarytmów to logarytm iloczynu."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "pytanie",
+        "3": "wzor"
+      },
+      "hints": [
+        "Najpierw przenieś dwójkę do wykładnika."
+      ],
+      "idea": "Chcemy mieć jeden logarytm. Najpierw chowamy współczynnik do wykładnika, potem łączymy sumę w iloczyn.",
+      "steps": [
+        {
+          "text": "$2\\log_{6} 3=\\log_{6} 3^{2}=\\log_{6} 9$.",
+          "why": "$2\\log_{6}3=\\log_{6}3+\\log_{6}3=\\log_{6}(3\\cdot 3)$. Stąd dwójka w wykładniku."
+        },
+        {
+          "text": "$\\log_{6} 9+\\log_{6} 4=\\log_{6}(9\\cdot 4)=\\log_{6} 36$.",
+          "why": "Suma logarytmów o tej samej podstawie to logarytm iloczynu."
+        },
+        {
+          "text": "$\\log_{6} 36=2$.",
+          "why": "Bo $6^{2}=36$."
+        }
+      ],
+      "solution": "$2$, odpowiedź B.",
+      "trap": "Mnożenie liczby logarytmowanej przez współczynnik. Kolejność: **najpierw** współczynnik do wykładnika, potem łączenie.",
+      "verify": "$\\log_{6}3\\approx 0{,}61$, $\\log_{6}4\\approx 0{,}77$. Razem $2\\cdot 0{,}61+0{,}77\\approx 2$."
+    },
+    {
+      "id": "mp-ppl-20",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "potegi",
+      "question": "Czwarta część liczby $2^{60}$ to",
+      "options": [
+        "$2^{15}$",
+        "$2^{59}$",
+        "$2^{58}$",
+        "$2^{56}$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Podzielono wykładnik przez $4$. Dzielimy liczbę, a nie wykładnik.",
+        "1": "To połowa liczby $2^{60}$. Ćwierć to połowa z połowy.",
+        "3": "Od wykładnika odjęto $4$. Czwórka to jednak $2^{2}$, więc odejmujemy $2$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "rachunek",
+        "3": "wzor"
+      },
+      "hints": [
+        "Zapisz $4$ jako potęgę dwójki."
+      ],
+      "idea": "Czwarta część to podzielenie przez $4$. Żeby użyć wzoru na dzielenie potęg, zapisujemy $4$ jako $2^{2}$.",
+      "steps": [
+        {
+          "text": "$\\dfrac{2^{60}}{4}=\\dfrac{2^{60}}{2^{2}}$.",
+          "why": "Reguła odejmowania wykładników wymaga tej samej podstawy."
+        },
+        {
+          "text": "$2^{60-2}=2^{58}$.",
+          "why": "Dwie z sześćdziesięciu dwójek skracają się z mianownikiem."
+        }
+      ],
+      "solution": "$2^{58}$, odpowiedź C.",
+      "trap": "Dzielenie wykładnika. Sprawdź regułę na małej liczbie: czwarta część z $2^{4}=16$ to $4=2^{2}$, a nie $2^{1}$.",
+      "verify": "$4\\cdot 2^{58}=2^{2}\\cdot 2^{58}=2^{60}$. Wracamy do początku."
+    },
+    {
+      "id": "mp-ppl-21",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "open",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "potegi",
+      "question": "W hodowli jest początkowo $500$ bakterii. Ich liczba podwaja się co $3$ godziny.\n\na) Ile bakterii będzie w hodowli po $12$ godzinach?\nb) Po ilu godzinach od początku liczba bakterii będzie równa $64\\,000$?",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie liczby bakterii po $12$ godzinach: $8000$."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie równania $500\\cdot 2^{k}=64000$ i wyznaczenie $k=7$ (także z tabeli)."
+        },
+        {
+          "points": 1,
+          "text": "Podanie odpowiedzi: $21$ godzin."
+        }
+      ],
+      "noPoints": [
+        "Odpowiedź „$7$ godzin” – to liczba podwojeń.",
+        "Założenie wzrostu o stałą liczbę bakterii (po $500$ co $3$ godziny)."
+      ],
+      "final": [
+        "8000",
+        "21"
+      ],
+      "hints": [
+        "Ile podwojeń mieści się w $12$ godzinach?",
+        "W punkcie b) szukasz liczby podwojeń $k$, dla której $500\\cdot 2^{k}=64000$."
+      ],
+      "idea": "Każde podwojenie to mnożenie przez $2$, więc po $k$ podwojeniach liczba bakterii to $500\\cdot 2^{k}$. Trzeba tylko pilnować, że jedno podwojenie trwa $3$ godziny.",
+      "steps": [
+        {
+          "text": "a) W $12$ godzinach mieszczą się $12:3=4$ podwojenia.",
+          "why": "Wykładnik to liczba podwojeń, a nie liczba godzin."
+        },
+        {
+          "text": "$500\\cdot 2^{4}=500\\cdot 16=8000$.",
+          "why": "Mnożymy cztery razy przez $2$, czyli raz przez $16$."
+        },
+        {
+          "text": "b) $500\\cdot 2^{k}=64000$, więc $2^{k}=64000:500=128$.",
+          "why": "Dzielimy obie strony przez $500$, żeby została sama potęga."
+        },
+        {
+          "text": "$128=2^{7}$, więc $k=7$ podwojeń, czyli $7\\cdot 3=21$ godzin.",
+          "why": "Pytanie dotyczy godzin, a $k$ to liczba podwojeń. Trzeba jeszcze pomnożyć przez $3$."
+        }
+      ],
+      "solution": "a) $8000$ bakterii, b) po $21$ godzinach",
+      "trap": "Wstawienie godzin do wykładnika: $500\\cdot 2^{12}$. To by znaczyło, że bakterie podwajają się co godzinę.",
+      "verify": "Tabela: $0$ h – $500$, $3$ h – $1000$, $6$ h – $2000$, $9$ h – $4000$, $12$ h – $8000$, $15$ h – $16000$, $18$ h – $32000$, $21$ h – $64000$."
+    },
+    {
+      "id": "mp-ppl-28",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "funkcje",
+      "question": "Masa pewnej substancji (w gramach) po $t$ godzinach jest określona wzorem $m(t)=80\\cdot\\left(\\dfrac{1}{2}\\right)^{\\frac{t}{6}}$. Po ilu godzinach zostanie $10$ gramów?",
+      "options": [
+        "po $3$ godzinach",
+        "po $8$ godzinach",
+        "po $12$ godzinach",
+        "po $18$ godzinach"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "$3$ to liczba połowicznych ubytków. Każdy trwa $6$ godzin.",
+        "1": "$80:10=8$ mówi, ile **razy** zmalała masa, a nie ile minęło godzin.",
+        "2": "Po $12$ godzinach są dwa ubytki o połowę: zostaje $20$ g."
+      },
+      "mistakeKinds": {
+        "0": "pytanie",
+        "1": "wzor",
+        "2": "rachunek"
+      },
+      "hints": [
+        "Ile razy trzeba podzielić $80$ przez $2$, żeby otrzymać $10$?"
+      ],
+      "idea": "Podstawa $\\frac12$ mówi, że masa maleje o połowę, a wykładnik $\\frac t6$ – że dzieje się to co $6$ godzin.",
+      "steps": [
+        {
+          "text": "$80\\cdot\\left(\\dfrac12\\right)^{k}=10$, więc $\\left(\\dfrac12\\right)^{k}=\\dfrac18$ i $k=3$.",
+          "why": "Oznaczamy wykładnik przez $k=\\frac t6$. $\\frac18=\\left(\\frac12\\right)^{3}$."
+        },
+        {
+          "text": "$\\dfrac{t}{6}=3$, więc $t=18$.",
+          "why": "Trzy ubytki po $6$ godzin."
+        }
+      ],
+      "solution": "Po $18$ godzinach, odpowiedź D.",
+      "solutionGraph": {
+        "x": [
+          0,
+          24
+        ],
+        "y": [
+          0,
+          90
+        ],
+        "curves": [
+          {
+            "f": "80*2^(-x/6)"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 80
+          },
+          {
+            "x": 6,
+            "y": 40
+          },
+          {
+            "x": 12,
+            "y": 20
+          },
+          {
+            "x": 18,
+            "y": 10,
+            "label": "(18, 10)",
+            "pos": "ne"
+          }
+        ],
+        "xLabel": "t (h)",
+        "yLabel": "m (g)",
+        "alt": "Malejąca krzywa wykładnicza: 80, 40, 20, 10 gramów"
+      },
+      "trap": "Podanie liczby ubytków zamiast czasu.",
+      "verify": "$0$ h – $80$ g, $6$ h – $40$ g, $12$ h – $20$ g, $18$ h – $10$ g."
+    },
+    {
+      "id": "mp-ppl-22",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "open",
+      "difficulty": 3,
+      "points": 2,
+      "lesson": "potegi",
+      "question": "Wykaż, że dla każdej liczby naturalnej $n\\ge 1$ liczba $3^{n+3}-3^{n+1}+3^{n}$ jest podzielna przez $75$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie liczby jako iloczynu: $25\\cdot 3^{n}$ (lub równoważnie)."
+        },
+        {
+          "points": 1,
+          "text": "Pełne uzasadnienie: postać $75\\cdot 3^{n-1}$ i informacja, że $3^{n-1}$ jest całkowite (albo: $25\\cdot 3^{n}$ dzieli się przez $25$ i przez $3$)."
+        }
+      ],
+      "noPoints": [
+        "Sprawdzenie podzielności dla kilku wartości $n$.",
+        "Zatrzymanie się na $25\\cdot 3^{n}$ bez wyjaśnienia, skąd bierze się podzielność przez $3$."
+      ],
+      "final": [],
+      "hints": [
+        "Wyłącz przed nawias najmniejszą potęgę, czyli $3^{n}$.",
+        "$75=25\\cdot 3$"
+      ],
+      "idea": "Podzielność widać dopiero w iloczynie. Dlatego sumę zamieniamy na iloczyn, wyłączając wspólny czynnik $3^{n}$.",
+      "steps": [
+        {
+          "text": "$3^{n+3}=3^{n}\\cdot 27$ oraz $3^{n+1}=3^{n}\\cdot 3$.",
+          "why": "Dodawanie w wykładniku odpowiada mnożeniu potęg: $3^{n+3}=3^{n}\\cdot 3^{3}$."
+        },
+        {
+          "text": "$3^{n}\\cdot 27-3^{n}\\cdot 3+3^{n}=3^{n}(27-3+1)=25\\cdot 3^{n}$.",
+          "why": "W każdym składniku jest $3^{n}$. Z ostatniego po wyłączeniu zostaje $1$, a nie $0$."
+        },
+        {
+          "text": "$25\\cdot 3^{n}=25\\cdot 3\\cdot 3^{n-1}=75\\cdot 3^{n-1}$.",
+          "why": "Brakuje jeszcze jednej trójki, więc wyjmujemy ją z potęgi."
+        },
+        {
+          "text": "Skoro $n\\ge 1$, to $3^{n-1}$ jest liczbą całkowitą. Liczba jest więc iloczynem $75$ i liczby całkowitej, czyli dzieli się przez $75$.",
+          "why": "Tu wykorzystujemy założenie. Dla $n=0$ mielibyśmy $25$, a ta liczba nie dzieli się przez $75$."
+        }
+      ],
+      "solution": "$3^{n+3}-3^{n+1}+3^{n}=75\\cdot 3^{n-1}$, a $3^{n-1}$ jest liczbą całkowitą dla $n\\ge 1$.",
+      "trap": "Sprawdzenie dla $n=1,2,3$. To tylko trzy przypadki – dowód musi działać dla każdego $n$.",
+      "verify": "Dla $n=1$: $81-9+3=75$. Dla $n=2$: $243-27+9=225=3\\cdot 75$. Zgadza się ze wzorem."
+    },
+    {
+      "id": "mp-ppl-23",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "open",
+      "difficulty": 3,
+      "points": 3,
+      "lesson": "wlasnosci-log",
+      "question": "Poziom głośności dźwięku (w decybelach) oblicza się ze wzoru $L=10\\cdot\\log\\dfrac{I}{I_{0}}$, gdzie $I$ jest natężeniem dźwięku, a $I_{0}=10^{-12}$ (w watach na metr kwadratowy). Symbol $\\log$ oznacza logarytm o podstawie $10$.\n\na) Oblicz poziom głośności dźwięku o natężeniu $I=10^{-5}$.\nb) Poziom głośności drugiego dźwięku jest o $30$ decybeli większy. Ile razy większe jest jego natężenie?",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie poziomu głośności: $70$ dB."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie zależności pozwalającej obliczyć stosunek natężeń, np. $\\log\\dfrac{I}{I_0}=10$ albo $10\\log\\dfrac{I_2}{I_1}=30$."
+        },
+        {
+          "points": 1,
+          "text": "Podanie odpowiedzi: $1000$ razy."
+        }
+      ],
+      "noPoints": [
+        "Samo podstawienie danych do wzoru bez obliczenia wartości.",
+        "Odpowiedź uzyskana z proporcji ($100:70$)."
+      ],
+      "final": [
+        "70",
+        "1000"
+      ],
+      "hints": [
+        "$\\dfrac{10^{-5}}{10^{-12}}=10^{-5-(-12)}$",
+        "O ile musi wzrosnąć sam logarytm, żeby $L$ wzrosło o $30$?"
+      ],
+      "idea": "Wzór wygląda groźnie, ale po podstawieniu zostaje logarytm z potęgi dziesiątki, a ten jest po prostu wykładnikiem.",
+      "steps": [
+        {
+          "text": "a) Iloraz: $\\dfrac{10^{-5}}{10^{-12}}=10^{-5+12}=10^{7}$.",
+          "why": "Przy dzieleniu odejmujemy wykładniki, a odjęcie $-12$ to dodanie $12$."
+        },
+        {
+          "text": "$L=10\\cdot\\log 10^{7}=10\\cdot 7=70$ (decybeli).",
+          "why": "$\\log 10^{7}$ to pytanie „do której potęgi podnieść $10$, żeby dostać $10^{7}$?”."
+        },
+        {
+          "text": "b) Nowy poziom to $70+30=100$, więc $10\\cdot\\log\\dfrac{I}{I_{0}}=100$, a stąd $\\log\\dfrac{I}{I_{0}}=10$.",
+          "why": "Dzielimy obie strony przez $10$, żeby został sam logarytm."
+        },
+        {
+          "text": "Zatem $\\dfrac{I}{I_{0}}=10^{10}$. Wcześniej ten iloraz był równy $10^{7}$, więc natężenie wzrosło $\\dfrac{10^{10}}{10^{7}}=10^{3}=1000$ razy.",
+          "why": "$I_{0}$ jest stałe, więc stosunek ilorazów to stosunek natężeń."
+        }
+      ],
+      "solution": "a) $70$ dB, b) $1000$ razy",
+      "trap": "Odpowiedź „$3$ razy” albo „$30$ razy”. Skala jest logarytmiczna: dodanie $10$ decybeli to **pomnożenie** natężenia przez $10$.",
+      "alt": {
+        "title": "własność różnicy logarytmów",
+        "steps": [
+          {
+            "text": "Różnica poziomów to $10\\log\\dfrac{I_2}{I_{0}}-10\\log\\dfrac{I_1}{I_{0}}=10\\log\\dfrac{I_2}{I_1}$.",
+            "why": "Różnica logarytmów to logarytm ilorazu, a $I_{0}$ się skraca."
+          },
+          {
+            "text": "$10\\log\\dfrac{I_2}{I_1}=30$, więc $\\dfrac{I_2}{I_1}=10^{3}=1000$.",
+            "why": "Dzielimy przez $10$ i korzystamy z definicji logarytmu."
+          }
+        ]
+      },
+      "verify": "Drugi dźwięk ma natężenie $1000\\cdot 10^{-5}=10^{-2}$. Wtedy $L=10\\cdot\\log 10^{10}=100$, czyli o $30$ więcej niż $70$."
+    },
+    {
+      "id": "mp-ppl-24",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "short",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "wlasnosci-log",
+      "question": "Liczba dodatnia $x$ spełnia równość $\\log_{2} x=3\\log_{2} 3-\\log_{2} 6$. Oblicz $x$.",
+      "answer": [
+        "9/2"
+      ],
+      "answerDisplay": "$x=\\dfrac{9}{2}$",
+      "inputHint": "np. 3/4",
+      "mistakes": [
+        {
+          "value": "3/2",
+          "kind": "wzor",
+          "text": "Trójka przed logarytmem potraktowana jako mnożnik: $\\frac{3\\cdot 3}{6}$. Powinna być wykładnikiem: $3^{3}$."
+        },
+        {
+          "value": "21",
+          "kind": "wzor",
+          "text": "Policzono $27-6$. Różnica logarytmów to logarytm ilorazu."
+        },
+        {
+          "value": "3",
+          "kind": "rachunek",
+          "text": "Pomylone $3^{3}$ z $18$ albo skrócone za dużo. $27:6=4{,}5$."
+        }
+      ],
+      "hints": [
+        "Zapisz prawą stronę jako jeden logarytm o podstawie $2$."
+      ],
+      "idea": "Jeśli dwa logarytmy o tej samej podstawie są równe, to równe są liczby logarytmowane. Trzeba więc doprowadzić prawą stronę do jednego logarytmu.",
+      "steps": [
+        {
+          "text": "$3\\log_{2} 3=\\log_{2} 3^{3}=\\log_{2} 27$.",
+          "why": "Współczynnik przed logarytmem przechodzi do wykładnika."
+        },
+        {
+          "text": "$\\log_{2} 27-\\log_{2} 6=\\log_{2}\\dfrac{27}{6}=\\log_{2}\\dfrac{9}{2}$.",
+          "why": "Różnica logarytmów to logarytm ilorazu. Ułamek skracamy przez $3$."
+        },
+        {
+          "text": "$\\log_{2} x=\\log_{2}\\dfrac{9}{2}$, więc $x=\\dfrac{9}{2}$.",
+          "why": "Każda liczba dodatnia ma inny logarytm, więc z równości logarytmów wynika równość liczb."
+        }
+      ],
+      "solution": "Odpowiedź: $x=\\dfrac{9}{2}$.",
+      "trap": "„Skracanie” znaku $\\log_{2}$ w całym równaniu od razu: $x=3\\cdot 3-6$. Logarytmy można opuścić dopiero wtedy, gdy po **każdej** stronie jest dokładnie jeden.",
+      "verify": "$\\log_{2}4{,}5\\approx 2{,}17$. Prawa strona: $3\\cdot 1{,}585-2{,}585=2{,}17$. Zgadza się."
+    },
+    {
+      "id": "mp-ppl-25",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "open",
+      "difficulty": 3,
+      "points": 4,
+      "lesson": "pierwiastki",
+      "question": "Boki prostokąta mają długości $a=\\sqrt{6}+\\sqrt{2}$ oraz $b=\\sqrt{6}-\\sqrt{2}$. Oblicz pole tego prostokąta, długość jego przekątnej oraz miarę kąta ostrego między przekątnymi.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie pola: $4$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie przekątnej: $d=4$."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie równania pozwalającego wyznaczyć kąt, np. $4=\\dfrac12\\cdot 16\\cdot\\sin\\varphi$."
+        },
+        {
+          "points": 1,
+          "text": "Podanie miary kąta: $30^\\circ$."
+        }
+      ],
+      "noPoints": [
+        "Wyniki przybliżone z kalkulatora zamiast dokładnych.",
+        "Podanie kąta między przekątną a bokiem ($15^\\circ$ lub $75^\\circ$)."
+      ],
+      "final": [
+        "4",
+        "4",
+        "30"
+      ],
+      "hints": [
+        "Pole policz ze wzoru na różnicę kwadratów.",
+        "Pole prostokąta to także $\\dfrac{1}{2}d^{2}\\sin\\varphi$, gdzie $\\varphi$ jest kątem między przekątnymi."
+      ],
+      "idea": "Działania na pierwiastkach spotykają się tu z geometrią. Boki są dobrane tak, że przy mnożeniu i dodawaniu kwadratów pierwiastki znikają.",
+      "steps": [
+        {
+          "text": "Pole: $P=(\\sqrt6+\\sqrt2)(\\sqrt6-\\sqrt2)=6-2=4$.",
+          "why": "To wzór $(x+y)(x-y)=x^{2}-y^{2}$, więc mnożenie „każdy z każdym” jest zbędne."
+        },
+        {
+          "text": "Kwadraty boków: $a^{2}=6+2\\sqrt{12}+2=8+4\\sqrt3$ oraz $b^{2}=8-4\\sqrt3$.",
+          "why": "$2\\sqrt6\\cdot\\sqrt2=2\\sqrt{12}=4\\sqrt3$. Kwadrat różnicy różni się tylko znakiem środkowego wyrazu."
+        },
+        {
+          "text": "Przekątna: $d^{2}=a^{2}+b^{2}=8+4\\sqrt3+8-4\\sqrt3=16$, więc $d=4$.",
+          "why": "Przekątna i dwa boki tworzą trójkąt prostokątny – działa twierdzenie Pitagorasa."
+        },
+        {
+          "text": "Kąt: $P=\\dfrac{1}{2}d^{2}\\sin\\varphi$, czyli $4=\\dfrac{1}{2}\\cdot 16\\cdot\\sin\\varphi$ i $\\sin\\varphi=\\dfrac{4}{8}=\\dfrac{1}{2}$.",
+          "why": "Przekątne dzielą prostokąt na cztery trójkąty o bokach $\\frac d2$, $\\frac d2$. Suma ich pól daje ten wzór."
+        },
+        {
+          "text": "Kąt jest ostry, więc $\\varphi=30^\\circ$.",
+          "why": "Dla kątów ostrych sinus równy $\\frac12$ odpowiada tylko kątowi $30^\\circ$."
+        }
+      ],
+      "solution": "Pole $4$, przekątna $4$, kąt $30^\\circ$.",
+      "trap": "Policzenie $a^{2}$ jako $6+2=8$. Bez podwojonego iloczynu wynik $d^{2}=8+4=12$ albo podobny jest fałszywy – choć przy sumie $a^{2}+b^{2}$ błąd czasem przypadkiem się znosi, w dowodzie i tak kosztuje punkt.",
+      "verify": "W przybliżeniu $a\\approx 3{,}86$, $b\\approx 1{,}04$. Pole około $4$, przekątna $\\sqrt{14{,}9+1{,}1}=4$. Prostokąt jest długi i wąski, więc kąt między przekątnymi musi być mały."
+    },
+    {
+      "id": "mp-ppl-26",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "single",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "pierwiastki",
+      "question": "Liczba $\\sqrt{7-4\\sqrt{3}}$ jest równa",
+      "options": [
+        "$\\sqrt{3}-2$",
+        "$2-\\sqrt{3}$",
+        "$2+\\sqrt{3}$",
+        "$\\sqrt{7}-2\\sqrt{3}$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Kwadrat tej liczby też jest równy $7-4\\sqrt3$, ale $\\sqrt3-2<0$, a pierwiastek kwadratowy nie może być ujemny.",
+        "2": "$(2+\\sqrt3)^{2}=7+4\\sqrt3$ – zły znak środkowego wyrazu.",
+        "3": "Pierwiastek z różnicy rozdzielony na różnicę. Taka reguła nie istnieje, a wynik jest nawet ujemny."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "2": "znak",
+        "3": "wzor"
+      },
+      "hints": [
+        "Czy $7-4\\sqrt{3}$ może być kwadratem liczby postaci $a-b\\sqrt{3}$?",
+        "$\\sqrt{x^{2}}=|x|$"
+      ],
+      "idea": "Pod pierwiastkiem ukryty jest pełny kwadrat. Po jego znalezieniu trzeba pamiętać, że $\\sqrt{x^{2}}=|x|$, czyli wynik nie może być ujemny.",
+      "steps": [
+        {
+          "text": "Zapisujemy: $7-4\\sqrt3=4-4\\sqrt3+3$.",
+          "why": "Środkowy wyraz kwadratu różnicy to $2ab=4\\sqrt3$, co pasuje do $a=2$ i $b=\\sqrt3$. Wtedy $a^{2}+b^{2}=4+3=7$."
+        },
+        {
+          "text": "$4-4\\sqrt3+3=(2-\\sqrt3)^{2}$.",
+          "why": "Wzór na kwadrat różnicy czytany od prawej do lewej."
+        },
+        {
+          "text": "$\\sqrt{(2-\\sqrt3)^{2}}=|2-\\sqrt3|=2-\\sqrt3$.",
+          "why": "$\\sqrt3\\approx 1{,}73<2$, więc liczba $2-\\sqrt3$ jest dodatnia i wartość bezwzględna jej nie zmienia."
+        }
+      ],
+      "solution": "$2-\\sqrt{3}$, odpowiedź B.",
+      "trap": "Wybór $\\sqrt3-2$ po sprawdzeniu samego kwadratu. Dwie liczby przeciwne mają ten sam kwadrat – o wyborze decyduje znak.",
+      "verify": "$7-4\\sqrt3\\approx 0{,}0718$, a pierwiastek z tego to około $0{,}268$. Tyle samo wynosi $2-\\sqrt3$."
+    },
+    {
+      "id": "mp-ppl-27",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "truefalse",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "wlasnosci-log",
+      "question": "Niech $a=\\log_{2} 10$. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "$\\log_{2} 40=a+2$",
+          "answer": true,
+          "why": "$40=10\\cdot 4$, więc $\\log_{2}40=\\log_{2}10+\\log_{2}4=a+2$."
+        },
+        {
+          "text": "$\\log_{2} 100=a^{2}$",
+          "answer": false,
+          "why": "$100=10^{2}$, więc $\\log_{2}100=2a$. Wykładnik wychodzi **przed** logarytm jako mnożnik."
+        }
+      ],
+      "mistakes": {
+        "0": "$40=10\\cdot 4$, więc $\\log_{2}40=\\log_{2}10+\\log_{2}4=a+2$.",
+        "1": "$100=10^{2}$, więc $\\log_{2}100=2a$. Wykładnik wychodzi **przed** logarytm jako mnożnik."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor"
+      },
+      "hints": [
+        "Zapisz $40$ i $100$ za pomocą liczby $10$ i potęg dwójki."
+      ],
+      "idea": "Nie liczymy wartości $a$. Rozkładamy liczby $40$ i $100$ tak, żeby pojawiła się dziesiątka, a potem korzystamy z własności logarytmów.",
+      "steps": [
+        {
+          "text": "$\\log_{2} 40=\\log_{2}(10\\cdot 4)=\\log_{2} 10+\\log_{2} 4=a+2$. Prawda.",
+          "why": "Logarytm iloczynu to suma logarytmów, a $\\log_{2}4=2$."
+        },
+        {
+          "text": "$\\log_{2} 100=\\log_{2} 10^{2}=2\\log_{2} 10=2a$. To nie jest $a^{2}$. Fałsz.",
+          "why": "$2a=a^{2}$ byłoby prawdą tylko dla $a=0$ lub $a=2$, a tutaj $a$ jest większe od $3$, bo $2^{3}=8<10$."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Mylenie $\\log_{2}10^{2}$ z $(\\log_{2}10)^{2}$. W pierwszym do kwadratu podnosimy liczbę, w drugim – cały logarytm.",
+      "verify": "$a\\approx 3{,}32$. $\\log_{2}100\\approx 6{,}64$, czyli $2a$; natomiast $a^{2}\\approx 11$ – to byłby logarytm z liczby większej niż $2000$."
+    }
+  ]
+}

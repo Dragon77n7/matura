@@ -1,89 +1,624 @@
 {
   "topic": "trygonometria",
   "title": "Trygonometria",
-  "minutes": 30,
-  "intro": "Trygonometria opisuje zależności między kątami a długościami boków. Na poziomie podstawowym wystarczy trójkąt prostokątny, tabelka wartości dla kątów $30^{\\circ}$, $45^{\\circ}$, $60^{\\circ}$ i kilka tożsamości.",
+  "minutes": 75,
+  "intro": "Sinus, cosinus i tangens to **ilorazy boków** trójkąta prostokątnego. Dzięki nim z jednego kąta i jednego boku obliczysz resztę: wysokość wieży, długość rampy, pole trójkąta. W drugiej części zobaczysz, co znaczą te funkcje dla kątów rozwartych.",
   "sections": [
     {
+      "type": "text",
+      "id": "trojkat",
+      "title": "Dlaczego iloraz, a nie długość?",
+      "body": "Narysuj trójkąt prostokątny z kątem $30^\\circ$, a potem dwa razy większy z tym samym kątem. Boki się podwoją, ale ich **ilorazy** zostaną takie same, bo trójkąty są podobne. Iloraz zależy więc tylko od kąta i dlatego warto mu nadać nazwę.\n\nNajpierw nazwij boki **z punktu widzenia kąta** $\\alpha$:\n\n- **przeciwprostokątna** – najdłuższa, naprzeciw kąta prostego,\n- **naprzeciw** – przyprostokątna, która kąta nie dotyka,\n- **przyległa** – przyprostokątna, która tworzy ten kąt.\n\nDla drugiego kąta ostrego „naprzeciw” i „przyległa” zamieniają się miejscami.",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          340,
+          200
+        ],
+        "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+        "items": [
+          {
+            "poly": [
+              [
+                40,
+                165
+              ],
+              [
+                255,
+                165
+              ],
+              [
+                255,
+                35
+              ]
+            ]
+          },
+          {
+            "path": "M241 165V151H255",
+            "style": "thin"
+          },
+          {
+            "path": "M88 165A48 48 0 0 0 81 140",
+            "style": "thin"
+          },
+          {
+            "text": "naprzeciw",
+            "at": [
+              303.8,
+              105
+            ]
+          },
+          {
+            "text": "przyległa",
+            "at": [
+              150,
+              188
+            ]
+          },
+          {
+            "text": "c",
+            "at": [
+              132,
+              88
+            ]
+          },
+          {
+            "text": "α",
+            "at": [
+              105,
+              157
+            ]
+          }
+        ]
+      }
+    },
+    {
       "type": "definition",
-      "title": "Funkcje trygonometryczne w trójkącie prostokątnym",
-      "term": "Sinus, cosinus, tangens kąta ostrego",
-      "body": "W trójkącie prostokątnym o przyprostokątnych $a$, $b$ i przeciwprostokątnej $c$, dla kąta ostrego $\\alpha$ leżącego **naprzeciw** boku $a$:\n- $\\sin\\alpha=\\dfrac{a}{c}$ – przyprostokątna naprzeciw kąta przez przeciwprostokątną,\n- $\\cos\\alpha=\\dfrac{b}{c}$ – przyprostokątna przy kącie przez przeciwprostokątną,\n- $\\operatorname{tg}\\alpha=\\dfrac{a}{b}$ – przyprostokątna naprzeciw przez przyprostokątną przy kącie.\n\nDla kąta ostrego wszystkie trzy wartości są dodatnie, a $\\sin\\alpha$ i $\\cos\\alpha$ są mniejsze od $1$."
+      "title": "Funkcje trygonometryczne kąta ostrego",
+      "term": "Sinus, cosinus, tangens",
+      "body": "$\\sin\\alpha=\\dfrac{\\text{naprzeciw}}{\\text{przeciwprostokątna}}$\n\n$\\cos\\alpha=\\dfrac{\\text{przyległa}}{\\text{przeciwprostokątna}}$\n\n$\\operatorname{tg}\\alpha=\\dfrac{\\text{naprzeciw}}{\\text{przyległa}}$\n\nPrzeciwprostokątna jest najdłuższa, więc sinus i cosinus kąta ostrego leżą między $0$ a $1$. Tangens może być dowolną liczbą dodatnią."
+    },
+    {
+      "type": "example",
+      "level": 1,
+      "title": "Przykład 1 – wszystkie funkcje",
+      "problem": "W trójkącie prostokątnym przyprostokątne mają $8$ i $15$. Oblicz sinus, cosinus i tangens **mniejszego** kąta ostrego.",
+      "idea": "Mniejszy kąt leży naprzeciw krótszego boku.",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          340,
+          200
+        ],
+        "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+        "items": [
+          {
+            "poly": [
+              [
+                40,
+                165
+              ],
+              [
+                255,
+                165
+              ],
+              [
+                255,
+                35
+              ]
+            ]
+          },
+          {
+            "path": "M241 165V151H255",
+            "style": "thin"
+          },
+          {
+            "path": "M88 165A48 48 0 0 0 81 140",
+            "style": "thin"
+          },
+          {
+            "text": "8",
+            "at": [
+              270.2,
+              105
+            ]
+          },
+          {
+            "text": "15",
+            "at": [
+              150,
+              188
+            ]
+          },
+          {
+            "text": "17",
+            "at": [
+              132,
+              88
+            ]
+          },
+          {
+            "text": "α",
+            "at": [
+              105,
+              157
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "$c=\\sqrt{8^{2}+15^{2}}=\\sqrt{289}=17$",
+          "why": "Do sinusa i cosinusa potrzebna jest przeciwprostokątna."
+        },
+        {
+          "text": "$\\sin\\alpha=\\dfrac{8}{17}$, $\\cos\\alpha=\\dfrac{15}{17}$, $\\operatorname{tg}\\alpha=\\dfrac{8}{15}$",
+          "why": "Naprzeciw jest $8$, przyległa to $15$."
+        }
+      ],
+      "answer": "$\\sin\\alpha=\\frac{8}{17}$, $\\cos\\alpha=\\frac{15}{17}$, $\\operatorname{tg}\\alpha=\\frac{8}{15}$"
     },
     {
       "type": "table",
+      "id": "katy-szczegolne",
       "title": "Wartości dla ważnych kątów",
-      "head": ["", "$30^{\\circ}$", "$45^{\\circ}$", "$60^{\\circ}$"],
-      "rows": [
-        ["$\\sin$", "$\\dfrac{1}{2}$", "$\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{\\sqrt{3}}{2}$"],
-        ["$\\cos$", "$\\dfrac{\\sqrt{3}}{2}$", "$\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{1}{2}$"],
-        ["$\\operatorname{tg}$", "$\\dfrac{\\sqrt{3}}{3}$", "$1$", "$\\sqrt{3}$"]
+      "head": [
+        "",
+        "$30^{\\circ}$",
+        "$45^{\\circ}$",
+        "$60^{\\circ}$"
       ],
-      "note": "Jak zapamiętać: sinus rośnie $\\frac{\\sqrt1}{2}, \\frac{\\sqrt2}{2}, \\frac{\\sqrt3}{2}$, a cosinus to te same liczby w odwrotnej kolejności. Pełne tablice wartości są w „Wybranych wzorach matematycznych” CKE."
+      "rows": [
+        [
+          "$\\sin$",
+          "$\\dfrac{1}{2}$",
+          "$\\dfrac{\\sqrt{2}}{2}$",
+          "$\\dfrac{\\sqrt{3}}{2}$"
+        ],
+        [
+          "$\\cos$",
+          "$\\dfrac{\\sqrt{3}}{2}$",
+          "$\\dfrac{\\sqrt{2}}{2}$",
+          "$\\dfrac{1}{2}$"
+        ],
+        [
+          "$\\operatorname{tg}$",
+          "$\\dfrac{\\sqrt{3}}{3}$",
+          "$1$",
+          "$\\sqrt{3}$"
+        ]
+      ],
+      "note": "Skąd te liczby? Kwadrat o boku $1$ przecięty przekątną daje trójkąt $1,1,\\sqrt2$ z kątem $45^\\circ$. Trójkąt równoboczny o boku $2$ przecięty wysokością daje trójkąt $1,\\sqrt3,2$ z kątami $60^\\circ$ i $30^\\circ$. Tablice są też w „Wybranych wzorach matematycznych” CKE."
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Cosinus kąta $\\alpha$ to",
+          "options": [
+            "naprzeciw przez przeciwprostokątną",
+            "przyległa przez przeciwprostokątną",
+            "naprzeciw przez przyległą"
+          ],
+          "answer": 1,
+          "why": [
+            "To sinus.",
+            "Cosinus używa boku tworzącego kąt.",
+            "To tangens."
+          ]
+        },
+        {
+          "question": "$\\sin 60^\\circ$ to",
+          "options": [
+            "$\\dfrac12$",
+            "$\\sqrt3$",
+            "$\\dfrac{\\sqrt3}{2}$"
+          ],
+          "answer": 2,
+          "why": [
+            "To $\\sin 30^\\circ$.",
+            "To $\\operatorname{tg}60^\\circ$. Sinus nie przekracza $1$.",
+            "Sinus rośnie z kątem ostrym, więc $\\sin 60^\\circ$ jest większy od $\\sin 30^\\circ$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "zastosowania",
+      "title": "Jak wybrać funkcję w zadaniu?",
+      "body": "1. Narysuj trójkąt prostokątny i zaznacz kąt.\n2. Podpisz bok, który **znasz**, i bok, którego **szukasz** (naprzeciw / przyległa / przeciwprostokątna).\n3. Wybierz funkcję, która łączy te dwa boki.\n\nDrabina $6$ m pod kątem $60^\\circ$: znam przeciwprostokątną, szukam boku naprzeciw – **sinus**. Cień i drzewo: przyległa i naprzeciw – **tangens**.\n\n„Kąt widzenia” i „kąt wzniesienia” to zawsze kąt z **poziomem**. Na koniec sprawdź zdrowym rozsądkiem: przyprostokątna musi być krótsza od przeciwprostokątnej."
+    },
+    {
+      "type": "example",
+      "level": 1,
+      "title": "Przykład 2 – rampa",
+      "problem": "Rampa ma wznieść się na wysokość $1{,}2$ m pod kątem, którego sinus jest równy $0{,}1$. Jaką długość musi mieć rampa?",
+      "idea": "Rampa to przeciwprostokątna, a wysokość leży naprzeciw kąta.",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          340,
+          200
+        ],
+        "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+        "items": [
+          {
+            "poly": [
+              [
+                40,
+                165
+              ],
+              [
+                255,
+                165
+              ],
+              [
+                255,
+                35
+              ]
+            ]
+          },
+          {
+            "path": "M241 165V151H255",
+            "style": "thin"
+          },
+          {
+            "path": "M88 165A48 48 0 0 0 81 140",
+            "style": "thin"
+          },
+          {
+            "text": "1,2",
+            "at": [
+              278.6,
+              105
+            ]
+          },
+          {
+            "text": "",
+            "at": [
+              150,
+              188
+            ]
+          },
+          {
+            "text": "l",
+            "at": [
+              132,
+              88
+            ]
+          },
+          {
+            "text": "α",
+            "at": [
+              105,
+              157
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "$\\dfrac{1{,}2}{l}=0{,}1$",
+          "why": "Definicja sinusa."
+        },
+        {
+          "text": "$l=\\dfrac{1{,}2}{0{,}1}=12$",
+          "why": "Szukana jest w mianowniku, więc dzielimy."
+        }
+      ],
+      "answer": "$12$ m"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Znasz bok przyległy do kąta i szukasz boku naprzeciw. Użyjesz",
+          "options": [
+            "sinusa",
+            "cosinusa",
+            "tangensa"
+          ],
+          "answer": 2,
+          "why": [
+            "Sinus wymaga przeciwprostokątnej.",
+            "Cosinus łączy bok przyległy z przeciwprostokątną.",
+            "Tangens łączy obie przyprostokątne."
+          ]
+        },
+        {
+          "question": "Latawiec na napiętej lince długości $20$ m, nachylonej pod kątem $30^\\circ$ do poziomu, jest na wysokości",
+          "options": [
+            "$10$ m",
+            "$10\\sqrt3$ m",
+            "$40$ m"
+          ],
+          "answer": 0,
+          "why": [
+            "$20\\cdot\\sin 30^\\circ=10$.",
+            "To odległość w poziomie – użyto cosinusa.",
+            "Podzielono przez sinus. Latawiec nie może być wyżej niż długość linki."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "tozsamosci",
+      "title": "Jedynka trygonometryczna to Pitagoras",
+      "body": "Weź trójkąt prostokątny o przeciwprostokątnej $1$. Wtedy bok naprzeciw kąta ma długość $\\sin\\alpha$, a przyległy $\\cos\\alpha$. Twierdzenie Pitagorasa daje\n\n$$\\sin^{2}\\alpha+\\cos^{2}\\alpha=1$$\n\nZapis $\\sin^{2}\\alpha$ znaczy $(\\sin\\alpha)^{2}$. Uwaga: $\\sin\\alpha+\\cos\\alpha$ **nie** jest równe $1$.\n\nDruga zależność: $\\operatorname{tg}\\alpha=\\dfrac{\\sin\\alpha}{\\cos\\alpha}$ – przeciwprostokątne się skracają.\n\nTe dwa wzory wystarczą, żeby z jednej funkcji obliczyć pozostałe. Druga droga: narysować dowolny pasujący trójkąt. Gdy $\\operatorname{tg}\\alpha=\\frac23$, weź przyprostokątne $2$ i $3$."
     },
     {
       "type": "formulas",
       "title": "Tożsamości trygonometryczne",
       "items": [
-        { "name": "Jedynka trygonometryczna", "formula": "\\sin^{2}\\alpha+\\cos^{2}\\alpha=1" },
-        { "name": "Tangens", "formula": "\\operatorname{tg}\\alpha=\\dfrac{\\sin\\alpha}{\\cos\\alpha}", "note": "Dla $\\cos\\alpha\\ne 0$." },
-        { "name": "Kąty dopełniające", "formula": "\\sin(90^{\\circ}-\\alpha)=\\cos\\alpha,\\qquad \\cos(90^{\\circ}-\\alpha)=\\sin\\alpha" },
-        { "name": "Kąty rozwarte", "formula": "\\sin(180^{\\circ}-\\alpha)=\\sin\\alpha,\\qquad \\cos(180^{\\circ}-\\alpha)=-\\cos\\alpha", "note": "Dla kąta rozwartego sinus jest dodatni, a cosinus i tangens – ujemne. Np. $\\cos 120^{\\circ}=-\\cos 60^{\\circ}=-\\frac12$." },
-        { "name": "Tangens a nachylenie prostej", "formula": "a=\\operatorname{tg}\\alpha", "note": "$a$ – współczynnik kierunkowy prostej, $\\alpha$ – kąt nachylenia do osi $Ox$." }
+        {
+          "name": "Jedynka trygonometryczna",
+          "formula": "\\sin^{2}\\alpha+\\cos^{2}\\alpha=1"
+        },
+        {
+          "name": "Tangens",
+          "formula": "\\operatorname{tg}\\alpha=\\dfrac{\\sin\\alpha}{\\cos\\alpha}",
+          "note": "$\\cos\\alpha\\ne 0$, czyli $\\alpha\\ne 90^\\circ$"
+        },
+        {
+          "name": "Kąty dopełniające",
+          "formula": "\\sin(90^{\\circ}-\\alpha)=\\cos\\alpha,\\qquad \\cos(90^{\\circ}-\\alpha)=\\sin\\alpha"
+        },
+        {
+          "name": "Tangens a nachylenie prostej",
+          "formula": "a=\\operatorname{tg}\\alpha",
+          "note": "$a$ – współczynnik kierunkowy prostej $y=ax+b$, $\\alpha$ – kąt nachylenia do osi $Ox$."
+        }
       ]
     },
     {
       "type": "example",
-      "title": "Przykład 1 – pozostałe funkcje z jednej",
-      "problem": "Kąt $\\alpha$ jest ostry i $\\sin\\alpha=\\dfrac{5}{13}$. Oblicz $\\cos\\alpha$ i $\\operatorname{tg}\\alpha$.",
+      "level": 2,
+      "title": "Przykład 3 – pozostałe funkcje z jednej",
+      "problem": "Kąt $\\alpha$ jest ostry i $\\cos\\alpha=\\dfrac{\\sqrt5}{3}$. Oblicz $\\sin\\alpha$ i $\\operatorname{tg}\\alpha$.",
+      "idea": "Najpierw jedynka, potem iloraz.",
       "steps": [
-        "Z jedynki: $\\cos^{2}\\alpha=1-\\dfrac{25}{169}=\\dfrac{144}{169}$.",
-        "Kąt ostry, więc $\\cos\\alpha>0$: $\\cos\\alpha=\\dfrac{12}{13}$.",
-        "$\\operatorname{tg}\\alpha=\\dfrac{\\sin\\alpha}{\\cos\\alpha}=\\dfrac{5}{13}:\\dfrac{12}{13}=\\dfrac{5}{12}$.",
-        "Szybciej: narysuj trójkąt o bokach $5$, $12$, $13$ i odczytaj wartości."
+        {
+          "text": "$\\sin^{2}\\alpha=1-\\dfrac59=\\dfrac49$, więc $\\sin\\alpha=\\dfrac23$.",
+          "why": "$\\left(\\frac{\\sqrt5}{3}\\right)^{2}=\\frac59$. Kąt ostry – sinus dodatni."
+        },
+        {
+          "text": "$\\operatorname{tg}\\alpha=\\dfrac{2}{3}:\\dfrac{\\sqrt5}{3}=\\dfrac{2}{\\sqrt5}=\\dfrac{2\\sqrt5}{5}$",
+          "why": "Trójki się skracają, a niewymierność usuwamy."
+        }
       ],
-      "answer": "$\\cos\\alpha=\\dfrac{12}{13}$, $\\operatorname{tg}\\alpha=\\dfrac{5}{12}$"
+      "answer": "$\\sin\\alpha=\\frac23$, $\\operatorname{tg}\\alpha=\\frac{2\\sqrt5}{5}$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Jeśli $\\alpha$ jest ostry i $\\sin\\alpha=0{,}8$, to $\\cos\\alpha$ to",
+          "options": [
+            "$0{,}6$",
+            "$0{,}2$",
+            "$0{,}36$"
+          ],
+          "answer": 0,
+          "why": [
+            "$0{,}64+0{,}36=1$.",
+            "Odejmowano bez kwadratów.",
+            "To $\\cos^{2}\\alpha$. Trzeba jeszcze spierwiastkować."
+          ]
+        },
+        {
+          "question": "$\\sin^{2}\\alpha$ znaczy",
+          "options": [
+            "$\\sin(\\alpha^{2})$",
+            "$(\\sin\\alpha)^{2}$",
+            "$2\\sin\\alpha$"
+          ],
+          "answer": 1,
+          "why": [
+            "Kwadrat dotyczy wartości funkcji, a nie kąta.",
+            "To umowny, krótszy zapis.",
+            "Kwadrat to nie podwojenie."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "rozwarte",
+      "title": "Kąty rozwarte i okrąg jednostkowy",
+      "body": "W trójkącie prostokątnym nie ma kąta $120^\\circ$, więc potrzebna jest inna definicja. Pomaga okrąg o promieniu $1$ i środku $(0,0)$.\n\nObracamy promień od dodatniej półosi $Ox$ o kąt $\\alpha$. Koniec promienia to punkt $P$. Umawiamy się, że\n\n- $\\cos\\alpha$ to **pierwsza** współrzędna $P$ (w poziomie),\n- $\\sin\\alpha$ to **druga** współrzędna $P$ (w pionie).\n\nDla kątów ostrych wychodzi dokładnie to samo co w trójkącie, bo przeciwprostokątna ma długość $1$. Dla kątów rozwartych punkt jest po **lewej** stronie, dlatego cosinus (i tangens) jest **ujemny**, a sinus nadal dodatni."
+    },
+    {
+      "type": "widget",
+      "title": "Okrąg jednostkowy",
+      "widget": "okrag-jednostkowy",
+      "body": "Przesuwaj suwak. Zielony odcinek to cosinus, pomarańczowy – sinus. Porównaj $40^\\circ$ i $140^\\circ$: sinus jest ten sam, a cosinus zmienia znak. Sprawdź też, co dzieje się dla $90^\\circ$."
+    },
+    {
+      "type": "formulas",
+      "title": "Kąty rozwarte",
+      "items": [
+        {
+          "name": "Sinus",
+          "formula": "\\sin(180^{\\circ}-\\alpha)=\\sin\\alpha"
+        },
+        {
+          "name": "Cosinus",
+          "formula": "\\cos(180^{\\circ}-\\alpha)=-\\cos\\alpha"
+        },
+        {
+          "name": "Tangens",
+          "formula": "\\operatorname{tg}(180^{\\circ}-\\alpha)=-\\operatorname{tg}\\alpha",
+          "note": "$\\alpha\\ne 90^\\circ$"
+        }
+      ]
     },
     {
       "type": "example",
-      "title": "Przykład 2 – z tangensa",
-      "problem": "Kąt $\\alpha$ jest ostry i $\\operatorname{tg}\\alpha=2$. Oblicz $\\sin\\alpha$ i $\\cos\\alpha$.",
+      "level": 2,
+      "title": "Przykład 4 – kąt rozwarty",
+      "problem": "Kąt $\\alpha$ jest rozwarty i $\\operatorname{tg}\\alpha=-\\dfrac34$. Oblicz $\\sin\\alpha$ i $\\cos\\alpha$.",
+      "idea": "Najpierw kąt ostry o tangensie $\\frac34$, potem znaki.",
       "steps": [
-        "$\\operatorname{tg}\\alpha=\\dfrac{\\sin\\alpha}{\\cos\\alpha}=2$, więc $\\sin\\alpha=2\\cos\\alpha$.",
-        "Wstawiamy do jedynki: $4\\cos^{2}\\alpha+\\cos^{2}\\alpha=1$, czyli $\\cos^{2}\\alpha=\\dfrac15$.",
-        "$\\cos\\alpha=\\dfrac{1}{\\sqrt5}=\\dfrac{\\sqrt5}{5}$, a $\\sin\\alpha=\\dfrac{2\\sqrt5}{5}$."
+        {
+          "text": "Trójkąt o przyprostokątnych $3$ i $4$ ma przeciwprostokątną $5$.",
+          "why": "Kąt $180^\\circ-\\alpha$ jest ostry i ma tangens $\\frac34$."
+        },
+        {
+          "text": "$\\sin\\alpha=\\dfrac35$, $\\cos\\alpha=-\\dfrac45$",
+          "why": "Dla kąta rozwartego sinus jest dodatni, a cosinus ujemny."
+        }
       ],
-      "answer": "$\\sin\\alpha=\\dfrac{2\\sqrt{5}}{5}$, $\\cos\\alpha=\\dfrac{\\sqrt{5}}{5}$"
+      "answer": "$\\sin\\alpha=\\frac35$, $\\cos\\alpha=-\\frac45$"
+    },
+    {
+      "type": "text",
+      "id": "pole-cosinusy",
+      "title": "Pole z sinusem i twierdzenie cosinusów",
+      "body": "**Pole.** W trójkącie o bokach $a$, $b$ i kącie $\\gamma$ między nimi wysokość na bok $a$ to $b\\sin\\gamma$ (przyprostokątna naprzeciw kąta). Dlatego\n\n$$P=\\dfrac12\\cdot a\\cdot b\\sin\\gamma$$\n\n**Twierdzenie cosinusów** to Pitagoras z poprawką:\n\n$$c^{2}=a^{2}+b^{2}-2ab\\cos\\gamma$$\n\n- $\\gamma=90^\\circ$: cosinus to $0$, zostaje zwykły Pitagoras,\n- $\\gamma$ ostry: odejmujemy coś dodatniego, bok $c$ jest krótszy,\n- $\\gamma$ rozwarty: cosinus jest ujemny, więc bok $c$ jest dłuższy.\n\nBok $c$ po lewej stronie leży **naprzeciw** kąta $\\gamma$. Używaj go, gdy znasz dwa boki i kąt między nimi albo trzy boki."
+    },
+    {
+      "type": "formulas",
+      "title": "Trójkąt dowolny",
+      "items": [
+        {
+          "name": "Pole z dwóch boków i kąta",
+          "formula": "P=\\dfrac12 ab\\sin\\gamma"
+        },
+        {
+          "name": "Twierdzenie cosinusów",
+          "formula": "c^{2}=a^{2}+b^{2}-2ab\\cos\\gamma"
+        }
+      ]
     },
     {
       "type": "example",
-      "title": "Przykład 3 – zastosowanie",
-      "problem": "Drabina o długości $4$ m jest oparta o ścianę i tworzy z ziemią kąt $60^{\\circ}$. Na jakiej wysokości opiera się o ścianę?",
+      "level": 2,
+      "title": "Przykład 5 – równoległobok",
+      "problem": "Boki równoległoboku mają $4$ i $6$, a kąt ostry $45^\\circ$. Oblicz jego pole.",
+      "idea": "Przekątna dzieli go na dwa jednakowe trójkąty.",
       "steps": [
-        "Drabina to przeciwprostokątna ($c=4$), szukana wysokość leży naprzeciw kąta $60^{\\circ}$.",
-        "$\\sin 60^{\\circ}=\\dfrac{h}{4}$, więc $h=4\\cdot\\dfrac{\\sqrt3}{2}=2\\sqrt3\\approx 3{,}46$ m."
+        {
+          "text": "$P=2\\cdot\\dfrac12\\cdot 4\\cdot 6\\cdot\\sin 45^\\circ=24\\cdot\\dfrac{\\sqrt2}{2}=12\\sqrt2$",
+          "why": "Dwa trójkąty z tym samym kątem między bokami."
+        }
       ],
-      "answer": "$2\\sqrt{3}\\approx 3{,}46$ m"
+      "answer": "$12\\sqrt2$"
+    },
+    {
+      "type": "example",
+      "level": 3,
+      "title": "Przykład 6 – czy trójkąt jest rozwartokątny?",
+      "problem": "Boki trójkąta mają $4$, $5$ i $8$. Oblicz cosinus największego kąta i rozstrzygnij, jaki to trójkąt.",
+      "idea": "Największy kąt leży naprzeciw boku $8$.",
+      "steps": [
+        {
+          "text": "$64=16+25-2\\cdot 4\\cdot 5\\cos\\gamma$",
+          "why": "Bok naprzeciw kąta stoi po lewej."
+        },
+        {
+          "text": "$23=-40\\cos\\gamma$, więc $\\cos\\gamma=-\\dfrac{23}{40}$.",
+          "why": "$64-41=23$."
+        },
+        {
+          "text": "Cosinus jest ujemny, więc kąt jest rozwarty.",
+          "why": "Tylko kąty rozwarte mają ujemny cosinus."
+        }
+      ],
+      "answer": "$\\cos\\gamma=-\\frac{23}{40}$; trójkąt rozwartokątny."
+    },
+    {
+      "type": "example",
+      "level": 3,
+      "title": "Przykład 7 – dowód tożsamości",
+      "problem": "Wykaż, że dla kąta ostrego $\\alpha$: $(\\sin\\alpha+\\cos\\alpha)^{2}+(\\sin\\alpha-\\cos\\alpha)^{2}=2$.",
+      "idea": "Rozwijamy oba kwadraty i szukamy jedynki trygonometrycznej.",
+      "steps": [
+        {
+          "text": "Pierwszy kwadrat: $\\sin^{2}\\alpha+2\\sin\\alpha\\cos\\alpha+\\cos^{2}\\alpha=1+2\\sin\\alpha\\cos\\alpha$.",
+          "why": "Suma kwadratów to $1$."
+        },
+        {
+          "text": "Drugi kwadrat: $1-2\\sin\\alpha\\cos\\alpha$.",
+          "why": "Różni się tylko znakiem środkowego wyrazu."
+        },
+        {
+          "text": "Suma: $1+1=2$, co kończy dowód.",
+          "why": "Wyrazy $2\\sin\\alpha\\cos\\alpha$ się znoszą."
+        }
+      ],
+      "answer": "Lewa strona jest równa $2$ dla każdego $\\alpha$."
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Który z cosinusów jest ujemny?",
+          "options": [
+            "$\\cos 30^\\circ$",
+            "$\\cos 89^\\circ$",
+            "$\\cos 100^\\circ$"
+          ],
+          "answer": 2,
+          "why": [
+            "Kąt ostry – cosinus dodatni.",
+            "Kąt ostry – cosinus mały, ale dodatni.",
+            "Kąt rozwarty – punkt okręgu po lewej stronie."
+          ]
+        },
+        {
+          "question": "W twierdzeniu $c^{2}=a^{2}+b^{2}-2ab\\cos\\gamma$ kąt $\\gamma$ leży",
+          "options": [
+            "naprzeciw boku $c$",
+            "naprzeciw boku $a$",
+            "przy boku $c$"
+          ],
+          "answer": 0,
+          "why": [
+            "Między bokami $a$ i $b$, czyli naprzeciw $c$.",
+            "Wtedy po lewej stałoby $a^{2}$.",
+            "Kąt przy boku $c$ nie leży między $a$ i $b$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "exam",
+      "id": "na-maturze",
+      "title": "Na maturze to wygląda tak",
+      "body": "Trygonometria to zwykle kilka punktów, a do tego pomaga w planimetrii i stereometrii.\n\n- **Obliczenie funkcji z definicji lub z jedynki (zwykle 1 pkt).**\n- **Kąty rozwarte (zwykle 1 pkt):** znak cosinusa i tangensa.\n- **Pole trójkąta ze wzoru z sinusem, twierdzenie cosinusów (zwykle 1–3 pkt).**\n- **Uproszczenie wyrażenia lub dowód tożsamości (zwykle 1–2 pkt).**\n- **Zadanie praktyczne:** wysokość, cień, zjazd.\n\nTablice wartości i wszystkie wzory są w „Wybranych wzorach matematycznych”. Warto wiedzieć, na której stronie, i nie uczyć się ich na siłę."
     },
     {
       "type": "traps",
+      "id": "pulapki",
       "title": "Typowe pułapki",
       "items": [
-        "Zawsze ustal, który bok leży **naprzeciw** kąta, a który **przy** kącie.",
-        "$\\cos\\alpha\\ne 1-\\sin\\alpha$. Jedynka dotyczy kwadratów: $\\sin^{2}\\alpha+\\cos^{2}\\alpha=1$.",
-        "Po wyciągnięciu pierwiastka wybierz znak: dla kąta ostrego sinus i cosinus są dodatnie.",
-        "Nie myl wartości dla $30^{\\circ}$ i $60^{\\circ}$: $\\sin 30^{\\circ}=\\frac12$, a $\\sin 60^{\\circ}=\\frac{\\sqrt3}{2}$.",
-        "Dla kąta rozwartego cosinus jest ujemny."
+        "**$\\sin\\alpha+\\cos\\alpha=1$.** Jedynka dotyczy **kwadratów**.",
+        "**„Naprzeciw” i „przyległa” pomylone** – sprawdź, dla którego kąta liczysz.",
+        "**Zgubiony minus** przy cosinusie kąta rozwartego.",
+        "**$2\\sin 30^\\circ$ to nie $\\sin 60^\\circ$.**",
+        "**Kolejność działań** w twierdzeniu cosinusów: najpierw $2ab\\cos\\gamma$, potem odejmowanie.",
+        "**Pitagoras w trójkącie, który nie jest prostokątny.**",
+        "**Brak $\\frac12$** we wzorze na pole z sinusem.",
+        "**Kalkulator w trybie radianów.** Na maturze jest prosty kalkulator, więc korzystaj z tablic."
       ]
     },
     {
       "type": "summary",
+      "id": "podsumowanie",
       "title": "Podsumowanie",
       "items": [
-        "$\\sin$ = naprzeciw / przeciwprostokątna, $\\cos$ = przy / przeciwprostokątna, $\\operatorname{tg}$ = naprzeciw / przy.",
+        "Sinus: naprzeciw przez przeciwprostokątną. Cosinus: przyległa przez przeciwprostokątną. Tangens: naprzeciw przez przyległą.",
         "$\\sin^{2}\\alpha+\\cos^{2}\\alpha=1$, $\\operatorname{tg}\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}$.",
-        "Znaj tabelkę dla $30^{\\circ}$, $45^{\\circ}$, $60^{\\circ}$.",
-        "Gdy znasz jedną funkcję kąta ostrego – narysuj trójkąt albo użyj jedynki."
+        "Gdy znasz jedną funkcję, narysuj pasujący trójkąt.",
+        "Kąt rozwarty: sinus dodatni, cosinus i tangens ujemne.",
+        "$P=\\frac12ab\\sin\\gamma$ – kąt **między** bokami.",
+        "$c^{2}=a^{2}+b^{2}-2ab\\cos\\gamma$ – bok $c$ naprzeciw $\\gamma$."
       ]
     }
   ]

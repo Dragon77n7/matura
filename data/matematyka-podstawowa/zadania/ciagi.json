@@ -1,0 +1,1366 @@
+{
+  "subjectId": "matematyka-podstawowa",
+  "topic": "ciagi",
+  "tasks": [
+    {
+      "id": "mp-ci-01",
+      "topic": "ciagi",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "ciag",
+      "question": "Ciąg $(a_n)$ jest określony wzorem $a_n=3n-2$ dla $n\\ge 1$. Piąty wyraz tego ciągu jest równy",
+      "options": [
+        "$13$",
+        "$15$",
+        "$3$",
+        "$17$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Zapomniano odjąć $2$.",
+        "2": "Odjęto przed mnożeniem albo wstawiono $n$ w złe miejsce. Kolejność: $3\\cdot 5$, potem $-2$.",
+        "3": "Dodano $2$ zamiast odjąć."
+      },
+      "mistakeKinds": {
+        "1": "przypadek",
+        "2": "wzor",
+        "3": "znak"
+      },
+      "hints": [
+        "Wstaw $n=5$ do wzoru."
+      ],
+      "idea": "Litera $n$ to **numer** wyrazu. Piąty wyraz to wartość wzoru dla $n=5$.",
+      "steps": [
+        {
+          "text": "$a_5=3\\cdot 5-2$",
+          "why": "Zamieniamy $n$ na numer wyrazu."
+        },
+        {
+          "text": "$a_5=15-2=13$",
+          "why": "Najpierw mnożenie."
+        }
+      ],
+      "solution": "$13$, odpowiedź A.",
+      "trap": "Mylenie numeru wyrazu z jego wartością.",
+      "verify": "Kolejne wyrazy: $1,4,7,10,13$. Piąty to $13$."
+    },
+    {
+      "id": "mp-ci-04",
+      "topic": "ciagi",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "arytmetyczny",
+      "question": "Który z ciągów jest arytmetyczny?",
+      "options": [
+        "$2,\\ 4,\\ 8,\\ 16$",
+        "$1,\\ 4,\\ 9,\\ 16$",
+        "$7,\\ 4,\\ 1,\\ -2$",
+        "$1,\\ 2,\\ 4,\\ 7$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Różnice to $2,4,8$ – nie są równe. To ciąg geometryczny.",
+        "1": "Różnice to $3,5,7$. To kwadraty kolejnych liczb.",
+        "3": "Różnice to $1,2,3$ – rosną, więc nie są stałe."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Oblicz różnice kolejnych wyrazów."
+      ],
+      "idea": "W ciągu arytmetycznym każdy następny wyraz powstaje przez dodanie tej samej liczby. Może to być też liczba ujemna.",
+      "steps": [
+        {
+          "text": "$4-7=-3$, $1-4=-3$, $-2-1=-3$",
+          "why": "Od każdego wyrazu odejmujemy poprzedni."
+        },
+        {
+          "text": "Różnica jest stała: $r=-3$.",
+          "why": "To jest dokładnie definicja ciągu arytmetycznego."
+        }
+      ],
+      "solution": "$7,\\ 4,\\ 1,\\ -2$, odpowiedź C.",
+      "trap": "Przekonanie, że ciąg arytmetyczny musi rosnąć.",
+      "verify": "Następny wyraz to $-5$, i znów różnica wynosi $-3$."
+    },
+    {
+      "id": "mp-ci-05",
+      "topic": "ciagi",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "arytmetyczny",
+      "question": "W ciągu arytmetycznym $a_1=5$ oraz $r=3$. Oblicz $a_{10}$.",
+      "answer": [
+        "32"
+      ],
+      "answerDisplay": "$a_{10}=32$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "35",
+          "kind": "wzor",
+          "text": "Dodano różnicę $10$ razy. Od pierwszego do dziesiątego wyrazu jest $9$ kroków."
+        },
+        {
+          "value": "30",
+          "kind": "wzor",
+          "text": "Policzono $10\\cdot 3$, bez wyrazu początkowego i z błędną liczbą kroków."
+        },
+        {
+          "value": "27",
+          "kind": "przypadek",
+          "text": "To samo $9r$. Trzeba dodać $a_1$."
+        }
+      ],
+      "hints": [
+        "$a_n=a_1+(n-1)r$"
+      ],
+      "idea": "Startujemy od pierwszego wyrazu i robimy kroki po $3$. Pytanie tylko, ile tych kroków jest.",
+      "steps": [
+        {
+          "text": "Od $a_1$ do $a_{10}$ jest $10-1=9$ kroków.",
+          "why": "Na pierwszym wyrazie już stoimy, więc kroków jest o jeden mniej niż numer."
+        },
+        {
+          "text": "$a_{10}=5+9\\cdot 3=32$",
+          "why": "Dziewięć razy dodajemy różnicę."
+        }
+      ],
+      "solution": "Odpowiedź: $a_{10}=32$.",
+      "trap": "Pomnożenie różnicy przez $n$ zamiast przez $n-1$.",
+      "verify": "$5,8,11,14,17,20,23,26,29,32$ – dziesiąta liczba to $32$."
+    },
+    {
+      "id": "mp-ci-06",
+      "topic": "ciagi",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "geometryczny",
+      "question": "W ciągu geometrycznym $a_1=3$ i $a_2=-6$. Trzeci wyraz tego ciągu jest równy",
+      "options": [
+        "$-15$",
+        "$-12$",
+        "$9$",
+        "$12$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Potraktowano ciąg jako arytmetyczny z różnicą $-9$.",
+        "1": "Iloraz to $-2$, a nie $2$. $-6\\cdot(-2)=12$.",
+        "2": "$3\\cdot 3$ albo $3-(-6)$ – to nie jest mnożenie przez iloraz."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "znak",
+        "2": "wzor"
+      },
+      "hints": [
+        "Przez jaką liczbę mnożymy, żeby z $3$ otrzymać $-6$?"
+      ],
+      "idea": "W ciągu geometrycznym kolejny wyraz powstaje przez pomnożenie przez stałą liczbę $q$. Najpierw ją znajdujemy.",
+      "steps": [
+        {
+          "text": "$q=\\dfrac{-6}{3}=-2$",
+          "why": "Iloraz to wyraz następny podzielony przez poprzedni."
+        },
+        {
+          "text": "$a_3=-6\\cdot(-2)=12$",
+          "why": "Mnożymy drugi wyraz przez ten sam iloraz."
+        }
+      ],
+      "solution": "$12$, odpowiedź D.",
+      "trap": "Zgubienie minusa w ilorazie. Przy ujemnym $q$ znaki wyrazów są na przemian.",
+      "verify": "$3,-6,12$: $-6:3=-2$ i $12:(-6)=-2$."
+    },
+    {
+      "id": "mp-ci-07",
+      "topic": "ciagi",
+      "type": "truefalse",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "ciag",
+      "question": "Ciąg $(a_n)$ jest określony wzorem $a_n=n^{2}-9$ dla $n\\ge 1$. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Trzeci wyraz tego ciągu jest równy $0$.",
+          "answer": true,
+          "why": "$a_3=9-9=0$."
+        },
+        {
+          "text": "Wszystkie wyrazy tego ciągu są nieujemne.",
+          "answer": false,
+          "why": "$a_1=1-9=-8$."
+        }
+      ],
+      "mistakes": {
+        "0": "$a_3=9-9=0$.",
+        "1": "$a_1=1-9=-8$."
+      },
+      "mistakeKinds": {
+        "0": "rachunek",
+        "1": "przypadek"
+      },
+      "hints": [
+        "Oblicz trzy pierwsze wyrazy."
+      ],
+      "idea": "Żeby sprawdzić zdanie o wszystkich wyrazach, warto zacząć od pierwszych – to tam najłatwiej o wyjątek.",
+      "steps": [
+        {
+          "text": "$a_3=3^{2}-9=0$. Prawda.",
+          "why": "Podstawiamy $n=3$."
+        },
+        {
+          "text": "$a_1=1-9=-8<0$. Fałsz.",
+          "why": "Jeden ujemny wyraz wystarcza, żeby obalić zdanie „wszystkie”."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Wniosek „kwadrat jest nieujemny, więc cały wyraz też”. Od kwadratu odejmujemy jeszcze $9$.",
+      "verify": "Wyrazy: $-8,-5,0,7,16$."
+    },
+    {
+      "id": "mp-ci-08",
+      "topic": "ciagi",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "geometryczny",
+      "question": "W ciągu geometrycznym $a_1=2$ oraz $q=3$. Oblicz $a_4$.",
+      "answer": [
+        "54"
+      ],
+      "answerDisplay": "$a_4=54$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "162",
+          "kind": "wzor",
+          "text": "Pomnożono przez $3$ cztery razy. Od $a_1$ do $a_4$ są trzy kroki."
+        },
+        {
+          "value": "11",
+          "kind": "wzor",
+          "text": "Dodawano $3$ zamiast mnożyć – to ciąg arytmetyczny."
+        },
+        {
+          "value": "216",
+          "kind": "wzor",
+          "text": "Policzono $(2\\cdot 3)^{3}$. Do potęgi podnosimy tylko iloraz."
+        }
+      ],
+      "hints": [
+        "$a_n=a_1\\cdot q^{n-1}$"
+      ],
+      "idea": "Każdy krok to mnożenie przez $3$. Od pierwszego do czwartego wyrazu są trzy kroki.",
+      "steps": [
+        {
+          "text": "$a_4=2\\cdot 3^{3}$",
+          "why": "Wykładnik to liczba kroków: $4-1=3$."
+        },
+        {
+          "text": "$=2\\cdot 27=54$",
+          "why": "Najpierw potęga, potem mnożenie."
+        }
+      ],
+      "solution": "Odpowiedź: $a_4=54$.",
+      "trap": "Wykładnik $4$ zamiast $3$.",
+      "verify": "$2,6,18,54$."
+    },
+    {
+      "id": "mp-ci-09",
+      "topic": "ciagi",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "arytmetyczny",
+      "question": "Liczby $4,\\ x,\\ 14$ są (w podanej kolejności) kolejnymi wyrazami ciągu arytmetycznego. Zatem",
+      "options": [
+        "$x=10$",
+        "$x=9$",
+        "$x=5$",
+        "$x=18$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "To różnica skrajnych wyrazów. Środkowy jest ich średnią.",
+        "2": "$5$ to różnica ciągu, a nie szukany wyraz.",
+        "3": "To suma skrajnych. Trzeba ją podzielić przez $2$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "pytanie",
+        "3": "wzor"
+      },
+      "hints": [
+        "Środkowy wyraz leży dokładnie w połowie drogi."
+      ],
+      "idea": "Kroki są równe, więc $x$ jest tak samo oddalony od $4$ i od $14$. To średnia arytmetyczna.",
+      "steps": [
+        {
+          "text": "$x=\\dfrac{4+14}{2}=9$",
+          "why": "Punkt w połowie drogi między dwiema liczbami to ich średnia."
+        }
+      ],
+      "solution": "$x=9$, odpowiedź B.",
+      "trap": "Podanie różnicy zamiast wyrazu.",
+      "verify": "$9-4=5$ i $14-9=5$."
+    },
+    {
+      "id": "mp-ci-10",
+      "topic": "ciagi",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "suma",
+      "question": "Oblicz sumę $1+2+3+\\ldots+20$.",
+      "answer": [
+        "210"
+      ],
+      "answerDisplay": "$210$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "200",
+          "kind": "wzor",
+          "text": "Policzono $20\\cdot 10$. Średnia pierwszego i ostatniego to $10{,}5$, a nie $10$."
+        },
+        {
+          "value": "420",
+          "kind": "wzor",
+          "text": "Zapomniano podzielić przez $2$."
+        },
+        {
+          "value": "190",
+          "kind": "rachunek",
+          "text": "To suma liczb od $1$ do $19$."
+        }
+      ],
+      "hints": [
+        "Połącz pierwszą liczbę z ostatnią, drugą z przedostatnią…"
+      ],
+      "idea": "Pary $1+20$, $2+19$, $3+18$ dają zawsze tyle samo. Wystarczy policzyć pary.",
+      "steps": [
+        {
+          "text": "Każda para ma sumę $21$, a par jest $20:2=10$.",
+          "why": "Gdy pierwszy składnik rośnie o $1$, drugi maleje o $1$."
+        },
+        {
+          "text": "$10\\cdot 21=210$",
+          "why": "To jest wzór $S_n=\\frac{a_1+a_n}{2}\\cdot n$ zapisany słowami."
+        }
+      ],
+      "solution": "Odpowiedź: $210$.",
+      "trap": "Pomylenie liczby składników z ostatnim składnikiem – tu przypadkiem są równe.",
+      "verify": "Średnia liczb od $1$ do $20$ to $10{,}5$, a $10{,}5\\cdot 20=210$."
+    },
+    {
+      "id": "mp-ci-02",
+      "topic": "ciagi",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "arytmetyczny",
+      "question": "W ciągu arytmetycznym $(a_n)$ dane są $a_1=4$ oraz $a_3=10$. Różnica tego ciągu jest równa",
+      "options": [
+        "$6$",
+        "$3$",
+        "$2$",
+        "$14$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "$6$ to różnica między $a_3$ i $a_1$, czyli $2r$. Trzeba podzielić przez $2$.",
+        "2": "$2$ to liczba kroków od $a_1$ do $a_3$, a nie ich długość.",
+        "3": "Wyrazy zostały dodane zamiast odjęte."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "rachunek",
+        "3": "znak"
+      },
+      "hints": [
+        "$a_3=a_1+2r$ – od pierwszego do trzeciego wyrazu „przechodzimy” dwa razy o $r$."
+      ],
+      "idea": "Znamy dwa wyrazy odległe o dwa kroki. Cały dystans dzielimy na tyle równych części, ile jest kroków.",
+      "steps": [
+        {
+          "text": "$a_3-a_1=10-4=6$",
+          "why": "Cała droga od pierwszego do trzeciego wyrazu."
+        },
+        {
+          "text": "$2r=6$, więc $r=3$.",
+          "why": "Droga składa się z dwóch jednakowych kroków."
+        }
+      ],
+      "solution": "$3$, odpowiedź B.",
+      "trap": "Dzielenie przez $3$ (numer wyrazu) zamiast przez $2$ (liczbę kroków).",
+      "verify": "$4,7,10$ – zgadza się."
+    },
+    {
+      "id": "mp-ci-03",
+      "topic": "ciagi",
+      "type": "short",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "suma",
+      "question": "Ciąg geometryczny $(a_n)$ ma pierwszy wyraz $a_1=2$ i iloraz $q=3$. Oblicz sumę pięciu początkowych wyrazów tego ciągu.",
+      "answer": [
+        "242"
+      ],
+      "answerDisplay": "$S_5=242$",
+      "inputHint": "Wpisz liczbę",
+      "mistakes": [
+        {
+          "value": "162",
+          "kind": "pytanie",
+          "text": "$162$ to piąty wyraz ($a_5$), a nie suma pięciu wyrazów."
+        },
+        {
+          "value": "728",
+          "kind": "rachunek",
+          "text": "To suma sześciu wyrazów. Policz $3^{5}$, a nie $3^{6}$."
+        },
+        {
+          "value": "80",
+          "kind": "rachunek",
+          "text": "To suma czterech wyrazów. Potrzebujesz pięciu."
+        }
+      ],
+      "hints": [
+        "$S_n=a_1\\cdot\\dfrac{1-q^{n}}{1-q}$ dla $q\\ne 1$.",
+        "Możesz też wypisać wyrazy: $2, 6, 18, \\dots$"
+      ],
+      "idea": "Wyrazów jest tylko pięć, więc można je wypisać. Wzór daje ten sam wynik szybciej, gdy wyrazów jest dużo.",
+      "steps": [
+        {
+          "text": "$S_5=2\\cdot\\dfrac{1-3^{5}}{1-3}$",
+          "why": "Podstawiamy $a_1=2$, $q=3$, $n=5$. Wykładnik to liczba **składników**, nie kroków."
+        },
+        {
+          "text": "$3^{5}=243$, więc $S_5=2\\cdot\\dfrac{-242}{-2}=242$.",
+          "why": "Minusy w liczniku i mianowniku się skracają."
+        }
+      ],
+      "solution": "Odpowiedź: $S_5=242$.",
+      "trap": "Podanie ostatniego wyrazu zamiast sumy.",
+      "alt": {
+        "title": "wypisanie wyrazów",
+        "steps": [
+          {
+            "text": "$2+6+18+54+162=242$",
+            "why": "Przy małej liczbie wyrazów to najbezpieczniejsza metoda."
+          }
+        ]
+      },
+      "verify": "Suma jest trochę większa od ostatniego wyrazu ($162$) – tak jest zawsze, gdy ciąg szybko rośnie."
+    },
+    {
+      "id": "mp-ci-11",
+      "topic": "ciagi",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "ciag",
+      "question": "Ciąg $(a_n)$ jest określony wzorem $a_n=40-3n$ dla $n\\ge 1$. Liczba dodatnich wyrazów tego ciągu jest równa",
+      "options": [
+        "$14$",
+        "$12$",
+        "$13$",
+        "$37$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "$a_{14}=40-42=-2$ – ten wyraz jest już ujemny.",
+        "1": "$a_{13}=40-39=1$ też jest dodatni.",
+        "3": "$37$ to pierwszy wyraz ciągu, a nie liczba wyrazów."
+      },
+      "mistakeKinds": {
+        "0": "przedzial",
+        "1": "przedzial",
+        "3": "pytanie"
+      },
+      "hints": [
+        "Rozwiąż nierówność $40-3n>0$."
+      ],
+      "idea": "Pytanie o liczbę dodatnich wyrazów to nierówność $a_n>0$, w której $n$ jest liczbą naturalną.",
+      "steps": [
+        {
+          "text": "$40-3n>0$, więc $3n<40$ i $n<13\\dfrac13$.",
+          "why": "Dzielimy przez $3$ – zwrot się nie zmienia."
+        },
+        {
+          "text": "$n$ może być równe $1,2,\\ldots,13$.",
+          "why": "Numer wyrazu jest liczbą naturalną dodatnią, więc bierzemy największą liczbę całkowitą mniejszą od $13\\frac13$."
+        }
+      ],
+      "solution": "$13$, odpowiedź C.",
+      "trap": "Zaokrąglenie $13\\frac13$ w górę.",
+      "verify": "$a_{13}=1$, $a_{14}=-2$."
+    },
+    {
+      "id": "mp-ci-12",
+      "topic": "ciagi",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "arytmetyczny",
+      "question": "W ciągu arytmetycznym $(a_n)$ dane są $a_4=11$ i $a_9=31$. Wyznacz $a_1$ i różnicę $r$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie różnicy: $r=4$ (lub zapisanie poprawnego układu równań)."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie $a_1=-1$."
+        }
+      ],
+      "noPoints": [
+        "Różnica policzona jako $\\dfrac{31-11}{9}$ lub $\\dfrac{31-11}{4}$.",
+        "Podanie tylko jednej z dwóch liczb."
+      ],
+      "final": [
+        "a_1=-1",
+        "r=4"
+      ],
+      "hints": [
+        "Ile kroków jest od $a_4$ do $a_9$?"
+      ],
+      "idea": "Między dwoma znanymi wyrazami jest pięć jednakowych kroków. Z nich obliczymy $r$, a potem cofniemy się do początku.",
+      "steps": [
+        {
+          "text": "$a_9-a_4=5r$, czyli $31-11=20=5r$ i $r=4$.",
+          "why": "Liczba kroków to różnica numerów: $9-4=5$."
+        },
+        {
+          "text": "$a_1=a_4-3r=11-12=-1$",
+          "why": "Od czwartego do pierwszego cofamy się o trzy kroki."
+        }
+      ],
+      "solution": "Odpowiedź: $a_1=-1$, $r=4$.",
+      "trap": "Dzielenie przez $4$ lub $6$ zamiast przez $5$.",
+      "alt": {
+        "title": "układ równań",
+        "steps": [
+          {
+            "text": "$a_1+3r=11$ i $a_1+8r=31$. Odejmujemy: $5r=20$, $r=4$, $a_1=-1$.",
+            "why": "Każdy wyraz zapisujemy wzorem ogólnym."
+          }
+        ]
+      },
+      "verify": "$a_4=-1+3\\cdot 4=11$, $a_9=-1+8\\cdot 4=31$."
+    },
+    {
+      "id": "mp-ci-13",
+      "topic": "ciagi",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "geometryczny",
+      "question": "Liczby dodatnie $2,\\ x,\\ 18$ są (w podanej kolejności) kolejnymi wyrazami ciągu geometrycznego. Wtedy $x$ jest równe",
+      "options": [
+        "$10$",
+        "$36$",
+        "$9$",
+        "$6$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "To średnia arytmetyczna – pasuje do ciągu arytmetycznego.",
+        "1": "To $x^{2}$. Trzeba jeszcze spierwiastkować.",
+        "2": "$18:2=9$ to kwadrat ilorazu, a nie środkowy wyraz."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "rachunek",
+        "2": "wzor"
+      },
+      "hints": [
+        "$x^{2}=2\\cdot 18$"
+      ],
+      "idea": "Iloraz jest stały, więc $\\frac{x}{2}=\\frac{18}{x}$. Po pomnożeniu na krzyż wychodzi równanie na $x^{2}$.",
+      "steps": [
+        {
+          "text": "$x^{2}=2\\cdot 18=36$",
+          "why": "Kwadrat środkowego wyrazu to iloczyn sąsiadów."
+        },
+        {
+          "text": "$x=6$, bo $x>0$.",
+          "why": "Drugie rozwiązanie, $-6$, odrzucamy na podstawie treści."
+        }
+      ],
+      "solution": "$6$, odpowiedź D.",
+      "trap": "Użycie średniej arytmetycznej.",
+      "verify": "$2,6,18$ – każdy wyraz jest trzy razy większy od poprzedniego."
+    },
+    {
+      "id": "mp-ci-14",
+      "topic": "ciagi",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "geometryczny",
+      "question": "Każdemu ciągowi przyporządkuj poprawny opis.",
+      "scoring": "perItem",
+      "left": [
+        "$a_n=2n+5$",
+        "$a_n=2^{n}$",
+        "$a_n=n^{2}$"
+      ],
+      "right": [
+        "arytmetyczny o różnicy $2$",
+        "geometryczny o ilorazie $2$",
+        "geometryczny o ilorazie $5$",
+        "ani arytmetyczny, ani geometryczny"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "why": [
+        "Różnica to zawsze $2$, bo tyle stoi przy $n$.",
+        "Każdy wyraz jest $2$ razy większy od poprzedniego.",
+        "$1,4,9$: różnice $3$ i $5$, ilorazy $4$ i $2{,}25$ – ani stała różnica, ani stały iloraz."
+      ],
+      "mistakes": {
+        "0": "Różnica to zawsze $2$, bo tyle stoi przy $n$.",
+        "1": "Każdy wyraz jest $2$ razy większy od poprzedniego.",
+        "2": "$1,4,9$: różnice $3$ i $5$, ilorazy $4$ i $2{,}25$ – ani stała różnica, ani stały iloraz."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "2": "przypadek"
+      },
+      "hints": [
+        "Wypisz po trzy wyrazy każdego ciągu."
+      ],
+      "idea": "O typie ciągu decyduje to, jak powstaje kolejny wyraz: przez dodanie stałej, przez pomnożenie przez stałą czy inaczej.",
+      "steps": [
+        {
+          "text": "$a_n=2n+5$: $7,9,11$ – stała różnica $2$.",
+          "why": "Wzór liniowy zawsze daje ciąg arytmetyczny."
+        },
+        {
+          "text": "$a_n=2^{n}$: $2,4,8$ – stały iloraz $2$.",
+          "why": "$n$ w wykładniku daje mnożenie w każdym kroku."
+        },
+        {
+          "text": "$a_n=n^{2}$: $1,4,9$ – różnice $3,5$, ilorazy $4$ i $\\dfrac94$.",
+          "why": "Wystarczą trzy wyrazy, żeby wykluczyć oba typy."
+        }
+      ],
+      "solution": "1 – A, 2 – B, 3 – D.",
+      "trap": "Mylenie $n^{2}$ z $2^{n}$.",
+      "verify": "Kolejne wyrazy: $13$ (po $11$), $16$ (po $8$), $16$ (po $9$)."
+    },
+    {
+      "id": "mp-ci-15",
+      "topic": "ciagi",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "suma",
+      "question": "Oblicz sumę dziesięciu początkowych wyrazów ciągu arytmetycznego, w którym $a_1=3$ i $r=4$.",
+      "answer": [
+        "210"
+      ],
+      "answerDisplay": "$S_{10}=210$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "39",
+          "kind": "pytanie",
+          "text": "To $a_{10}$, a nie suma."
+        },
+        {
+          "value": "230",
+          "kind": "wzor",
+          "text": "Ostatni wyraz policzono z $10r$ zamiast z $9r$."
+        },
+        {
+          "value": "420",
+          "kind": "wzor",
+          "text": "Zapomniano podzielić przez $2$."
+        }
+      ],
+      "hints": [
+        "Najpierw oblicz $a_{10}$."
+      ],
+      "idea": "Suma to średnia pierwszego i ostatniego wyrazu razy liczba wyrazów. Potrzebny jest więc ostatni wyraz.",
+      "steps": [
+        {
+          "text": "$a_{10}=3+9\\cdot 4=39$",
+          "why": "Dziewięć kroków po $4$."
+        },
+        {
+          "text": "$S_{10}=\\dfrac{3+39}{2}\\cdot 10=21\\cdot 10=210$",
+          "why": "Pary z obu końców mają tę samą sumę, $42$."
+        }
+      ],
+      "solution": "Odpowiedź: $S_{10}=210$.",
+      "trap": "Podanie $a_{10}$ jako odpowiedzi.",
+      "verify": "$3+7+11+15+19=55$ i $23+27+31+35+39=155$. Razem $210$."
+    },
+    {
+      "id": "mp-ci-16",
+      "topic": "ciagi",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "arytmetyczny",
+      "question": "Liczby $x-1,\\ 2x,\\ 4x-3$ są (w podanej kolejności) kolejnymi wyrazami ciągu arytmetycznego. Oblicz $x$ i podaj te wyrazy.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie poprawnego równania, np. $4x=5x-4$."
+        },
+        {
+          "points": 1,
+          "text": "Podanie $x=4$ i wyrazów $3,8,13$."
+        }
+      ],
+      "noPoints": [
+        "Zastosowanie własności ciągu geometrycznego.",
+        "Podanie samego $x$, bez wyrazów ciągu."
+      ],
+      "final": [
+        "x=4",
+        "3",
+        "8",
+        "13"
+      ],
+      "hints": [
+        "Podwojony środkowy wyraz to suma skrajnych."
+      ],
+      "idea": "Własność trzech kolejnych wyrazów zamienia zadanie w jedno równanie.",
+      "steps": [
+        {
+          "text": "$2\\cdot 2x=(x-1)+(4x-3)$",
+          "why": "Środkowy wyraz jest średnią sąsiadów, więc jego podwojenie to ich suma."
+        },
+        {
+          "text": "$4x=5x-4$, więc $x=4$.",
+          "why": "Zwykłe równanie liniowe."
+        },
+        {
+          "text": "Wyrazy: $3,\\ 8,\\ 13$.",
+          "why": "Podstawiamy $x=4$ do każdego wyrażenia."
+        }
+      ],
+      "solution": "$x=4$, wyrazy: $3$, $8$, $13$",
+      "trap": "Zapis $2x=(x-1)+(4x-3)$, bez podwojenia lub dzielenia przez $2$.",
+      "alt": {
+        "title": "równe różnice",
+        "steps": [
+          {
+            "text": "$2x-(x-1)=(4x-3)-2x$, czyli $x+1=2x-3$ i $x=4$.",
+            "why": "Wprost z definicji: obie różnice są takie same."
+          }
+        ]
+      },
+      "verify": "$8-3=5$ i $13-8=5$."
+    },
+    {
+      "id": "mp-ci-17",
+      "topic": "ciagi",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "geometryczny",
+      "question": "W ciągu geometrycznym $(a_n)$ dane są $a_1=16$ i $q=-\\dfrac{1}{2}$. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Piąty wyraz tego ciągu jest równy $1$.",
+          "answer": true,
+          "why": "$16\\cdot\\left(-\\frac12\\right)^{4}=16\\cdot\\frac{1}{16}=1$."
+        },
+        {
+          "text": "Ciąg $(a_n)$ jest malejący.",
+          "answer": false,
+          "why": "Wyrazy $16,-8,4,-2$ raz maleją, raz rosną."
+        }
+      ],
+      "mistakes": {
+        "0": "$16\\cdot\\left(-\\frac12\\right)^{4}=16\\cdot\\frac{1}{16}=1$.",
+        "1": "Wyrazy $16,-8,4,-2$ raz maleją, raz rosną."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "przypadek"
+      },
+      "hints": [
+        "Wypisz pięć wyrazów."
+      ],
+      "idea": "Przy ujemnym ilorazie znaki się zmieniają, więc ciąg „skacze” i nie może być ani rosnący, ani malejący.",
+      "steps": [
+        {
+          "text": "$a_5=16\\cdot\\left(-\\dfrac12\\right)^{4}=16\\cdot\\dfrac{1}{16}=1$. Prawda.",
+          "why": "Parzysty wykładnik usuwa minus."
+        },
+        {
+          "text": "$16>-8$, ale $-8<4$. Fałsz.",
+          "why": "Ciąg malejący musi maleć w **każdym** kroku."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Sprawdzenie tylko dwóch pierwszych wyrazów.",
+      "verify": "$16,-8,4,-2,1$."
+    },
+    {
+      "id": "mp-ci-18",
+      "topic": "ciagi",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "zastosowania",
+      "question": "Wartość samochodu co roku maleje o $20\\%$. Nowy samochód kosztował $80\\,000$ zł. Po trzech latach jest wart",
+      "options": [
+        "$40\\,960$ zł",
+        "$32\\,000$ zł",
+        "$51\\,200$ zł",
+        "$640$ zł"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Odejmowano co roku $16\\,000$ zł. Spadek liczony jest jednak od aktualnej, coraz mniejszej wartości.",
+        "2": "To wartość po dwóch latach.",
+        "3": "Pomnożono przez $0{,}2^{3}$. Samochód **zachowuje** $80\\%$ wartości."
+      },
+      "mistakeKinds": {
+        "1": "wzor",
+        "2": "rachunek",
+        "3": "wzor"
+      },
+      "hints": [
+        "Jaka część wartości zostaje po każdym roku?"
+      ],
+      "idea": "Co roku mnożymy przez $0{,}8$, więc wartości w kolejnych latach tworzą ciąg geometryczny.",
+      "steps": [
+        {
+          "text": "Po roku zostaje $80\\%$ wartości, czyli mnożymy przez $0{,}8$.",
+          "why": "$100\\%-20\\%=80\\%$"
+        },
+        {
+          "text": "Po trzech latach: $80000\\cdot 0{,}8^{3}=80000\\cdot 0{,}512=40960$.",
+          "why": "Trzy lata to trzy mnożenia."
+        }
+      ],
+      "solution": "$40\\,960$ zł, odpowiedź A.",
+      "trap": "Odejmowanie $3\\cdot 20\\%=60\\%$ ceny początkowej.",
+      "verify": "$80000\\to 64000\\to 51200\\to 40960$."
+    },
+    {
+      "id": "mp-ci-19",
+      "topic": "ciagi",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "geometryczny",
+      "question": "W ciągu geometrycznym o wyrazach dodatnich $a_2=6$ i $a_4=54$. Oblicz $a_1$.",
+      "answer": [
+        "2"
+      ],
+      "answerDisplay": "$a_1=2$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "3",
+          "kind": "pytanie",
+          "text": "$3$ to iloraz ciągu. Pytanie dotyczy pierwszego wyrazu."
+        },
+        {
+          "value": "2/3",
+          "kind": "wzor",
+          "text": "Podzielono przez $9$, czyli przez $q^{2}$. Od $a_2$ do $a_1$ jest tylko jeden krok."
+        }
+      ],
+      "hints": [
+        "Od $a_2$ do $a_4$ mnożymy przez $q$ dwa razy."
+      ],
+      "idea": "Iloraz $\\frac{a_4}{a_2}$ to $q^{2}$, bo między tymi wyrazami są dwa kroki.",
+      "steps": [
+        {
+          "text": "$q^{2}=\\dfrac{54}{6}=9$, więc $q=3$.",
+          "why": "Wyrazy są dodatnie, dlatego odrzucamy $q=-3$."
+        },
+        {
+          "text": "$a_1=\\dfrac{a_2}{q}=\\dfrac{6}{3}=2$",
+          "why": "Cofamy się o jeden krok, czyli dzielimy."
+        }
+      ],
+      "solution": "Odpowiedź: $a_1=2$.",
+      "trap": "Przyjęcie $q=9$.",
+      "verify": "$2,6,18,54$."
+    },
+    {
+      "id": "mp-ci-20",
+      "topic": "ciagi",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "suma",
+      "question": "Suma $n$ początkowych wyrazów ciągu $(a_n)$ jest określona wzorem $S_n=n^{2}+2n$ dla $n\\ge 1$. Trzeci wyraz tego ciągu jest równy",
+      "options": [
+        "$15$",
+        "$7$",
+        "$8$",
+        "$5$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "To $S_3$, czyli suma trzech wyrazów.",
+        "2": "To $S_2$.",
+        "3": "To drugi wyraz: $S_2-S_1=8-3$."
+      },
+      "mistakeKinds": {
+        "0": "pytanie",
+        "2": "pytanie",
+        "3": "rachunek"
+      },
+      "hints": [
+        "$a_3=S_3-S_2$"
+      ],
+      "idea": "Suma trzech wyrazów minus suma dwóch wyrazów to dokładnie trzeci wyraz.",
+      "steps": [
+        {
+          "text": "$S_3=9+6=15$, $S_2=4+4=8$",
+          "why": "Podstawiamy $n=3$ i $n=2$."
+        },
+        {
+          "text": "$a_3=15-8=7$",
+          "why": "Od sumy z trzecim wyrazem odejmujemy sumę bez niego."
+        }
+      ],
+      "solution": "$7$, odpowiedź B.",
+      "trap": "Traktowanie wzoru na sumę jak wzoru na wyraz.",
+      "verify": "$a_1=S_1=3$, $a_2=5$, $a_3=7$. Suma: $15$."
+    },
+    {
+      "id": "mp-ci-21",
+      "topic": "ciagi",
+      "type": "open",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "zastosowania",
+      "question": "W pierwszym rzędzie amfiteatru jest $18$ miejsc, a w każdym następnym o $2$ miejsca więcej niż w poprzednim. Amfiteatr ma $25$ rzędów.\n\na) Ile miejsc jest w ostatnim rzędzie?\nb) Ile miejsc jest w całym amfiteatrze?\nc) W którym rzędzie jest dokładnie $40$ miejsc?",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie $a_{25}=66$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie sumy: $1050$."
+        },
+        {
+          "points": 1,
+          "text": "Wyznaczenie numeru rzędu: $12$."
+        }
+      ],
+      "noPoints": [
+        "Ostatni rząd policzony jako $18+25\\cdot 2$.",
+        "Suma policzona jako $18\\cdot 25$."
+      ],
+      "final": [
+        "66",
+        "1050",
+        "12"
+      ],
+      "hints": [
+        "Liczby miejsc w rzędach tworzą ciąg arytmetyczny."
+      ],
+      "idea": "„O tyle samo więcej” oznacza ciąg arytmetyczny. Pytania dotyczą kolejno: wyrazu, sumy i numeru wyrazu.",
+      "steps": [
+        {
+          "text": "$a_1=18$, $r=2$, $n=25$",
+          "why": "Zapisujemy dane w języku ciągu."
+        },
+        {
+          "text": "a) $a_{25}=18+24\\cdot 2=66$",
+          "why": "Od pierwszego do dwudziestego piątego rzędu są $24$ kroki."
+        },
+        {
+          "text": "b) $S_{25}=\\dfrac{18+66}{2}\\cdot 25=42\\cdot 25=1050$",
+          "why": "Średnia liczba miejsc w rzędzie razy liczba rzędów."
+        },
+        {
+          "text": "c) $18+(n-1)\\cdot 2=40$, więc $n-1=11$ i $n=12$.",
+          "why": "Szukamy numeru wyrazu równego $40$."
+        }
+      ],
+      "solution": "a) $66$, b) $1050$, c) w $12$. rzędzie",
+      "trap": "Odpowiedź „w $11$. rzędzie”. Jedenaście to liczba kroków, a nie numer.",
+      "verify": "$a_{12}=18+22=40$."
+    },
+    {
+      "id": "mp-ci-22",
+      "topic": "ciagi",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "ciag",
+      "question": "Ciąg $(a_n)$ jest określony wzorem $a_n=\\dfrac{n+6}{n}$ dla $n\\ge 1$. Ile wyrazów tego ciągu jest liczbami całkowitymi?",
+      "options": [
+        "$1$",
+        "$3$",
+        "$4$",
+        "$6$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Całkowity jest nie tylko pierwszy wyraz.",
+        "1": "Pominięto któryś z dzielników liczby $6$. Dzielniki to $1,2,3,6$.",
+        "3": "Dla $n=4$ mamy $\\frac{10}{4}=2{,}5$ – nie każdy wyraz do szóstego jest całkowity."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "przypadek",
+        "3": "wzor"
+      },
+      "hints": [
+        "$\\dfrac{n+6}{n}=1+\\dfrac{6}{n}$"
+      ],
+      "idea": "Po rozdzieleniu ułamka widać, że o całkowitości decyduje tylko $\\frac6n$, czyli to, czy $n$ dzieli $6$.",
+      "steps": [
+        {
+          "text": "$\\dfrac{n+6}{n}=\\dfrac{n}{n}+\\dfrac{6}{n}=1+\\dfrac{6}{n}$",
+          "why": "Dzielimy każdy składnik licznika przez $n$."
+        },
+        {
+          "text": "$n$ musi być dzielnikiem liczby $6$: $1,2,3,6$.",
+          "why": "Tylko wtedy $\\frac6n$ jest całkowite."
+        }
+      ],
+      "solution": "$4$, odpowiedź C.",
+      "trap": "Sprawdzenie tylko kilku pierwszych wyrazów i pominięcie $n=6$.",
+      "verify": "$a_1=7$, $a_2=4$, $a_3=3$, $a_6=2$."
+    },
+    {
+      "id": "mp-ci-28",
+      "topic": "ciagi",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "rekurencja",
+      "question": "Ciąg $(a_n)$ jest określony następująco: $a_1=2$ oraz $a_{n+1}=3a_n-1$ dla każdego $n\\ge 1$. Czwarty wyraz tego ciągu jest równy",
+      "options": [
+        "$14$",
+        "$41$",
+        "$11$",
+        "$122$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "To trzeci wyraz. Potrzebny jest jeszcze jeden krok.",
+        "2": "Wstawiono $n=4$ do wyrażenia $3n-1$. We wzorze stoi jednak poprzedni **wyraz**, a nie numer.",
+        "3": "To piąty wyraz – o jeden krok za daleko."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "2": "odczyt",
+        "3": "przypadek"
+      },
+      "hints": [
+        "Oblicz po kolei $a_2$, $a_3$ i $a_4$."
+      ],
+      "idea": "Ten wzór nie podaje wyrazu od razu. Mówi, jak z poprzedniego wyrazu zrobić następny, więc idziemy krok po kroku.",
+      "steps": [
+        {
+          "text": "$a_2=3\\cdot 2-1=5$",
+          "why": "Dla $n=1$ wzór brzmi $a_2=3a_1-1$."
+        },
+        {
+          "text": "$a_3=3\\cdot 5-1=14$",
+          "why": "Teraz poprzednim wyrazem jest $5$."
+        },
+        {
+          "text": "$a_4=3\\cdot 14-1=41$",
+          "why": "Jeszcze jeden krok według tej samej reguły."
+        }
+      ],
+      "solution": "$41$, odpowiedź B.",
+      "trap": "Wstawianie numeru zamiast poprzedniego wyrazu.",
+      "verify": "$2,5,14,41$: każda liczba to trzy razy poprzednia minus jeden."
+    },
+    {
+      "id": "mp-ci-23",
+      "topic": "ciagi",
+      "type": "open",
+      "difficulty": 3,
+      "points": 4,
+      "lesson": "geometryczny",
+      "question": "Trzy liczby dodatnie tworzą ciąg arytmetyczny, a ich suma jest równa $15$. Jeżeli pierwszą liczbę zwiększymy o $1$, drugą o $1$, a trzecią o $4$, to otrzymane liczby (w tej samej kolejności) utworzą ciąg geometryczny. Wyznacz te trzy liczby.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie liczb za pomocą jednej niewiadomej, np. $5-r,5,5+r$."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie warunku ciągu geometrycznego: $36=(6-r)(9+r)$."
+        },
+        {
+          "points": 1,
+          "text": "Rozwiązanie równania: $r=3$ lub $r=-6$."
+        },
+        {
+          "points": 1,
+          "text": "Podanie liczb $2,5,8$ z uzasadnionym odrzuceniem drugiego przypadku."
+        }
+      ],
+      "noPoints": [
+        "Odgadnięta trójka bez uzasadnienia, że jest jedyna.",
+        "Pozostawienie w odpowiedzi także $11,5,-1$."
+      ],
+      "final": [
+        "2",
+        "5",
+        "8"
+      ],
+      "hints": [
+        "Oznacz wyrazy: $5-r,\\ 5,\\ 5+r$. Skąd wiadomo, że środkowy to $5$?",
+        "W ciągu geometrycznym $a_2^{2}=a_1\\cdot a_3$."
+      ],
+      "idea": "Suma trzech wyrazów ciągu arytmetycznego to trzy razy wyraz środkowy. Zostaje jedna niewiadoma, $r$, i jeden warunek.",
+      "steps": [
+        {
+          "text": "Suma trzech wyrazów to $3a_2=15$, więc $a_2=5$. Liczby: $5-r,\\ 5,\\ 5+r$.",
+          "why": "$-r$ i $+r$ się znoszą, dlatego taki zapis jest wygodny."
+        },
+        {
+          "text": "Po zmianach: $6-r,\\ 6,\\ 9+r$.",
+          "why": "Dodajemy kolejno $1$, $1$ i $4$."
+        },
+        {
+          "text": "$6^{2}=(6-r)(9+r)$, czyli $36=54-3r-r^{2}$.",
+          "why": "Kwadrat środkowego wyrazu ciągu geometrycznego to iloczyn sąsiadów."
+        },
+        {
+          "text": "$r^{2}+3r-18=0$, $\\Delta=9+72=81$, więc $r=3$ lub $r=-6$.",
+          "why": "Rozwiązujemy równanie kwadratowe."
+        },
+        {
+          "text": "Dla $r=3$: $2,5,8$. Dla $r=-6$: $11,5,-1$ – odrzucamy, bo $-1$ nie jest dodatnie.",
+          "why": "Sprawdzamy oba przypadki z warunkiem z treści."
+        }
+      ],
+      "solution": "Odpowiedź: $2$, $5$, $8$.",
+      "trap": "Nieodrzucenie drugiego rozwiązania albo odrzucenie go tylko dlatego, że $r<0$. Powodem jest ujemny wyraz.",
+      "verify": "$2+5+8=15$. Po zmianach: $3,6,12$ – iloraz $2$."
+    },
+    {
+      "id": "mp-ci-24",
+      "topic": "ciagi",
+      "type": "open",
+      "difficulty": 3,
+      "points": 2,
+      "lesson": "arytmetyczny",
+      "question": "Ciąg $(a_n)$ jest określony wzorem $a_n=5n-7$ dla $n\\ge 1$. Wykaż, że jest to ciąg arytmetyczny.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie $a_{n+1}=5(n+1)-7$ i różnicy $a_{n+1}-a_n$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie, że różnica jest równa $5$, i wniosek, że nie zależy od $n$."
+        }
+      ],
+      "noPoints": [
+        "Sprawdzenie kilku konkretnych wyrazów.",
+        "Zapis $a_{n+1}=5n+1-7$ (brak nawiasu)."
+      ],
+      "final": [],
+      "hints": [
+        "Oblicz różnicę $a_{n+1}-a_n$."
+      ],
+      "idea": "Trzeba pokazać, że różnica **dowolnych** dwóch kolejnych wyrazów jest stała. Kilka pierwszych wyrazów nie wystarczy.",
+      "steps": [
+        {
+          "text": "$a_{n+1}=5(n+1)-7=5n-2$",
+          "why": "W miejsce $n$ wstawiamy $n+1$, koniecznie w nawiasie."
+        },
+        {
+          "text": "$a_{n+1}-a_n=(5n-2)-(5n-7)=5$",
+          "why": "Nawias przy odejmowaniu zmienia $-7$ na $+7$."
+        },
+        {
+          "text": "Różnica jest równa $5$ dla każdego $n\\ge 1$ i nie zależy od $n$. Ciąg jest więc arytmetyczny, co kończy dowód.",
+          "why": "To dokładnie definicja ciągu arytmetycznego."
+        }
+      ],
+      "solution": "$a_{n+1}-a_n=5$ dla każdego $n\\ge 1$.",
+      "trap": "Obliczenie $a_2-a_1$ i $a_3-a_2$ i uznanie tego za dowód.",
+      "verify": "$-2,3,8,13$ – różnice równe $5$."
+    },
+    {
+      "id": "mp-ci-25",
+      "topic": "ciagi",
+      "type": "open",
+      "difficulty": 3,
+      "points": 3,
+      "lesson": "suma",
+      "question": "Oblicz sumę wszystkich liczb naturalnych dwucyfrowych podzielnych przez $4$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Wskazanie pierwszego i ostatniego wyrazu ($12$ i $96$) oraz różnicy $4$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie liczby wyrazów: $22$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie sumy: $1188$."
+        }
+      ],
+      "noPoints": [
+        "Wliczenie liczb $8$ lub $100$.",
+        "Suma dla $n=21$."
+      ],
+      "final": [
+        "1188"
+      ],
+      "hints": [
+        "Jaka jest najmniejsza, a jaka największa taka liczba? Ile ich jest?"
+      ],
+      "idea": "Liczby podzielne przez $4$ idą co $4$, więc tworzą ciąg arytmetyczny. Trzeba znaleźć początek, koniec i liczbę wyrazów.",
+      "steps": [
+        {
+          "text": "Pierwsza: $12$, ostatnia: $96$, różnica: $4$.",
+          "why": "$8$ jest jednocyfrowe, a $100$ trzycyfrowe."
+        },
+        {
+          "text": "$12+(n-1)\\cdot 4=96$, więc $n-1=21$ i $n=22$.",
+          "why": "Z wzoru na ostatni wyraz wyznaczamy liczbę wyrazów."
+        },
+        {
+          "text": "$S_{22}=\\dfrac{12+96}{2}\\cdot 22=54\\cdot 22=1188$",
+          "why": "Średnia skrajnych wyrazów razy ich liczba."
+        }
+      ],
+      "solution": "Odpowiedź: $1188$.",
+      "trap": "Przyjęcie $21$ wyrazów. Dwadzieścia jeden to liczba kroków.",
+      "alt": {
+        "title": "wyłączenie czwórki",
+        "steps": [
+          {
+            "text": "$12+16+\\ldots+96=4(3+4+\\ldots+24)$",
+            "why": "Każdy składnik dzieli się przez $4$."
+          },
+          {
+            "text": "$3+4+\\ldots+24=\\dfrac{3+24}{2}\\cdot 22=297$, a $4\\cdot 297=1188$.",
+            "why": "Od $3$ do $24$ są $22$ liczby."
+          }
+        ]
+      },
+      "verify": "Liczb podzielnych przez $4$ do $99$ jest $24$, bez $4$ i $8$ zostają $22$."
+    },
+    {
+      "id": "mp-ci-26",
+      "topic": "ciagi",
+      "type": "single",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "zastosowania",
+      "question": "Na lokatę wpłacono pewną kwotę z roczną kapitalizacją odsetek. Po roku było na niej $2100$ zł, a po trzech latach $2315{,}25$ zł. Roczne oprocentowanie tej lokaty jest równe",
+      "options": [
+        "$10{,}25\\%$",
+        "$5{,}125\\%$",
+        "$2{,}5\\%$",
+        "$5\\%$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "To wzrost za **dwa** lata: $1{,}05^{2}=1{,}1025$.",
+        "1": "Podzielono wzrost dwuletni przez $2$. Przy procencie składanym trzeba pierwiastkować.",
+        "2": "Dla $2{,}5\\%$ po dwóch latach byłoby tylko około $2206$ zł."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "2": "rachunek"
+      },
+      "hints": [
+        "Od pierwszego do trzeciego roku kwotę pomnożono dwa razy przez tę samą liczbę."
+      ],
+      "idea": "Stany lokaty tworzą ciąg geometryczny. Znamy pierwszy i trzeci stan, więc iloraz podniesiony do kwadratu to ich stosunek.",
+      "steps": [
+        {
+          "text": "$q^{2}=\\dfrac{2315{,}25}{2100}=1{,}1025$",
+          "why": "Między stanami są dwa lata, czyli dwa mnożenia."
+        },
+        {
+          "text": "$q=\\sqrt{1{,}1025}=1{,}05$",
+          "why": "Bierzemy pierwiastek dodatni, bo kwoty są dodatnie."
+        },
+        {
+          "text": "Oprocentowanie: $5\\%$.",
+          "why": "Mnożnik $1{,}05$ to wzrost o $5\\%$."
+        }
+      ],
+      "solution": "$5\\%$, odpowiedź D.",
+      "trap": "Dzielenie wzrostu na pół zamiast pierwiastkowania.",
+      "verify": "$2100\\cdot 1{,}05=2205$, a $2205\\cdot 1{,}05=2315{,}25$."
+    },
+    {
+      "id": "mp-ci-27",
+      "topic": "ciagi",
+      "type": "truefalse",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "geometryczny",
+      "question": "Ciąg $(a_n)$ jest geometryczny, ma wyrazy dodatnie i iloraz $q\\ne 1$. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Ciąg $b_n=a_n^{2}$ jest geometryczny o ilorazie $q^{2}$.",
+          "answer": true,
+          "why": "$\\frac{b_{n+1}}{b_n}=\\left(\\frac{a_{n+1}}{a_n}\\right)^{2}=q^{2}$."
+        },
+        {
+          "text": "Ciąg $c_n=a_n+1$ jest geometryczny.",
+          "answer": false,
+          "why": "Np. $1,2,4$ po dodaniu jedynki to $2,3,5$ – ilorazy $1{,}5$ i około $1{,}67$."
+        }
+      ],
+      "mistakes": {
+        "0": "$\\frac{b_{n+1}}{b_n}=\\left(\\frac{a_{n+1}}{a_n}\\right)^{2}=q^{2}$.",
+        "1": "Np. $1,2,4$ po dodaniu jedynki to $2,3,5$ – ilorazy $1{,}5$ i około $1{,}67$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor"
+      },
+      "hints": [
+        "Sprawdź na ciągu $1,2,4$, a potem uzasadnij ogólnie."
+      ],
+      "idea": "Ciąg geometryczny „lubi” mnożenie i potęgowanie, ale dodanie stałej psuje równe proporcje.",
+      "steps": [
+        {
+          "text": "$\\dfrac{b_{n+1}}{b_n}=\\dfrac{a_{n+1}^{2}}{a_n^{2}}=q^{2}$ – stałe. Prawda.",
+          "why": "Potęga ilorazu to iloraz potęg."
+        },
+        {
+          "text": "Dla $a_n$: $1,2,4$ mamy $c_n$: $2,3,5$, a $\\dfrac32\\ne\\dfrac53$. Fałsz.",
+          "why": "Jeden kontrprzykład wystarcza."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Przeniesienie własności ciągu arytmetycznego (tam dodanie stałej nic nie psuje).",
+      "verify": "Kwadraty: $1,4,16$ – iloraz $4=2^{2}$."
+    }
+  ]
+}

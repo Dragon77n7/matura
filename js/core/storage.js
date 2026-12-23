@@ -71,6 +71,7 @@ export function saveAttempt(attempt) {
 export function deleteAllData() {
   localStorage.removeItem(KEY);
   localStorage.removeItem(KEY + '.draft');
+  localStorage.removeItem(KEY + '.szkice');
 }
 
 // ---------- przeczytane lekcje ----------
@@ -94,14 +95,24 @@ export function getReadLessons(subjectId) {
 
 // ---------- niedokończony test (odświeżenie strony nie kasuje odpowiedzi) ----------
 
+// Każdy test ma osobny szkic, więc rozpoczęcie innego testu nie kasuje zaczętej matury.
+
+function loadDrafts() {
+  try { return JSON.parse(localStorage.getItem(KEY + '.szkice')) || {}; } catch { return {}; }
+}
+function storeDrafts(drafts) {
+  try { localStorage.setItem(KEY + '.szkice', JSON.stringify(drafts)); } catch { /* pomiń */ }
+}
 export function saveDraft(draft) {
-  try { localStorage.setItem(KEY + '.draft', JSON.stringify(draft)); } catch { /* pomiń */ }
+  storeDrafts({ ...loadDrafts(), [`${draft.subjectId}/${draft.testId}`]: draft });
 }
-export function getDraft() {
-  try { return JSON.parse(localStorage.getItem(KEY + '.draft')); } catch { return null; }
+export function getDraft(subjectId, testId) {
+  return loadDrafts()[`${subjectId}/${testId}`] || null;
 }
-export function clearDraft() {
-  localStorage.removeItem(KEY + '.draft');
+export function clearDraft(subjectId, testId) {
+  const drafts = loadDrafts();
+  delete drafts[`${subjectId}/${testId}`];
+  storeDrafts(drafts);
 }
 
 // ---------- ustawienia i seria dni ----------

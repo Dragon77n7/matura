@@ -21,9 +21,12 @@ Potrzebny jest **Node.js** (masz go już zainstalowanego).
 ## Testy
 
 ```
-npm test          # sprawdza pliki z zadaniami, sprawdzanie odpowiedzi i analizę (ok. 1000 sprawdzeń)
-npm run test:ui   # otwiera ukrytą przeglądarkę Chrome/Edge, przeklikuje całą aplikację, robi zrzuty do tests/zrzuty/
+npm test          # sprawdza dane, rozwiązuje wszystkie zadania drugi raz niezależnie, sprawdza analizę i powtórki
+npm run test:ui   # (ui.mjs, ui-matura.mjs, ui-dzialy.mjs) otwiera ukrytą przeglądarkę Chrome/Edge, przeklikuje całą aplikację, robi zrzuty do tests/zrzuty/
 ```
+
+Szybciej: uruchom testy przeglądarki równocześnie, każdy w osobnym oknie terminala:
+`node tests/ui.mjs`, `node tests/ui-matura.mjs`, `node tests/ui-dzialy.mjs --czesc=1/2`, `node tests/ui-dzialy.mjs --czesc=2/2`.
 
 **Po każdym dodaniu zadań uruchom `npm test`** – wyłapie literówki w danych (np. zły numer odpowiedzi, brakujący `$`).
 
@@ -42,16 +45,23 @@ js/router.js            przełączanie ekranów (#/adres)
 js/core/                logika BEZ wyglądu (łatwa do testowania):
    answer-parser.js       odczyt odpowiedzi typu „2√3”, „3/4”, „12π”
    checker.js             sprawdzanie zadań i punktacja
-   analysis.js            analiza wyniku, mocne/słabe działy, zalecenia
+   analysis.js            analiza wyniku: działy, trudność, zadania zamknięte/otwarte, zalecenia
+   plan.js                plan nauki (sekcje lekcji + numery zadań), powtarzające się rodzaje błędów
+   review.js              powtórki rozłożone w czasie (1, 3, 7, 14, 30 dni)
    storage.js             zapis w przeglądarce (później: konto w chmurze)
    data.js                wczytywanie plików JSON
 js/ui/                  elementy wyglądu: zadanie, wykresy, pomocnicze funkcje
 js/views/               ekrany: start, przedmiot, test, ćwiczenia, wyniki, CKE, prywatność
 data/subjects.json      lista przedmiotów
 data/<przedmiot>/       topics.json (działy), tasks.json (zadania), tests.json (testy)
+data/<przedmiot>/zadania/ duże banki zadań – jeden plik na dział (pole tasksFile w topics.json)
 data/<przedmiot>/lekcje/ lekcje powtórkowe – jeden plik na dział (<id działu>.json)
 js/core/expr.js         odczyt zapisu matematycznego ucznia (wyrażenia, równania, przedziały)
 js/core/step-check.js   asystent zadań otwartych: sprawdzanie kroków i propozycja punktów
+js/ui/graph.js          rysunki SVG (wykresy, szkice) opisane w plikach danych
+js/ui/widgets.js        interaktywne wykresy z suwakami
+js/ui/solution.js       układ rozwiązania: idea, rysunek, kroki, błędy, inny sposób, sprawdzenie
+js/core/mistakes.js     lista rodzajów błędów (znak, wzór, przypadek…)
 vendor/katex/           biblioteka do wzorów matematycznych (lokalna kopia)
 tests/                  testy automatyczne
 ```
@@ -107,7 +117,32 @@ Pola zależne od typu:
 
 Uczeń może wpisać krótką odpowiedź jako: `3/4`, `0,75`, `2√3`, `2sqrt(3)`, `12π`, `x = 4`, a kilka wartości oddziela średnikiem: `-2; 5`.
 
-Żeby zadanie trafiło do testu, dopisz jego `id` w `tests.json`. W ćwiczeniach według działów pojawia się samo.
+Żeby zadanie trafiło do testu diagnozującego, dopisz jego `id` w `tests.json` (pole `taskIds`). W ćwiczeniach według działów pojawia się samo.
+To inny zestaw zadań? Nadaj testowi nowe `id`, żeby wyniki starego i nowego nie były porównywane.
+
+**Próbna matura** ma w `tests.json` pole `"type": "mock"` i własny plik (`"tasksFile": "zadania/matura-1.json"`). Jej zadania nie pojawiają się
+w ćwiczeniach. `npm run test:zadania` pilnuje budowy arkusza: 180 minut, 20–25 zadań zamkniętych za 25 pkt i 7–14 otwartych za 25 pkt
+(krótka odpowiedź liczy się jako otwarte), wszystkie działy, bez zadań z `"extra": true`. Niezależne rozwiązania: `tests/odpowiedzi/matura-1.mjs`.
+
+## Rozbudowane zadania (nowy format)
+
+Dział z polem `"tasksFile"` w `topics.json` ma własny plik w `zadania/` (wzór: `zadania/funkcja-kwadratowa.json`).
+Oprócz pól z tabeli wyżej każde zadanie ma tam:
+
+| pole | znaczenie |
+|---|---|
+| `idea` | „Co tu się dzieje?” – 1–2 zdania o pomyśle |
+| `steps` | lista `{ "text": "co robimy", "why": "dlaczego" }` |
+| `trap`, `verify` | typowy błąd w tym zadaniu; jak sprawdzić wynik |
+| `alt` | inny sposób: `{ "title", "steps" }` (opcjonalnie) |
+| `graph`, `solutionGraph` | rysunek przy treści / w rozwiązaniu – opis pól na początku `js/ui/graph.js` |
+| `lesson` | `id` sekcji lekcji, do której prowadzi link |
+| `mistakeKinds` / `kind` | rodzaj błędu z `js/core/mistakes.js` |
+| `final`, `noPoints` | zadania otwarte: wyniki końcowe (dla testu) i lista „za to nie ma punktu” |
+
+Do każdego zadania dopisz **niezależne rozwiązanie** w `tests/odpowiedzi/<dział>.mjs`. Komenda `npm run test:zadania`
+porówna je z danymi, sprawdzi, czy zadania zamknięte mają dokładnie jedną poprawną odpowiedź,
+i przeliczy rachunki w wyjaśnieniach.
 
 ## Asystent sprawdzania zadań otwartych
 
@@ -163,9 +198,13 @@ Rodzaje sekcji (pole `type`):
 | `formulas` | `title`, `items: [{ name, formula, note }]` | karty wzorów (trafiają też na stronę „Wzory”) |
 | `table` | `title`, `head`, `rows`, `note` | tabela |
 | `example` | `title`, `problem`, `steps`, `answer` | przykład z rozwiązaniem do odkrycia |
+| `widget` | `title`, `body`, `widget` | wykres z suwakami (nazwy w `js/ui/widgets.js`) |
+| `quiz` | `title`, `items: [{ question, options, answer, why }]` | mini-sprawdzian; `why` ma wyjaśnienie dla każdej odpowiedzi |
+| `exam` | `title`, `body` | „Na maturze to wygląda tak” |
 | `traps` | `title`, `items` | typowe pułapki |
 | `summary` | `title`, `items` | podsumowanie |
 
+Sekcje mogą mieć `id` (adres `#/lekcja/<przedmiot>/<dział>/<id>`), a `text` i `example` – rysunek `graph`.
 W polu `body` pusta linia (`\n\n`) zaczyna nowy akapit, wiersz zaczynający się od `- ` to punkt listy, a `**tekst**` to pogrubienie.
 Pole `formula` piszesz w LaTeX **bez** znaków dolara; w pozostałych polach wzory są między dwoma znakami dolara, np. `$x^{2}$`.
 Po zmianach uruchom `npm test` – sprawdzi każdy wzór, czy KaTeX potrafi go wyświetlić.

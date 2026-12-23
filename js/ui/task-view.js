@@ -5,23 +5,28 @@ import { LETTERS, STATUS_LABEL } from '../core/checker.js';
 import { evaluate, splitValues } from '../core/answer-parser.js';
 import { analyzeSolution, proposeScore } from '../core/step-check.js';
 import { tokenize, parseSegment, segmentLatex } from '../core/expr.js';
+import { graphSVG } from './graph.js';
+import { solutionBody } from './solution.js';
 
-const TYPE_LABEL = {
+export const TYPE_LABEL = {
   single: 'Zadanie zamknięte',
   truefalse: 'Prawda / fałsz',
   matching: 'Dopasowanie',
   short: 'Krótka odpowiedź',
   open: 'Zadanie otwarte',
 };
-const DIFFICULTY = ['', 'łatwe', 'średnie', 'trudne'];
+export const DIFFICULTY = ['', 'łatwe', 'średnie', 'trudne'];
 
-/** Wiersz nagłówka: numer zadania, typ, trudność i punkty. */
-export function taskMeta(task, number, topicName) {
+/** Etykieta treści spoza informatora CKE (pole „extra” w danych). Takich zadań nie ma w próbnych maturach. */
+export const EXTRA_CHIP = ' <span class="chip chip--extra" title="Tego tematu nie ma w wymaganiach CKE dla poziomu podstawowego">ponad wymagania CKE</span>';
+
+/** Wiersz nagłówka: numer zadania, typ, trudność i punkty. exam – próbna matura: bez trudności (na maturze też jej nie widać). */
+export function taskMeta(task, number, topicName, { exam = false } = {}) {
   return `<div class="task__meta">
     ${number ? `<span class="task__no">Zadanie ${number}.</span>` : ''}
     <span class="chip">${esc(TYPE_LABEL[task.type])}</span>
-    <span class="chip chip--diff${task.difficulty}" title="Poziom trudności">${DIFFICULTY[task.difficulty]}</span>
-    <span class="chip">${pts(task.points)}</span>
+    ${exam ? '' : `<span class="chip chip--diff${task.difficulty}" title="Poziom trudności">${DIFFICULTY[task.difficulty]}</span>`}
+    <span class="chip">${pts(task.points)}</span>${task.extra ? EXTRA_CHIP : ''}
     ${topicName ? `<span class="task__topic">${esc(topicName)}</span>` : ''}
   </div>`;
 }
@@ -120,7 +125,7 @@ export function taskBody(task, answer, opts = {}) {
     }
   }
 
-  return `<div class="task__question">${rich(task.question)}</div>${controls}`;
+  return `<div class="task__question">${rich(task.question)}</div>${task.graph ? graphSVG(task.graph) : ''}${controls}`;
 }
 
 // Przyciski symboli pod polem rozwiązania zadania otwartego.
@@ -272,16 +277,23 @@ export function correctAnswerHTML(task) {
 }
 
 /** Rozwiązanie wzorcowe z wyjaśnieniem krok po kroku. */
-export function solutionHTML(task, { open = false } = {}) {
+export function solutionHTML(task, { open = false, lessonBase = '' } = {}) {
   return `<details class="solution" ${open ? 'open' : ''}>
     <summary>Rozwiązanie krok po kroku</summary>
-    <ol class="steps">${(task.steps || []).map((s) => `<li>${rich(s)}</li>`).join('')}</ol>
-    <p class="solution__final"><b>Podsumowanie:</b> ${rich(task.solution)}</p>
+    ${solutionBody(task)}
+    ${lessonLink(task, lessonBase)}
   </details>`;
 }
 
+/** Link do fragmentu lekcji, którego dotyczy zadanie (nowa karta, żeby nie stracić miejsca w ćwiczeniach). */
+function lessonLink(task, lessonBase) {
+  if (!task.lesson || !lessonBase) return '';
+  return `<p class="solution__lesson"><a href="${esc(`${lessonBase}/${task.topic}/${task.lesson}`)}" target="_blank" rel="noopener">📖 Powtórz ten fragment lekcji</a></p>`;
+}
+
 /** Ramka z informacją zwrotną po sprawdzeniu zadania. */
-export function feedbackHTML(task, result) {
+/** lessonBase – początek adresu lekcji przedmiotu, np. „#/lekcja/matematyka-podstawowa” (opcjonalnie). */
+export function feedbackHTML(task, result, { lessonBase = '' } = {}) {
   const cls = { correct: 'ok', partial: 'mid', wrong: 'bad', empty: 'bad', unreadable: 'mid' }[result.status];
   const icon = { ok: '✓', mid: '◐', bad: '✗' }[cls];
   const extra = result.status === 'unreadable'
@@ -293,7 +305,7 @@ export function feedbackHTML(task, result) {
     ${extra}
     ${task.type !== 'open' && result.status !== 'correct' ? `<p>Poprawna odpowiedź: ${correctAnswerHTML(task)}</p>` : ''}
     ${result.mistakes.map((m) => `<p class="feedback__mistake"><b>Typowy błąd:</b> ${rich(m)}</p>`).join('')}
-    ${solutionHTML(task, { open: result.status !== 'correct' })}
+    ${solutionHTML(task, { open: result.status !== 'correct', lessonBase })}
   </div>`;
 }
 
@@ -308,15 +320,18 @@ export function selfScoreHTML(task, answer) {
     ${proposal?.available ? `<p class="assist__proposal">🤖 Propozycja asystenta: <b>${proposal.points}/${task.points} pkt</b>.
       Kryteria, które znalazł w Twoim zapisie, są już zaznaczone. Sprawdź je i popraw, jeśli czegoś nie zrozumiał
       (np. rozumowania opisanego słowami albo rysunku na kartce).</p>` : ''}
-    <div class="selfscore__model"><b>Rozwiązanie wzorcowe:</b> ${rich(task.solution)}</div>
-    <ol class="steps">${(task.steps || []).map((s) => `<li>${rich(s)}</li>`).join('')}</ol>
+    <h3>Rozwiązanie wzorcowe</h3>
+    ${solutionBody(task)}
     <fieldset class="criteria">
-      <legend>Kryteria oceniania – zaznacz te, które spełnia Twoje rozwiązanie:</legend>
+      <legend>Zasady oceniania (0–${task.points} pkt) – zaznacz to, co jest w Twoim rozwiązaniu:</legend>
       ${task.criteria.map((c, i) => `<label class="criterion">
         <input type="checkbox" data-criterion="${i}" ${ticked[i] ? 'checked' : ''}>
-        <span><b>${pts(c.points)}</b> – ${rich(c.text)}${proposal?.met[i] ? ' <span class="chip chip--auto">🤖 wykrył asystent</span>' : ''}</span>
+        <span><b>${c.points === 1 ? `${i + 1}. punkt` : pts(c.points)}</b> – ${rich(c.text)}${proposal?.met[i] ? ' <span class="chip chip--auto">🤖 wykrył asystent</span>' : ''}</span>
       </label>`).join('')}
     </fieldset>
+    ${task.noPoints?.length ? `<div class="no-points"><p class="sol-box__title">Za to nie ma punktu:</p>
+      <ul>${task.noPoints.map((x) => `<li>${rich(x)}</li>`).join('')}</ul></div>` : ''}
+    ${task.idea ? '<p class="muted small">Inna poprawna metoda daje tyle samo punktów – liczy się, jak daleko doprowadza do wyniku.</p>' : ''}
     <p class="muted small">Oceniaj uczciwie – tylko wtedy analiza pokaże, co naprawdę trzeba powtórzyć.</p>
   </div>`;
 }

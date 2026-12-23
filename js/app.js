@@ -4,7 +4,7 @@ import { getSettings, setSetting } from './core/storage.js';
 import { homeView } from './views/home.js';
 import { subjectView } from './views/subject.js';
 import { testView } from './views/test.js';
-import { practiceView } from './views/practice.js';
+import { practiceView, reviewView } from './views/practice.js';
 import { resultsView } from './views/results.js';
 import { ckeView, privacyView } from './views/static.js';
 import { lessonView, formulasView } from './views/lesson.js';
@@ -14,8 +14,11 @@ route('/', homeView);
 route('/przedmiot/:subject', subjectView);
 route('/test/:subject/:test', testView);
 route('/cwicz/:subject/:topic', practiceView);
+route('/cwicz/:subject/:topic/:picked', practiceView); // tylko wybrane numery zadań, np. 4-7-12 (z planu nauki)
+route('/powtorki/:subject', reviewView);
 route('/wynik/:id', resultsView);
 route('/lekcja/:subject/:topic', lessonView);
+route('/lekcja/:subject/:topic/:section', lessonView); // od razu przewija do sekcji o tym id
 route('/wzory/:subject', formulasView);
 route('/arkusze', ckeView);
 route('/prywatnosc', privacyView);

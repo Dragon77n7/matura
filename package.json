@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node tests/sprawdz.mjs",
-    "test:ui": "node tests/ui.mjs"
+    "test": "node tests/sprawdz.mjs && node tests/zadania.mjs",
+    "test:zadania": "node tests/zadania.mjs",
+    "test:ui": "node tests/ui.mjs && node tests/ui-matura.mjs && node tests/ui-dzialy.mjs"
   }
 }

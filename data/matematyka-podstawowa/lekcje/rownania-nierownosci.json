@@ -1,29 +1,286 @@
 {
   "topic": "rownania-nierownosci",
   "title": "Równania i nierówności",
-  "minutes": 30,
-  "intro": "Rozwiązać równanie to znaleźć wszystkie liczby, które je spełniają. Na maturze pojawiają się równania liniowe, kwadratowe, wielomianowe, wymierne, z wartością bezwzględną oraz układy równań. Każdy typ ma swój prosty schemat.",
+  "minutes": 80,
+  "intro": "Równanie to pytanie: dla jakich liczb ta równość jest prawdziwa? Wszystkie metody z tej lekcji opierają się na dwóch pomysłach. Pierwszy: rób to samo po obu stronach. Drugi: iloczyn jest zerem tylko wtedy, gdy zerem jest któryś czynnik.",
   "sections": [
     {
       "type": "definition",
       "title": "Podstawowe pojęcia",
       "term": "Rozwiązanie równania",
-      "body": "**Rozwiązanie** (pierwiastek) równania to liczba, która po wstawieniu w miejsce niewiadomej daje zdanie prawdziwe. Na przykład $x=4$ jest rozwiązaniem równania $2x-3=5$, bo $2\\cdot 4-3=5$.\n\n- Równanie może mieć jedno rozwiązanie, kilka, nieskończenie wiele (**tożsamościowe**, np. $x+1=1+x$) albo żadnego (**sprzeczne**, np. $x+1=x$).\n- **Rozwiązanie nierówności** to zwykle cały przedział liczb.\n- **Równania równoważne** mają te same rozwiązania. Dodanie tej samej liczby do obu stron albo pomnożenie obu stron przez liczbę różną od zera daje równanie równoważne.\n- Zawsze możesz **sprawdzić** wynik, wstawiając go do równania – to najprostszy sposób na wyłapanie błędu."
+      "body": "Liczba, która po wstawieniu za niewiadomą daje **prawdziwą równość**. Dlatego każdy wynik możesz sam sprawdzić.\n\nRównanie może mieć jedno rozwiązanie, kilka, nieskończenie wiele (**tożsamość**, np. $x+x=2x$) albo żadnego (**równanie sprzeczne**, np. $x=x+1$)."
     },
     {
       "type": "text",
-      "title": "Równania i nierówności liniowe",
-      "body": "Przenosimy niewiadome na jedną stronę, liczby na drugą (przy przenoszeniu **zmieniamy znak**) i dzielimy przez współczynnik przy $x$.\n\nW nierównościach obowiązuje jedna dodatkowa zasada: **mnożąc lub dzieląc przez liczbę ujemną, odwracamy zwrot nierówności** ($<$ na $>$, $\\le$ na $\\ge$).\n\nZbiór rozwiązań nierówności zapisujemy przedziałem:\n- $x>2$ to $(2,+\\infty)$ – nawias okrągły, bo $2$ nie należy,\n- $x\\le -1$ to $(-\\infty,-1]$ – nawias kwadratowy, bo $-1$ należy,\n- przy $\\infty$ nawias jest zawsze okrągły."
+      "id": "liniowe",
+      "title": "Równania liniowe – zasada wagi",
+      "body": "Wyobraź sobie wagę w równowadze. Jeśli z obu szal zdejmiesz tyle samo, równowaga zostanie. To samo wolno robić z równaniem: dodać, odjąć, pomnożyć lub podzielić obie strony przez tę samą liczbę (przy mnożeniu i dzieleniu – **różną od zera**).\n\nSkąd „przenoszenie ze zmianą znaku”? W równaniu $x-7=5$ dodajemy $7$ do obu stron. Po lewej $-7$ znika, po prawej pojawia się $+7$. Wygląda to tak, jakby siódemka przeszła na drugą stronę i zmieniła znak.\n\n**Kolejność:** usuń ułamki (pomnóż przez wspólny mianownik), usuń nawiasy, zbierz $x$ po jednej stronie, podziel przez współczynnik.\n\nCo, jeśli $x$ zniknie? Gdy zostanie $0=0$, pasuje każda liczba. Gdy zostanie np. $0=3$ (fałsz), rozwiązań nie ma."
+    },
+    {
+      "type": "example",
+      "level": 1,
+      "title": "Przykład 1 – równanie z ułamkami",
+      "problem": "Rozwiąż równanie $\\dfrac{x}{2}-\\dfrac{x-1}{3}=1$.",
+      "idea": "Mnożymy przez $6$, żeby pozbyć się obu mianowników.",
+      "steps": [
+        {
+          "text": "$3x-2(x-1)=6$",
+          "why": "Mnożymy **każdy** składnik, także jedynkę. Licznik $x-1$ bierzemy w nawias."
+        },
+        {
+          "text": "$3x-2x+2=6$",
+          "why": "Minus zmienia oba znaki."
+        },
+        {
+          "text": "$x=4$",
+          "why": "Odejmujemy $2$."
+        }
+      ],
+      "answer": "$x=4$"
     },
     {
       "type": "text",
-      "title": "Równania wielomianowe – iloczyn równy zero",
-      "body": "Najważniejsza zasada: **iloczyn jest równy zero wtedy, gdy co najmniej jeden czynnik jest zerem**.\n\nDlatego równanie wyższego stopnia rozkładamy na czynniki (lekcja „Wyrażenia algebraiczne”) i każdy czynnik przyrównujemy do zera. Na przykład $x(x-3)(2x+1)=0$ daje $x=0$ lub $x=3$ lub $x=-\\frac12$.\n\n**Nie dziel** obu stron przez $x$ – zgubisz rozwiązanie $x=0$."
+      "id": "nierownosci",
+      "title": "Nierówności liniowe i oś liczbowa",
+      "body": "Rozwiązujemy je jak równania, z jednym wyjątkiem: **przy mnożeniu lub dzieleniu przez liczbę ujemną zmienia się zwrot**.\n\nDlaczego? Wiemy, że $2<5$. Po pomnożeniu przez $-1$ dostajemy $-2$ i $-5$, a na osi $-2$ leży **na prawo** od $-5$. Mnożenie przez liczbę ujemną odbija oś jak w lustrze, więc kolejność się odwraca.\n\nRozwiązaniem jest zwykle cały przedział:\n\n- znak ostry ($<$, $>$): nawias okrągły, pusta kropka,\n- znak nieostry ($\\le$, $\\ge$): nawias kwadratowy, pełna kropka,\n- przy $\\pm\\infty$ zawsze nawias okrągły.",
+      "graph": {
+        "kind": "axis",
+        "x": [
+          -4,
+          6
+        ],
+        "ranges": [
+          {
+            "from": -2,
+            "to": 3,
+            "closedLeft": true,
+            "closedRight": false
+          }
+        ],
+        "alt": "Oś z przedziałem od -2 włącznie do 3 bez końca",
+        "caption": "Przedział [−2, 3): liczba −2 należy do zbioru, a 3 nie."
+      }
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 2 – zmiana zwrotu",
+      "problem": "Rozwiąż nierówność $5-3x<11$.",
+      "idea": "Zostawiamy wyraz z $x$ i dzielimy przez liczbę ujemną.",
+      "graph": {
+        "kind": "axis",
+        "x": [
+          -5,
+          5
+        ],
+        "ranges": [
+          {
+            "from": -2,
+            "closedLeft": false
+          }
+        ],
+        "alt": "Oś z przedziałem od -2 w prawo"
+      },
+      "steps": [
+        {
+          "text": "$-3x<6$",
+          "why": "Odejmujemy $5$."
+        },
+        {
+          "text": "$x>-2$",
+          "why": "Dzielimy przez $-3$, więc $<$ zmienia się w $>$."
+        },
+        {
+          "text": "$x\\in(-2,+\\infty)$",
+          "why": "Nierówność ostra – nawias okrągły."
+        }
+      ],
+      "answer": "$x\\in(-2,+\\infty)$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Równanie $3x+1=3x-4$",
+          "options": [
+            "ma rozwiązanie $x=0$",
+            "ma nieskończenie wiele rozwiązań",
+            "nie ma rozwiązań"
+          ],
+          "answer": 2,
+          "why": [
+            "Dla $x=0$: $1$ i $-4$ to różne liczby.",
+            "Tak byłoby, gdyby po skróceniu $3x$ zostały równe liczby.",
+            "Po odjęciu $3x$ zostaje $1=-4$ (fałsz)."
+          ]
+        },
+        {
+          "question": "$-x<4$ to inaczej",
+          "options": [
+            "$x>-4$",
+            "$x<-4$",
+            "$x>4$"
+          ],
+          "answer": 0,
+          "why": [
+            "Mnożymy przez $-1$ i zmieniamy zwrot.",
+            "Zwrot nie został zmieniony.",
+            "Zmieniono zwrot, ale nie znak liczby."
+          ]
+        }
+      ]
     },
     {
       "type": "text",
+      "id": "wielomianowe",
+      "title": "Iloczyn równy zero",
+      "body": "Jeżeli pomnożysz dwie liczby różne od zera, wynik nigdy nie będzie zerem. Dlatego\n\n$$A\\cdot B=0\\iff A=0\\ \\text{ lub }\\ B=0$$\n\n(strzałka w obie strony znaczy „dokładnie wtedy, gdy”)\n\nTo najważniejsza metoda dla równań wyższych stopni:\n\n1. Przenieś wszystko na **jedną stronę**, po drugiej ma zostać $0$.\n2. Rozłóż lewą stronę na czynniki. Na maturze podstawowej wielomian jest zwykle już zapisany jako iloczyn albo wystarczy wyłączyć $x$ przed nawias.\n3. Przyrównaj **każdy** czynnik do zera.\n\n**Nigdy nie dziel przez $x$.** Równanie $x^{2}=2x$ po podzieleniu daje $x=2$ i gubi rozwiązanie $x=0$. Poprawnie: $x^{2}-2x=0$, czyli $x(x-2)=0$.\n\nZasada działa tylko dla **zera**. Z $(x-1)(x-2)=6$ nie wynika, że któryś nawias jest równy $6$."
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 3 – grupowanie",
+      "problem": "Rozwiąż równanie $x^{3}-3x^{2}-4x+12=0$.",
+      "idea": "Cztery wyrazy grupujemy w pary.",
+      "graph": {
+        "x": [
+          -3.5,
+          4.5
+        ],
+        "y": [
+          -5,
+          14
+        ],
+        "curves": [
+          {
+            "f": "x^3-3x^2-4x+12"
+          }
+        ],
+        "points": [
+          {
+            "x": -2,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "alt": "Wykres przecinający oś Ox w punktach -2, 2 i 3"
+      },
+      "steps": [
+        {
+          "text": "$x^{2}(x-3)-4(x-3)=0$",
+          "why": "Z drugiej pary wyłączamy $-4$, żeby nawiasy były takie same."
+        },
+        {
+          "text": "$(x-3)(x^{2}-4)=0$, czyli $(x-3)(x-2)(x+2)=0$",
+          "why": "Wyłączamy wspólny nawias i rozkładamy różnicę kwadratów."
+        },
+        {
+          "text": "$x=3$ lub $x=2$ lub $x=-2$",
+          "why": "Każdy czynnik przyrównujemy do zera."
+        }
+      ],
+      "answer": "$x\\in\\{-2,\\ 2,\\ 3\\}$",
+      "extra": true
+    },
+    {
+      "type": "text",
+      "id": "wymierne",
       "title": "Równania wymierne",
-      "body": "Równanie z niewiadomą w mianowniku rozwiązujemy w trzech krokach:\n- **Dziedzina**: mianownik $\\ne 0$.\n- Mnożymy obie strony przez mianownik (lub „na krzyż”, gdy są dwa ułamki).\n- Sprawdzamy, czy wynik należy do dziedziny. Jeśli nie – odrzucamy go."
+      "body": "Niewiadoma jest w mianowniku, więc zaczynamy od **założeń**: mianownik różny od zera.\n\n1. Zapisz założenia.\n2. Pomnóż obie strony przez mianownik (albo „na krzyż”, gdy ułamek równa się ułamkowi).\n3. Rozwiąż otrzymane równanie.\n4. **Odrzuć** liczby niezgodne z założeniami.\n\nSzczególny przypadek: $\\dfrac{A}{B}=0$. Ułamek jest zerem, gdy $A=0$ i jednocześnie $B\\ne 0$. Pizza podzielona między ludzi daje zero kawałków tylko wtedy, gdy pizzy nie ma."
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 4 – fałszywe rozwiązanie",
+      "problem": "Rozwiąż równanie $\\dfrac{x^{2}-x}{x-1}=0$.",
+      "idea": "Licznik ma być zerem, a mianownik nie.",
+      "steps": [
+        {
+          "text": "Założenie: $x\\ne 1$.",
+          "why": "Dla $x=1$ mianownik jest zerem."
+        },
+        {
+          "text": "$x^{2}-x=x(x-1)=0$, więc $x=0$ lub $x=1$.",
+          "why": "Szukamy miejsc zerowych licznika."
+        },
+        {
+          "text": "Odrzucamy $x=1$. Zostaje $x=0$.",
+          "why": "$1$ nie należy do dziedziny."
+        }
+      ],
+      "answer": "$x=0$",
+      "extra": true
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Równanie $x^{2}=5x$ ma rozwiązania",
+          "options": [
+            "tylko $5$",
+            "$0$ i $5$",
+            "$-5$ i $5$"
+          ],
+          "answer": 1,
+          "why": [
+            "Zgubione zero przez podzielenie przez $x$.",
+            "$x(x-5)=0$.",
+            "To rozwiązania równania $x^{2}=25$."
+          ]
+        },
+        {
+          "question": "Równanie $\\dfrac{x-2}{x+3}=0$ ma rozwiązanie",
+          "options": [
+            "$2$",
+            "$-3$",
+            "$2$ i $-3$"
+          ],
+          "answer": 0,
+          "why": [
+            "Licznik jest zerem, a mianownik to $5$.",
+            "Wtedy mianownik jest zerem.",
+            "$-3$ trzeba wykluczyć."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "wartosc-bezwzgledna",
+      "title": "Wartość bezwzględna jako odległość",
+      "body": "$|x|$ to odległość liczby $x$ od zera na osi. Odległość nie bywa ujemna, więc $|5|=5$ i $|-5|=5$.\n\nPodobnie $|x-2|$ to odległość liczby $x$ od **dwójki**, a $|x+4|=|x-(-4)|$ – od liczby $-4$.\n\nRównanie $|x-2|=5$ czytamy: *jakie liczby leżą o $5$ od dwójki?* Idziemy w prawo ($7$) i w lewo ($-3$).\n\nRachunkowo: $|A|=r$ dla $r>0$ daje dwa równania: $A=r$ lub $A=-r$. Dla $r=0$ jest jedno rozwiązanie, a dla $r<0$ żadnego.",
+      "graph": {
+        "kind": "axis",
+        "x": [
+          -5,
+          9
+        ],
+        "points": [
+          {
+            "x": -3,
+            "label": "−3"
+          },
+          {
+            "x": 2,
+            "label": "2"
+          },
+          {
+            "x": 7,
+            "label": "7"
+          }
+        ],
+        "alt": "Oś z liczbami -3, 2 i 7",
+        "caption": "Liczby −3 i 7 leżą w tej samej odległości (5) od liczby 2."
+      }
     },
     {
       "type": "formulas",
@@ -31,106 +288,259 @@
       "items": [
         {
           "name": "Definicja",
-          "formula": "|x|=\\begin{cases} x, & x\\ge 0\\\\ -x, & x<0\\end{cases}",
-          "note": "Interpretacja: $|x-a|$ to **odległość** liczb $x$ i $a$ na osi liczbowej."
+          "formula": "|x|=\\begin{cases}x&\\text{dla }x\\ge 0\\\\-x&\\text{dla }x<0\\end{cases}"
         },
         {
           "name": "Równanie",
-          "formula": "|x-a|=r\\iff x=a-r\\ \\text{ lub }\\ x=a+r",
-          "note": "Dla $r>0$. Gdy $r<0$ – brak rozwiązań."
+          "formula": "|A|=r\\iff A=r\\ \\text{ lub }\\ A=-r",
+          "note": "Dla $r>0$."
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "level": 1,
+      "title": "Przykład 5 – równanie z wartością bezwzględną",
+      "problem": "Rozwiąż równanie $|x+4|=1$.",
+      "idea": "Szukamy liczb odległych o $1$ od liczby $-4$.",
+      "steps": [
+        {
+          "text": "$x+4=1$ lub $x+4=-1$",
+          "why": "W środku może stać $1$ albo $-1$."
         },
         {
-          "name": "Nierówność „mniejsze”",
-          "formula": "|x-a|<r\\iff a-r<x<a+r",
-          "note": "Punkty bliżej niż $r$ od $a$ – jeden przedział."
+          "text": "$x=-3$ lub $x=-5$",
+          "why": "Odejmujemy $4$."
+        }
+      ],
+      "answer": "$x=-5$ lub $x=-3$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "$|x+3|$ to odległość liczby $x$ od",
+          "options": [
+            "$3$",
+            "$-3$",
+            "zera"
+          ],
+          "answer": 1,
+          "why": [
+            "To byłoby $|x-3|$.",
+            "$x+3=x-(-3)$.",
+            "To byłoby samo $|x|$."
+          ]
         },
         {
-          "name": "Nierówność „większe”",
-          "formula": "|x-a|>r\\iff x<a-r\\ \\text{ lub }\\ x>a+r",
-          "note": "Punkty dalej niż $r$ od $a$ – dwa przedziały."
+          "question": "Ile rozwiązań ma równanie $|x|=0$?",
+          "options": [
+            "jedno",
+            "dwa",
+            "zero"
+          ],
+          "answer": 0,
+          "why": [
+            "Tylko zero leży w odległości $0$ od zera.",
+            "$0$ i $-0$ to ta sama liczba.",
+            "Rozwiązaniem jest $x=0$."
+          ]
         }
       ]
     },
     {
       "type": "text",
+      "id": "uklady",
       "title": "Układy równań",
-      "body": "Układ dwóch równań liniowych z dwiema niewiadomymi rozwiązujemy:\n- **metodą podstawiania** – z jednego równania wyznaczamy $y$ (lub $x$) i wstawiamy do drugiego,\n- **metodą przeciwnych współczynników** – mnożymy równania tak, żeby po dodaniu jedna niewiadoma zniknęła.\n\nInterpretacja: każde równanie to prosta, a rozwiązanie to **punkt przecięcia** prostych. Proste równoległe – brak rozwiązań (układ sprzeczny); proste pokrywające się – nieskończenie wiele rozwiązań."
+      "body": "Jedno równanie z dwiema niewiadomymi, np. $x+y=5$, ma nieskończenie wiele rozwiązań. Drugie równanie wybiera spośród nich parę, która spełnia **oba warunki naraz**. Na wykresie to punkt przecięcia dwóch prostych.\n\n**Podstawianie:** wyznacz jedną niewiadomą i wstaw do drugiego równania. Wygodne, gdy przy którejś literze stoi $1$ lub $-1$.\n\n**Przeciwne współczynniki:** pomnóż równania tak, żeby przy jednej literze stały liczby przeciwne, i dodaj stronami.\n\nMożliwe są trzy sytuacje:\n\n- jedna para – proste się przecinają,\n- brak rozwiązań (układ **sprzeczny**) – proste równoległe,\n- nieskończenie wiele (układ **nieoznaczony**) – ta sama prosta.",
+      "graph": {
+        "x": [
+          -2,
+          7
+        ],
+        "y": [
+          -2,
+          6
+        ],
+        "curves": [
+          {
+            "f": "5-x"
+          },
+          {
+            "f": "x-1",
+            "style": "alt"
+          }
+        ],
+        "points": [
+          {
+            "x": 3,
+            "y": 2,
+            "label": "(3, 2)",
+            "pos": "e"
+          }
+        ],
+        "alt": "Dwie proste przecinające się w punkcie (3, 2)",
+        "caption": "Proste x + y = 5 oraz x − y = 1 przecinają się w punkcie (3, 2)."
+      }
     },
     {
       "type": "example",
-      "title": "Przykład 1 – nierówność liniowa",
-      "problem": "Rozwiąż nierówność $2(x-3)\\ge 5x+3$.",
+      "level": 2,
+      "title": "Przykład 6 – przeciwne współczynniki",
+      "problem": "Rozwiąż układ $\\begin{cases}3x+2y=4\\\\5x-4y=14\\end{cases}$",
+      "idea": "Przy $y$ stoją $2$ i $-4$, więc pierwsze równanie mnożymy przez $2$.",
       "steps": [
-        "Wymnażamy nawias: $2x-6\\ge 5x+3$.",
-        "Przenosimy: $2x-5x\\ge 3+6$, czyli $-3x\\ge 9$.",
-        "Dzielimy przez $-3$ i **odwracamy zwrot**: $x\\le -3$."
+        {
+          "text": "$6x+4y=8$",
+          "why": "Mnożymy całe równanie, także prawą stronę."
+        },
+        {
+          "text": "Dodajemy: $11x=22$, więc $x=2$.",
+          "why": "$4y$ i $-4y$ się znoszą."
+        },
+        {
+          "text": "$6+2y=4$, więc $y=-1$.",
+          "why": "Wstawiamy $x=2$ do pierwszego równania."
+        }
       ],
-      "answer": "$x\\in(-\\infty,-3]$"
+      "answer": "$x=2$, $y=-1$"
+    },
+    {
+      "type": "text",
+      "id": "tekstowe",
+      "title": "Zadania tekstowe",
+      "body": "Trudność leży zwykle w tłumaczeniu z polskiego na matematykę. Pomaga stały schemat:\n\n1. **Oznacz niewiadomą** i zapisz, co znaczy i w jakiej jednostce.\n2. **Wyraź** przez nią pozostałe wielkości.\n3. Znajdź w treści zdanie, które mówi, że coś jest **równe** czemuś – to jest równanie.\n4. Rozwiąż i **odrzuć** wyniki bez sensu (ujemna prędkość, pół człowieka).\n5. Przeczytaj pytanie jeszcze raz i odpowiedz dokładnie na nie.\n\nPułapki językowe: „o $3$ większa” to dodawanie, „$3$ **razy** większa” to mnożenie. Zdanie „$a$ jest o $5$ mniejsze od $b$” to $a=b-5$."
     },
     {
       "type": "example",
-      "title": "Przykład 2 – równanie wielomianowe",
-      "problem": "Rozwiąż równanie $x^{3}-2x^{2}-9x+18=0$.",
+      "level": 3,
+      "title": "Przykład 7 – wspólna składka",
+      "problem": "Grupa osób miała złożyć się po równo na prezent za $360$ zł. Trzy osoby zrezygnowały, więc każda z pozostałych zapłaciła o $10$ zł więcej. Ile osób było na początku?",
+      "idea": "Porównujemy dwie składki: planowaną i rzeczywistą.",
       "steps": [
-        "Grupujemy: $x^{2}(x-2)-9(x-2)=0$.",
-        "Wyłączamy $(x-2)$: $(x-2)(x^{2}-9)=0$, czyli $(x-2)(x-3)(x+3)=0$.",
-        "Każdy czynnik przyrównujemy do zera: $x=2$, $x=3$, $x=-3$."
+        {
+          "text": "$n$ – liczba osób na początku, $n>3$. Składki: $\\dfrac{360}{n}$ i $\\dfrac{360}{n-3}$.",
+          "why": "Koszt dzielimy przez liczbę płacących."
+        },
+        {
+          "text": "$\\dfrac{360}{n-3}-\\dfrac{360}{n}=10$",
+          "why": "Druga składka jest o $10$ zł większa."
+        },
+        {
+          "text": "$360n-360(n-3)=10n(n-3)$, czyli $1080=10n^{2}-30n$.",
+          "why": "Mnożymy przez $n(n-3)$."
+        },
+        {
+          "text": "$n^{2}-3n-108=0$, $\\Delta=9+432=441$, $n=\\dfrac{3+21}{2}=12$.",
+          "why": "Drugie rozwiązanie, $-9$, odrzucamy, bo liczba osób jest dodatnia."
+        }
       ],
-      "answer": "$x\\in\\{-3,\\,2,\\,3\\}$"
+      "answer": "$12$ osób"
     },
     {
       "type": "example",
-      "title": "Przykład 3 – równanie wymierne",
-      "problem": "Rozwiąż równanie $\\dfrac{x+1}{x-2}=3$.",
+      "level": 3,
+      "title": "Przykład 8 – liczba dwucyfrowa",
+      "problem": "Suma cyfr liczby dwucyfrowej jest równa $9$. Po przestawieniu cyfr liczba zwiększa się o $27$. Znajdź tę liczbę.",
+      "idea": "Liczba o cyfrach $d$ i $j$ to $10d+j$, a nie $dj$.",
       "steps": [
-        "Dziedzina: $x\\ne 2$.",
-        "Mnożymy obie strony przez $(x-2)$: $x+1=3x-6$.",
-        "$-2x=-7$, więc $x=\\dfrac{7}{2}$.",
-        "$\\dfrac72\\ne 2$, więc rozwiązanie należy do dziedziny."
+        {
+          "text": "$d+j=9$ oraz $10j+d=10d+j+27$.",
+          "why": "Po przestawieniu cyfra jedności staje się cyfrą dziesiątek."
+        },
+        {
+          "text": "Drugie równanie: $9j-9d=27$, czyli $j-d=3$.",
+          "why": "Porządkujemy i dzielimy przez $9$."
+        },
+        {
+          "text": "Dodajemy do $j+d=9$: $2j=12$, więc $j=6$ i $d=3$.",
+          "why": "Metoda przeciwnych współczynników."
+        }
       ],
-      "answer": "$x=\\dfrac{7}{2}$"
+      "answer": "$36$ (sprawdzenie: $63-36=27$)"
     },
     {
-      "type": "example",
-      "title": "Przykład 4 – układ równań",
-      "problem": "Rozwiąż układ $\\begin{cases} x+y=5\\\\ 2x-y=1\\end{cases}$",
-      "steps": [
-        "Dodajemy równania stronami – $y$ się redukuje: $3x=6$, więc $x=2$.",
-        "Wstawiamy do pierwszego równania: $2+y=5$, więc $y=3$.",
-        "Sprawdzenie w drugim: $2\\cdot 2-3=1$. Zgadza się."
-      ],
-      "answer": "$x=2$, $y=3$"
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Równanie $|x-1|=-2$",
+          "options": [
+            "ma rozwiązanie $-1$",
+            "ma dwa rozwiązania",
+            "nie ma rozwiązań"
+          ],
+          "answer": 2,
+          "why": [
+            "$|-1-1|=2$, a nie $-2$.",
+            "Tak byłoby dla $|x-1|=2$.",
+            "Odległość nie może być ujemna."
+          ]
+        },
+        {
+          "question": "„Liczba $a$ jest o $4$ mniejsza od liczby $b$” to",
+          "options": [
+            "$a=4-b$",
+            "$a=b-4$",
+            "$a=\\dfrac{b}{4}$"
+          ],
+          "answer": 1,
+          "why": [
+            "Od $b$ odejmujemy $4$, a nie odwrotnie.",
+            "Mniejsza liczba to większa pomniejszona o $4$.",
+            "To „cztery **razy** mniejsza”."
+          ]
+        },
+        {
+          "question": "Układ $x+y=2$ i $x+y=5$",
+          "options": [
+            "jest sprzeczny",
+            "ma jedno rozwiązanie",
+            "ma nieskończenie wiele rozwiązań"
+          ],
+          "answer": 0,
+          "why": [
+            "Ta sama suma nie może być równa $2$ i $5$.",
+            "Proste są równoległe i się nie przecinają.",
+            "Tak byłoby, gdyby prawe strony były równe."
+          ]
+        }
+      ]
     },
     {
-      "type": "example",
-      "title": "Przykład 5 – wartość bezwzględna",
-      "problem": "Rozwiąż nierówność $|x-3|\\le 2$.",
-      "steps": [
-        "Szukamy liczb, których odległość od $3$ jest najwyżej $2$.",
-        "$3-2\\le x\\le 3+2$, czyli $1\\le x\\le 5$."
-      ],
-      "answer": "$x\\in[1,5]$"
+      "type": "exam",
+      "id": "na-maturze",
+      "title": "Na maturze to wygląda tak",
+      "body": "To jeden z najczęściej sprawdzanych działów.\n\n- **Zadania zamknięte (zwykle po 1 pkt):** nierówność liniowa z ułamkami, równanie wielomianowe w postaci iloczynowej, liczba rozwiązań układu.\n- **Zadanie otwarte na 2–3 pkt:** równanie lub nierówność z ułamkami, układ równań, dowód nierówności.\n- **Zadanie tekstowe:** układ równań lub równanie, często połączone z procentami albo geometrią.\n\nW zadaniach wymiernych jeden z „kandydatów” bardzo często odpada przez dziedzinę. Zapisanie założeń kosztuje pięć sekund, a ratuje punkt."
     },
     {
       "type": "traps",
+      "id": "pulapki",
       "title": "Typowe pułapki",
       "items": [
-        "Dzielenie nierówności przez liczbę ujemną – **zawsze** odwróć zwrot.",
-        "Dzielenie równania przez $x$ gubi rozwiązanie $x=0$. Wyłączaj $x$ przed nawias.",
-        "Równanie wymierne: wynik spoza dziedziny trzeba odrzucić.",
-        "$x^{2}=9$ ma **dwa** rozwiązania: $3$ i $-3$.",
-        "W przedziale nawias kwadratowy oznacza, że koniec należy do zbioru; przy $\\infty$ zawsze nawias okrągły."
+        "**Zwrot nierówności.** Zmienia się przy mnożeniu i dzieleniu przez liczbę ujemną.",
+        "**Dzielenie przez $x$.** Gubi rozwiązanie $x=0$. Wyłączaj przed nawias.",
+        "**$x^{2}=9$ i tylko $x=3$.** Jest jeszcze $-3$.",
+        "**Brak założeń** w równaniu wymiernym.",
+        "**Mnożenie tylko jednej strony** przez wspólny mianownik.",
+        "**Jeden przypadek** w równaniu z wartością bezwzględną.",
+        "**Iloczyn równy liczbie innej niż zero.** Wtedy trzeba wymnożyć i przenieść wszystko na jedną stronę.",
+        "**Odpowiedź nie na to pytanie.** W zadaniu tekstowym wróć do treści."
       ]
     },
     {
       "type": "summary",
+      "id": "podsumowanie",
       "title": "Podsumowanie",
       "items": [
-        "Liniowe: przenieś, uprość, podziel (w nierównościach uważaj na znak).",
-        "Wielomianowe: rozłóż na czynniki, każdy czynnik $=0$.",
-        "Wymierne: dziedzina → pomnóż przez mianownik → sprawdź dziedzinę.",
-        "$|x-a|$ to odległość od $a$.",
-        "Układ równań: podstawianie albo przeciwne współczynniki; rozwiązanie = punkt przecięcia prostych."
+        "Rób to samo po obu stronach. Dziel tylko przez liczbę różną od zera.",
+        "Nierówność: liczba ujemna przy dzieleniu zmienia zwrot.",
+        "Równanie wielomianowe: wszystko na jedną stronę, rozkład, każdy czynnik do zera.",
+        "Równanie wymierne: założenia, mnożenie, odrzucenie liczb spoza dziedziny.",
+        "$|x-a|$ to odległość $x$ od $a$, więc równanie ma zwykle dwa rozwiązania.",
+        "Układ: podstawianie albo przeciwne współczynniki, wynik to para.",
+        "Zadanie tekstowe: oznaczenia, równanie, sprawdzenie sensu, odpowiedź."
       ]
     }
   ]

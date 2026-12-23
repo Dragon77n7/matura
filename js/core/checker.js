@@ -32,12 +32,14 @@ export function isEmpty(task, answer) {
  *   points, max,
  *   status: 'correct' (dobrze) | 'partial' (częściowo) | 'wrong' (źle) | 'empty' (brak) | 'unreadable' (nieczytelne),
  *   mistakes: [tekst, ...]  – opisy typowych błędów pasujących do tej odpowiedzi,
+ *   kinds: [id, ...]        – rodzaje tych błędów (patrz mistakes.js), potrzebne do analizy powtarzających się błędów
  *   wrongItems: [numer,...] – dla P/F i dopasowań: które wiersze są błędne
  * }
  */
 export function checkTask(task, answer) {
   const max = task.points;
-  const result = { points: 0, max, status: 'wrong', mistakes: [], wrongItems: [] };
+  const result = { points: 0, max, status: 'wrong', mistakes: [], kinds: [], wrongItems: [] };
+  const addKind = (kind) => { if (kind && !result.kinds.includes(kind)) result.kinds.push(kind); };
 
   if (isEmpty(task, answer)) {
     result.status = 'empty';
@@ -52,6 +54,7 @@ export function checkTask(task, answer) {
       } else {
         const m = task.mistakes?.[String(answer)];
         if (m) result.mistakes.push(m);
+        addKind(task.mistakeKinds?.[String(answer)]);
       }
       return result;
     }
@@ -73,6 +76,7 @@ export function checkTask(task, answer) {
         // P/F: błędy przypisane do numeru zdania; dopasowanie: do numeru pozycji z lewej
         const m = task.mistakes?.[String(i)];
         if (m && !result.mistakes.includes(m)) result.mistakes.push(m);
+        addKind(task.mistakeKinds?.[String(i)]);
       }
       return result;
     }
@@ -90,7 +94,7 @@ export function checkTask(task, answer) {
       }
       // Szukaj znanego typowego błędu o tej samej wartości.
       for (const m of task.mistakes || []) {
-        if (compareValues(answer, splitValues(m.value)).ok) { result.mistakes.push(m.text); break; }
+        if (compareValues(answer, splitValues(m.value)).ok) { result.mistakes.push(m.text); addKind(m.kind); break; }
       }
       // Oczekiwana wartość dokładna (np. 2√3), a uczeń wpisał bliskie przybliżenie dziesiętne.
       if (!result.mistakes.length) {

@@ -1,0 +1,1499 @@
+{
+  "subjectId": "matematyka-podstawowa",
+  "topic": "rownania-nierownosci",
+  "tasks": [
+    {
+      "id": "mp-rn-01",
+      "topic": "rownania-nierownosci",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "liniowe",
+      "question": "Rozwiązaniem równania $3x-7=2x+5$ jest liczba",
+      "options": [
+        "$12$",
+        "$-2$",
+        "$2$",
+        "$-12$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Liczba $-7$ została przeniesiona bez zmiany znaku: $x=5-7$.",
+        "2": "Pomylone znaki przy przenoszeniu obu liczb.",
+        "3": "Dobra wartość, zły znak. Wstaw wynik do równania: $-43$ i $-19$ to nie to samo."
+      },
+      "mistakeKinds": {
+        "1": "znak",
+        "2": "znak",
+        "3": "znak"
+      },
+      "hints": [
+        "Przenieś wyrazy z $x$ na lewą stronę, a liczby na prawą. Przy przenoszeniu zmieniamy znak."
+      ],
+      "idea": "Równanie jest jak waga: jeśli po obu stronach zrobimy to samo, równowaga zostaje. Chcemy, żeby po jednej stronie został sam $x$.",
+      "steps": [
+        {
+          "text": "Odejmujemy $2x$ od obu stron: $x-7=5$.",
+          "why": "Dzięki temu $x$ jest tylko po lewej stronie."
+        },
+        {
+          "text": "Dodajemy $7$ do obu stron: $x=12$.",
+          "why": "Dodanie $7$ usuwa $-7$. Stąd bierze się „przenoszenie ze zmianą znaku”."
+        }
+      ],
+      "solution": "$x=12$, odpowiedź A.",
+      "trap": "Przeniesienie liczby bez zmiany znaku.",
+      "verify": "Lewa strona: $3\\cdot 12-7=29$. Prawa: $2\\cdot 12+5=29$."
+    },
+    {
+      "id": "mp-rn-04",
+      "topic": "rownania-nierownosci",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "liniowe",
+      "question": "Rozwiąż równanie $2(x-3)=5x+6$.",
+      "answer": [
+        "-4"
+      ],
+      "answerDisplay": "$x=-4$",
+      "inputHint": "np. -7",
+      "mistakes": [
+        {
+          "value": "4",
+          "kind": "znak",
+          "text": "Zgubiony minus: $-3x=12$ daje $x=-4$."
+        },
+        {
+          "value": "-3",
+          "kind": "rachunek",
+          "text": "Dwójka nie pomnożyła trójki: $2(x-3)=2x-6$, a nie $2x-3$."
+        },
+        {
+          "value": "0",
+          "kind": "znak",
+          "text": "$-6$ przeniesiono bez zmiany znaku."
+        }
+      ],
+      "hints": [
+        "Zacznij od usunięcia nawiasu."
+      ],
+      "idea": "Najpierw doprowadzamy obie strony do prostej postaci, potem zbieramy $x$ po jednej stronie.",
+      "steps": [
+        {
+          "text": "$2x-6=5x+6$",
+          "why": "Dwójka mnoży każdy składnik w nawiasie."
+        },
+        {
+          "text": "$2x-5x=6+6$, czyli $-3x=12$",
+          "why": "Odejmujemy $5x$ i dodajemy $6$ po obu stronach."
+        },
+        {
+          "text": "$x=-4$",
+          "why": "Dzielimy obie strony przez $-3$ – razem z minusem."
+        }
+      ],
+      "solution": "Odpowiedź: $x=-4$.",
+      "trap": "Dzielenie przez $3$ zamiast $-3$.",
+      "verify": "Lewa: $2\\cdot(-7)=-14$. Prawa: $5\\cdot(-4)+6=-14$."
+    },
+    {
+      "id": "mp-rn-05",
+      "topic": "rownania-nierownosci",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "nierownosci",
+      "question": "Zbiorem rozwiązań nierówności $3x-6<0$ jest przedział",
+      "options": [
+        "$(-\\infty,2]$",
+        "$(2,+\\infty)$",
+        "$(-\\infty,2)$",
+        "$(-\\infty,-2)$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Dla $x=2$ mamy $0<0$ (fałsz), więc dwójka nie należy do zbioru. Nawias okrągły.",
+        "1": "Odwrócony zwrot. Dzielimy przez liczbę dodatnią, więc zwrot się nie zmienia.",
+        "3": "$-6$ przeniesiono bez zmiany znaku."
+      },
+      "mistakeKinds": {
+        "0": "przedzial",
+        "1": "przedzial",
+        "3": "znak"
+      },
+      "hints": [
+        "Dodaj $6$ i podziel przez $3$."
+      ],
+      "idea": "Nierówność rozwiązujemy jak równanie. Trzeba tylko uważać na zwrot i na to, czy koniec przedziału należy do zbioru.",
+      "steps": [
+        {
+          "text": "$3x<6$",
+          "why": "Dodajemy $6$ do obu stron."
+        },
+        {
+          "text": "$x<2$",
+          "why": "Dzielimy przez $3$. To liczba dodatnia, więc zwrot zostaje."
+        },
+        {
+          "text": "Zapis przedziałem: $x\\in(-\\infty,2)$.",
+          "why": "Nierówność jest ostra, więc $2$ nie należy do zbioru."
+        }
+      ],
+      "solution": "$(-\\infty,2)$, odpowiedź C.",
+      "solutionGraph": {
+        "kind": "axis",
+        "x": [
+          -3,
+          6
+        ],
+        "ranges": [
+          {
+            "to": 2,
+            "closedRight": false
+          }
+        ],
+        "alt": "Oś liczbowa z zaznaczonym przedziałem od minus nieskończoności do 2"
+      },
+      "trap": "Nawias kwadratowy przy ostrej nierówności.",
+      "verify": "Dla $x=0$: $-6<0$ – działa. Dla $x=3$: $3<0$ (fałsz) – nie działa."
+    },
+    {
+      "id": "mp-rn-06",
+      "topic": "rownania-nierownosci",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "uklady",
+      "question": "Rozwiązaniem układu równań $\\begin{cases}x+y=5\\\\x-y=1\\end{cases}$ jest para liczb",
+      "options": [
+        "$x=2,\\ y=3$",
+        "$x=4,\\ y=1$",
+        "$x=6,\\ y=5$",
+        "$x=3,\\ y=2$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Zamienione miejscami. Wtedy $x-y=-1$.",
+        "1": "Pierwsze równanie się zgadza, ale $4-1=3$, a nie $1$. Trzeba sprawdzić **oba** równania.",
+        "2": "Drugie równanie się zgadza, ale $6+5=11$."
+      },
+      "mistakeKinds": {
+        "0": "odczyt",
+        "1": "przypadek",
+        "2": "przypadek"
+      },
+      "hints": [
+        "Dodaj równania stronami."
+      ],
+      "idea": "Szukamy pary, która spełnia oba warunki jednocześnie. W równaniach są $+y$ i $-y$, więc po dodaniu $y$ zniknie.",
+      "steps": [
+        {
+          "text": "Dodajemy stronami: $2x=6$, więc $x=3$.",
+          "why": "$y$ i $-y$ się znoszą."
+        },
+        {
+          "text": "$3+y=5$, więc $y=2$.",
+          "why": "Wracamy do dowolnego z równań."
+        }
+      ],
+      "solution": "$x=3$, $y=2$, odpowiedź D.",
+      "trap": "Sprawdzenie tylko jednego równania. Dystraktory zwykle spełniają dokładnie jedno.",
+      "verify": "$3+2=5$ i $3-2=1$."
+    },
+    {
+      "id": "mp-rn-07",
+      "topic": "rownania-nierownosci",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "wielomianowe",
+      "question": "Rozwiąż równanie $(x-1)(x+4)=0$. Wpisz wszystkie rozwiązania, oddzielając je średnikiem.",
+      "answer": [
+        "-4",
+        "1"
+      ],
+      "answerDisplay": "$x=-4$ lub $x=1$",
+      "inputHint": "np. -2; 6",
+      "mistakes": [
+        {
+          "value": "-1; 4",
+          "kind": "znak",
+          "text": "Odwrócone znaki. $x-1=0$ daje $x=1$, a nie $-1$."
+        },
+        {
+          "value": "1",
+          "kind": "przypadek",
+          "text": "Drugi nawias też może być zerem."
+        },
+        {
+          "value": "-4",
+          "kind": "przypadek",
+          "text": "Pierwszy nawias też może być zerem."
+        }
+      ],
+      "hints": [
+        "Kiedy iloczyn dwóch liczb jest równy zero?"
+      ],
+      "idea": "Iloczyn jest zerem tylko wtedy, gdy któryś czynnik jest zerem. Jedno równanie rozpada się więc na dwa bardzo proste.",
+      "steps": [
+        {
+          "text": "$x-1=0$ lub $x+4=0$.",
+          "why": "Gdyby oba czynniki były różne od zera, iloczyn też byłby różny od zera."
+        },
+        {
+          "text": "$x=1$ lub $x=-4$.",
+          "why": "Rozwiązujemy każde równanie osobno."
+        }
+      ],
+      "solution": "Odpowiedź: $x=-4$ lub $x=1$.",
+      "trap": "Wymnażanie nawiasów. To krok wstecz – postać iloczynowa jest najwygodniejsza.",
+      "verify": "$(1-1)\\cdot 5=0$ oraz $(-5)\\cdot 0=0$."
+    },
+    {
+      "id": "mp-rn-08",
+      "topic": "rownania-nierownosci",
+      "type": "truefalse",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "wielomianowe",
+      "question": "Dane jest równanie $x^{2}=4$. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Liczba $-2$ jest rozwiązaniem tego równania.",
+          "answer": true,
+          "why": "$(-2)^{2}=4$."
+        },
+        {
+          "text": "Równanie ma dokładnie jedno rozwiązanie rzeczywiste.",
+          "answer": false,
+          "why": "Ma dwa: $2$ i $-2$."
+        }
+      ],
+      "mistakes": {
+        "0": "$(-2)^{2}=4$.",
+        "1": "Ma dwa: $2$ i $-2$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "przypadek"
+      },
+      "hints": [
+        "Wstaw $-2$ do równania."
+      ],
+      "idea": "Być rozwiązaniem to znaczy: po wstawieniu dawać prawdziwą równość.",
+      "steps": [
+        {
+          "text": "$(-2)^{2}=4$, więc zdanie 1 jest prawdziwe.",
+          "why": "Minus razy minus daje plus."
+        },
+        {
+          "text": "$2^{2}=4$ także, więc rozwiązania są dwa. Zdanie 2 jest fałszywe.",
+          "why": "$x^{2}-4=(x-2)(x+2)$ – dwa czynniki, dwa miejsca zerowe."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Przejście od $x^{2}=4$ do $x=\\sqrt4=2$. Symbol $\\sqrt4$ to tylko liczba $2$, a równanie ma też rozwiązanie ujemne.",
+      "verify": "Wykres $y=x^{2}$ przecina prostą $y=4$ w dwóch punktach."
+    },
+    {
+      "id": "mp-rn-09",
+      "topic": "rownania-nierownosci",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "liniowe",
+      "question": "Rozwiązaniem równania $\\dfrac{x+2}{3}=4$ jest liczba",
+      "options": [
+        "$14$",
+        "$10$",
+        "$6$",
+        "$-\\dfrac{2}{3}$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Dodano $2$ zamiast odjąć: $12+2$.",
+        "2": "Najpierw odjęto $2$, potem pomnożono: $(4-2)\\cdot 3$. Kolejność jest odwrotna.",
+        "3": "Pomylono mnożenie z dzieleniem: $4:3-2$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "2": "rachunek",
+        "3": "rachunek"
+      },
+      "hints": [
+        "Pomnóż obie strony przez $3$."
+      ],
+      "idea": "Pozbywamy się mianownika, mnożąc obie strony. Kreska ułamkowa działa jak nawias, więc dopiero potem ruszamy dwójkę.",
+      "steps": [
+        {
+          "text": "$x+2=12$",
+          "why": "Mnożymy obie strony przez $3$, żeby skrócić mianownik."
+        },
+        {
+          "text": "$x=10$",
+          "why": "Odejmujemy $2$."
+        }
+      ],
+      "solution": "$x=10$, odpowiedź B.",
+      "trap": "Odejmowanie dwójki, zanim zniknie ułamek.",
+      "verify": "$\\dfrac{10+2}{3}=\\dfrac{12}{3}=4$."
+    },
+    {
+      "id": "mp-rn-10",
+      "topic": "rownania-nierownosci",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "nierownosci",
+      "question": "Podaj najmniejszą liczbę całkowitą spełniającą nierówność $2x-1>6$.",
+      "answer": [
+        "4"
+      ],
+      "answerDisplay": "$4$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "3",
+          "kind": "przedzial",
+          "text": "$3$ jest mniejsze od $3{,}5$: $2\\cdot 3-1=5$, a to nie jest większe od $6$."
+        },
+        {
+          "value": "3,5",
+          "kind": "pytanie",
+          "text": "To koniec przedziału. Pytanie dotyczy liczby całkowitej (i $3{,}5$ też nie spełnia nierówności)."
+        }
+      ],
+      "hints": [
+        "Rozwiąż nierówność, a potem zaznacz wynik na osi."
+      ],
+      "idea": "Dwa etapy: zwykła nierówność, a potem wybór właściwej liczby całkowitej z osi.",
+      "steps": [
+        {
+          "text": "$2x>7$, więc $x>3{,}5$.",
+          "why": "Dodajemy $1$ i dzielimy przez $2$."
+        },
+        {
+          "text": "Najmniejsza liczba całkowita większa od $3{,}5$ to $4$.",
+          "why": "Szukamy pierwszej liczby całkowitej na prawo od $3{,}5$."
+        }
+      ],
+      "solution": "Odpowiedź: $4$.",
+      "solutionGraph": {
+        "kind": "axis",
+        "x": [
+          0,
+          8
+        ],
+        "ranges": [
+          {
+            "from": 3.5,
+            "closedLeft": false
+          }
+        ],
+        "points": [
+          {
+            "x": 4,
+            "label": "4"
+          }
+        ],
+        "alt": "Oś z przedziałem od 3,5 w prawo i zaznaczoną liczbą 4"
+      },
+      "trap": "Zaokrąglenie $3{,}5$ w dół.",
+      "verify": "Dla $4$: $7>6$ – działa. Dla $3$: $5>6$ (fałsz)."
+    },
+    {
+      "id": "mp-rn-02",
+      "topic": "rownania-nierownosci",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "nierownosci",
+      "question": "Zbiorem wszystkich rozwiązań nierówności $-2x+4\\ge 10$ jest przedział",
+      "options": [
+        "$(-\\infty,-3]$",
+        "$[-3,+\\infty)$",
+        "$(-\\infty,3]$",
+        "$[3,+\\infty)$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Nie zmieniono zwrotu nierówności przy dzieleniu przez liczbę ujemną.",
+        "2": "Zgubiony minus przy dzieleniu $6:(-2)$.",
+        "3": "Dwa błędy naraz: znak wyniku i zwrot nierówności."
+      },
+      "mistakeKinds": {
+        "1": "przedzial",
+        "2": "znak",
+        "3": "znak"
+      },
+      "hints": [
+        "Gdy dzielisz obie strony nierówności przez liczbę ujemną, musisz zmienić zwrot nierówności."
+      ],
+      "idea": "Rozwiązujemy jak równanie, ale jest tu pułapka: dzielenie przez $-2$ odwraca zwrot.",
+      "steps": [
+        {
+          "text": "Odejmujemy $4$: $-2x\\ge 6$.",
+          "why": "Zostawiamy wyraz z $x$ sam po lewej stronie."
+        },
+        {
+          "text": "Dzielimy przez $-2$ i zmieniamy $\\ge$ na $\\le$: $x\\le -3$.",
+          "why": "Mnożenie przez liczbę ujemną odbija oś liczbową. Np. $1<2$, ale $-1>-2$."
+        },
+        {
+          "text": "Zapis przedziałem: $(-\\infty,-3]$.",
+          "why": "Nawias kwadratowy, bo $-3$ też spełnia nierówność."
+        }
+      ],
+      "solution": "$(-\\infty,-3]$, odpowiedź A.",
+      "solutionGraph": {
+        "kind": "axis",
+        "x": [
+          -8,
+          3
+        ],
+        "ranges": [
+          {
+            "to": -3,
+            "closedRight": true
+          }
+        ],
+        "alt": "Oś z przedziałem od minus nieskończoności do -3 włącznie"
+      },
+      "trap": "Dzielenie przez liczbę ujemną bez zmiany zwrotu.",
+      "alt": {
+        "title": "przeniesienie $x$ na prawo",
+        "steps": [
+          {
+            "text": "$4-10\\ge 2x$, czyli $-6\\ge 2x$ i $-3\\ge x$.",
+            "why": "Dodajemy $2x$ do obu stron. Przy $x$ stoi teraz liczba dodatnia, więc zwrot się nie zmienia."
+          }
+        ]
+      },
+      "verify": "Dla $x=-4$: $8+4=12\\ge 10$ – działa. Dla $x=0$: $4\\ge 10$ (fałsz)."
+    },
+    {
+      "id": "mp-rn-11",
+      "topic": "rownania-nierownosci",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wymierne",
+      "question": "Równanie $\\dfrac{x^{2}-9}{x-3}=0$",
+      "extra": true,
+      "options": [
+        "ma dwa rozwiązania: $3$ i $-3$.",
+        "ma jedno rozwiązanie: $3$.",
+        "nie ma rozwiązań.",
+        "ma jedno rozwiązanie: $-3$."
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Dla $x=3$ mianownik jest zerem, więc tej liczby nie wolno wstawić.",
+        "1": "Właśnie tę liczbę trzeba odrzucić, a zostawić $-3$.",
+        "2": "Odrzucono obie liczby. Dla $x=-3$ mianownik to $-6$, więc wszystko jest w porządku."
+      },
+      "mistakeKinds": {
+        "0": "dziedzina",
+        "1": "dziedzina",
+        "2": "dziedzina"
+      },
+      "hints": [
+        "Zacznij od założenia, że mianownik nie jest zerem."
+      ],
+      "idea": "Ułamek jest zerem, gdy zerem jest **licznik**, a mianownik zerem **nie jest**. Trzeba sprawdzić oba warunki.",
+      "steps": [
+        {
+          "text": "Założenie: $x\\ne 3$.",
+          "why": "Dla $x=3$ dzielilibyśmy przez zero."
+        },
+        {
+          "text": "$x^{2}-9=0$, więc $x=3$ lub $x=-3$.",
+          "why": "$x^{2}-9=(x-3)(x+3)$."
+        },
+        {
+          "text": "Odrzucamy $x=3$. Zostaje $x=-3$.",
+          "why": "Liczba spoza dziedziny nie może być rozwiązaniem."
+        }
+      ],
+      "solution": "Jedno rozwiązanie: $-3$, odpowiedź D.",
+      "trap": "Pominięcie założenia. Zadanie jest ułożone tak, żeby jeden kandydat odpadł.",
+      "verify": "Dla $x=-3$: $\\dfrac{0}{-6}=0$."
+    },
+    {
+      "id": "mp-rn-12",
+      "topic": "rownania-nierownosci",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wymierne",
+      "question": "Rozwiąż równanie $\\dfrac{2x}{x-1}=3$.",
+      "answer": [
+        "3"
+      ],
+      "answerDisplay": "$x=3$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "-3",
+          "kind": "znak",
+          "text": "Błąd znaku: $2x=3x-3$ daje $-x=-3$, czyli $x=3$."
+        },
+        {
+          "value": "1",
+          "kind": "dziedzina",
+          "text": "Dla $x=1$ mianownik jest zerem."
+        },
+        {
+          "value": "-1",
+          "kind": "rachunek",
+          "text": "Trójka nie pomnożyła jedynki: $3(x-1)=3x-3$, a nie $3x-1$. Do tego pomylono znak."
+        }
+      ],
+      "hints": [
+        "Pomnóż obie strony przez $x-1$."
+      ],
+      "idea": "Mnożymy przez mianownik, żeby dostać zwykłe równanie liniowe. Wcześniej zapisujemy, kiedy wolno to zrobić.",
+      "steps": [
+        {
+          "text": "Założenie: $x\\ne 1$.",
+          "why": "Mianownik nie może być zerem."
+        },
+        {
+          "text": "$2x=3(x-1)$, czyli $2x=3x-3$.",
+          "why": "Mnożymy przez $x-1$, a to wyrażenie jest różne od zera."
+        },
+        {
+          "text": "$-x=-3$, więc $x=3$.",
+          "why": "Odejmujemy $3x$ i zmieniamy znaki. $3\\ne 1$, więc rozwiązanie pasuje do założenia."
+        }
+      ],
+      "solution": "Odpowiedź: $x=3$.",
+      "trap": "Pominięcie nawiasu: $2x=3x-1$.",
+      "verify": "$\\dfrac{6}{2}=3$."
+    },
+    {
+      "id": "mp-rn-13",
+      "topic": "rownania-nierownosci",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wartosc-bezwzgledna",
+      "question": "Zbiorem rozwiązań równania $|x-2|=5$ jest",
+      "options": [
+        "$\\{7\\}$",
+        "$\\{-3,\\ 7\\}$",
+        "$\\{-7,\\ 3\\}$",
+        "$\\{-7,\\ 7\\}$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Zgubiony drugi przypadek: $x-2=-5$.",
+        "2": "To rozwiązania równania $|x+2|=5$.",
+        "3": "Znak zmienia się w całym wyrażeniu $x-2$, a nie w gotowym wyniku."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "2": "znak",
+        "3": "wzor"
+      },
+      "hints": [
+        "Jakie liczby leżą w odległości $5$ od liczby $2$?"
+      ],
+      "idea": "$|x-2|$ to odległość liczby $x$ od $2$. Od dwójki można odejść o $5$ w prawo albo w lewo.",
+      "steps": [
+        {
+          "text": "$x-2=5$ lub $x-2=-5$.",
+          "why": "Wartość bezwzględną $5$ mają dwie liczby: $5$ i $-5$."
+        },
+        {
+          "text": "$x=7$ lub $x=-3$.",
+          "why": "Dodajemy $2$ w obu równaniach."
+        }
+      ],
+      "solution": "$\\{-3,\\ 7\\}$, odpowiedź B.",
+      "solutionGraph": {
+        "kind": "axis",
+        "x": [
+          -5,
+          9
+        ],
+        "points": [
+          {
+            "x": -3,
+            "label": "−3"
+          },
+          {
+            "x": 2,
+            "label": "2 (środek)"
+          },
+          {
+            "x": 7,
+            "label": "7"
+          }
+        ],
+        "alt": "Oś z liczbami -3, 2 i 7"
+      },
+      "trap": "Zapisanie tylko jednego przypadku.",
+      "verify": "$|7-2|=5$ i $|-3-2|=|-5|=5$."
+    },
+    {
+      "id": "mp-rn-14",
+      "topic": "rownania-nierownosci",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "liniowe",
+      "question": "Każdemu równaniu przyporządkuj liczbę jego rozwiązań rzeczywistych.",
+      "scoring": "perItem",
+      "left": [
+        "$x^{2}+1=0$",
+        "$|x|=3$",
+        "$2(x+1)=2x+2$"
+      ],
+      "right": [
+        "zero",
+        "jedno",
+        "dwa",
+        "nieskończenie wiele"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "why": [
+        "$x^{2}=-1$, a kwadrat liczby rzeczywistej nie jest ujemny.",
+        "Dwie liczby leżą w odległości $3$ od zera: $3$ i $-3$.",
+        "Po uproszczeniu zostaje $0=0$ – prawda dla każdego $x$."
+      ],
+      "mistakes": {
+        "0": "$x^{2}=-1$, a kwadrat liczby rzeczywistej nie jest ujemny.",
+        "1": "Dwie liczby leżą w odległości $3$ od zera: $3$ i $-3$.",
+        "2": "Po uproszczeniu zostaje $0=0$ – prawda dla każdego $x$."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "przypadek",
+        "2": "przypadek"
+      },
+      "hints": [
+        "Uprość ostatnie równanie i zobacz, co zostanie."
+      ],
+      "idea": "Nie zawsze jest „jeden $x$”. Trzeba spojrzeć na budowę równania: kwadrat, wartość bezwzględna, tożsamość.",
+      "steps": [
+        {
+          "text": "$x^{2}=-1$ – brak rozwiązań.",
+          "why": "Kwadrat jest zawsze większy lub równy zeru."
+        },
+        {
+          "text": "$|x|=3$ – dwa rozwiązania: $3$ i $-3$.",
+          "why": "Wartość bezwzględna to odległość od zera."
+        },
+        {
+          "text": "$2x+2=2x+2$, czyli $0=0$ – każda liczba jest rozwiązaniem.",
+          "why": "Obie strony to to samo wyrażenie zapisane na dwa sposoby."
+        }
+      ],
+      "solution": "1 – A, 2 – C, 3 – D.",
+      "trap": "Wniosek „$0=0$, więc rozwiązaniem jest $0$”. To znaczy, że **każda** liczba pasuje.",
+      "verify": "Trzecie równanie dla $x=5$: $12=12$, dla $x=-1$: $0=0$."
+    },
+    {
+      "id": "mp-rn-15",
+      "topic": "rownania-nierownosci",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wielomianowe",
+      "question": "Rozwiąż równanie $3x^{3}=12x^{2}$. Wpisz wszystkie rozwiązania, oddzielając je średnikiem.",
+      "answer": [
+        "0",
+        "4"
+      ],
+      "answerDisplay": "$x=0$ lub $x=4$",
+      "inputHint": "np. -2; 6",
+      "mistakes": [
+        {
+          "value": "4",
+          "kind": "przypadek",
+          "text": "Zgubione $x=0$ – prawdopodobnie przez podzielenie równania przez $x^{2}$."
+        },
+        {
+          "value": "-4; 0",
+          "kind": "znak",
+          "text": "Zły znak: $3x-12=0$ daje $x=4$."
+        },
+        {
+          "value": "-2; 0; 2",
+          "kind": "rachunek",
+          "text": "Pomylone z równaniem $3x^{3}=12x$."
+        }
+      ],
+      "hints": [
+        "Przenieś wszystko na jedną stronę i wyłącz wspólny czynnik."
+      ],
+      "idea": "Zamiast dzielić przez $x^{2}$ (które może być zerem), doprowadzamy do postaci „iloczyn równa się zero”.",
+      "steps": [
+        {
+          "text": "$3x^{3}-12x^{2}=0$",
+          "why": "Po jednej stronie musi zostać zero, żeby działała zasada iloczynu."
+        },
+        {
+          "text": "$3x^{2}(x-4)=0$",
+          "why": "Wspólny czynnik obu wyrazów to $3x^{2}$."
+        },
+        {
+          "text": "$x^{2}=0$ lub $x-4=0$, więc $x=0$ lub $x=4$.",
+          "why": "Iloczyn jest zerem, gdy zerem jest któryś czynnik."
+        }
+      ],
+      "solution": "Odpowiedź: $x=0$ lub $x=4$.",
+      "trap": "Dzielenie przez niewiadomą. Gubi rozwiązanie $x=0$.",
+      "verify": "Dla $4$: $3\\cdot 64=192$ i $12\\cdot 16=192$. Dla $0$: $0=0$."
+    },
+    {
+      "id": "mp-rn-16",
+      "topic": "rownania-nierownosci",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "uklady",
+      "question": "Rozwiąż układ równań $\\begin{cases}2x+3y=12\\\\3x-y=7\\end{cases}$",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Doprowadzenie do równania z jedną niewiadomą, np. $11x=33$."
+        },
+        {
+          "points": 1,
+          "text": "Podanie pary $x=3$, $y=2$."
+        }
+      ],
+      "noPoints": [
+        "Odgadnięta para bez sprawdzenia i uzasadnienia, że jest jedyna, nie daje kompletu punktów.",
+        "Podanie tylko jednej niewiadomej."
+      ],
+      "final": [
+        "x=3",
+        "y=2"
+      ],
+      "hints": [
+        "Z drugiego równania łatwo wyznaczyć $y$."
+      ],
+      "idea": "Przy $y$ w drugim równaniu stoi $-1$, więc bez ułamków wyznaczymy $y$ i wstawimy do pierwszego.",
+      "steps": [
+        {
+          "text": "$y=3x-7$",
+          "why": "Przenosimy $y$ na prawą stronę, a $7$ na lewą."
+        },
+        {
+          "text": "$2x+3(3x-7)=12$, czyli $11x-21=12$.",
+          "why": "Podstawienie usuwa jedną niewiadomą. Nawias jest konieczny, bo trójka mnoży całe wyrażenie."
+        },
+        {
+          "text": "$11x=33$, więc $x=3$.",
+          "why": "Dodajemy $21$ i dzielimy przez $11$."
+        },
+        {
+          "text": "$y=3\\cdot 3-7=2$",
+          "why": "Wracamy do wzoru na $y$."
+        }
+      ],
+      "solution": "Odpowiedź: $x=3$ i $y=2$.",
+      "trap": "Podanie samego $x$. Rozwiązaniem układu jest **para** liczb.",
+      "alt": {
+        "title": "przeciwne współczynniki",
+        "steps": [
+          {
+            "text": "Drugie równanie mnożymy przez $3$: $9x-3y=21$.",
+            "why": "Teraz przy $y$ stoją liczby $3$ i $-3$."
+          },
+          {
+            "text": "Dodajemy stronami: $11x=33$, $x=3$, a potem $y=2$.",
+            "why": "$3y$ i $-3y$ się znoszą."
+          }
+        ]
+      },
+      "verify": "$2\\cdot 3+3\\cdot 2=12$ i $3\\cdot 3-2=7$."
+    },
+    {
+      "id": "mp-rn-17",
+      "topic": "rownania-nierownosci",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "nierownosci",
+      "question": "Rozwiąż nierówność $\\dfrac{x-1}{2}-\\dfrac{x+2}{3}\\le 1$. Zapisz zbiór rozwiązań w postaci przedziału.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Doprowadzenie do nierówności bez ułamków i nawiasów, np. $x-7\\le 6$."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie zbioru rozwiązań: $(-\\infty,13]$."
+        }
+      ],
+      "noPoints": [
+        "Prawa strona nadal równa $1$ po pomnożeniu lewej przez $6$.",
+        "Przedział otwarty przy $13$."
+      ],
+      "final": [
+        "x\\in(-\\infty,13]"
+      ],
+      "hints": [
+        "Pomnóż obie strony przez $6$.",
+        "Minus przed drugim ułamkiem dotyczy całego licznika."
+      ],
+      "idea": "Ułamki usuwamy jednym mnożeniem przez wspólny mianownik. Trzeba pilnować minusa przed drugim licznikiem.",
+      "steps": [
+        {
+          "text": "$3(x-1)-2(x+2)\\le 6$",
+          "why": "Mnożymy przez $6$. To liczba dodatnia, więc zwrot się nie zmienia. Prawą stronę też mnożymy."
+        },
+        {
+          "text": "$3x-3-2x-4\\le 6$, czyli $x-7\\le 6$.",
+          "why": "$-2\\cdot 2=-4$ – minus działa na oba składniki."
+        },
+        {
+          "text": "$x\\le 13$, więc $x\\in(-\\infty,13]$.",
+          "why": "Nierówność nieostra, dlatego nawias jest kwadratowy."
+        }
+      ],
+      "solution": "Odpowiedź: $x\\in(-\\infty,13]$.",
+      "solutionGraph": {
+        "kind": "axis",
+        "x": [
+          0,
+          18
+        ],
+        "ranges": [
+          {
+            "to": 13,
+            "closedRight": true
+          }
+        ],
+        "alt": "Oś z przedziałem do 13 włącznie"
+      },
+      "trap": "Zapomnienie o pomnożeniu jedynki po prawej stronie przez $6$.",
+      "verify": "Dla $x=13$: $6-5=1$ – równość. Dla $x=1$: $0-1=-1\\le 1$ – działa."
+    },
+    {
+      "id": "mp-rn-18",
+      "topic": "rownania-nierownosci",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "uklady",
+      "question": "Układ równań $\\begin{cases}x+2y=3\\\\2x+4y=m\\end{cases}$ ma nieskończenie wiele rozwiązań dla",
+      "options": [
+        "$m=3$",
+        "$m=4$",
+        "$m=6$",
+        "$m=0$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Lewa strona drugiego równania jest dwa razy większa, więc prawa też musi być: $2\\cdot 3$.",
+        "1": "To współczynnik przy $y$, a nie podwojona prawa strona.",
+        "3": "Wtedy układ jest sprzeczny: $x+2y=3$ i $x+2y=0$ jednocześnie."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "odczyt",
+        "3": "przypadek"
+      },
+      "hints": [
+        "Pomnóż pierwsze równanie przez $2$."
+      ],
+      "idea": "Rozwiązań jest nieskończenie wiele, gdy oba równania mówią to samo, czyli opisują tę samą prostą.",
+      "steps": [
+        {
+          "text": "Pierwsze równanie razy $2$: $2x+4y=6$.",
+          "why": "Wtedy lewe strony są identyczne i można porównać prawe."
+        },
+        {
+          "text": "Równania są takie same dla $m=6$.",
+          "why": "Dla każdej innej wartości $m$ byłyby sprzeczne – dwie proste równoległe."
+        }
+      ],
+      "solution": "$m=6$, odpowiedź C.",
+      "trap": "Mylenie układu nieoznaczonego (ta sama prosta) ze sprzecznym (proste równoległe).",
+      "verify": "Dla $m=6$ pasują np. pary $(3,0)$ i $(1,1)$: $2+4=6$."
+    },
+    {
+      "id": "mp-rn-19",
+      "topic": "rownania-nierownosci",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wielomianowe",
+      "question": "Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Równanie $(x^{2}+4)(x-1)=0$ ma dokładnie jedno rozwiązanie rzeczywiste.",
+          "answer": true,
+          "why": "$x^{2}+4$ nigdy nie jest zerem, więc zostaje tylko $x=1$."
+        },
+        {
+          "text": "Równania $x^{2}=2x$ i $x=2$ mają taki sam zbiór rozwiązań.",
+          "answer": false,
+          "why": "Pierwsze ma też rozwiązanie $x=0$."
+        }
+      ],
+      "mistakes": {
+        "0": "$x^{2}+4$ nigdy nie jest zerem, więc zostaje tylko $x=1$.",
+        "1": "Pierwsze ma też rozwiązanie $x=0$."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "przypadek"
+      },
+      "hints": [
+        "Czy $x^{2}+4$ może być zerem?"
+      ],
+      "idea": "W obu zdaniach trzeba policzyć **wszystkie** rozwiązania: ani za dużo, ani za mało.",
+      "steps": [
+        {
+          "text": "$x^{2}+4\\ge 4$, więc ten nawias nie daje rozwiązań. Zostaje $x-1=0$, czyli $x=1$. Prawda.",
+          "why": "Suma kwadratu i liczby dodatniej jest dodatnia."
+        },
+        {
+          "text": "$x^{2}-2x=x(x-2)=0$, więc $x=0$ lub $x=2$. Fałsz.",
+          "why": "Podzielenie $x^{2}=2x$ przez $x$ gubi zero."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Zapis $x^{2}+4=0$, więc $x=2$ lub $x=-2$. Tak jest dla $x^{2}-4$.",
+      "verify": "Dla $x=0$: $0^{2}=2\\cdot 0$ – pasuje do pierwszego równania, a do $x=2$ nie."
+    },
+    {
+      "id": "mp-rn-20",
+      "topic": "rownania-nierownosci",
+      "type": "open",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "tekstowe",
+      "question": "Trzy bilety normalne i dwa ulgowe kosztują razem $104$ zł, a dwa normalne i pięć ulgowych – $128$ zł. Oblicz cenę każdego biletu oraz koszt czterech biletów normalnych i trzech ulgowych.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie poprawnego układu równań."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie cen: $24$ zł i $16$ zł."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie kosztu: $144$ zł."
+        }
+      ],
+      "noPoints": [
+        "Ceny odgadnięte bez układu równań i bez sprawdzenia obu warunków.",
+        "Zamienione ceny biletu normalnego i ulgowego."
+      ],
+      "final": [
+        "24",
+        "16",
+        "144"
+      ],
+      "hints": [
+        "Oznacz ceny literami i zapisz każde zdanie jako równanie."
+      ],
+      "idea": "Dwie nieznane ceny i dwa zdania z kwotami – to układ dwóch równań.",
+      "steps": [
+        {
+          "text": "$n$ – cena biletu normalnego, $u$ – ulgowego: $3n+2u=104$ oraz $2n+5u=128$.",
+          "why": "Zapisujemy słowami, co oznaczają litery. Bez tego nie wiadomo, co liczymy."
+        },
+        {
+          "text": "Pierwsze równanie razy $2$, drugie razy $3$: $6n+4u=208$ i $6n+15u=384$.",
+          "why": "Dążymy do takich samych współczynników przy $n$."
+        },
+        {
+          "text": "Odejmujemy: $11u=176$, więc $u=16$.",
+          "why": "$6n$ się skraca."
+        },
+        {
+          "text": "$3n=104-32=72$, więc $n=24$.",
+          "why": "Wracamy do pierwszego równania."
+        },
+        {
+          "text": "Cztery normalne i trzy ulgowe: $4\\cdot 24+3\\cdot 16=96+48=144$ (zł).",
+          "why": "Odpowiadamy na ostatnie pytanie z treści."
+        }
+      ],
+      "solution": "Bilet normalny: $24$ zł, ulgowy: $16$ zł, koszt $144$ zł.",
+      "trap": "Zakończenie na cenach biletów. Przeczytaj pytanie jeszcze raz przed odpowiedzią.",
+      "verify": "$3\\cdot 24+2\\cdot 16=104$ i $2\\cdot 24+5\\cdot 16=128$."
+    },
+    {
+      "id": "mp-rn-21",
+      "topic": "rownania-nierownosci",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "nierownosci",
+      "question": "Zbiorem rozwiązań nierówności podwójnej $-3<2x+1\\le 7$ jest przedział",
+      "options": [
+        "$(-2,3]$",
+        "$[-2,3)$",
+        "$(-1,4]$",
+        "$(-4,3]$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Nawiasy zamienione. Ostry znak jest z lewej strony, a nieostry z prawej.",
+        "2": "Dodano $1$ zamiast odjąć.",
+        "3": "Po lewej zapomniano podzielić przez $2$."
+      },
+      "mistakeKinds": {
+        "1": "przedzial",
+        "2": "znak",
+        "3": "rachunek"
+      },
+      "hints": [
+        "Wykonuj to samo działanie na wszystkich trzech częściach."
+      ],
+      "idea": "To dwie nierówności zapisane razem. Można je rozwiązywać jednocześnie, bo działania są takie same.",
+      "steps": [
+        {
+          "text": "Odejmujemy $1$: $-4<2x\\le 6$.",
+          "why": "Działanie obejmuje wszystkie trzy części."
+        },
+        {
+          "text": "Dzielimy przez $2$: $-2<x\\le 3$.",
+          "why": "Dzielimy przez liczbę dodatnią, więc zwroty zostają."
+        },
+        {
+          "text": "$x\\in(-2,3]$",
+          "why": "Znak $<$ to nawias okrągły, znak $\\le$ – kwadratowy."
+        }
+      ],
+      "solution": "$(-2,3]$, odpowiedź A.",
+      "solutionGraph": {
+        "kind": "axis",
+        "x": [
+          -5,
+          6
+        ],
+        "ranges": [
+          {
+            "from": -2,
+            "to": 3,
+            "closedLeft": false,
+            "closedRight": true
+          }
+        ],
+        "alt": "Oś z przedziałem od -2 (bez końca) do 3 (z końcem)"
+      },
+      "trap": "Wykonanie działania tylko na środku i jednym końcu.",
+      "verify": "Dla $x=3$: $7\\le 7$ – działa. Dla $x=-2$: $-3<-3$ (fałsz)."
+    },
+    {
+      "id": "mp-rn-22",
+      "topic": "rownania-nierownosci",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wielomianowe",
+      "question": "Suma wszystkich rozwiązań równania $x(x-5)(2x+6)=0$ jest równa",
+      "options": [
+        "$8$",
+        "$2$",
+        "$-1$",
+        "$-2$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Dla $2x+6=0$ przyjęto $x=3$. Poprawnie $x=-3$.",
+        "2": "Przyjęto $x=-6$ zamiast podzielić przez $2$.",
+        "3": "Odwrócone znaki obu niezerowych rozwiązań."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "2": "rachunek",
+        "3": "znak"
+      },
+      "hints": [
+        "Trzy czynniki – trzy proste równania."
+      ],
+      "idea": "Lewa strona jest już iloczynem, więc każdy czynnik daje jedno rozwiązanie. Pytanie dotyczy ich sumy.",
+      "steps": [
+        {
+          "text": "$x=0$ lub $x-5=0$ lub $2x+6=0$.",
+          "why": "Iloczyn jest zerem, gdy zerem jest któryś czynnik."
+        },
+        {
+          "text": "Rozwiązania: $0$, $5$, $-3$.",
+          "why": "W ostatnim: $2x=-6$, dzielimy przez $2$."
+        },
+        {
+          "text": "$0+5+(-3)=2$",
+          "why": "Dodajemy razem ze znakami."
+        }
+      ],
+      "solution": "$2$, odpowiedź B.",
+      "trap": "Pominięcie czynnika $x$. Tu nie zmienia sumy, ale zmieniłoby liczbę rozwiązań.",
+      "verify": "Dla $x=-3$: $-3\\cdot(-8)\\cdot 0=0$."
+    },
+    {
+      "id": "mp-rn-03",
+      "topic": "rownania-nierownosci",
+      "type": "short",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "wielomianowe",
+      "question": "Rozwiąż równanie $x^{3}-4x=0$. Wpisz wszystkie rozwiązania, oddzielając je średnikami.",
+      "answer": [
+        "-2",
+        "0",
+        "2"
+      ],
+      "answerDisplay": "$x\\in\\{-2,\\,0,\\,2\\}$",
+      "inputHint": "np. -1; 3; 5",
+      "mistakes": [
+        {
+          "value": "-2; 2",
+          "kind": "przypadek",
+          "text": "Zgubione rozwiązanie $x=0$. Nie dziel równania przez $x$ – wyłącz $x$ przed nawias."
+        },
+        {
+          "value": "0; 2",
+          "kind": "przypadek",
+          "text": "Zgubione $x=-2$. Równanie $x^{2}=4$ ma dwa rozwiązania."
+        },
+        {
+          "value": "2",
+          "kind": "przypadek",
+          "text": "Równanie $x^{2}=4$ ma dwa rozwiązania: $2$ i $-2$. Brakuje też $x=0$."
+        }
+      ],
+      "hints": [
+        "Wyłącz $x$ przed nawias.",
+        "$x^{2}-4=(x-2)(x+2)$. Iloczyn jest równy zero, gdy jeden z czynników jest zerem."
+      ],
+      "idea": "Równanie trzeciego stopnia staje się proste, gdy lewą stronę zapiszemy jako iloczyn.",
+      "steps": [
+        {
+          "text": "Wyłączamy wspólny czynnik: $x^{3}-4x=x(x^{2}-4)$.",
+          "why": "$x$ występuje w obu wyrazach."
+        },
+        {
+          "text": "Rozkładamy różnicę kwadratów: $x^{2}-4=(x-2)(x+2)$.",
+          "why": "Dzięki temu każdy czynnik jest liniowy."
+        },
+        {
+          "text": "$x(x-2)(x+2)=0$, więc $x=0$ lub $x=2$ lub $x=-2$.",
+          "why": "Każdy czynnik przyrównujemy do zera."
+        }
+      ],
+      "solution": "$x=0$ lub $x=2$ lub $x=-2$",
+      "solutionGraph": {
+        "x": [
+          -3.5,
+          3.5
+        ],
+        "y": [
+          -5,
+          5
+        ],
+        "curves": [
+          {
+            "f": "x^3-4x"
+          }
+        ],
+        "points": [
+          {
+            "x": -2,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "alt": "Wykres przecinający oś Ox w trzech punktach: -2, 0, 2"
+      },
+      "trap": "Podzielenie obu stron przez $x$. Dla $x=0$ to dzielenie przez zero i rozwiązanie znika.",
+      "verify": "$(-2)^{3}-4\\cdot(-2)=-8+8=0$, $0-0=0$, $8-8=0$."
+    },
+    {
+      "id": "mp-rn-23",
+      "topic": "rownania-nierownosci",
+      "type": "open",
+      "difficulty": 3,
+      "points": 4,
+      "lesson": "tekstowe",
+      "question": "Samochód pokonał trasę długości $240$ km ze stałą prędkością. Gdyby jechał o $20$ km/h szybciej, podróż trwałaby o godzinę krócej. Oblicz prędkość i czas przejazdu tego samochodu.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Wyrażenie obu czasów przez jedną niewiadomą, np. $\\dfrac{240}{v}$ i $\\dfrac{240}{v+20}$ (albo zapisanie układu $vt=240$, $(v+20)(t-1)=240$)."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie równania wiążącego czasy."
+        },
+        {
+          "points": 1,
+          "text": "Doprowadzenie do równania kwadratowego $v^{2}+20v-4800=0$ (lub $t^{2}-t-12=0$)."
+        },
+        {
+          "points": 1,
+          "text": "Podanie odpowiedzi: $60$ km/h i $4$ h, z odrzuceniem rozwiązania ujemnego."
+        }
+      ],
+      "noPoints": [
+        "Odpowiedź odgadnięta, tylko ze sprawdzeniem.",
+        "Równanie z odwróconą różnicą czasów."
+      ],
+      "final": [
+        "60",
+        "4"
+      ],
+      "hints": [
+        "Czas to droga podzielona przez prędkość.",
+        "Krótszy czas plus godzina to dłuższy czas."
+      ],
+      "idea": "Znamy różnicę czasów, więc wyrażamy oba czasy przez prędkość $v$ i porównujemy. Powstanie równanie wymierne, które sprowadzi się do kwadratowego.",
+      "steps": [
+        {
+          "text": "$v$ – prędkość w km/h, $v>0$. Czas rzeczywisty: $\\dfrac{240}{v}$, przy większej prędkości: $\\dfrac{240}{v+20}$.",
+          "why": "Ze wzoru $v=\\frac{s}{t}$ wynika $t=\\frac{s}{v}$."
+        },
+        {
+          "text": "$\\dfrac{240}{v}-\\dfrac{240}{v+20}=1$",
+          "why": "Pierwszy czas jest dłuższy o godzinę, więc od niego odejmujemy drugi."
+        },
+        {
+          "text": "Mnożymy przez $v(v+20)$: $240(v+20)-240v=v(v+20)$, czyli $4800=v^{2}+20v$.",
+          "why": "Usuwamy oba mianowniki naraz. $240v$ się skraca."
+        },
+        {
+          "text": "$v^{2}+20v-4800=0$, $\\Delta=400+19200=19600$, $\\sqrt{\\Delta}=140$.",
+          "why": "Przenosimy wszystko na jedną stronę i liczymy wyróżnik."
+        },
+        {
+          "text": "$v=\\dfrac{-20+140}{2}=60$ (drugie rozwiązanie, $-80$, odrzucamy).",
+          "why": "Prędkość jest dodatnia."
+        },
+        {
+          "text": "Czas: $240:60=4$ (godziny).",
+          "why": "Pytanie dotyczy też czasu."
+        }
+      ],
+      "solution": "Prędkość: $60$ km/h, czas: $4$ h.",
+      "trap": "Odwrócenie znaku różnicy: $\\frac{240}{v+20}-\\frac{240}{v}=1$. Lewa strona byłaby ujemna.",
+      "verify": "Z prędkością $80$ km/h: $240:80=3$ godziny – o godzinę krócej niż $4$."
+    },
+    {
+      "id": "mp-rn-24",
+      "topic": "rownania-nierownosci",
+      "type": "open",
+      "difficulty": 3,
+      "points": 3,
+      "lesson": "wymierne",
+      "question": "Rozwiąż równanie $\\dfrac{2x}{x+1}=\\dfrac{x}{x-2}$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie założeń $x\\ne -1$ i $x\\ne 2$."
+        },
+        {
+          "points": 1,
+          "text": "Doprowadzenie do równania $x^{2}-5x=0$."
+        },
+        {
+          "points": 1,
+          "text": "Podanie obu rozwiązań: $0$ i $5$."
+        }
+      ],
+      "noPoints": [
+        "Odpowiedź tylko $x=5$ (podzielenie przez $x$).",
+        "Brak jakiejkolwiek informacji o dziedzinie."
+      ],
+      "final": [
+        "x=0",
+        "x=5"
+      ],
+      "hints": [
+        "Zapisz założenia, a potem pomnóż „na krzyż”.",
+        "Nie dziel obu stron przez $x$."
+      ],
+      "idea": "Dwa ułamki są równe, gdy równe są iloczyny „na krzyż”. Po obu stronach stoi $x$, ale nie wolno przez niego dzielić, bo może być zerem.",
+      "steps": [
+        {
+          "text": "Założenia: $x\\ne -1$ i $x\\ne 2$.",
+          "why": "Zera obu mianowników."
+        },
+        {
+          "text": "$2x(x-2)=x(x+1)$, czyli $2x^{2}-4x=x^{2}+x$.",
+          "why": "Mnożymy obie strony przez $(x+1)(x-2)$, różne od zera."
+        },
+        {
+          "text": "$x^{2}-5x=0$, więc $x(x-5)=0$.",
+          "why": "Przenosimy wszystko na jedną stronę i wyłączamy $x$."
+        },
+        {
+          "text": "$x=0$ lub $x=5$. Obie liczby spełniają założenia.",
+          "why": "Zawsze porównujemy wyniki z dziedziną."
+        }
+      ],
+      "solution": "Odpowiedź: $x=0$ lub $x=5$.",
+      "trap": "Skrócenie $x$ po obu stronach i utrata rozwiązania $x=0$.",
+      "verify": "Dla $x=5$: $\\dfrac{10}{6}=\\dfrac{5}{3}$ i $\\dfrac{5}{3}$. Dla $x=0$: $0=0$."
+    },
+    {
+      "id": "mp-rn-25",
+      "topic": "rownania-nierownosci",
+      "type": "open",
+      "difficulty": 3,
+      "points": 2,
+      "lesson": "nierownosci",
+      "question": "Wykaż, że dla każdej liczby dodatniej $a$ prawdziwa jest nierówność $a+\\dfrac{1}{a}\\ge 2$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Doprowadzenie do postaci z kwadratem, np. $\\dfrac{(a-1)^{2}}{a}\\ge 0$ albo $(a-1)^{2}\\ge 0$ po pomnożeniu przez $a>0$."
+        },
+        {
+          "points": 1,
+          "text": "Pełne uzasadnienie z powołaniem się na $(a-1)^{2}\\ge 0$ i $a>0$ oraz wniosek."
+        }
+      ],
+      "noPoints": [
+        "Sprawdzenie kilku liczb.",
+        "Pomnożenie przez $a$ bez wzmianki, że $a>0$."
+      ],
+      "final": [],
+      "hints": [
+        "Przenieś $2$ na lewą stronę i sprowadź do wspólnego mianownika."
+      ],
+      "idea": "Pokazujemy, że różnica stron nie jest ujemna. W liczniku pojawi się kwadrat.",
+      "steps": [
+        {
+          "text": "Różnica stron: $a+\\dfrac{1}{a}-2=\\dfrac{a^{2}-2a+1}{a}$.",
+          "why": "Wspólnym mianownikiem jest $a$."
+        },
+        {
+          "text": "$\\dfrac{a^{2}-2a+1}{a}=\\dfrac{(a-1)^{2}}{a}$",
+          "why": "Licznik to kwadrat różnicy."
+        },
+        {
+          "text": "$(a-1)^{2}\\ge 0$ i $a>0$, więc ułamek jest nieujemny.",
+          "why": "Tu wykorzystujemy założenie, że $a$ jest dodatnie."
+        },
+        {
+          "text": "Różnica stron jest większa lub równa zeru, zatem $a+\\dfrac{1}{a}\\ge 2$, co kończy dowód.",
+          "why": "Wracamy do tezy."
+        }
+      ],
+      "solution": "$a+\\dfrac{1}{a}-2=\\dfrac{(a-1)^{2}}{a}\\ge 0$ dla $a>0$.",
+      "trap": "Pominięcie założenia $a>0$. Dla $a=-1$ lewa strona to $-2$ i nierówność jest fałszywa.",
+      "verify": "Dla $a=2$: $2{,}5\\ge 2$. Dla $a=1$: $2\\ge 2$ – równość, zgodnie z $(a-1)^{2}=0$."
+    },
+    {
+      "id": "mp-rn-26",
+      "topic": "rownania-nierownosci",
+      "type": "single",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "liniowe",
+      "question": "Równanie $(m-2)x=m+1$ z niewiadomą $x$ **nie ma** rozwiązania dla",
+      "options": [
+        "$m=-1$",
+        "$m=0$",
+        "$m=2$",
+        "$m=-2$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Wtedy równanie to $-3x=0$ i ma rozwiązanie $x=0$.",
+        "1": "Wtedy $-2x=1$, więc $x=-\\frac12$.",
+        "3": "Wtedy $-4x=-1$, więc $x=\\frac14$. Współczynnik zeruje się dla $m=2$."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "przypadek",
+        "3": "znak"
+      },
+      "hints": [
+        "Kiedy nie można podzielić przez współczynnik przy $x$?"
+      ],
+      "idea": "Zwykle dzielimy przez $m-2$. Nie wolno tego zrobić, gdy ten współczynnik jest zerem – wtedy $x$ znika z równania.",
+      "steps": [
+        {
+          "text": "Współczynnik przy $x$ jest zerem, gdy $m-2=0$, czyli $m=2$.",
+          "why": "Dla każdego innego $m$ istnieje rozwiązanie $x=\\frac{m+1}{m-2}$."
+        },
+        {
+          "text": "Dla $m=2$ równanie ma postać $0\\cdot x=3$.",
+          "why": "Prawa strona to $2+1=3$."
+        },
+        {
+          "text": "Żadna liczba pomnożona przez $0$ nie daje $3$ – brak rozwiązań.",
+          "why": "Równanie jest sprzeczne."
+        }
+      ],
+      "solution": "$m=2$, odpowiedź C.",
+      "trap": "Przyrównanie do zera prawej strony. Zero po prawej daje zwykłe rozwiązanie $x=0$.",
+      "verify": "Dla $m=3$: $x=4$ – rozwiązanie jest. Dla $m=2$: $0=3$ (fałsz)."
+    },
+    {
+      "id": "mp-rn-27",
+      "topic": "rownania-nierownosci",
+      "type": "truefalse",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "wartosc-bezwzgledna",
+      "question": "Liczba $x$ jest ujemna. Oceń prawdziwość równości.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "$|x|=-x$",
+          "answer": true,
+          "why": "Dla ujemnego $x$ liczba $-x$ jest dodatnia, np. $|-5|=5=-(-5)$."
+        },
+        {
+          "text": "$|x-3|=x-3$",
+          "answer": false,
+          "why": "Dla $x<0$ liczba $x-3$ jest ujemna, więc $|x-3|=3-x$."
+        }
+      ],
+      "mistakes": {
+        "0": "Dla ujemnego $x$ liczba $-x$ jest dodatnia, np. $|-5|=5=-(-5)$.",
+        "1": "Dla $x<0$ liczba $x-3$ jest ujemna, więc $|x-3|=3-x$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "znak"
+      },
+      "hints": [
+        "Sprawdź dla $x=-5$, a potem uzasadnij ogólnie."
+      ],
+      "idea": "Wartość bezwzględna zmienia znak tylko liczb ujemnych. Trzeba więc ustalić, jaki znak ma wyrażenie w środku.",
+      "steps": [
+        {
+          "text": "$x<0$, więc $|x|=-x$. Prawda.",
+          "why": "Zapis $-x$ nie oznacza liczby ujemnej, tylko **przeciwną** do $x$. Przeciwna do ujemnej jest dodatnia."
+        },
+        {
+          "text": "$x-3<-3<0$, więc $|x-3|=-(x-3)=3-x$. Równość $|x-3|=x-3$ jest fałszywa.",
+          "why": "Wartość bezwzględna nie może być równa liczbie ujemnej."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Przekonanie, że $-x$ jest zawsze ujemne.",
+      "verify": "Dla $x=-5$: $|-5|=5$ i $-x=5$. $|-8|=8$, a $x-3=-8$."
+    }
+  ]
+}

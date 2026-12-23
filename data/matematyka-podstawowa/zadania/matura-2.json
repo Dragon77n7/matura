@@ -1,0 +1,1621 @@
+{
+  "subjectId": "matematyka-podstawowa",
+  "test": "matura-2",
+  "tasks": [
+    {
+      "id": "mp-m2-01",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "pierwiastki",
+      "question": "Liczba $\\sqrt{72}+\\sqrt{32}$ jest równa",
+      "options": [
+        "$\\sqrt{104}$",
+        "$10\\sqrt2$",
+        "$52$",
+        "$24\\sqrt2$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Dodano liczby pod pierwiastkami. Tak nie wolno.",
+        "2": "Dodano $36+16$. Przed $\\sqrt2$ stoją $6$ i $4$, a nie ich kwadraty.",
+        "3": "Pomnożono $6\\cdot 4$. Tu jest dodawanie."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "wzor",
+        "3": "rachunek"
+      },
+      "idea": "Oba pierwiastki kryją w sobie $\\sqrt2$. Po wyłączeniu czynnika da się je dodać.",
+      "steps": [
+        {
+          "text": "$\\sqrt{72}=6\\sqrt2$, $\\sqrt{32}=4\\sqrt2$",
+          "why": "$72=36\\cdot 2$ i $32=16\\cdot 2$."
+        },
+        {
+          "text": "$6\\sqrt2+4\\sqrt2=10\\sqrt2$",
+          "why": "Dodajemy jak $6a+4a$."
+        }
+      ],
+      "solution": "$10\\sqrt2$, odpowiedź B.",
+      "trap": "Zapis $\\sqrt{72}+\\sqrt{32}=\\sqrt{104}$.",
+      "verify": "$8{,}49+5{,}66\\approx 14{,}15$ i $10\\cdot 1{,}414=14{,}14$ – zgodne z dokładnością do zaokrągleń."
+    },
+    {
+      "id": "mp-m2-02",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "notacja",
+      "question": "Iloczyn $(3\\cdot 10^{5})\\cdot(4\\cdot 10^{-8})$ zapisany w notacji wykładniczej to",
+      "options": [
+        "$1{,}2\\cdot 10^{-2}$",
+        "$12\\cdot 10^{-3}$",
+        "$1{,}2\\cdot 10^{-4}$",
+        "$1{,}2\\cdot 10^{-40}$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Wartość jest dobra, ale w notacji wykładniczej pierwszy czynnik musi być mniejszy od $10$.",
+        "2": "Przy zamianie $12$ na $1{,}2\\cdot 10$ wykładnik rośnie o $1$, a nie maleje.",
+        "3": "Wykładniki się dodaje, a nie mnoży."
+      },
+      "mistakeKinds": {
+        "1": "dziedzina",
+        "2": "znak",
+        "3": "wzor"
+      },
+      "idea": "Osobno mnożymy liczby, osobno potęgi dziesiątki, a na końcu poprawiamy zapis.",
+      "steps": [
+        {
+          "text": "$3\\cdot 4=12$, $10^{5}\\cdot 10^{-8}=10^{-3}$",
+          "why": "Przy mnożeniu potęg dodajemy wykładniki."
+        },
+        {
+          "text": "$12\\cdot 10^{-3}=1{,}2\\cdot 10^{-2}$",
+          "why": "$12=1{,}2\\cdot 10^{1}$, więc wykładnik rośnie o $1$."
+        }
+      ],
+      "solution": "$1{,}2\\cdot 10^{-2}$, odpowiedź A.",
+      "trap": "Zostawienie $12$ przed potęgą.",
+      "verify": "$300000\\cdot 0{,}00000004=0{,}012$."
+    },
+    {
+      "id": "mp-m2-03",
+      "topic": "procenty",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "lokaty",
+      "question": "Kwotę $5000$ zł wpłacono na dwa lata na lokatę oprocentowaną $4\\%$ w skali roku, z kapitalizacją odsetek po każdym roku. Po dwóch latach (bez podatku) na lokacie jest",
+      "options": [
+        "$5400$ zł",
+        "$5200$ zł",
+        "$5408$ zł",
+        "$5800$ zł"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "W drugim roku odsetki liczy się także od odsetek z pierwszego.",
+        "1": "To stan po jednym roku.",
+        "3": "Dwa razy po $4\\%$ to około $8\\%$, a nie $16\\%$."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "przypadek",
+        "3": "rachunek"
+      },
+      "idea": "Każdy rok mnoży kwotę przez $1{,}04$.",
+      "steps": [
+        {
+          "text": "$5000\\cdot 1{,}04=5200$",
+          "why": "Stan po pierwszym roku."
+        },
+        {
+          "text": "$5200\\cdot 1{,}04=5408$",
+          "why": "Procent liczymy od nowej kwoty."
+        }
+      ],
+      "solution": "$5408$ zł, odpowiedź C.",
+      "trap": "Dodanie dwóch jednakowych odsetek.",
+      "verify": "$5000\\cdot 1{,}0816=5408$."
+    },
+    {
+      "id": "mp-m2-04",
+      "topic": "procenty",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "punkty",
+      "question": "Udział osób uczących się hiszpańskiego wzrósł w szkole z $5\\%$ do $8\\%$. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Udział wzrósł o $3\\%$.",
+          "answer": false,
+          "why": "Wzrósł o $3$ **punkty procentowe**. W procentach to więcej."
+        },
+        {
+          "text": "Udział wzrósł o $60\\%$.",
+          "answer": true,
+          "why": "$\\dfrac{8-5}{5}=0{,}6$."
+        }
+      ],
+      "mistakes": {
+        "0": "Wzrósł o $3$ **punkty procentowe**. W procentach to więcej.",
+        "1": "$\\dfrac{8-5}{5}=0{,}6$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor"
+      },
+      "idea": "Różnica dwóch procentów to punkty procentowe. Procent wzrostu liczymy od wartości początkowej.",
+      "steps": [
+        {
+          "text": "$8-5=3$ – to punkty procentowe. Fałsz.",
+          "why": "$3\\%$ z $5$ to tylko $0{,}15$."
+        },
+        {
+          "text": "$\\dfrac{3}{5}=0{,}6=60\\%$. Prawda.",
+          "why": "Wzrost dzielimy przez wartość początkową."
+        }
+      ],
+      "solution": "1 – fałsz, 2 – prawda.",
+      "trap": "Używanie słów „procent” i „punkt procentowy” zamiennie.",
+      "verify": "$5\\cdot 1{,}6=8$."
+    },
+    {
+      "id": "mp-m2-05",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "dowody",
+      "question": "Wykaż, że dla dowolnych liczb rzeczywistych $a$ i $b$ prawdziwa jest nierówność $a^{2}+b^{2}+2\\ge 2a+2b$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Przekształcenie do postaci $(a-1)^{2}+(b-1)^{2}\\ge 0$."
+        },
+        {
+          "points": 1,
+          "text": "Uzasadnienie, że suma kwadratów jest nieujemna, i wniosek."
+        }
+      ],
+      "noPoints": [
+        "Sprawdzenie dla wybranych liczb.",
+        "Zaczęcie od założenia, że nierówność jest prawdziwa, bez równoważnych przekształceń."
+      ],
+      "final": [],
+      "idea": "Przenosimy wszystko na jedną stronę i szukamy kwadratów. Dwójka to $1+1$, po jednej jedynce dla każdej liczby.",
+      "steps": [
+        {
+          "text": "$a^{2}+b^{2}+2-2a-2b\\ge 0$",
+          "why": "Przekształcenie równoważne."
+        },
+        {
+          "text": "$(a^{2}-2a+1)+(b^{2}-2b+1)=(a-1)^{2}+(b-1)^{2}$",
+          "why": "Rozdzielamy dwójkę i zwijamy dwa kwadraty różnicy."
+        },
+        {
+          "text": "Każdy kwadrat jest nieujemny, więc suma też. To kończy dowód.",
+          "why": "Kwadrat liczby rzeczywistej nigdy nie jest ujemny."
+        }
+      ],
+      "solution": "Nierówność jest równoważna $(a-1)^{2}+(b-1)^{2}\\ge 0$, co jest prawdą.",
+      "trap": "Dowód na przykładach.",
+      "verify": "Dla $a=b=1$ obie strony są równe $4$."
+    },
+    {
+      "id": "mp-m2-06",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "wzory",
+      "question": "Wyrażenie $(x+2)^{2}-(x-1)(x+1)$ jest równe",
+      "options": [
+        "$4x+3$",
+        "$5$",
+        "$2x+5$",
+        "$4x+5$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Odjęto $1$ zamiast dodać: $-(x^{2}-1)=-x^{2}+1$.",
+        "1": "Zgubiono środkowy wyraz $4x$.",
+        "2": "Środkowy wyraz to $2\\cdot x\\cdot 2=4x$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "wzor",
+        "2": "wzor"
+      },
+      "idea": "Dwa wzory skróconego mnożenia, a między nimi minus, który działa na cały drugi wynik.",
+      "steps": [
+        {
+          "text": "$(x+2)^{2}=x^{2}+4x+4$",
+          "why": "Kwadrat sumy."
+        },
+        {
+          "text": "$(x-1)(x+1)=x^{2}-1$",
+          "why": "Różnica kwadratów."
+        },
+        {
+          "text": "$x^{2}+4x+4-x^{2}+1=4x+5$",
+          "why": "Minus zmienia oba znaki w nawiasie."
+        }
+      ],
+      "solution": "$4x+5$, odpowiedź D.",
+      "trap": "Zmiana tylko pierwszego znaku w nawiasie.",
+      "verify": "Dla $x=1$: $9-0=9=4+5$."
+    },
+    {
+      "id": "mp-m2-07",
+      "topic": "rownania-nierownosci",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "nierownosci",
+      "question": "Podaj najmniejszą liczbę całkowitą, która spełnia nierówność $5x-3>2(x+4)$.",
+      "answer": [
+        "4"
+      ],
+      "answerDisplay": "$4$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "3",
+          "kind": "przedzial",
+          "text": "$x>\\frac{11}{3}\\approx 3{,}67$, a $3$ jest mniejsze."
+        },
+        {
+          "value": "11/3",
+          "kind": "pytanie",
+          "text": "To koniec przedziału. Szukamy liczby całkowitej."
+        }
+      ],
+      "idea": "Najpierw zwykła nierówność, potem wybór jednej liczby z rozwiązania.",
+      "steps": [
+        {
+          "text": "$5x-3>2x+8$",
+          "why": "Mnożymy każdy składnik nawiasu."
+        },
+        {
+          "text": "$3x>11$, więc $x>\\dfrac{11}{3}$.",
+          "why": "Dzielimy przez liczbę dodatnią."
+        },
+        {
+          "text": "$\\dfrac{11}{3}\\approx 3{,}67$, więc najmniejsza liczba całkowita to $4$.",
+          "why": "$3$ jest za mała."
+        }
+      ],
+      "solution": "Odpowiedź: $4$.",
+      "trap": "Zaokrąglenie w dół.",
+      "verify": "$x=4$: $17>16$; $x=3$: $12>14$ (fałsz)."
+    },
+    {
+      "id": "mp-m2-08",
+      "topic": "rownania-nierownosci",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "tekstowe",
+      "question": "Trzy zeszyty i dwa długopisy kosztują $19$ zł, a jeden zeszyt i dwa długopisy – $9$ zł. Jeden zeszyt kosztuje",
+      "options": [
+        "$5$ zł",
+        "$2$ zł",
+        "$10$ zł",
+        "$7$ zł"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "To cena długopisu.",
+        "2": "Tyle kosztują dwa zeszyty.",
+        "3": "Tyle kosztują razem zeszyt i długopis."
+      },
+      "mistakeKinds": {
+        "1": "pytanie",
+        "2": "przypadek",
+        "3": "pytanie"
+      },
+      "idea": "Zakupy różnią się tylko dwoma zeszytami. Różnica cen to cena tych dwóch zeszytów.",
+      "steps": [
+        {
+          "text": "$3z+2d=19$, $z+2d=9$",
+          "why": "Zapisujemy układ równań."
+        },
+        {
+          "text": "$2z=10$, więc $z=5$.",
+          "why": "Odejmujemy drugie równanie od pierwszego."
+        }
+      ],
+      "solution": "$5$ zł, odpowiedź A.",
+      "trap": "Podanie ceny długopisu.",
+      "verify": "Długopis: $(9-5):2=2$. $3\\cdot 5+2\\cdot 2=19$."
+    },
+    {
+      "id": "mp-m2-09",
+      "topic": "rownania-nierownosci",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "wielomianowe",
+      "question": "Rozwiąż równanie $(x^{2}-5x-14)(2x+1)=0$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie dwóch przypadków i rozwiązanie jednego z nich."
+        },
+        {
+          "points": 1,
+          "text": "Podanie wszystkich rozwiązań: $-2$, $7$, $-\\dfrac12$."
+        }
+      ],
+      "noPoints": [
+        "Wymnożenie nawiasów bez dalszego postępu.",
+        "Podzielenie stron przez $2x+1$ i utrata rozwiązania."
+      ],
+      "final": [
+        "-2",
+        "7",
+        "-\\dfrac{1}{2}"
+      ],
+      "idea": "Po prawej stronie jest zero, a po lewej iloczyn. Wystarczy przyrównać każdy czynnik do zera.",
+      "steps": [
+        {
+          "text": "$2x+1=0$, więc $x=-\\dfrac12$.",
+          "why": "Pierwszy przypadek."
+        },
+        {
+          "text": "$\\Delta=(-5)^{2}-4\\cdot 1\\cdot(-14)=81$",
+          "why": "Drugi przypadek: $x^{2}-5x-14=0$."
+        },
+        {
+          "text": "$x=\\dfrac{5-9}{2}=-2$ lub $x=\\dfrac{5+9}{2}=7$",
+          "why": "$\\sqrt{81}=9$."
+        }
+      ],
+      "solution": "$x=-2$, $x=7$ lub $x=-\\dfrac{1}{2}$",
+      "trap": "Pominięcie czynnika liniowego.",
+      "verify": "Dla $x=7$: $49-35-14=0$."
+    },
+    {
+      "id": "mp-m2-10",
+      "topic": "funkcja-liniowa",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "wspolczynniki",
+      "question": "Dana jest funkcja $f(x)=(2m-6)x+4$. Każdemu opisowi przyporządkuj wszystkie wartości $m$, dla których jest prawdziwy.",
+      "scoring": "perItem",
+      "left": [
+        "funkcja $f$ jest rosnąca",
+        "funkcja $f$ nie ma miejsc zerowych"
+      ],
+      "right": [
+        "$m>3$",
+        "$m=3$",
+        "$m<3$",
+        "$m=0$"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        "$2m-6>0$ daje $m>3$.",
+        "Musi być stała: $2m-6=0$. Wtedy $f(x)=4$."
+      ],
+      "mistakes": {
+        "0": "$2m-6>0$ daje $m>3$.",
+        "1": "Musi być stała: $2m-6=0$. Wtedy $f(x)=4$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "przypadek"
+      },
+      "idea": "O wszystkim decyduje współczynnik przy $x$, czyli $2m-6$.",
+      "steps": [
+        {
+          "text": "Rosnąca: $2m-6>0$, więc $m>3$.",
+          "why": "Dodatni współczynnik kierunkowy."
+        },
+        {
+          "text": "Bez miejsc zerowych: $2m-6=0$, więc $m=3$.",
+          "why": "Każda niepozioma prosta przecina oś $Ox$. Zostaje pozioma $y=4$."
+        }
+      ],
+      "solution": "1 – A, 2 – B.",
+      "trap": "Uznanie, że $m$ to współczynnik kierunkowy.",
+      "verify": "Dla $m=4$: $f(x)=2x+4$ – rosnąca."
+    },
+    {
+      "id": "mp-m2-11",
+      "topic": "funkcja-liniowa",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "wspolczynniki",
+      "question": "Na rysunku przedstawiono wykres funkcji $f(x)=ax+b$. Wtedy",
+      "graph": {
+        "x": [
+          -3,
+          7
+        ],
+        "y": [
+          -3,
+          5
+        ],
+        "curves": [
+          {
+            "f": "-x/2+2"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 2,
+            "label": "2",
+            "pos": "ne"
+          },
+          {
+            "x": 4,
+            "y": 0,
+            "label": "4",
+            "pos": "ne"
+          }
+        ],
+        "alt": "Prosta przechodząca przez punkty (0, 2) i (4, 0)"
+      },
+      "options": [
+        "$a=-2$ i $b=2$",
+        "$a=\\dfrac12$ i $b=2$",
+        "$a=-\\dfrac12$ i $b=2$",
+        "$a=-\\dfrac12$ i $b=4$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Odwrócony iloraz. Na $4$ kratki w prawo wykres opada o $2$.",
+        "1": "Prosta opada, więc $a$ jest ujemne.",
+        "3": "$4$ to miejsce zerowe. $b$ czytamy z osi $Oy$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "znak",
+        "3": "odczyt"
+      },
+      "idea": "$b$ czytamy na osi pionowej, a $a$ z tego, jak szybko prosta opada.",
+      "steps": [
+        {
+          "text": "$b=2$",
+          "why": "Punkt $(0,2)$."
+        },
+        {
+          "text": "$a=\\dfrac{0-2}{4-0}=-\\dfrac12$",
+          "why": "Zmiana $y$ przez zmianę $x$."
+        }
+      ],
+      "solution": "$a=-\\dfrac12$ i $b=2$, odpowiedź C.",
+      "trap": "Zamiana odczytów z osi.",
+      "verify": "$-\\dfrac12\\cdot 4+2=0$."
+    },
+    {
+      "id": "mp-m2-12",
+      "topic": "funkcja-kwadratowa",
+      "type": "open",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "wzor-funkcji",
+      "question": "Wierzchołkiem paraboli, która jest wykresem funkcji kwadratowej $f$, jest punkt $(2,-9)$. Do tej paraboli należy punkt $(0,-5)$. Wyznacz wzór funkcji $f$ w postaci ogólnej i jej miejsca zerowe.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie $f(x)=a(x-2)^{2}-9$ i obliczenie $a=1$."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie postaci ogólnej: $x^{2}-4x-5$."
+        },
+        {
+          "points": 1,
+          "text": "Podanie miejsc zerowych: $-1$ i $5$."
+        }
+      ],
+      "noPoints": [
+        "Zapisanie $(x+2)^{2}$ zamiast $(x-2)^{2}$.",
+        "Przyjęcie $a=1$ bez obliczenia (za pierwszy punkt)."
+      ],
+      "final": [
+        "x^{2}-4x-5",
+        "-1",
+        "5"
+      ],
+      "idea": "Wierzchołek od razu daje postać kanoniczną, brakuje w niej tylko $a$. Drugi punkt pozwala je obliczyć.",
+      "steps": [
+        {
+          "text": "$f(x)=a(x-2)^{2}-9$",
+          "why": "Postać kanoniczna z $p=2$, $q=-9$."
+        },
+        {
+          "text": "$-5=4a-9$, więc $a=1$.",
+          "why": "Podstawiamy punkt $(0,-5)$."
+        },
+        {
+          "text": "$f(x)=x^{2}-4x+4-9=x^{2}-4x-5$",
+          "why": "Rozwijamy kwadrat."
+        },
+        {
+          "text": "$(x-2)^{2}=9$, więc $x=5$ lub $x=-1$.",
+          "why": "Najszybciej z postaci kanonicznej."
+        }
+      ],
+      "solution": "$f(x)=x^{2}-4x-5$, miejsca zerowe: $-1$ i $5$",
+      "trap": "Zły znak przy $p$.",
+      "verify": "$f(5)=25-20-5=0$."
+    },
+    {
+      "id": "mp-m2-13",
+      "topic": "funkcja-kwadratowa",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wartosci",
+      "question": "Najmniejsza wartość funkcji $f(x)=x^{2}-6x+1$ w przedziale $[4,7]$ jest równa",
+      "options": [
+        "$-8$",
+        "$-7$",
+        "$8$",
+        "$4$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "To wartość w wierzchołku, ale $x=3$ nie należy do przedziału.",
+        "2": "To $f(7)$, czyli wartość największa.",
+        "3": "To argument, a nie wartość."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "2": "pytanie",
+        "3": "odczyt"
+      },
+      "idea": "Najpierw sprawdzamy, czy wierzchołek mieści się w przedziale. Od tego zależy, które wartości porównać.",
+      "steps": [
+        {
+          "text": "$p=\\dfrac{6}{2}=3$",
+          "why": "$3$ leży poza $[4,7]$."
+        },
+        {
+          "text": "$f(4)=16-24+1=-7$, $f(7)=49-42+1=8$",
+          "why": "Zostają wartości na końcach przedziału."
+        },
+        {
+          "text": "Najmniejsza to $-7$.",
+          "why": "W $[4,7]$ funkcja rośnie, więc najmniejszą wartość ma na początku."
+        }
+      ],
+      "solution": "$-7$, odpowiedź B.",
+      "trap": "Podanie $f(3)$ bez sprawdzenia przedziału.",
+      "verify": "$f(5)=-4$ i $f(6)=1$ są większe od $-7$."
+    },
+    {
+      "id": "mp-m2-14",
+      "topic": "funkcja-kwadratowa",
+      "type": "truefalse",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "przesuwanie",
+      "question": "Dana jest funkcja $f(x)=-(x+2)^{2}+5$. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Największa wartość funkcji $f$ jest równa $5$.",
+          "answer": true,
+          "why": "Kwadrat z minusem jest co najwyżej zerem."
+        },
+        {
+          "text": "Wykres funkcji $f$ przecina oś $Oy$ w punkcie $(0,5)$.",
+          "answer": false,
+          "why": "$f(0)=-4+5=1$."
+        }
+      ],
+      "mistakes": {
+        "0": "Kwadrat z minusem jest co najwyżej zerem.",
+        "1": "$f(0)=-4+5=1$."
+      },
+      "mistakeKinds": {
+        "0": "odczyt",
+        "1": "odczyt"
+      },
+      "idea": "Postać kanoniczna pokazuje wierzchołek, ale przecięcie z osią $Oy$ trzeba policzyć.",
+      "steps": [
+        {
+          "text": "Wierzchołek: $(-2,5)$, ramiona w dół. Prawda.",
+          "why": "Znak $a=-1$."
+        },
+        {
+          "text": "$f(0)=-(0+2)^{2}+5=1$. Fałsz.",
+          "why": "Na osi $Oy$ jest $x=0$."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Odczytanie $5$ jako wyrazu wolnego postaci ogólnej.",
+      "verify": "$f(-2)=5$."
+    },
+    {
+      "id": "mp-m2-15",
+      "topic": "ciagi",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "suma",
+      "question": "W ciągu arytmetycznym $a_1=3$ i $r=4$. Ile początkowych wyrazów tego ciągu trzeba dodać, aby otrzymać $210$?",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie równania, np. $\\dfrac{3+4n-1}{2}\\cdot n=210$."
+        },
+        {
+          "points": 1,
+          "text": "Wyznaczenie $n=10$."
+        }
+      ],
+      "noPoints": [
+        "Podanie obu rozwiązań równania, także ujemnego.",
+        "Rozwiązanie równania $a_n=210$."
+      ],
+      "final": [
+        "n=10"
+      ],
+      "idea": "Znamy sumę, a szukamy liczby składników. Wzór na sumę staje się równaniem z niewiadomą $n$.",
+      "steps": [
+        {
+          "text": "$a_n=3+4(n-1)=4n-1$",
+          "why": "Potrzebny jest ostatni składnik."
+        },
+        {
+          "text": "$\\dfrac{3+4n-1}{2}\\cdot n=n(2n+1)=210$",
+          "why": "Średnia pierwszego i ostatniego razy liczba wyrazów."
+        },
+        {
+          "text": "$2n^{2}+n-210=0$, $\\Delta=1+1680=1681=41^{2}$",
+          "why": "Równanie kwadratowe."
+        },
+        {
+          "text": "$n=\\dfrac{-1+41}{4}=10$",
+          "why": "Drugie rozwiązanie jest ujemne, a $n$ to liczba wyrazów."
+        }
+      ],
+      "solution": "Trzeba dodać $n=10$ wyrazów.",
+      "trap": "Pomylenie sumy z wyrazem ciągu.",
+      "verify": "$a_{10}=39$, suma: $\\dfrac{3+39}{2}\\cdot 10=210$."
+    },
+    {
+      "id": "mp-m2-16",
+      "topic": "ciagi",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "rekurencja",
+      "question": "Ciąg $(a_n)$ określono wzorami $a_1=2$ oraz $a_{n+1}=2a_n+1$ dla $n\\ge 1$. Wtedy $a_4$ jest równe",
+      "options": [
+        "$11$",
+        "$47$",
+        "$17$",
+        "$23$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "To $a_3$. Potrzebny jest jeszcze jeden krok.",
+        "1": "To $a_5$.",
+        "2": "Policzono $2\\cdot 2^{3}+1$. Jedynkę dodaje się w każdym kroku."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "przypadek",
+        "2": "wzor"
+      },
+      "idea": "Każdy wyraz powstaje z poprzedniego: podwój i dodaj jeden.",
+      "steps": [
+        {
+          "text": "$a_2=2\\cdot 2+1=5$",
+          "why": "Z pierwszego wyrazu."
+        },
+        {
+          "text": "$a_3=2\\cdot 5+1=11$",
+          "why": "Z drugiego."
+        },
+        {
+          "text": "$a_4=2\\cdot 11+1=23$",
+          "why": "Z trzeciego."
+        }
+      ],
+      "solution": "$23$, odpowiedź D.",
+      "trap": "Pomyłka o jeden krok.",
+      "verify": "Wyrazy powiększone o $1$: $3,6,12,24$ – za każdym razem dwa razy więcej."
+    },
+    {
+      "id": "mp-m2-17",
+      "topic": "ciagi",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "geometryczny",
+      "question": "Pierwszy wyraz ciągu geometrycznego $(a_n)$ jest równy $12$, a iloraz jest równy $\\dfrac12$. Każdej wielkości przyporządkuj jej wartość.",
+      "scoring": "perItem",
+      "left": [
+        "czwarty wyraz ciągu",
+        "suma trzech początkowych wyrazów"
+      ],
+      "right": [
+        "$1{,}5$",
+        "$21$",
+        "$0{,}75$",
+        "$22{,}5$"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        "$12\\cdot\\frac18=1{,}5$ – od pierwszego do czwartego są trzy kroki.",
+        "$12+6+3=21$."
+      ],
+      "mistakes": {
+        "0": "$12\\cdot\\frac18=1{,}5$ – od pierwszego do czwartego są trzy kroki.",
+        "1": "$12+6+3=21$."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "przypadek"
+      },
+      "idea": "Wyrazów jest mało, więc najpewniej je wypisać.",
+      "steps": [
+        {
+          "text": "$12,\\ 6,\\ 3,\\ 1{,}5$",
+          "why": "Każdy kolejny jest połową poprzedniego."
+        },
+        {
+          "text": "$a_4=1{,}5$",
+          "why": "Czwarta liczba na liście."
+        },
+        {
+          "text": "$12+6+3=21$",
+          "why": "Tylko trzy pierwsze."
+        }
+      ],
+      "solution": "1 – A, 2 – B.",
+      "trap": "Dodanie czterech wyrazów zamiast trzech.",
+      "verify": "Wzór: $12\\cdot\\dfrac{1-\\frac18}{1-\\frac12}=21$."
+    },
+    {
+      "id": "mp-m2-18",
+      "topic": "trygonometria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "tozsamosci",
+      "question": "Liczba $\\sin^{2}37^\\circ+\\sin^{2}53^\\circ$ jest równa",
+      "options": [
+        "$2$",
+        "$\\dfrac12$",
+        "$1$",
+        "$0$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Każdy składnik jest mniejszy od $1$, więc suma też jest mniejsza od $2$.",
+        "1": "Wzór daje $1$, a nie połowę.",
+        "3": "Zero dałaby różnica tych kwadratów dla równych kątów. Tu dodajemy dwie liczby dodatnie."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "wzor",
+        "3": "znak"
+      },
+      "idea": "$37^\\circ+53^\\circ=90^\\circ$, więc sinus jednego kąta to cosinus drugiego.",
+      "steps": [
+        {
+          "text": "$\\sin 53^\\circ=\\cos 37^\\circ$",
+          "why": "Kąty dopełniają się do $90^\\circ$."
+        },
+        {
+          "text": "$\\sin^{2}37^\\circ+\\cos^{2}37^\\circ=1$",
+          "why": "Jedynka trygonometryczna."
+        }
+      ],
+      "solution": "$1$, odpowiedź C.",
+      "trap": "Niezauważenie, że kąty sumują się do $90^\\circ$.",
+      "verify": "$0{,}602^{2}+0{,}799^{2}\\approx 1$."
+    },
+    {
+      "id": "mp-m2-19",
+      "topic": "trygonometria",
+      "type": "matching",
+      "difficulty": 1,
+      "points": 2,
+      "lesson": "trojkat",
+      "question": "Przyprostokątne trójkąta prostokątnego mają długości $8$ i $15$. Kąt $\\alpha$ leży naprzeciw boku $8$, a $\\beta$ jest drugim kątem ostrym. Każdej wielkości przyporządkuj jej wartość.",
+      "scoring": "perItem",
+      "left": [
+        "$\\sin\\alpha$",
+        "$\\operatorname{tg}\\beta$"
+      ],
+      "right": [
+        "$\\dfrac{8}{17}$",
+        "$\\dfrac{15}{8}$",
+        "$\\dfrac{8}{15}$",
+        "$\\dfrac{15}{17}$"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        "Naprzeciw $8$, przeciwprostokątna $17$.",
+        "Naprzeciw $\\beta$ leży $15$, a przy nim $8$."
+      ],
+      "mistakes": {
+        "0": "Naprzeciw $8$, przeciwprostokątna $17$.",
+        "1": "Naprzeciw $\\beta$ leży $15$, a przy nim $8$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "odczyt"
+      },
+      "idea": "Najpierw trzeci bok, potem spojrzenie na trójkąt od strony właściwego kąta.",
+      "steps": [
+        {
+          "text": "$\\sqrt{8^{2}+15^{2}}=\\sqrt{289}=17$",
+          "why": "Twierdzenie Pitagorasa."
+        },
+        {
+          "text": "$\\sin\\alpha=\\dfrac{8}{17}$, $\\operatorname{tg}\\beta=\\dfrac{15}{8}$",
+          "why": "Dla $\\beta$ boki zamieniają się rolami."
+        }
+      ],
+      "solution": "1 – A, 2 – B.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          340,
+          200
+        ],
+        "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+        "items": [
+          {
+            "poly": [
+              [
+                40,
+                165
+              ],
+              [
+                255,
+                165
+              ],
+              [
+                255,
+                35
+              ]
+            ]
+          },
+          {
+            "path": "M241 165V151H255",
+            "style": "thin"
+          },
+          {
+            "path": "M88 165A48 48 0 0 0 81 140",
+            "style": "thin"
+          },
+          {
+            "text": "8",
+            "at": [
+              270.2,
+              105
+            ]
+          },
+          {
+            "text": "15",
+            "at": [
+              150,
+              188
+            ]
+          },
+          {
+            "text": "17",
+            "at": [
+              132,
+              88
+            ]
+          },
+          {
+            "text": "α",
+            "at": [
+              105,
+              157
+            ]
+          }
+        ]
+      },
+      "trap": "Użycie boków kąta $\\alpha$ do obliczenia $\\operatorname{tg}\\beta$.",
+      "verify": "$\\beta$ jest większy od $45^\\circ$, więc jego tangens jest większy od $1$."
+    },
+    {
+      "id": "mp-m2-20",
+      "topic": "trygonometria",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "rozwarte",
+      "question": "Kąt $\\alpha$ jest rozwarty i $\\sin\\alpha=\\dfrac35$. Oblicz $\\cos\\alpha$ i $\\operatorname{tg}\\alpha$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie $\\cos\\alpha=-\\dfrac45$ z właściwym znakiem."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie $\\operatorname{tg}\\alpha=-\\dfrac34$."
+        }
+      ],
+      "noPoints": [
+        "Podanie $\\cos\\alpha=\\dfrac45$ (pominięty warunek, że kąt jest rozwarty)."
+      ],
+      "final": [
+        "-\\dfrac{4}{5}",
+        "-\\dfrac{3}{4}"
+      ],
+      "idea": "Jedynka trygonometryczna daje dwie możliwości. Słowo „rozwarty” wskazuje tę ujemną.",
+      "steps": [
+        {
+          "text": "$\\cos^{2}\\alpha=1-\\dfrac{9}{25}=\\dfrac{16}{25}$",
+          "why": "Z jedynki trygonometrycznej."
+        },
+        {
+          "text": "$\\cos\\alpha=-\\dfrac45$",
+          "why": "Cosinus kąta rozwartego jest ujemny."
+        },
+        {
+          "text": "$\\operatorname{tg}\\alpha=\\dfrac35:\\left(-\\dfrac45\\right)=-\\dfrac34$",
+          "why": "Tangens to sinus przez cosinus."
+        }
+      ],
+      "solution": "$\\cos\\alpha=-\\dfrac{4}{5}$, $\\operatorname{tg}\\alpha=-\\dfrac{3}{4}$",
+      "trap": "Zgubiony minus.",
+      "verify": "$\\dfrac{9}{25}+\\dfrac{16}{25}=1$."
+    },
+    {
+      "id": "mp-m2-21",
+      "topic": "planimetria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "okrag-styczne",
+      "question": "Punkt $P$ leży w odległości $13$ od środka okręgu o promieniu $5$. Odcinek stycznej od punktu $P$ do punktu styczności ma długość",
+      "options": [
+        "$8$",
+        "$\\sqrt{194}$",
+        "$18$",
+        "$12$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Odjęto $13-5$. To odległość $P$ od najbliższego punktu okręgu.",
+        "1": "Dodano kwadraty, a $13$ jest przeciwprostokątną.",
+        "2": "Dodano $13+5$. To odległość od najdalszego punktu okręgu."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "2": "wzor"
+      },
+      "idea": "Promień do punktu styczności jest prostopadły do stycznej, więc powstaje trójkąt prostokątny.",
+      "steps": [
+        {
+          "text": "Przeciwprostokątna: $13$, przyprostokątna: $5$.",
+          "why": "Kąt prosty jest w punkcie styczności."
+        },
+        {
+          "text": "$\\sqrt{13^{2}-5^{2}}=\\sqrt{144}=12$",
+          "why": "Twierdzenie Pitagorasa."
+        }
+      ],
+      "solution": "$12$, odpowiedź D.",
+      "trap": "Umieszczenie kąta prostego przy środku okręgu.",
+      "verify": "$25+144=169=13^{2}$."
+    },
+    {
+      "id": "mp-m2-22",
+      "topic": "planimetria",
+      "type": "truefalse",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "trojkaty",
+      "question": "Bok trójkąta równobocznego ma długość $6$. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Wysokość tego trójkąta ma długość $3\\sqrt3$.",
+          "answer": true,
+          "why": "$\\dfrac{6\\sqrt3}{2}=3\\sqrt3$."
+        },
+        {
+          "text": "Promień okręgu opisanego na tym trójkącie jest równy $\\sqrt3$.",
+          "answer": false,
+          "why": "To promień okręgu **wpisanego**. Opisanego: $2\\sqrt3$."
+        }
+      ],
+      "mistakes": {
+        "0": "$\\dfrac{6\\sqrt3}{2}=3\\sqrt3$.",
+        "1": "To promień okręgu **wpisanego**. Opisanego: $2\\sqrt3$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "pytanie"
+      },
+      "idea": "Oba promienie to części wysokości: opisanego dwie trzecie, wpisanego jedna trzecia.",
+      "steps": [
+        {
+          "text": "$h=\\dfrac{6\\sqrt3}{2}=3\\sqrt3$. Prawda.",
+          "why": "Wzór na wysokość trójkąta równobocznego."
+        },
+        {
+          "text": "$R=\\dfrac23\\cdot 3\\sqrt3=2\\sqrt3$. Fałsz.",
+          "why": "Środek dzieli wysokość w stosunku $2:1$."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Zamiana promieni.",
+      "verify": "Okrąg opisany jest większy: $2\\sqrt3\\approx 3{,}5$, a wpisany: $\\sqrt3\\approx 1{,}7$."
+    },
+    {
+      "id": "mp-m2-23",
+      "topic": "planimetria",
+      "type": "open",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "czworokaty",
+      "question": "Podstawy trapezu równoramiennego mają długości $20$ i $8$, a ramię ma długość $10$. Oblicz wysokość, pole i długość przekątnej tego trapezu.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie wysokości: $8$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie pola: $112$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie długości przekątnej: $2\\sqrt{65}$."
+        }
+      ],
+      "noPoints": [
+        "Przyjęcie, że odcinek odcięty przez wysokość ma długość $12$ zamiast $6$.",
+        "Przyjęcie, że przekątna dzieli kąt trapezu na pół."
+      ],
+      "final": [
+        "h=8",
+        "P=112",
+        "2\\sqrt{65}"
+      ],
+      "idea": "Wysokości z końców krótszej podstawy odcinają dwa jednakowe trójkąty prostokątne.",
+      "steps": [
+        {
+          "text": "$\\dfrac{20-8}{2}=6$",
+          "why": "Nadmiar dłuższej podstawy dzieli się na dwie równe części."
+        },
+        {
+          "text": "$h=\\sqrt{10^{2}-6^{2}}=8$",
+          "why": "Twierdzenie Pitagorasa."
+        },
+        {
+          "text": "$P=\\dfrac{20+8}{2}\\cdot 8=112$",
+          "why": "Średnia podstaw razy wysokość."
+        },
+        {
+          "text": "$d=\\sqrt{14^{2}+8^{2}}=\\sqrt{260}=2\\sqrt{65}$",
+          "why": "Poziomy bok trójkąta z przekątną: $20-6=14$."
+        }
+      ],
+      "solution": "$h=8$, $P=112$, przekątna $2\\sqrt{65}$",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          340,
+          160
+        ],
+        "items": [
+          {
+            "poly": [
+              [
+                20,
+                130
+              ],
+              [
+                320,
+                130
+              ],
+              [
+                230,
+                30
+              ],
+              [
+                110,
+                30
+              ]
+            ]
+          },
+          {
+            "line": [
+              20,
+              130,
+              230,
+              30
+            ]
+          },
+          {
+            "line": [
+              230,
+              30,
+              230,
+              130
+            ],
+            "style": "dash"
+          },
+          {
+            "text": "8",
+            "at": [
+              170,
+              22
+            ]
+          },
+          {
+            "text": "20",
+            "at": [
+              150,
+              150
+            ]
+          },
+          {
+            "text": "10",
+            "at": [
+              290,
+              78
+            ]
+          },
+          {
+            "text": "h",
+            "at": [
+              219,
+              95
+            ]
+          },
+          {
+            "text": "6",
+            "at": [
+              275,
+              146
+            ]
+          }
+        ],
+        "alt": "Trapez równoramienny z przekątną i wysokością"
+      },
+      "trap": "Wzięcie całej podstawy $20$ do trójkąta z przekątną.",
+      "verify": "Prostokąt $8\\times 8$ i dwa trójkąty: $64+2\\cdot 24=112$."
+    },
+    {
+      "id": "mp-m2-24",
+      "topic": "geometria-analityczna",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "proste",
+      "question": "Punkty $A=(-1,4)$ i $B=(5,0)$ są końcami odcinka. Wyznacz równanie prostej równoległej do prostej $y=2x-3$ i przechodzącej przez środek odcinka $AB$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie środka odcinka: $(2,2)$."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie równania $y=2x-2$."
+        }
+      ],
+      "noPoints": [
+        "Użycie współczynnika kierunkowego prostej $AB$.",
+        "Poprowadzenie prostej przez $A$ lub $B$."
+      ],
+      "final": [
+        "y=2x-2"
+      ],
+      "idea": "Prostą wyznaczają nachylenie i punkt. Nachylenie daje równoległość, a punkt – środek odcinka.",
+      "steps": [
+        {
+          "text": "$S=\\left(\\dfrac{-1+5}{2},\\dfrac{4+0}{2}\\right)=(2,2)$",
+          "why": "Średnie współrzędnych końców."
+        },
+        {
+          "text": "$a=2$",
+          "why": "Proste równoległe mają równe współczynniki kierunkowe."
+        },
+        {
+          "text": "$2=2\\cdot 2+b$, więc $b=-2$.",
+          "why": "Podstawiamy punkt $S$."
+        }
+      ],
+      "solution": "Odpowiedź: $y=2x-2$.",
+      "trap": "Przepisanie wyrazu wolnego $-3$.",
+      "verify": "Dla $x=2$: $4-2=2$."
+    },
+    {
+      "id": "mp-m2-25",
+      "topic": "geometria-analityczna",
+      "type": "truefalse",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "punkty",
+      "question": "Dane są punkty $A=(1,1)$ i $B=(4,5)$. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Odcinek $AB$ ma długość $5$.",
+          "answer": true,
+          "why": "$\\sqrt{3^{2}+4^{2}}=5$."
+        },
+        {
+          "text": "Obrazem punktu $A$ w symetrii względem osi $Oy$ jest $(1,-1)$.",
+          "answer": false,
+          "why": "To symetria względem osi $Ox$. Względem $Oy$ wychodzi $(-1,1)$."
+        }
+      ],
+      "mistakes": {
+        "0": "$\\sqrt{3^{2}+4^{2}}=5$.",
+        "1": "To symetria względem osi $Ox$. Względem $Oy$ wychodzi $(-1,1)$."
+      },
+      "mistakeKinds": {
+        "0": "rachunek",
+        "1": "odczyt"
+      },
+      "idea": "Długość to twierdzenie Pitagorasa, a w symetrii zmienia się jedna współrzędna.",
+      "steps": [
+        {
+          "text": "$|AB|=\\sqrt{(4-1)^{2}+(5-1)^{2}}=\\sqrt{25}=5$. Prawda.",
+          "why": "Wzór na odległość punktów."
+        },
+        {
+          "text": "Odbicie w osi $Oy$ zmienia znak pierwszej współrzędnej: $(-1,1)$. Fałsz.",
+          "why": "Oś $Oy$ jest pionowa, więc zamienia lewą stronę z prawą."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Zmiana znaku niewłaściwej współrzędnej.",
+      "verify": "Trójkąt o bokach $3,4,5$."
+    },
+    {
+      "id": "mp-m2-26",
+      "topic": "geometria-analityczna",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "okrag",
+      "question": "Okrąg o równaniu $(x+3)^{2}+(y-4)^{2}=16$",
+      "options": [
+        "jest styczny do osi $Ox$.",
+        "jest styczny do osi $Oy$.",
+        "przechodzi przez początek układu współrzędnych.",
+        "ma środek w punkcie $(3,-4)$."
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Odległość środka od osi $Oy$ to $3$, a promień to $4$. Okrąg przecina tę oś.",
+        "2": "$9+16=25$, a nie $16$.",
+        "3": "Znaki w równaniu są odwrócone: środek to $(-3,4)$."
+      },
+      "mistakeKinds": {
+        "1": "odczyt",
+        "2": "rachunek",
+        "3": "znak"
+      },
+      "idea": "Z równania czytamy środek i promień, a potem porównujemy promień z odległościami od osi.",
+      "steps": [
+        {
+          "text": "Środek $(-3,4)$, $r=4$",
+          "why": "$\\sqrt{16}=4$."
+        },
+        {
+          "text": "Odległość środka od osi $Ox$ to $4$, czyli tyle, co promień.",
+          "why": "To wartość bezwzględna drugiej współrzędnej."
+        }
+      ],
+      "solution": "Okrąg jest styczny do osi $Ox$, odpowiedź A.",
+      "trap": "Pomylenie osi: odległość od $Ox$ to **druga** współrzędna.",
+      "verify": "Dla $y=0$: $(x+3)^{2}=0$ – jeden punkt wspólny."
+    },
+    {
+      "id": "mp-m2-27",
+      "topic": "stereometria",
+      "type": "open",
+      "difficulty": 3,
+      "points": 4,
+      "lesson": "katy",
+      "question": "Krawędź podstawy ostrosłupa prawidłowego czworokątnego ma długość $12$. Krawędź boczna tworzy z płaszczyzną podstawy kąt $45^\\circ$. Oblicz objętość i pole powierzchni całkowitej tego ostrosłupa.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zaznaczenie właściwego kąta i trójkąta: wysokość ostrosłupa, połowa przekątnej podstawy, krawędź boczna."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie wysokości ostrosłupa: $6\\sqrt2$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie objętości: $288\\sqrt2$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie pola powierzchni całkowitej: $144+144\\sqrt3$."
+        }
+      ],
+      "noPoints": [
+        "Przyjęcie w trójkącie połowy krawędzi podstawy zamiast połowy przekątnej.",
+        "Obliczenie samego pola bocznego."
+      ],
+      "final": [
+        "288\\sqrt{2}",
+        "144+144\\sqrt{3}"
+      ],
+      "idea": "Kąt krawędzi bocznej z podstawą leży w trójkącie, którego poziomym bokiem jest połowa **przekątnej** kwadratu.",
+      "steps": [
+        {
+          "text": "Połowa przekątnej podstawy: $\\dfrac{12\\sqrt2}{2}=6\\sqrt2$.",
+          "why": "Spodek wysokości to środek kwadratu, a krawędź boczna kończy się w jego wierzchołku."
+        },
+        {
+          "text": "$H=6\\sqrt2\\cdot\\operatorname{tg}45^\\circ=6\\sqrt2$",
+          "why": "Wysokość leży naprzeciw kąta $45^\\circ$."
+        },
+        {
+          "text": "$V=\\dfrac13\\cdot 144\\cdot 6\\sqrt2=288\\sqrt2$",
+          "why": "Jedna trzecia pola podstawy razy wysokość."
+        },
+        {
+          "text": "$h_s=\\sqrt{(6\\sqrt2)^{2}+6^{2}}=\\sqrt{108}=6\\sqrt3$",
+          "why": "Wysokość ściany: tu poziomym bokiem jest połowa **krawędzi** podstawy."
+        },
+        {
+          "text": "$P_c=144+4\\cdot\\dfrac12\\cdot 12\\cdot 6\\sqrt3=144+144\\sqrt3$",
+          "why": "Kwadrat i cztery trójkąty."
+        }
+      ],
+      "solution": "$V=288\\sqrt{2}$, $P_c=144+144\\sqrt{3}$",
+      "trap": "Pomylenie kąta krawędzi bocznej z kątem ściany bocznej.",
+      "verify": "Krawędź boczna: $6\\sqrt2\\cdot\\sqrt2=12$, więc ściany są trójkątami równobocznymi o boku $12$ i wysokości $6\\sqrt3$ – zgadza się."
+    },
+    {
+      "id": "mp-m2-28",
+      "topic": "stereometria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "obrotowe",
+      "question": "Promień podstawy stożka ma długość $6$, a wysokość – $8$. Pole powierzchni bocznej tego stożka jest równe",
+      "options": [
+        "$48\\pi$",
+        "$60\\pi$",
+        "$96\\pi$",
+        "$120\\pi$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Użyto wysokości zamiast tworzącej.",
+        "2": "To pole całkowite: $60\\pi+36\\pi$. Liczbowo także objętość.",
+        "3": "We wzorze $\\pi rl$ nie ma dwójki."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "pytanie",
+        "3": "wzor"
+      },
+      "idea": "We wzorze na pole boczne jest tworząca, której nie podano. Daje ją twierdzenie Pitagorasa.",
+      "steps": [
+        {
+          "text": "$l=\\sqrt{6^{2}+8^{2}}=10$",
+          "why": "Promień, wysokość i tworząca tworzą trójkąt prostokątny."
+        },
+        {
+          "text": "$\\pi\\cdot 6\\cdot 10=60\\pi$",
+          "why": "Wzór $\\pi rl$."
+        }
+      ],
+      "solution": "$60\\pi$, odpowiedź B.",
+      "trap": "Wpisanie $8$ zamiast $10$.",
+      "verify": "Pole boczne musi być większe od pola podstawy: $60\\pi>36\\pi$."
+    },
+    {
+      "id": "mp-m2-29",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "zliczanie",
+      "question": "Wszystkich liczb trzycyfrowych o różnych cyfrach, zapisanych za pomocą cyfr $1,2,3,4,5,6$, jest",
+      "options": [
+        "$120$",
+        "$216$",
+        "$20$",
+        "$15$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "$6^{3}$ dopuszcza powtórzenia cyfr.",
+        "2": "Tyle jest zbiorów trzech cyfr. Kolejność cyfr w liczbie ma znaczenie.",
+        "3": "Dodano $6+5+4$. Kolejne wybory mnożymy."
+      },
+      "mistakeKinds": {
+        "1": "przypadek",
+        "2": "przypadek",
+        "3": "wzor"
+      },
+      "idea": "Wybieramy cyfry po kolei, a użyta cyfra odpada.",
+      "steps": [
+        {
+          "text": "Setki: $6$ możliwości, dziesiątki: $5$, jedności: $4$.",
+          "why": "Cyfry mają być różne."
+        },
+        {
+          "text": "$6\\cdot 5\\cdot 4=120$",
+          "why": "Reguła mnożenia."
+        }
+      ],
+      "solution": "$120$, odpowiedź A.",
+      "trap": "Zapomnienie, że cyfry są różne.",
+      "verify": "$20$ zbiorów trzech cyfr po $6$ ustawień: $20\\cdot 6=120$."
+    },
+    {
+      "id": "mp-m2-30",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "open",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "przeciwne",
+      "question": "Rzucamy dwa razy symetryczną sześcienną kostką do gry. Oblicz prawdopodobieństwo, że iloczyn wyrzuconych liczb oczek jest podzielny przez $6$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Podanie liczby wszystkich wyników: $36$."
+        },
+        {
+          "points": 1,
+          "text": "Zliczenie wyników sprzyjających: $15$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie prawdopodobieństwa: $\\dfrac{5}{12}$."
+        }
+      ],
+      "noPoints": [
+        "Uwzględnienie tylko iloczynów równych $6$.",
+        "Uwzględnienie tylko wyników z szóstką ($11$)."
+      ],
+      "final": [
+        "\\dfrac{5}{12}"
+      ],
+      "idea": "Szóstka na kostce załatwia sprawę, ale działa też trójka z liczbą parzystą. Najbezpieczniej przejść po kolei przez wynik pierwszego rzutu.",
+      "steps": [
+        {
+          "text": "Wszystkich wyników: $6\\cdot 6=36$.",
+          "why": "Dwa niezależne rzuty."
+        },
+        {
+          "text": "Pierwszy rzut $6$: pasuje $6$ wyników. Rzut $3$: pasują $2,4,6$, czyli $3$ wyniki.",
+          "why": "Przy trójce brakuje jeszcze dzielnika $2$."
+        },
+        {
+          "text": "Rzut $2$ lub $4$: pasują $3$ i $6$, czyli po $2$ wyniki. Rzut $1$ lub $5$: pasuje tylko $6$, po $1$ wyniku.",
+          "why": "Przy liczbie parzystej brakuje dzielnika $3$."
+        },
+        {
+          "text": "$6+3+2+2+1+1=15$, więc $P=\\dfrac{15}{36}=\\dfrac{5}{12}$.",
+          "why": "Dodajemy rozłączne przypadki."
+        }
+      ],
+      "solution": "Odpowiedź: $\\dfrac{5}{12}$.",
+      "trap": "Pominięcie par typu $(3,4)$.",
+      "verify": "Zdarzenie przeciwne: $16+9-4=21$ wyników, a $36-21=15$."
+    },
+    {
+      "id": "mp-m2-31",
+      "topic": "statystyka",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "odczyt",
+      "question": "W klasie jest $20$ osób. Ze sprawdzianu $3$ osoby dostały ocenę $2$, $5$ osób – $3$, $8$ osób – $4$, a $4$ osoby – $5$. Każdej wielkości przyporządkuj jej wartość.",
+      "scoring": "perItem",
+      "left": [
+        "średnia ocen",
+        "mediana ocen"
+      ],
+      "right": [
+        "$3{,}65$",
+        "$4$",
+        "$3{,}5$",
+        "$5$"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        "$\\dfrac{6+15+32+20}{20}=3{,}65$.",
+        "Dziesiąta i jedenasta ocena to $4$."
+      ],
+      "mistakes": {
+        "0": "$\\dfrac{6+15+32+20}{20}=3{,}65$.",
+        "1": "Dziesiąta i jedenasta ocena to $4$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "przypadek"
+      },
+      "idea": "Każda ocena liczy się tyle razy, ile osób ją dostało.",
+      "steps": [
+        {
+          "text": "$\\dfrac{3\\cdot 2+5\\cdot 3+8\\cdot 4+4\\cdot 5}{20}=\\dfrac{73}{20}=3{,}65$",
+          "why": "Mnożymy oceny przez liczbę osób."
+        },
+        {
+          "text": "Oceny od $1.$ do $8.$ to dwójki i trójki, a od $9.$ do $16.$ – czwórki. Mediana: $4$.",
+          "why": "Przy $20$ danych środkowe są $10.$ i $11.$"
+        }
+      ],
+      "solution": "1 – A, 2 – B.",
+      "trap": "Średnia samych ocen: $\\dfrac{2+3+4+5}{4}=3{,}5$.",
+      "verify": "$20\\cdot 3{,}65=73$."
+    },
+    {
+      "id": "mp-m2-32",
+      "topic": "statystyka",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "wazona",
+      "question": "Ocena $4$ ma wagę $3$, ocena $2$ – wagę $1$, a ocena $5$ – wagę $1$. Oblicz średnią ważoną tych ocen.",
+      "answer": [
+        "3,8"
+      ],
+      "answerDisplay": "$3{,}8$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "11/3",
+          "kind": "wzor",
+          "text": "To zwykła średnia, bez wag."
+        },
+        {
+          "value": "19/3",
+          "kind": "wzor",
+          "text": "Podzielono przez liczbę ocen zamiast przez sumę wag."
+        }
+      ],
+      "idea": "Ocena z wagą $3$ działa jak trzy jednakowe oceny.",
+      "steps": [
+        {
+          "text": "$4\\cdot 3+2\\cdot 1+5\\cdot 1=19$",
+          "why": "Oceny razy wagi."
+        },
+        {
+          "text": "$\\dfrac{19}{3+1+1}=3{,}8$",
+          "why": "Dzielimy przez sumę wag."
+        }
+      ],
+      "solution": "Odpowiedź: $3{,}8$.",
+      "trap": "Dzielenie przez $3$.",
+      "verify": "Zwykła średnia z $4,4,4,2,5$ to też $3{,}8$."
+    }
+  ]
+}

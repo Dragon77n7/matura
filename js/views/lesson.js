@@ -3,6 +3,11 @@
 import { loadSubject, loadLesson, loadLessons } from '../core/data.js';
 import { markLessonRead, getReadLessons } from '../core/storage.js';
 import { esc, rich, blocks, $, $$, plural } from '../ui/dom.js';
+import { graphSVG } from '../ui/graph.js';
+import { stepsHTML } from '../ui/solution.js';
+import { EXTRA_CHIP } from '../ui/task-view.js';
+import { widgetHTML, bindWidgets } from '../ui/widgets.js';
+import { LETTERS } from '../core/checker.js';
 
 /** Wzór w osobnym wierszu (pole „formula” w pliku lekcji jest zapisane bez znaków $). */
 const display = (latex) => rich(`$$${latex}$$`);
@@ -16,7 +21,37 @@ const KIND = {
   summary: 'Podsumowanie',
   table: 'Tabela',
   text: 'Teoria',
+  widget: 'Sprawdź na wykresie',
+  quiz: 'Mini-sprawdzian',
+  exam: 'Na maturze',
 };
+const LEVEL = ['', 'łatwy', 'średni', 'maturalny – trudny'];
+
+/** Mini-sprawdzian: pytania z odpowiedziami do kliknięcia (sprawdzanie: bindQuizzes). */
+function quizHTML(s, index) {
+  return s.items.map((it, q) => `<div class="quiz__item" data-quiz="${index}" data-question="${q}">
+      <div><b>${q + 1}.</b> ${rich(it.question)}</div>
+      <div class="options">${it.options.map((o, i) => `<button type="button" class="option" data-pick="${i}">
+        <span class="option__letter">${LETTERS[i]}</span><span class="option__text">${rich(o)}</span></button>`).join('')}</div>
+      <div class="quiz__why" role="status"></div>
+    </div>`).join('');
+}
+
+/** Kliknięcie odpowiedzi od razu pokazuje, czy jest dobra i dlaczego. Złą można poprawić. */
+function bindQuizzes(root, lesson) {
+  root.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-pick]');
+    if (!btn) return;
+    const box = btn.closest('[data-quiz]');
+    const item = lesson.sections[Number(box.dataset.quiz)].items[Number(box.dataset.question)];
+    const i = Number(btn.dataset.pick);
+    const good = i === item.answer;
+    btn.classList.add(good ? 'is-correct' : 'is-wrong');
+    if (good) for (const b of $$('[data-pick]', box)) b.disabled = true;
+    else btn.disabled = true;
+    $('.quiz__why', box).innerHTML = `<b>${good ? '✓ Dobrze!' : '✗ Jeszcze nie.'}</b> ${rich(item.why[i])}`;
+  });
+}
 
 /** Tabela z sekcji typu „table” (np. wartości funkcji trygonometrycznych) z opcjonalną notatką. */
 function tableHTML(s) {
@@ -29,7 +64,7 @@ function tableHTML(s) {
 
 /** HTML jednej sekcji lekcji – każdy typ sekcji ma swój wygląd. */
 export function sectionHTML(s, index) {
-  const head = `<p class="kind kind--${esc(s.type)}">${KIND[s.type] || ''}</p><h2 id="sekcja-${index}">${rich(s.title)}</h2>`;
+  const head = `<p class="kind kind--${esc(s.type)}">${KIND[s.type] || ''}</p><h2 id="sekcja-${index}">${rich(s.title)}</h2>${s.extra ? `<p>${EXTRA_CHIP}</p>` : ''}`;
   switch (s.type) {
     case 'definition':
       return `<section class="card lesson-sec lesson-sec--definition">${head}
@@ -45,10 +80,14 @@ export function sectionHTML(s, index) {
       return `<section class="card lesson-sec">${head}${tableHTML(s)}</section>`;
     case 'example':
       return `<section class="card lesson-sec lesson-sec--example">${head}
+        ${s.level ? `<p><span class="chip chip--diff${s.level}">${LEVEL[s.level]}</span></p>` : ''}
         <div class="example__problem">${rich(s.problem)}</div>
+        ${s.problemGraph ? graphSVG(s.problemGraph) : ''}
         <details class="example__solution">
           <summary>Pokaż rozwiązanie krok po kroku</summary>
-          <ol class="steps">${s.steps.map((st) => `<li>${rich(st)}</li>`).join('')}</ol>
+          ${s.idea ? `<p><b>Pomysł:</b> ${rich(s.idea)}</p>` : ''}
+          ${s.graph ? graphSVG(s.graph) : ''}
+          ${stepsHTML(s.steps)}
           <p class="example__answer"><b>Odpowiedź:</b> ${rich(s.answer)}</p>
         </details>
         <p class="muted small">Spróbuj najpierw rozwiązać samodzielnie, dopiero potem otwórz rozwiązanie.</p></section>`;
@@ -58,14 +97,20 @@ export function sectionHTML(s, index) {
     case 'summary':
       return `<section class="card lesson-sec lesson-sec--summary">${head}
         <ul class="summary-list">${s.items.map((t) => `<li>${rich(t)}</li>`).join('')}</ul></section>`;
-    default: // 'text'
-      return `<section class="card lesson-sec">${head}${blocks(s.body)}</section>`;
+    case 'widget':
+      return `<section class="card lesson-sec">${head}${blocks(s.body)}${widgetHTML(s.widget)}</section>`;
+    case 'quiz':
+      return `<section class="card lesson-sec lesson-sec--quiz">${head}${quizHTML(s, index)}</section>`;
+    case 'exam':
+      return `<section class="card lesson-sec lesson-sec--exam">${head}${blocks(s.body)}</section>`;
+    default: // 'text' – opcjonalnie z wykresem i tekstem pod nim
+      return `<section class="card lesson-sec">${head}${blocks(s.body)}${s.graph ? graphSVG(s.graph) : ''}${s.after ? blocks(s.after) : ''}</section>`;
   }
 }
 
 // ---------------------------------------------------------------- ekran lekcji
 
-export async function lessonView({ subject: subjectId, topic: topicId }, root) {
+export async function lessonView({ subject: subjectId, topic: topicId, section: sectionId }, root) {
   const data = await loadSubject(subjectId);
   const topic = data.topicById.get(topicId);
   if (!topic) throw new Error('Nie znaleziono działu.');
@@ -88,10 +133,10 @@ export async function lessonView({ subject: subjectId, topic: topicId }, root) {
 
     <nav class="card toc" aria-label="Spis treści lekcji">
       <p class="toc__title">W tej lekcji:</p>
-      <ol>${lesson.sections.map((s, k) => `<li><button type="button" class="link-btn" data-goto="${k}">${rich(s.title)}</button></li>`).join('')}</ol>
+      <ol>${lesson.sections.map((s, k) => (s.type === 'quiz' ? '' : `<li><button type="button" class="link-btn" data-goto="${k}">${rich(s.title)}</button></li>`)).join('')}</ol>
     </nav>
 
-    ${lesson.sections.map(sectionHTML).join('')}
+    <div class="lesson">${lesson.sections.map(sectionHTML).join('')}</div>
 
     <section class="card lesson-end">
       <h2>Sprawdź, czy rozumiesz</h2>
@@ -111,6 +156,13 @@ export async function lessonView({ subject: subjectId, topic: topicId }, root) {
   for (const b of $$('[data-goto]', root)) {
     b.onclick = () => document.getElementById('sekcja-' + b.dataset.goto)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+
+  bindWidgets(root);
+  bindQuizzes($('.lesson', root), lesson);
+
+  // Adres z nazwą sekcji (np. z rozwiązania zadania) – przewiń do niej, gdy router skończy rysować ekran.
+  const at = lesson.sections.findIndex((s) => s.id && s.id === sectionId);
+  if (at >= 0) setTimeout(() => document.getElementById('sekcja-' + at)?.scrollIntoView({ block: 'start' }), 50);
 }
 
 // ---------------------------------------------------------------- wzory i definicje

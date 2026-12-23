@@ -1,24 +1,18 @@
 // Ekran przedmiotu: testy, ćwiczenia według działów, historia.
 import { loadSubject } from '../core/data.js';
 import { getAttempts, getReadLessons } from '../core/storage.js';
-import { resultsByTopic } from '../core/analysis.js';
+import { topicMastery } from '../core/plan.js';
+import { reviewQueue, dueNow } from '../core/review.js';
 import { esc, formatDate, plural } from '../ui/dom.js';
-
-/** Ostatni znany wynik (procent) w każdym dziale – z testów i ćwiczeń. */
-function latestTopicResults(attempts, data) {
-  const latest = new Map();
-  for (const a of [...attempts].sort((x, y) => x.finishedAt - y.finishedAt)) {
-    for (const t of resultsByTopic(a, data.taskById, data.topics)) latest.set(t.id, t);
-  }
-  return latest;
-}
 
 export async function subjectView({ subject: subjectId }, root) {
   const data = await loadSubject(subjectId);
   const attempts = getAttempts(subjectId).filter((a) => a.finishedAt);
   const tests = attempts.filter((a) => a.mode === 'test').sort((a, b) => b.finishedAt - a.finishedAt);
-  const latest = latestTopicResults(attempts, data);
+  const latest = topicMastery(attempts, data.taskById);
   const read = getReadLessons(subjectId);
+  const queue = reviewQueue(attempts, data.taskById);
+  const due = dueNow(queue).length;
 
   const topicRows = data.topics.map((t) => {
     const n = data.tasks.filter((k) => k.topic === t.id).length;
@@ -39,20 +33,22 @@ export async function subjectView({ subject: subjectId }, root) {
     <h1>${esc(data.subject.name)} <span class="muted">– poziom ${esc(data.subject.level)}</span></h1>
 
     <section>
-      <h2>Testy</h2>
+      <h2>Testy i próbne matury</h2>
       <div class="grid">
         ${data.tests.map((t) => `<div class="card test-card">
           <h3>${esc(t.name)}</h3>
           <p>${esc(t.description)}</p>
-          <p class="muted small">${t.taskIds.length} zadań · ${t.timeLimitMinutes ? `${t.timeLimitMinutes} min` : 'bez limitu czasu'} · próg ${t.passPercent}%</p>
+          <p class="muted small">${t.taskIds.length} ${plural(t.taskIds.length, 'zadanie', 'zadania', 'zadań')} · ${t.timeLimitMinutes ? `${t.timeLimitMinutes} min` : 'bez limitu czasu'} · próg ${t.passPercent}%</p>
           <a class="btn" href="#/test/${esc(subjectId)}/${esc(t.id)}">Rozpocznij</a>
         </div>`).join('')}
-        <div class="card test-card test-card--soon">
-          <h3>Próbna matura</h3>
-          <p>Pełny arkusz z limitem czasu i punktacją jak na maturze.</p>
-          <span class="chip">wkrótce</span>
-        </div>
       </div>
+    </section>
+
+    <section class="card review-card">
+      <h2>Powtórki</h2>
+      <p>${due ? `Na dziś czeka <b>${due}</b> ${plural(due, 'zadanie', 'zadania', 'zadań')}, w których wcześniej był błąd.`
+        : queue.length ? 'Na dziś wszystko powtórzone. Zadania wrócą w kolejnych dniach.' : 'Zadania, w których zrobisz błąd, wrócą tu po 1, 3, 7, 14 i 30 dniach.'}</p>
+      <a class="btn ${due ? '' : 'btn--ghost'}" href="#/powtorki/${esc(subjectId)}">${due ? 'Zacznij powtórki' : 'Zobacz powtórki'}</a>
     </section>
 
     <section>
@@ -66,9 +62,9 @@ export async function subjectView({ subject: subjectId }, root) {
     <section>
       <h2>Historia testów</h2>
       ${tests.length ? `<table class="table">
-        <thead><tr><th>Data</th><th>Wynik</th><th></th></tr></thead>
+        <thead><tr><th>Test</th><th>Wynik</th><th></th></tr></thead>
         <tbody>${tests.map((a) => `<tr>
-          <td>${esc(formatDate(a.finishedAt))}</td>
+          <td>${esc(a.testName || 'Test')}<br><span class="muted small">${esc(formatDate(a.finishedAt))}</span></td>
           <td>${a.score}/${a.max} pkt · <b>${a.percent}%</b></td>
           <td><a href="#/wynik/${esc(a.id)}">analiza ›</a></td>
         </tr>`).join('')}</tbody>

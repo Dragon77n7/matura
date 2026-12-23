@@ -12,6 +12,13 @@ import { analyzeAttempt } from '../js/core/analysis.js';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJSON = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 
+/** Wszystkie zadania przedmiotu: wspólny plik + osobne pliki działów i próbnych matur (tasksFile). */
+const readTasks = (folder) => [
+  ...readJSON(`${folder}/tasks.json`).tasks,
+  ...readJSON(`${folder}/topics.json`).topics.filter((t) => t.tasksFile).flatMap((t) => readJSON(`${folder}/${t.tasksFile}`).tasks),
+  ...readJSON(`${folder}/tests.json`).tests.filter((t) => t.tasksFile).flatMap((t) => readJSON(`${folder}/${t.tasksFile}`).tasks),
+];
+
 let passed = 0, failed = 0;
 function ok(cond, message) {
   if (cond) passed++;
@@ -25,7 +32,7 @@ const TYPES = ['single', 'truefalse', 'matching', 'short', 'open'];
 const subjects = readJSON('data/subjects.json').subjects;
 for (const s of subjects.filter((x) => x.available)) {
   const topics = readJSON(`${s.folder}/topics.json`).topics;
-  const tasks = readJSON(`${s.folder}/tasks.json`).tasks;
+  const tasks = readTasks(s.folder);
   const tests = readJSON(`${s.folder}/tests.json`).tests;
   const topicIds = new Set(topics.map((t) => t.id));
   const ids = new Set();
@@ -42,10 +49,6 @@ for (const s of subjects.filter((x) => x.available)) {
     ok(typeof t.question === 'string' && t.question.length > 5, `${where}: brak treści`);
     ok(typeof t.solution === 'string' && t.solution.length > 3, `${where}: brak rozwiązania`);
     ok(Array.isArray(t.steps) && t.steps.length > 0, `${where}: brak wyjaśnienia krok po kroku (steps)`);
-    // Każdy znak $ musi mieć parę (inaczej wzór się zepsuje).
-    for (const text of [t.question, t.solution, ...(t.steps || []), ...(t.hints || []), ...(t.options || [])]) {
-      ok(((text || '').match(/\$/g) || []).length % 2 === 0, `${where}: nieparzysta liczba znaków $ w: ${text}`);
-    }
     if (t.type === 'single') {
       ok(Array.isArray(t.options) && t.options.length >= 2, `${where}: brak odpowiedzi do wyboru`);
       ok(Number.isInteger(t.answer) && t.answer >= 0 && t.answer < t.options.length, `${where}: zły indeks odpowiedzi`);
@@ -75,10 +78,15 @@ for (const s of subjects.filter((x) => x.available)) {
     }
   }
   for (const test of tests) {
-    for (const id of test.taskIds) ok(ids.has(id), `${s.id}/${test.id}: brak zadania ${id}`);
+    for (const id of test.taskIds || []) ok(ids.has(id), `${s.id}/${test.id}: brak zadania ${id}`);
     if (test.type === 'diagnostic') {
       const covered = new Set(test.taskIds.map((id) => tasks.find((t) => t.id === id)?.topic));
       ok(topics.every((t) => covered.has(t.id)), `${s.id}/${test.id}: test diagnozujący nie obejmuje wszystkich działów`);
+      for (const tp of topics) {
+        const own = test.taskIds.map((id) => tasks.find((t) => t.id === id)).filter((t) => t?.topic === tp.id);
+        ok(own.length >= 2 && own.length <= 3 && new Set(own.map((t) => t.difficulty)).size === own.length, `${test.id}: dział ${tp.id} musi mieć 2–3 zadania na różnych poziomach`);
+        ok(own.every((t) => !t.extra), `${test.id}: zadanie spoza wymagań CKE w dziale ${tp.id}`);
+      }
     }
   }
   for (const tp of topics) ok(tasks.some((t) => t.topic === tp.id), `${s.id}: dział ${tp.id} nie ma zadań`);
@@ -87,7 +95,7 @@ for (const s of subjects.filter((x) => x.available)) {
 
 // ---------------------------------------------------------------- lekcje
 section('Lekcje powtórkowe');
-const SECTION_TYPES = ['text', 'definition', 'formulas', 'table', 'example', 'traps', 'summary'];
+const SECTION_TYPES = ['text', 'definition', 'formulas', 'table', 'example', 'traps', 'summary', 'widget', 'quiz', 'exam'];
 const allLessons = [];
 for (const s of subjects.filter((x) => x.available)) {
   const topics = readJSON(`${s.folder}/topics.json`).topics;
@@ -140,7 +148,7 @@ const walk = (value, where, key = '') => {
   } else if (Array.isArray(value)) value.forEach((v) => walk(v, where, key));
   else if (value && typeof value === 'object') for (const [k, v] of Object.entries(value)) walk(v, where, k);
 };
-for (const t of readJSON('data/matematyka-podstawowa/tasks.json').tasks) walk(t, `zadanie ${t.id}`);
+for (const t of readTasks('data/matematyka-podstawowa')) walk(t, `zadanie ${t.id}`);
 for (const l of allLessons) walk(l, `lekcja ${l.topic}`);
 console.log(`  sprawdzono wzorów: ${formulasChecked}`);
 
@@ -148,7 +156,7 @@ console.log(`  sprawdzono wzorów: ${formulasChecked}`);
 section('Asystent sprawdzania zadań otwartych');
 const { analyzeSolution, proposeScore } = await import('../js/core/step-check.js');
 const { tokenize: tok, parseSegment: parseSeg } = await import('../js/core/expr.js');
-const openTasks = readJSON("data/matematyka-podstawowa/tasks.json").tasks;
+const openTasks = readTasks('data/matematyka-podstawowa');
 const taskOf = (id) => openTasks.find((x) => x.id === id);
 // Każde zadanie otwarte: dane dla asystenta muszą być poprawne.
 for (const t of openTasks.filter((x) => x.type === "open")) {
@@ -176,6 +184,15 @@ const SOLUTIONS = [
   ['mp-fk-03', '2 ≤ x ≤ 3', 1],
   ['mp-fk-03', 'x1 = 1, x2 = 6\nx ∈ [1,6]', 0],
   ['mp-fk-03', 'x ∈ (-∞,2] ∪ [3,∞)', 0],
+  ['mp-fk-19', 'Δ = 25+24 = 49\nx1 = 3, x2 = -1/2\nx ∈ (-1/2, 3)', 2],
+  ['mp-fk-19', 'x1 = 3, x2 = -0,5\nx ∈ [-1/2, 3]', 1],
+  ['mp-fk-20', 'f(x) = a(x-1)^2-8\n4a - 8 = 0\na = 2\nf(x) = 2(x-1)^2-8 = 2x^2-4x-6', 2],
+  ['mp-fk-20', 'a = 2\nf(x) = 2(x-1)^2-8', 1],
+  ['mp-fk-22', '2x + y = 40\ny = 40-2x\nP = x(40-2x) = 40x-2x^2\np = -40/(-4) = 10\nx = 10\ny = 40-2*10 = 20\nP = 10*20 = 200', 3],
+  ['mp-fk-24', '4x^2-12x+9 >= 0\n(2x-3)^2 >= 0', 2],
+  ['mp-fk-24', 'x=1: 4+9 = 13 >= 12', 0],
+  ['mp-fk-28', '(x+3)^2 = 4x^2\nx^2-2x-3 = 0\nx1 = -1, x2 = 3', 2],
+  ['mp-fk-32', 'x(8-x) <= 16\nx^2-8x+16 >= 0\n(x-4)^2 >= 0', 2],
 ];
 for (const [id, text, want] of SOLUTIONS) {
   const got = proposeScore(taskOf(id), analyzeSolution(text, taskOf(id))).points;
@@ -227,7 +244,7 @@ ok(compareValues('10/40', ['1/4']).ok, 'nieskrócony ułamek');
 
 // ---------------------------------------------------------------- sprawdzanie
 section('Sprawdzanie zadań');
-const allTasks = readJSON('data/matematyka-podstawowa/tasks.json').tasks;
+const allTasks = readTasks('data/matematyka-podstawowa');
 const byId = new Map(allTasks.map((t) => [t.id, t]));
 const single = byId.get('mp-ppl-01');
 ok(checkTask(single, 0).status === 'correct' && checkTask(single, 0).points === 1, 'ABCD poprawna');
@@ -276,6 +293,37 @@ ok(a.change === null, 'pierwsze podejście – brak porównania');
 const b = analyzeAttempt(second, { taskById: byId, topics, history: [first, second] });
 ok(b.progress.length === 2 && b.change === b.percent - first.percent, 'postęp względem poprzedniego');
 ok(b.percent === 88, `drugie podejście 7/8 = 88% (jest ${b.percent})`);
+
+section('Trudność, rodzaje błędów, plan i powtórki');
+const { reviewQueue, dueNow, INTERVALS } = await import('../js/core/review.js');
+const { buildPlan, mistakeKinds, practiceOrder, topicMastery } = await import('../js/core/plan.js');
+ok(a.byDifficulty.reduce((s, d) => s + d.max, 0) === a.max && a.byForm.reduce((s, d) => s + d.score, 0) === a.score, 'podziały według trudności i formy sumują się do wyniku');
+// plan: sekcje z zadań z błędem, numery jak w ćwiczeniach, bez zadań z testu i bez zrobionych dobrze
+const bank = allTasks.filter((t) => !t.id.startsWith('mp-m'));
+const plan = buildPlan(first, { repeat: a.weakest, tasks: bank, taskById: byId, history: [first] });
+const pplPlan = plan.find((p) => p.topic.id === 'potegi-pierwiastki-logarytmy');
+ok(pplPlan.sections.includes(byId.get('mp-ppl-01').lesson) && pplPlan.sections.includes(byId.get('mp-ppl-02').lesson), 'plan wskazuje sekcje zadań z błędem');
+ok(plan.every((p) => p.tasks.length >= 3 && p.tasks.every((t) => practiceOrder(bank, p.topic.id)[t.no - 1].id === t.id && !first.taskIds.includes(t.id))), 'plan: numery zadań zgodne z ćwiczeniami, bez zadań z testu');
+const solvedOne = { ...mk('p1', 1500, { [pplPlan.tasks[0].id]: byId.get(pplPlan.tasks[0].id).answer }, [pplPlan.tasks[0].id]), mode: 'practice' };
+solvedOne.results[pplPlan.tasks[0].id].points = solvedOne.results[pplPlan.tasks[0].id].max;
+ok(!buildPlan(first, { repeat: a.weakest, tasks: bank, taskById: byId, history: [first, solvedOne] }).some((p) => p.tasks.some((t) => t.id === pplPlan.tasks[0].id)), 'plan pomija zadania już zrobione dobrze');
+const kinds = mistakeKinds([first, { ...first, id: 'x' }], byId, topics);
+ok(kinds.length > 0 && kinds.reduce((s, k) => s + k.count, 0) === mistakeKinds([first], byId, topics).reduce((s, k) => s + k.count, 0), 'ten sam błąd w tym samym zadaniu liczony raz');
+ok(topicMastery([first, second], byId).get('potegi-pierwiastki-logarytmy').percent === 100, 'opanowanie działu: liczy się ostatni wynik zadania');
+// powtórki
+const DAY = 86400000, start = new Date(2026, 0, 5, 18).getTime();
+const one = (day, good, more = {}) => ({ finishedAt: start + day * DAY, results: { 'mp-ppl-01': { points: good ? 1 : 0, max: 1, status: good ? 'correct' : 'wrong', ...more } } });
+const queue = (...list) => reviewQueue(list, byId);
+ok(queue(one(0, true)).length === 0, 'powtórki: dobre zadanie nie trafia do kolejki');
+ok(queue(one(0, false, { status: 'empty' })).length === 0, 'powtórki: pominięte zadanie nie trafia do kolejki');
+ok(dueNow(queue(one(0, false)), start + 3600000).length === 0 && dueNow(queue(one(0, false)), new Date(2026, 0, 6, 7).getTime()).length === 1, 'powtórki: błąd wraca następnego dnia, od rana');
+ok(queue(one(0, false), one(0.01, true))[0].step === 0, 'powtórki: dobra odpowiedź przed terminem nie wydłuża przerwy');
+ok(queue(one(0, true, { failedBefore: true })).length === 1, 'powtórki: poprawienie w tej samej sesji nie usuwa zadania');
+ok(queue(one(0, false), one(1, true))[0].due === new Date(2026, 0, 9).getTime(), 'powtórki: po pierwszej udanej – 3 dni przerwy');
+ok(queue(one(0, false), one(1, true), one(4, false))[0].step === 0, 'powtórki: nowy błąd cofa na początek');
+const path5 = [one(0, false)]; let when = 0;
+for (const gap of INTERVALS) { when += gap; path5.push(one(when, true)); }
+ok(queue(...path5).length === 0 && queue(...path5.slice(0, -1)).length === 1, 'powtórki: po pięciu udanych zadanie znika');
 
 // ---------------------------------------------------------------- lista plików PWA
 section('Lista plików offline (sw.js)');

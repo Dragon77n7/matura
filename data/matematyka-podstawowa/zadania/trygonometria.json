@@ -1,0 +1,1835 @@
+{
+  "subjectId": "matematyka-podstawowa",
+  "topic": "trygonometria",
+  "tasks": [
+    {
+      "id": "mp-tr-01",
+      "topic": "trygonometria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "katy-szczegolne",
+      "question": "Wartość wyrażenia $\\sin 30^{\\circ}+\\cos 60^{\\circ}$ jest równa",
+      "options": [
+        "$1$",
+        "$\\sqrt{3}$",
+        "$\\dfrac{\\sqrt{3}}{2}$",
+        "$\\dfrac{1}{2}$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Pomylone wartości: $\\cos 30^{\\circ}=\\sin 60^{\\circ}=\\frac{\\sqrt3}{2}$, ale tu są $\\sin 30^{\\circ}$ i $\\cos 60^{\\circ}$.",
+        "2": "Pomylone wartości kątów $30^{\\circ}$ i $60^{\\circ}$.",
+        "3": "Policzony tylko jeden składnik."
+      },
+      "mistakeKinds": {
+        "1": "odczyt",
+        "2": "odczyt",
+        "3": "przypadek"
+      },
+      "hints": [
+        "$\\sin 30^{\\circ}=\\dfrac12$ i $\\cos 60^{\\circ}=\\dfrac12$ – są w tablicach maturalnych."
+      ],
+      "idea": "Obie wartości odczytujemy z tabeli. Są równe, bo $30^\\circ$ i $60^\\circ$ to dwa kąty ostre tego samego trójkąta prostokątnego.",
+      "steps": [
+        {
+          "text": "$\\sin 30^{\\circ}=\\dfrac12$, $\\cos 60^{\\circ}=\\dfrac12$",
+          "why": "Bok naprzeciw $30^\\circ$ jest jednocześnie bokiem przy $60^\\circ$, a to połowa przeciwprostokątnej."
+        },
+        {
+          "text": "$\\dfrac12+\\dfrac12=1$",
+          "why": "Dodajemy ułamki."
+        }
+      ],
+      "solution": "$1$, odpowiedź A.",
+      "trap": "Zamiana sinusa z cosinusem przy odczycie z tabeli.",
+      "verify": "Sinus rośnie z kątem ostrym, więc $\\sin 30^\\circ$ musi być mniejszy od $\\sin 60^\\circ\\approx 0{,}87$."
+    },
+    {
+      "id": "mp-tr-04",
+      "topic": "trygonometria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "trojkat",
+      "question": "W trójkącie prostokątnym na rysunku tangens kąta $\\alpha$ jest równy",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          340,
+          200
+        ],
+        "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+        "items": [
+          {
+            "poly": [
+              [
+                40,
+                165
+              ],
+              [
+                255,
+                165
+              ],
+              [
+                255,
+                35
+              ]
+            ]
+          },
+          {
+            "path": "M241 165V151H255",
+            "style": "thin"
+          },
+          {
+            "path": "M88 165A48 48 0 0 0 81 140",
+            "style": "thin"
+          },
+          {
+            "text": "3",
+            "at": [
+              270.2,
+              105
+            ]
+          },
+          {
+            "text": "4",
+            "at": [
+              150,
+              188
+            ]
+          },
+          {
+            "text": "5",
+            "at": [
+              132,
+              88
+            ]
+          },
+          {
+            "text": "α",
+            "at": [
+              105,
+              157
+            ]
+          }
+        ]
+      },
+      "options": [
+        "$\\dfrac{3}{5}$",
+        "$\\dfrac{3}{4}$",
+        "$\\dfrac{4}{3}$",
+        "$\\dfrac{4}{5}$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "To sinus: naprzeciw przez przeciwprostokątną.",
+        "2": "Odwrócony ułamek. To tangens **drugiego** kąta ostrego.",
+        "3": "To cosinus: przyległa przez przeciwprostokątną."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Tangens to przyprostokątna naprzeciw kąta podzielona przez przyległą."
+      ],
+      "idea": "Najpierw nazywamy boki z punktu widzenia kąta $\\alpha$, a dopiero potem dzielimy.",
+      "steps": [
+        {
+          "text": "Naprzeciw $\\alpha$ leży bok $3$, a przy $\\alpha$ przyprostokątna $4$.",
+          "why": "Bok naprzeciw kąta go nie dotyka."
+        },
+        {
+          "text": "$\\operatorname{tg}\\alpha=\\dfrac34$",
+          "why": "Tangens nie używa przeciwprostokątnej."
+        }
+      ],
+      "solution": "$\\dfrac{3}{4}$, odpowiedź B.",
+      "trap": "Traktowanie przeciwprostokątnej jako boku przyległego. Przyległa to zawsze **przyprostokątna**.",
+      "verify": "Kąt $\\alpha$ jest mniejszy od $45^\\circ$ (bok naprzeciw jest krótszy), więc tangens musi być mniejszy od $1$."
+    },
+    {
+      "id": "mp-tr-05",
+      "topic": "trygonometria",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "trojkat",
+      "question": "Przeciwprostokątna trójkąta prostokątnego ma długość $10$, a cosinus jednego z kątów ostrych jest równy $0{,}6$. Oblicz długość przyprostokątnej leżącej **przy** tym kącie.",
+      "answer": [
+        "6"
+      ],
+      "answerDisplay": "$6$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "8",
+          "kind": "odczyt",
+          "text": "To przyprostokątna naprzeciw kąta."
+        },
+        {
+          "value": "50/3",
+          "kind": "wzor",
+          "text": "Podzielono $10:0{,}6$ zamiast pomnożyć. Przyprostokątna nie może być dłuższa od przeciwprostokątnej."
+        }
+      ],
+      "hints": [
+        "$\\cos\\alpha=\\dfrac{\\text{przyległa}}{\\text{przeciwprostokątna}}$"
+      ],
+      "idea": "Cosinus mówi, jaką częścią przeciwprostokątnej jest bok przyległy. Tu $0{,}6$ z $10$.",
+      "steps": [
+        {
+          "text": "$\\dfrac{b}{10}=0{,}6$",
+          "why": "Z definicji cosinusa."
+        },
+        {
+          "text": "$b=0{,}6\\cdot 10=6$",
+          "why": "Mnożymy obie strony przez $10$."
+        }
+      ],
+      "solution": "Odpowiedź: $6$.",
+      "trap": "Podanie drugiej przyprostokątnej.",
+      "verify": "Trójkąt $6,8,10$ jest prostokątny: $36+64=100$."
+    },
+    {
+      "id": "mp-tr-06",
+      "topic": "trygonometria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "rozwarte",
+      "question": "Liczba $\\sin 150^\\circ$ jest równa",
+      "options": [
+        "$-\\dfrac{1}{2}$",
+        "$\\dfrac{\\sqrt{3}}{2}$",
+        "$\\dfrac{1}{2}$",
+        "$-\\dfrac{\\sqrt{3}}{2}$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Dla kąta rozwartego ujemny jest cosinus, a nie sinus.",
+        "1": "To $\\sin 60^\\circ$ (i $\\sin 120^\\circ$).",
+        "3": "To $\\cos 150^\\circ$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "odczyt",
+        "3": "wzor"
+      },
+      "hints": [
+        "$\\sin(180^\\circ-\\alpha)=\\sin\\alpha$"
+      ],
+      "idea": "Kąty $150^\\circ$ i $30^\\circ$ dają punkty okręgu na tej samej wysokości, więc mają taki sam sinus.",
+      "steps": [
+        {
+          "text": "$150^\\circ=180^\\circ-30^\\circ$",
+          "why": "Szukamy kąta ostrego symetrycznego względem osi pionowej."
+        },
+        {
+          "text": "$\\sin 150^\\circ=\\sin 30^\\circ=\\dfrac12$",
+          "why": "Sinus to wysokość punktu, a ta się nie zmienia."
+        }
+      ],
+      "solution": "$\\dfrac{1}{2}$, odpowiedź C.",
+      "trap": "Dopisanie minusa „bo kąt jest rozwarty”.",
+      "verify": "Na okręgu jednostkowym punkt dla $150^\\circ$ leży nad osią, więc sinus jest dodatni."
+    },
+    {
+      "id": "mp-tr-07",
+      "topic": "trygonometria",
+      "type": "truefalse",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "trojkat",
+      "question": "Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Istnieje kąt ostry $\\alpha$, dla którego $\\sin\\alpha=1{,}2$.",
+          "answer": false,
+          "why": "Sinus to przyprostokątna przez przeciwprostokątną, a ta jest najdłuższa, więc wynik jest mniejszy od $1$."
+        },
+        {
+          "text": "Istnieje kąt ostry $\\alpha$, dla którego $\\operatorname{tg}\\alpha=5$.",
+          "answer": true,
+          "why": "Wystarczy trójkąt o przyprostokątnych $5$ i $1$."
+        }
+      ],
+      "mistakes": {
+        "0": "Sinus to przyprostokątna przez przeciwprostokątną, a ta jest najdłuższa, więc wynik jest mniejszy od $1$.",
+        "1": "Wystarczy trójkąt o przyprostokątnych $5$ i $1$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor"
+      },
+      "hints": [
+        "Który bok trójkąta prostokątnego jest najdłuższy?"
+      ],
+      "idea": "Możliwe wartości wynikają z budowy trójkąta: przeciwprostokątna jest najdłuższa, ale przyprostokątne mogą być dowolne.",
+      "steps": [
+        {
+          "text": "$\\sin\\alpha<1$ dla kąta ostrego, więc $1{,}2$ jest niemożliwe. Fałsz.",
+          "why": "Licznik ułamka jest mniejszy od mianownika."
+        },
+        {
+          "text": "Dla przyprostokątnych $5$ i $1$: $\\operatorname{tg}\\alpha=\\dfrac51=5$. Prawda.",
+          "why": "Tangens porównuje dwie przyprostokątne, a jedna może być dużo dłuższa od drugiej."
+        }
+      ],
+      "solution": "1 – fałsz, 2 – prawda.",
+      "trap": "Przeniesienie ograniczenia z sinusa na tangens.",
+      "verify": "Kąt o tangensie $5$ ma około $79^\\circ$."
+    },
+    {
+      "id": "mp-tr-08",
+      "topic": "trygonometria",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "katy-szczegolne",
+      "question": "Oblicz $\\operatorname{tg}45^\\circ+2\\sin 30^\\circ$.",
+      "answer": [
+        "2"
+      ],
+      "answerDisplay": "$2$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "3/2",
+          "kind": "rachunek",
+          "text": "Zapomniano pomnożyć sinus przez $2$."
+        },
+        {
+          "value": "3",
+          "kind": "odczyt",
+          "text": "Przyjęto $\\sin 30^\\circ=1$. Poprawnie $\\frac12$."
+        }
+      ],
+      "hints": [
+        "Trójkąt z kątem $45^\\circ$ ma równe przyprostokątne."
+      ],
+      "idea": "Obie wartości są „okrągłe”. Trzeba je znać albo odczytać z tabeli.",
+      "steps": [
+        {
+          "text": "$\\operatorname{tg}45^\\circ=1$",
+          "why": "Przyprostokątne są równe, więc ich iloraz to $1$."
+        },
+        {
+          "text": "$2\\sin 30^\\circ=2\\cdot\\dfrac12=1$, a suma to $2$.",
+          "why": "Mnożenie wykonujemy przed dodawaniem."
+        }
+      ],
+      "solution": "Odpowiedź: $2$.",
+      "trap": "Policzenie $2\\sin 30^\\circ$ jako $\\sin 60^\\circ$.",
+      "verify": "$\\sin 60^\\circ\\approx 0{,}87$, a $2\\sin 30^\\circ=1$ – to różne liczby."
+    },
+    {
+      "id": "mp-tr-09",
+      "topic": "trygonometria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "zastosowania",
+      "question": "Drabina o długości $6$ m jest oparta o pionową ścianę i tworzy z poziomym podłożem kąt $60^\\circ$. Drabina sięga na wysokość",
+      "options": [
+        "$3$ m",
+        "$6\\sqrt{3}$ m",
+        "$2\\sqrt{3}$ m",
+        "$3\\sqrt{3}$ m"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Użyto cosinusa. To odległość dolnego końca drabiny od ściany.",
+        "1": "Użyto tangensa. Wysokość nie może być większa od długości drabiny.",
+        "2": "To $6\\cdot\\operatorname{tg}30^\\circ$ – zły kąt i zła funkcja."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "2": "wzor"
+      },
+      "hints": [
+        "Drabina jest przeciwprostokątną, a wysokość leży naprzeciw kąta $60^\\circ$."
+      ],
+      "idea": "Ściana, podłoże i drabina tworzą trójkąt prostokątny. Znamy przeciwprostokątną i szukamy boku naprzeciw kąta – to sinus.",
+      "steps": [
+        {
+          "text": "$\\sin 60^\\circ=\\dfrac{h}{6}$",
+          "why": "Naprzeciw przez przeciwprostokątną."
+        },
+        {
+          "text": "$h=6\\cdot\\dfrac{\\sqrt3}{2}=3\\sqrt3$",
+          "why": "Mnożymy obie strony przez $6$."
+        }
+      ],
+      "solution": "$3\\sqrt{3}$ m, odpowiedź D.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          340,
+          200
+        ],
+        "alt": "Drabina jako przeciwprostokątna",
+        "items": [
+          {
+            "poly": [
+              [
+                40,
+                165
+              ],
+              [
+                255,
+                165
+              ],
+              [
+                255,
+                35
+              ]
+            ]
+          },
+          {
+            "path": "M241 165V151H255",
+            "style": "thin"
+          },
+          {
+            "path": "M88 165A48 48 0 0 0 81 140",
+            "style": "thin"
+          },
+          {
+            "text": "h",
+            "at": [
+              270.2,
+              105
+            ]
+          },
+          {
+            "text": "",
+            "at": [
+              150,
+              188
+            ]
+          },
+          {
+            "text": "6",
+            "at": [
+              132,
+              88
+            ]
+          },
+          {
+            "text": "60°",
+            "at": [
+              105,
+              157
+            ]
+          }
+        ]
+      },
+      "trap": "Potraktowanie drabiny jako przyprostokątnej.",
+      "verify": "$3\\sqrt3\\approx 5{,}2$ m – trochę mniej niż $6$ m, bo drabina stoi stromo."
+    },
+    {
+      "id": "mp-tr-10",
+      "topic": "trygonometria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "tozsamosci",
+      "question": "Wartość wyrażenia $\\sin^{2}17^\\circ+\\cos^{2}17^\\circ$ jest równa",
+      "options": [
+        "$1$",
+        "$2$",
+        "$17$",
+        "$\\dfrac{1}{2}$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Każdy składnik jest mniejszy od $1$, więc suma nie może być równa $2$.",
+        "2": "Miara kąta nie jest wartością wyrażenia.",
+        "3": "Suma kwadratów sinusa i cosinusa **tego samego** kąta to zawsze $1$."
+      },
+      "mistakeKinds": {
+        "1": "wzor",
+        "2": "odczyt",
+        "3": "wzor"
+      },
+      "hints": [
+        "Jedynka trygonometryczna działa dla każdego kąta."
+      ],
+      "idea": "Nie trzeba znać $\\sin 17^\\circ$. Suma kwadratów sinusa i cosinusa jednego kąta jest zawsze taka sama.",
+      "steps": [
+        {
+          "text": "$\\sin^{2}\\alpha+\\cos^{2}\\alpha=1$ dla każdego $\\alpha$, także dla $17^\\circ$.",
+          "why": "To twierdzenie Pitagorasa w trójkącie o przeciwprostokątnej $1$."
+        }
+      ],
+      "solution": "$1$, odpowiedź A.",
+      "trap": "Szukanie wartości w tablicach – niepotrzebna strata czasu.",
+      "verify": "$\\sin 17^\\circ\\approx 0{,}292$, $\\cos 17^\\circ\\approx 0{,}956$; kwadraty: $0{,}085+0{,}915=1$."
+    },
+    {
+      "id": "mp-tr-02",
+      "topic": "trygonometria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "tozsamosci",
+      "question": "Kąt $\\alpha$ jest ostry i $\\sin\\alpha=\\dfrac{3}{5}$. Wtedy $\\cos\\alpha$ jest równy",
+      "options": [
+        "$\\dfrac{4}{5}$",
+        "$\\dfrac{2}{5}$",
+        "$\\dfrac{5}{3}$",
+        "$\\dfrac{3}{4}$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "$\\cos\\alpha$ to nie $1-\\sin\\alpha$. Jedynka trygonometryczna dotyczy **kwadratów**.",
+        "2": "To odwrotność sinusa. Cosinus nie może być większy od $1$.",
+        "3": "$\\dfrac34$ to tangens kąta $\\alpha$, a nie cosinus."
+      },
+      "mistakeKinds": {
+        "1": "wzor",
+        "2": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Jedynka trygonometryczna: $\\sin^{2}\\alpha+\\cos^{2}\\alpha=1$."
+      ],
+      "idea": "Znamy sinus i szukamy cosinusa tego samego kąta. Łączy je jedynka trygonometryczna.",
+      "steps": [
+        {
+          "text": "$\\cos^{2}\\alpha=1-\\left(\\dfrac35\\right)^{2}=1-\\dfrac{9}{25}=\\dfrac{16}{25}$",
+          "why": "Podstawiamy sinus i przenosimy na drugą stronę."
+        },
+        {
+          "text": "$\\cos\\alpha=\\dfrac45$",
+          "why": "Dla kąta ostrego cosinus jest dodatni, więc odrzucamy $-\\frac45$."
+        }
+      ],
+      "solution": "$\\dfrac{4}{5}$, odpowiedź A.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          340,
+          200
+        ],
+        "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+        "items": [
+          {
+            "poly": [
+              [
+                40,
+                165
+              ],
+              [
+                255,
+                165
+              ],
+              [
+                255,
+                35
+              ]
+            ]
+          },
+          {
+            "path": "M241 165V151H255",
+            "style": "thin"
+          },
+          {
+            "path": "M88 165A48 48 0 0 0 81 140",
+            "style": "thin"
+          },
+          {
+            "text": "3",
+            "at": [
+              270.2,
+              105
+            ]
+          },
+          {
+            "text": "4",
+            "at": [
+              150,
+              188
+            ]
+          },
+          {
+            "text": "5",
+            "at": [
+              132,
+              88
+            ]
+          },
+          {
+            "text": "α",
+            "at": [
+              105,
+              157
+            ]
+          }
+        ]
+      },
+      "trap": "Odejmowanie bez kwadratów.",
+      "alt": {
+        "title": "trójkąt",
+        "steps": [
+          {
+            "text": "Rysujemy trójkąt o przeciwprostokątnej $5$ i boku $3$ naprzeciw $\\alpha$. Drugi bok: $\\sqrt{25-9}=4$, więc $\\cos\\alpha=\\dfrac45$.",
+            "why": "Funkcje kąta nie zależą od wielkości trójkąta, można więc wybrać najwygodniejszy."
+          }
+        ]
+      },
+      "verify": "$\\dfrac{9}{25}+\\dfrac{16}{25}=1$."
+    },
+    {
+      "id": "mp-tr-03",
+      "topic": "trygonometria",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "trojkat",
+      "question": "Przyprostokątne trójkąta prostokątnego mają długości $5$ i $12$. Oblicz sinus kąta leżącego naprzeciw krótszej przyprostokątnej. Wynik zapisz w postaci ułamka.",
+      "answer": [
+        "5/13"
+      ],
+      "answerDisplay": "$\\dfrac{5}{13}$",
+      "inputHint": "np. 3/7",
+      "mistakes": [
+        {
+          "value": "5/12",
+          "kind": "wzor",
+          "text": "$\\dfrac{5}{12}$ to tangens. Sinus dzieli przez przeciwprostokątną."
+        },
+        {
+          "value": "12/13",
+          "kind": "odczyt",
+          "text": "To sinus drugiego kąta (lub cosinus kąta $\\alpha$)."
+        },
+        {
+          "value": "5/17",
+          "kind": "wzor",
+          "text": "Przeciwprostokątna to nie suma $5+12$. Użyj twierdzenia Pitagorasa."
+        }
+      ],
+      "hints": [
+        "Najpierw oblicz przeciwprostokątną z twierdzenia Pitagorasa.",
+        "Sinus = przyprostokątna naprzeciw kąta : przeciwprostokątna."
+      ],
+      "idea": "Do sinusa potrzebna jest przeciwprostokątna, a jej nie podano. Zaczynamy więc od Pitagorasa.",
+      "steps": [
+        {
+          "text": "$c=\\sqrt{5^{2}+12^{2}}=\\sqrt{169}=13$",
+          "why": "Trójkąt jest prostokątny, a znamy obie przyprostokątne."
+        },
+        {
+          "text": "$\\sin\\alpha=\\dfrac{5}{13}$",
+          "why": "Naprzeciw kąta leży krótsza przyprostokątna, $5$."
+        }
+      ],
+      "solution": "Odpowiedź: $\\dfrac{5}{13}$.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          340,
+          200
+        ],
+        "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+        "items": [
+          {
+            "poly": [
+              [
+                40,
+                165
+              ],
+              [
+                255,
+                165
+              ],
+              [
+                255,
+                35
+              ]
+            ]
+          },
+          {
+            "path": "M241 165V151H255",
+            "style": "thin"
+          },
+          {
+            "path": "M88 165A48 48 0 0 0 81 140",
+            "style": "thin"
+          },
+          {
+            "text": "5",
+            "at": [
+              270.2,
+              105
+            ]
+          },
+          {
+            "text": "12",
+            "at": [
+              150,
+              188
+            ]
+          },
+          {
+            "text": "13",
+            "at": [
+              132,
+              88
+            ]
+          },
+          {
+            "text": "α",
+            "at": [
+              105,
+              157
+            ]
+          }
+        ]
+      },
+      "trap": "Dzielenie przez drugą przyprostokątną.",
+      "verify": "Sinus mniejszego kąta powinien być mały: $\\dfrac{5}{13}\\approx 0{,}38$."
+    },
+    {
+      "id": "mp-tr-11",
+      "topic": "trygonometria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "tozsamosci",
+      "question": "Kąt $\\alpha$ jest ostry i $\\operatorname{tg}\\alpha=2$. Wtedy $\\sin\\alpha$ jest równy",
+      "options": [
+        "$\\dfrac{\\sqrt{5}}{5}$",
+        "$\\dfrac{2\\sqrt{5}}{5}$",
+        "$\\dfrac{2}{3}$",
+        "$\\dfrac{1}{2}$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "To cosinus tego kąta.",
+        "2": "Jako przeciwprostokątną wzięto $2+1=3$ zamiast $\\sqrt{2^{2}+1^{2}}$.",
+        "3": "To odwrotność tangensa."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Narysuj trójkąt o przyprostokątnych $2$ i $1$."
+      ],
+      "idea": "Tangens to stosunek przyprostokątnych. Wybieramy najprostszy trójkąt, w którym jest on równy $2$, i odczytujemy sinus.",
+      "steps": [
+        {
+          "text": "Przyprostokątne: naprzeciw $2$, przyległa $1$. Przeciwprostokątna: $\\sqrt{2^{2}+1^{2}}=\\sqrt5$.",
+          "why": "$\\operatorname{tg}\\alpha=\\frac21=2$, więc trójkąt pasuje."
+        },
+        {
+          "text": "$\\sin\\alpha=\\dfrac{2}{\\sqrt5}=\\dfrac{2\\sqrt5}{5}$",
+          "why": "Usuwamy niewymierność, mnożąc licznik i mianownik przez $\\sqrt5$."
+        }
+      ],
+      "solution": "$\\dfrac{2\\sqrt{5}}{5}$, odpowiedź B.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          340,
+          200
+        ],
+        "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+        "items": [
+          {
+            "poly": [
+              [
+                40,
+                165
+              ],
+              [
+                255,
+                165
+              ],
+              [
+                255,
+                35
+              ]
+            ]
+          },
+          {
+            "path": "M241 165V151H255",
+            "style": "thin"
+          },
+          {
+            "path": "M88 165A48 48 0 0 0 81 140",
+            "style": "thin"
+          },
+          {
+            "text": "2",
+            "at": [
+              270.2,
+              105
+            ]
+          },
+          {
+            "text": "1",
+            "at": [
+              150,
+              188
+            ]
+          },
+          {
+            "text": "√5",
+            "at": [
+              132,
+              88
+            ]
+          },
+          {
+            "text": "α",
+            "at": [
+              105,
+              157
+            ]
+          }
+        ]
+      },
+      "trap": "Dodanie przyprostokątnych zamiast Pitagorasa.",
+      "verify": "$\\dfrac{2\\sqrt5}{5}\\approx 0{,}89$, a kąt o tangensie $2$ ma około $63^\\circ$ – sinus bliski $0{,}9$ pasuje."
+    },
+    {
+      "id": "mp-tr-12",
+      "topic": "trygonometria",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "rozwarte",
+      "question": "Oblicz $2\\cos 120^\\circ+\\operatorname{tg}135^\\circ$.",
+      "answer": [
+        "-2"
+      ],
+      "answerDisplay": "$-2$",
+      "inputHint": "np. -3",
+      "mistakes": [
+        {
+          "value": "2",
+          "kind": "znak",
+          "text": "Zgubione oba minusy. Dla kątów rozwartych cosinus i tangens są ujemne."
+        },
+        {
+          "value": "0",
+          "kind": "znak",
+          "text": "Zgubiony jeden z minusów: $-1+1$ albo $1-1$."
+        },
+        {
+          "value": "-3/2",
+          "kind": "rachunek",
+          "text": "Zapomniano pomnożyć cosinus przez $2$."
+        }
+      ],
+      "hints": [
+        "$\\cos(180^\\circ-\\alpha)=-\\cos\\alpha$ i podobnie dla tangensa."
+      ],
+      "idea": "Kąty rozwarte sprowadzamy do ostrych i pilnujemy znaków.",
+      "steps": [
+        {
+          "text": "$\\cos 120^\\circ=-\\cos 60^\\circ=-\\dfrac12$",
+          "why": "Punkt okręgu leży po lewej stronie, więc pierwsza współrzędna jest ujemna."
+        },
+        {
+          "text": "$\\operatorname{tg}135^\\circ=-\\operatorname{tg}45^\\circ=-1$",
+          "why": "Tangens to sinus przez cosinus: plus przez minus."
+        },
+        {
+          "text": "$2\\cdot\\left(-\\dfrac12\\right)+(-1)=-2$",
+          "why": "Podstawiamy."
+        }
+      ],
+      "solution": "Odpowiedź: $-2$.",
+      "trap": "Zgubienie minusa przy tangensie.",
+      "verify": "Oba składniki są równe $-1$, więc suma to $-2$."
+    },
+    {
+      "id": "mp-tr-13",
+      "topic": "trygonometria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "rozwarte",
+      "question": "Kąt $\\alpha$ jest rozwarty i $\\sin\\alpha=\\dfrac{12}{13}$. Wtedy $\\cos\\alpha$ jest równy",
+      "options": [
+        "$\\dfrac{5}{13}$",
+        "$\\dfrac{1}{13}$",
+        "$-\\dfrac{5}{13}$",
+        "$-\\dfrac{1}{13}$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Tak byłoby dla kąta ostrego. Dla rozwartego cosinus jest ujemny.",
+        "1": "Policzono $1-\\sin\\alpha$, bez kwadratów.",
+        "3": "Znak jest dobry, ale zabrakło kwadratów."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Jaki znak ma cosinus kąta rozwartego?"
+      ],
+      "idea": "Jedynka trygonometryczna daje dwie liczby różniące się znakiem. O wyborze decyduje rodzaj kąta.",
+      "steps": [
+        {
+          "text": "$\\cos^{2}\\alpha=1-\\dfrac{144}{169}=\\dfrac{25}{169}$",
+          "why": "Podstawiamy sinus."
+        },
+        {
+          "text": "$\\cos\\alpha=-\\dfrac{5}{13}$",
+          "why": "Kąt rozwarty ma cosinus ujemny."
+        }
+      ],
+      "solution": "$-\\dfrac{5}{13}$, odpowiedź C.",
+      "trap": "Automatyczny wybór dodatniego pierwiastka.",
+      "verify": "$\\dfrac{25}{169}+\\dfrac{144}{169}=1$ i znak jest ujemny."
+    },
+    {
+      "id": "mp-tr-14",
+      "topic": "trygonometria",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "rozwarte",
+      "question": "Każdemu wyrażeniu przyporządkuj jego wartość.",
+      "scoring": "perItem",
+      "left": [
+        "$\\sin 135^\\circ$",
+        "$\\cos 135^\\circ$",
+        "$\\operatorname{tg}60^\\circ$"
+      ],
+      "right": [
+        "$\\sqrt{3}$",
+        "$\\dfrac{\\sqrt{2}}{2}$",
+        "$-\\dfrac{\\sqrt{2}}{2}$",
+        "$-\\sqrt{3}$"
+      ],
+      "answer": [
+        1,
+        2,
+        0
+      ],
+      "why": [
+        "$\\sin 135^\\circ=\\sin 45^\\circ$ – sinus kąta rozwartego jest dodatni.",
+        "$\\cos 135^\\circ=-\\cos 45^\\circ$ – cosinus kąta rozwartego jest ujemny.",
+        "$\\operatorname{tg}60^\\circ=\\sqrt3$. Wartość $\\frac{\\sqrt3}{3}$ należy do $30^\\circ$."
+      ],
+      "mistakes": {
+        "0": "$\\sin 135^\\circ=\\sin 45^\\circ$ – sinus kąta rozwartego jest dodatni.",
+        "1": "$\\cos 135^\\circ=-\\cos 45^\\circ$ – cosinus kąta rozwartego jest ujemny.",
+        "2": "$\\operatorname{tg}60^\\circ=\\sqrt3$. Wartość $\\frac{\\sqrt3}{3}$ należy do $30^\\circ$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "znak",
+        "2": "odczyt"
+      },
+      "hints": [
+        "$135^\\circ=180^\\circ-45^\\circ$"
+      ],
+      "idea": "Dwa pierwsze wyrażenia mają tę samą „wielkość”, a różnią się znakiem. Rozstrzyga położenie punktu na okręgu.",
+      "steps": [
+        {
+          "text": "$\\sin 135^\\circ=\\sin 45^\\circ=\\dfrac{\\sqrt2}{2}$",
+          "why": "Punkt jest nad osią – sinus dodatni."
+        },
+        {
+          "text": "$\\cos 135^\\circ=-\\cos 45^\\circ=-\\dfrac{\\sqrt2}{2}$",
+          "why": "Punkt jest po lewej – cosinus ujemny."
+        },
+        {
+          "text": "$\\operatorname{tg}60^\\circ=\\sqrt3$",
+          "why": "Kąt ostry, większy od $45^\\circ$, więc tangens jest większy od $1$."
+        }
+      ],
+      "solution": "1 – B, 2 – C, 3 – A.",
+      "trap": "Zamiana znaków sinusa i cosinusa.",
+      "verify": "$\\left(\\dfrac{\\sqrt2}{2}\\right)^{2}+\\left(-\\dfrac{\\sqrt2}{2}\\right)^{2}=1$."
+    },
+    {
+      "id": "mp-tr-15",
+      "topic": "trygonometria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "pole-cosinusy",
+      "question": "Dwa boki trójkąta mają długości $6$ i $8$, a kąt między nimi ma miarę $150^\\circ$. Pole tego trójkąta jest równe",
+      "options": [
+        "$24$",
+        "$12\\sqrt{3}$",
+        "$48$",
+        "$12$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Pominięto sinus kąta albo czynnik $\\frac12$. Wynik $24$ byłby dla kąta prostego.",
+        "1": "Użyto cosinusa (bez minusa) zamiast sinusa.",
+        "2": "To sam iloczyn boków, bez $\\frac12$ i bez sinusa."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "2": "wzor"
+      },
+      "hints": [
+        "$P=\\dfrac12 ab\\sin\\gamma$"
+      ],
+      "idea": "Znamy dwa boki i kąt między nimi – dokładnie tyle, ile potrzebuje wzór z sinusem.",
+      "steps": [
+        {
+          "text": "$P=\\dfrac12\\cdot 6\\cdot 8\\cdot\\sin 150^\\circ$",
+          "why": "Wzór działa także dla kąta rozwartego."
+        },
+        {
+          "text": "$\\sin 150^\\circ=\\dfrac12$, więc $P=24\\cdot\\dfrac12=12$.",
+          "why": "$\\sin 150^\\circ=\\sin 30^\\circ$."
+        }
+      ],
+      "solution": "$12$, odpowiedź D.",
+      "trap": "Zgubienie $\\frac12$ – jednej z dwóch: ze wzoru albo z sinusa.",
+      "verify": "Wysokość na bok $8$ to $6\\sin 30^\\circ=3$, a $\\dfrac12\\cdot 8\\cdot 3=12$."
+    },
+    {
+      "id": "mp-tr-16",
+      "topic": "trygonometria",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "pole-cosinusy",
+      "question": "W trójkącie dwa boki mają długości $5$ i $8$, a kąt między nimi ma miarę $60^\\circ$. Oblicz długość trzeciego boku.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Poprawne zastosowanie twierdzenia cosinusów: $c^{2}=25+64-2\\cdot 5\\cdot 8\\cdot\\cos 60^\\circ$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie $c=7$."
+        }
+      ],
+      "noPoints": [
+        "Zastosowanie twierdzenia Pitagorasa: $c=\\sqrt{89}$.",
+        "Zatrzymanie się na $c^{2}=49$."
+      ],
+      "final": [
+        "c=7"
+      ],
+      "hints": [
+        "$c^{2}=a^{2}+b^{2}-2ab\\cos\\gamma$"
+      ],
+      "idea": "Trójkąt nie jest prostokątny, więc sam Pitagoras nie wystarczy. Twierdzenie cosinusów to Pitagoras z poprawką na kąt.",
+      "steps": [
+        {
+          "text": "$c^{2}=5^{2}+8^{2}-2\\cdot 5\\cdot 8\\cdot\\cos 60^\\circ$",
+          "why": "Kąt $60^\\circ$ leży naprzeciw szukanego boku."
+        },
+        {
+          "text": "$c^{2}=25+64-80\\cdot\\dfrac12=89-40=49$",
+          "why": "Najpierw mnożenie, dopiero potem odejmowanie. $89-80$ to błąd kolejności."
+        },
+        {
+          "text": "$c=7$",
+          "why": "Długość jest dodatnia."
+        }
+      ],
+      "solution": "Odpowiedź: $c=7$.",
+      "trap": "Wykonanie odejmowania $89-80$ przed pomnożeniem przez cosinus.",
+      "verify": "Kąt jest mniejszy od $90^\\circ$, więc bok musi być krótszy niż $\\sqrt{89}\\approx 9{,}4$. Zgadza się."
+    },
+    {
+      "id": "mp-tr-17",
+      "topic": "trygonometria",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "tozsamosci",
+      "question": "Kąt $\\alpha$ jest ostry i $\\sin\\alpha+\\cos\\alpha=\\dfrac{7}{5}$. Oblicz $\\sin\\alpha\\cdot\\cos\\alpha$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Podniesienie do kwadratu i zastosowanie jedynki trygonometrycznej: $\\dfrac{49}{25}=1+2\\sin\\alpha\\cos\\alpha$."
+        },
+        {
+          "points": 1,
+          "text": "Wynik: $\\dfrac{12}{25}$."
+        }
+      ],
+      "noPoints": [
+        "Rozwinięcie kwadratu bez środkowego wyrazu.",
+        "Podanie $\\dfrac{24}{25}$ jako odpowiedzi."
+      ],
+      "final": [
+        "\\dfrac{12}{25}"
+      ],
+      "hints": [
+        "Podnieś obie strony równości do kwadratu."
+      ],
+      "idea": "W kwadracie sumy pojawi się $\\sin^{2}\\alpha+\\cos^{2}\\alpha$, czyli $1$, oraz podwojony szukany iloczyn.",
+      "steps": [
+        {
+          "text": "$(\\sin\\alpha+\\cos\\alpha)^{2}=\\sin^{2}\\alpha+2\\sin\\alpha\\cos\\alpha+\\cos^{2}\\alpha$",
+          "why": "Wzór na kwadrat sumy."
+        },
+        {
+          "text": "$\\dfrac{49}{25}=1+2\\sin\\alpha\\cos\\alpha$",
+          "why": "Kwadraty zastępujemy jedynką."
+        },
+        {
+          "text": "$2\\sin\\alpha\\cos\\alpha=\\dfrac{24}{25}$, więc $\\sin\\alpha\\cos\\alpha=\\dfrac{12}{25}$.",
+          "why": "Odejmujemy $1$ i dzielimy przez $2$."
+        }
+      ],
+      "solution": "$\\sin\\alpha\\cdot\\cos\\alpha=\\dfrac{12}{25}$",
+      "trap": "Zapis $\\sin^{2}\\alpha+\\cos^{2}\\alpha=\\dfrac{49}{25}$, bez podwojonego iloczynu.",
+      "verify": "Pasują $\\sin\\alpha=\\dfrac35$ i $\\cos\\alpha=\\dfrac45$: suma $\\dfrac75$, iloczyn $\\dfrac{12}{25}$."
+    },
+    {
+      "id": "mp-tr-18",
+      "topic": "trygonometria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "tozsamosci",
+      "question": "Dla każdego kąta ostrego $\\alpha$ wyrażenie $\\dfrac{1-\\cos^{2}\\alpha}{\\sin\\alpha}$ jest równe",
+      "options": [
+        "$\\sin\\alpha$",
+        "$\\cos\\alpha$",
+        "$1$",
+        "$\\operatorname{tg}\\alpha$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "$1-\\cos^{2}\\alpha$ to $\\sin^{2}\\alpha$, a nie iloczyn sinusa i cosinusa.",
+        "2": "W liczniku jest **kwadrat** sinusa, więc po skróceniu jeden sinus zostaje.",
+        "3": "Do tangensa potrzebny byłby cosinus w mianowniku."
+      },
+      "mistakeKinds": {
+        "1": "wzor",
+        "2": "rachunek",
+        "3": "wzor"
+      },
+      "hints": [
+        "Czym można zastąpić $1-\\cos^{2}\\alpha$?"
+      ],
+      "idea": "Licznik to przekształcona jedynka trygonometryczna. Po zamianie ułamek się skróci.",
+      "steps": [
+        {
+          "text": "$1-\\cos^{2}\\alpha=\\sin^{2}\\alpha$",
+          "why": "Z $\\sin^{2}\\alpha+\\cos^{2}\\alpha=1$ po przeniesieniu cosinusa."
+        },
+        {
+          "text": "$\\dfrac{\\sin^{2}\\alpha}{\\sin\\alpha}=\\sin\\alpha$",
+          "why": "Skracamy jeden czynnik, różny od zera."
+        }
+      ],
+      "solution": "$\\sin\\alpha$, odpowiedź A.",
+      "trap": "Skrócenie całego $\\sin^{2}\\alpha$ z $\\sin\\alpha$ do jedynki.",
+      "verify": "Dla $30^\\circ$: $\\dfrac{1-\\frac34}{\\frac12}=\\dfrac12=\\sin 30^\\circ$."
+    },
+    {
+      "id": "mp-tr-19",
+      "topic": "trygonometria",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "zastosowania",
+      "question": "Drzewo rzuca cień długości $12$ m. Promienie słoneczne padają pod kątem $\\alpha$ do poziomu, przy czym $\\operatorname{tg}\\alpha=\\dfrac34$. Oblicz wysokość drzewa w metrach.",
+      "answer": [
+        "9"
+      ],
+      "answerDisplay": "$9$ m",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "16",
+          "kind": "wzor",
+          "text": "Podzielono $12$ przez $\\frac34$. Drzewo jest naprzeciw kąta, a cień przy kącie."
+        },
+        {
+          "value": "7,2",
+          "kind": "wzor",
+          "text": "Użyto sinusa ($\\frac35$) zamiast tangensa. Cień nie jest przeciwprostokątną."
+        }
+      ],
+      "hints": [
+        "Drzewo leży naprzeciw kąta, cień przy kącie."
+      ],
+      "idea": "Drzewo i cień są przyprostokątnymi, więc wiąże je tangens.",
+      "steps": [
+        {
+          "text": "$\\dfrac{h}{12}=\\dfrac34$",
+          "why": "Tangens to naprzeciw przez przyległą."
+        },
+        {
+          "text": "$h=12\\cdot\\dfrac34=9$",
+          "why": "Mnożymy obie strony przez $12$."
+        }
+      ],
+      "solution": "Odpowiedź: $9$ m.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          340,
+          200
+        ],
+        "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+        "items": [
+          {
+            "poly": [
+              [
+                40,
+                165
+              ],
+              [
+                255,
+                165
+              ],
+              [
+                255,
+                35
+              ]
+            ]
+          },
+          {
+            "path": "M241 165V151H255",
+            "style": "thin"
+          },
+          {
+            "path": "M88 165A48 48 0 0 0 81 140",
+            "style": "thin"
+          },
+          {
+            "text": "h",
+            "at": [
+              270.2,
+              105
+            ]
+          },
+          {
+            "text": "12",
+            "at": [
+              150,
+              188
+            ]
+          },
+          {
+            "text": "",
+            "at": [
+              132,
+              88
+            ]
+          },
+          {
+            "text": "α",
+            "at": [
+              105,
+              157
+            ]
+          }
+        ]
+      },
+      "trap": "Odwrócenie ilorazu.",
+      "verify": "$\\dfrac{9}{12}=\\dfrac34$. Tangens mniejszy od $1$, więc drzewo jest krótsze od cienia."
+    },
+    {
+      "id": "mp-tr-20",
+      "topic": "trygonometria",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "rozwarte",
+      "question": "Oceń prawdziwość zdań dla każdego kąta ostrego $\\alpha$.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "$\\sin(180^\\circ-\\alpha)=\\sin\\alpha$",
+          "answer": true,
+          "why": "Punkty okręgu dla obu kątów leżą na tej samej wysokości."
+        },
+        {
+          "text": "$\\cos(90^\\circ-\\alpha)=\\cos\\alpha$",
+          "answer": false,
+          "why": "Dla kątów dopełniających sinus zamienia się z cosinusem: $\\cos(90^\\circ-\\alpha)=\\sin\\alpha$."
+        }
+      ],
+      "mistakes": {
+        "0": "Punkty okręgu dla obu kątów leżą na tej samej wysokości.",
+        "1": "Dla kątów dopełniających sinus zamienia się z cosinusem: $\\cos(90^\\circ-\\alpha)=\\sin\\alpha$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "wzor"
+      },
+      "hints": [
+        "Sprawdź oba zdania dla $\\alpha=30^\\circ$."
+      ],
+      "idea": "Kontrprzykład wystarcza do obalenia, a do uzasadnienia prawdziwego zdania użyjemy okręgu.",
+      "steps": [
+        {
+          "text": "Kąty $\\alpha$ i $180^\\circ-\\alpha$ są symetryczne względem osi pionowej, więc mają równe sinusy. Prawda.",
+          "why": "Symetria zmienia tylko pierwszą współrzędną."
+        },
+        {
+          "text": "Dla $\\alpha=30^\\circ$: $\\cos 60^\\circ=\\dfrac12$, a $\\cos 30^\\circ=\\dfrac{\\sqrt3}{2}$. Fałsz.",
+          "why": "Bok przyległy do jednego kąta ostrego leży naprzeciw drugiego."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Mylenie $90^\\circ-\\alpha$ (zamiana funkcji) ze $180^\\circ-\\alpha$ (zmiana znaku cosinusa).",
+      "verify": "$\\sin 150^\\circ=\\sin 30^\\circ=\\dfrac12$."
+    },
+    {
+      "id": "mp-tr-21",
+      "topic": "trygonometria",
+      "type": "open",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "zastosowania",
+      "question": "Z punktu $A$ widać wierzchołek wieży pod kątem $30^\\circ$ do poziomu. Po zbliżeniu się do wieży o $40$ m, w punkcie $B$, wierzchołek widać pod kątem $60^\\circ$. Oblicz wysokość wieży oraz odległość punktu $B$ od jej podstawy (pomiń wzrost obserwatora).",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie dwóch zależności między $h$ i $x$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie $x=20$ m."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie $h=20\\sqrt3$ m."
+        }
+      ],
+      "noPoints": [
+        "Użycie $40$ m jako przyprostokątnej jednego z trójkątów.",
+        "Sam wynik przybliżony ($34{,}6$ m) bez wartości dokładnej przy poprawnym polecaniu „oblicz”."
+      ],
+      "final": [
+        "20\\sqrt{3}",
+        "20"
+      ],
+      "hints": [
+        "Oznacz odległość $B$ od wieży przez $x$ i wyraź wysokość na dwa sposoby."
+      ],
+      "idea": "Są dwa trójkąty prostokątne ze wspólną wysokością. Zapisujemy ją z każdego z nich i przyrównujemy.",
+      "steps": [
+        {
+          "text": "Z trójkąta przy $B$: $h=x\\cdot\\operatorname{tg}60^\\circ=x\\sqrt3$.",
+          "why": "Wysokość jest naprzeciw kąta, $x$ przy kącie."
+        },
+        {
+          "text": "Z trójkąta przy $A$: $h=(x+40)\\cdot\\operatorname{tg}30^\\circ=\\dfrac{x+40}{\\sqrt3}$.",
+          "why": "Punkt $A$ jest o $40$ m dalej."
+        },
+        {
+          "text": "$x\\sqrt3=\\dfrac{x+40}{\\sqrt3}$, więc $3x=x+40$ i $x=20$.",
+          "why": "Mnożymy obie strony przez $\\sqrt3$."
+        },
+        {
+          "text": "$h=20\\sqrt3$",
+          "why": "Wracamy do pierwszego wzoru."
+        }
+      ],
+      "solution": "Wysokość wieży: $20\\sqrt{3}$ m, odległość: $20$ m.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          360,
+          210
+        ],
+        "items": [
+          {
+            "poly": [
+              [
+                30,
+                170
+              ],
+              [
+                300,
+                170
+              ],
+              [
+                300,
+                14
+              ]
+            ]
+          },
+          {
+            "line": [
+              210,
+              170,
+              300,
+              14
+            ]
+          },
+          {
+            "text": "A",
+            "at": [
+              22,
+              188
+            ]
+          },
+          {
+            "text": "B",
+            "at": [
+              208,
+              188
+            ]
+          },
+          {
+            "text": "40",
+            "at": [
+              118,
+              188
+            ]
+          },
+          {
+            "text": "x",
+            "at": [
+              255,
+              188
+            ]
+          },
+          {
+            "text": "h",
+            "at": [
+              318,
+              98
+            ]
+          },
+          {
+            "text": "30°",
+            "at": [
+              84,
+              163
+            ]
+          },
+          {
+            "text": "60°",
+            "at": [
+              240,
+              160
+            ]
+          }
+        ],
+        "alt": "Dwa trójkąty prostokątne ze wspólną wysokością h"
+      },
+      "trap": "Potraktowanie $40$ m jako odległości od wieży.",
+      "alt": {
+        "title": "trójkąt równoramienny",
+        "steps": [
+          {
+            "text": "Kąt przy $B$ w trójkącie $A$–$B$–wierzchołek to $120^\\circ$, a przy wierzchołku $30^\\circ$. Trójkąt jest równoramienny, więc odległość $B$ od wierzchołka to $40$.",
+            "why": "Kąty przy podstawie są równe."
+          },
+          {
+            "text": "$h=40\\sin 60^\\circ=20\\sqrt3$, $x=40\\cos 60^\\circ=20$.",
+            "why": "Znamy przeciwprostokątną trójkąta przy $B$."
+          }
+        ]
+      },
+      "verify": "$\\dfrac{20\\sqrt3}{60}=\\dfrac{\\sqrt3}{3}=\\operatorname{tg}30^\\circ$."
+    },
+    {
+      "id": "mp-tr-22",
+      "topic": "trygonometria",
+      "type": "open",
+      "difficulty": 3,
+      "points": 4,
+      "lesson": "pole-cosinusy",
+      "question": "Boki trójkąta mają długości $3$, $5$ i $7$. Oblicz miarę największego kąta tego trójkąta, jego pole oraz wysokość opuszczoną na najdłuższy bok.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie twierdzenia cosinusów dla największego kąta."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie miary kąta: $120^\\circ$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie pola: $\\dfrac{15\\sqrt3}{4}$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie wysokości: $\\dfrac{15\\sqrt3}{14}$."
+        }
+      ],
+      "noPoints": [
+        "Twierdzenie cosinusów z niewłaściwym bokiem po lewej stronie.",
+        "Założenie, że trójkąt jest prostokątny."
+      ],
+      "final": [
+        "120",
+        "\\dfrac{15\\sqrt{3}}{4}",
+        "\\dfrac{15\\sqrt{3}}{14}"
+      ],
+      "hints": [
+        "Największy kąt leży naprzeciw najdłuższego boku.",
+        "Pole można policzyć na dwa sposoby."
+      ],
+      "idea": "Znamy trzy boki i żadnego kąta. Twierdzenie cosinusów da cosinus kąta, potem policzymy pole z sinusem, a na końcu wysokość z drugiego wzoru na pole.",
+      "steps": [
+        {
+          "text": "$7^{2}=3^{2}+5^{2}-2\\cdot 3\\cdot 5\\cdot\\cos\\gamma$, czyli $49=34-30\\cos\\gamma$.",
+          "why": "Kąt $\\gamma$ leży naprzeciw boku $7$, więc to ten bok jest po lewej."
+        },
+        {
+          "text": "$\\cos\\gamma=-\\dfrac12$, więc $\\gamma=120^\\circ$.",
+          "why": "Ujemny cosinus oznacza kąt rozwarty."
+        },
+        {
+          "text": "$P=\\dfrac12\\cdot 3\\cdot 5\\cdot\\sin 120^\\circ=\\dfrac{15}{2}\\cdot\\dfrac{\\sqrt3}{2}=\\dfrac{15\\sqrt3}{4}$",
+          "why": "Boki $3$ i $5$ tworzą kąt $\\gamma$. $\\sin 120^\\circ=\\sin 60^\\circ$."
+        },
+        {
+          "text": "$\\dfrac12\\cdot 7\\cdot h=\\dfrac{15\\sqrt3}{4}$, więc $h=\\dfrac{15\\sqrt3}{14}$.",
+          "why": "To samo pole zapisane przez podstawę $7$ i wysokość."
+        }
+      ],
+      "solution": "Kąt $120^\\circ$, pole $\\dfrac{15\\sqrt{3}}{4}$, wysokość $\\dfrac{15\\sqrt{3}}{14}$.",
+      "trap": "Odczytanie $\\cos\\gamma=\\frac12$ i kąta $60^\\circ$ po zgubieniu minusa.",
+      "verify": "Pole ze wzoru Herona: $\\sqrt{7{,}5\\cdot 4{,}5\\cdot 2{,}5\\cdot 0{,}5}\\approx 6{,}495$, a $\\dfrac{15\\sqrt3}{4}\\approx 6{,}495$."
+    },
+    {
+      "id": "mp-tr-23",
+      "topic": "trygonometria",
+      "type": "open",
+      "difficulty": 3,
+      "points": 2,
+      "lesson": "tozsamosci",
+      "question": "Wykaż, że dla każdego kąta ostrego $\\alpha$ prawdziwa jest równość $\\dfrac{1}{\\cos\\alpha}-\\cos\\alpha=\\sin\\alpha\\cdot\\operatorname{tg}\\alpha$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie lewej strony jako $\\dfrac{\\sin^{2}\\alpha}{\\cos\\alpha}$ (albo zastąpienie tangensa ilorazem i poprawne sprowadzenie obu stron do wspólnego mianownika)."
+        },
+        {
+          "points": 1,
+          "text": "Doprowadzenie obu stron do tej samej postaci i wniosek."
+        }
+      ],
+      "noPoints": [
+        "Sprawdzenie dla wybranych kątów.",
+        "Przekształcanie równości tak, jakby była już udowodniona, bez zaznaczenia równoważności."
+      ],
+      "final": [],
+      "hints": [
+        "Sprowadź lewą stronę do wspólnego mianownika.",
+        "$\\operatorname{tg}\\alpha=\\dfrac{\\sin\\alpha}{\\cos\\alpha}$"
+      ],
+      "idea": "Przekształcamy każdą stronę osobno, aż wyjdzie to samo. Sinus i cosinus to najprostszy „wspólny język”.",
+      "steps": [
+        {
+          "text": "Lewa strona: $\\dfrac{1}{\\cos\\alpha}-\\cos\\alpha=\\dfrac{1-\\cos^{2}\\alpha}{\\cos\\alpha}$.",
+          "why": "Wspólny mianownik $\\cos\\alpha$, różny od zera dla kąta ostrego."
+        },
+        {
+          "text": "$\\dfrac{1-\\cos^{2}\\alpha}{\\cos\\alpha}=\\dfrac{\\sin^{2}\\alpha}{\\cos\\alpha}$",
+          "why": "Jedynka trygonometryczna."
+        },
+        {
+          "text": "Prawa strona: $\\sin\\alpha\\cdot\\dfrac{\\sin\\alpha}{\\cos\\alpha}=\\dfrac{\\sin^{2}\\alpha}{\\cos\\alpha}$. Obie strony są równe, co kończy dowód.",
+          "why": "Zastępujemy tangens ilorazem."
+        }
+      ],
+      "solution": "Obie strony są równe $\\dfrac{\\sin^{2}\\alpha}{\\cos\\alpha}$.",
+      "trap": "Sprawdzenie dla $\\alpha=45^\\circ$. To tylko jeden kąt.",
+      "verify": "Dla $60^\\circ$: $2-\\dfrac12=\\dfrac32$ i $\\dfrac{\\sqrt3}{2}\\cdot\\sqrt3=\\dfrac32$."
+    },
+    {
+      "id": "mp-tr-24",
+      "topic": "trygonometria",
+      "type": "short",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "tozsamosci",
+      "question": "Kąt $\\alpha$ jest ostry i $\\operatorname{tg}\\alpha=3$. Oblicz wartość wyrażenia $\\dfrac{2\\sin\\alpha+\\cos\\alpha}{\\sin\\alpha-\\cos\\alpha}$.",
+      "answer": [
+        "7/2"
+      ],
+      "answerDisplay": "$\\dfrac{7}{2}$",
+      "inputHint": "np. 5/3",
+      "mistakes": [
+        {
+          "value": "5/2",
+          "kind": "znak",
+          "text": "W liczniku odjęto $1$ zamiast dodać: $\\frac{6-1}{3-1}$."
+        },
+        {
+          "value": "3",
+          "kind": "rachunek",
+          "text": "Policzono $\\frac{2\\cdot 3}{3-1}$, pomijając cosinus w liczniku."
+        }
+      ],
+      "hints": [
+        "Podziel licznik i mianownik przez $\\cos\\alpha$."
+      ],
+      "idea": "Nie trzeba liczyć sinusa ani cosinusa. Po podzieleniu przez $\\cos\\alpha$ wszystko wyrazi się przez tangens.",
+      "steps": [
+        {
+          "text": "$\\dfrac{2\\sin\\alpha+\\cos\\alpha}{\\sin\\alpha-\\cos\\alpha}=\\dfrac{2\\operatorname{tg}\\alpha+1}{\\operatorname{tg}\\alpha-1}$",
+          "why": "Dzielimy każdy składnik przez $\\cos\\alpha\\ne 0$. $\\frac{\\sin\\alpha}{\\cos\\alpha}$ to tangens, a $\\frac{\\cos\\alpha}{\\cos\\alpha}=1$."
+        },
+        {
+          "text": "$\\dfrac{2\\cdot 3+1}{3-1}=\\dfrac72$",
+          "why": "Podstawiamy tangens."
+        }
+      ],
+      "solution": "Odpowiedź: $\\dfrac{7}{2}$.",
+      "trap": "Podstawienie $\\sin\\alpha=3$ i $\\cos\\alpha=1$ „bo tangens to 3”. Wynik przypadkiem wyjdzie dobry, ale takie wartości nie istnieją – można je traktować tylko jako proporcję.",
+      "alt": {
+        "title": "podstawienie sinusa",
+        "steps": [
+          {
+            "text": "$\\sin\\alpha=3\\cos\\alpha$, więc $\\dfrac{6\\cos\\alpha+\\cos\\alpha}{3\\cos\\alpha-\\cos\\alpha}=\\dfrac{7\\cos\\alpha}{2\\cos\\alpha}=\\dfrac72$.",
+            "why": "Wynika wprost z definicji tangensa."
+          }
+        ]
+      },
+      "verify": "$\\sin\\alpha\\approx 0{,}949$, $\\cos\\alpha\\approx 0{,}316$: $\\dfrac{2{,}214}{0{,}633}\\approx 3{,}5$."
+    },
+    {
+      "id": "mp-tr-25",
+      "topic": "trygonometria",
+      "type": "open",
+      "difficulty": 3,
+      "points": 3,
+      "lesson": "zastosowania",
+      "question": "W trójkącie $ABC$ bok $AB$ ma długość $10$, kąt przy wierzchołku $A$ ma miarę $30^\\circ$, a przy wierzchołku $B$ $45^\\circ$. Oblicz wysokość tego trójkąta opuszczoną na bok $AB$ oraz jego pole.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Wyrażenie obu części podstawy przez $h$ i zapisanie równania $h\\sqrt3+h=10$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie $h=5(\\sqrt3-1)$ (lub $\\dfrac{10}{\\sqrt3+1}$)."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie pola: $25(\\sqrt3-1)$."
+        }
+      ],
+      "noPoints": [
+        "Podział podstawy na równe części.",
+        "Wynik tylko w przybliżeniu dziesiętnym."
+      ],
+      "final": [
+        "h=5(\\sqrt{3}-1)",
+        "P=25(\\sqrt{3}-1)"
+      ],
+      "hints": [
+        "Wysokość dzieli bok $AB$ na dwa odcinki. Wyraź każdy z nich przez $h$."
+      ],
+      "idea": "Wysokość tworzy dwa trójkąty prostokątne ze znanymi kątami. Ich podstawy razem dają $10$.",
+      "steps": [
+        {
+          "text": "Niech $D$ będzie spodkiem wysokości. $|AD|=\\dfrac{h}{\\operatorname{tg}30^\\circ}=h\\sqrt3$, $|DB|=\\dfrac{h}{\\operatorname{tg}45^\\circ}=h$.",
+          "why": "Tangens to $h$ przez podstawę, więc podstawa to $h$ przez tangens."
+        },
+        {
+          "text": "$h\\sqrt3+h=10$, czyli $h(\\sqrt3+1)=10$.",
+          "why": "Oba kąty są ostre, więc $D$ leży między $A$ i $B$."
+        },
+        {
+          "text": "$h=\\dfrac{10}{\\sqrt3+1}=\\dfrac{10(\\sqrt3-1)}{2}=5(\\sqrt3-1)$",
+          "why": "Usuwamy niewymierność, mnożąc przez $\\sqrt3-1$. Mianownik: $3-1=2$."
+        },
+        {
+          "text": "$P=\\dfrac12\\cdot 10\\cdot 5(\\sqrt3-1)=25(\\sqrt3-1)$",
+          "why": "Podstawa razy wysokość przez dwa."
+        }
+      ],
+      "solution": "$h=5(\\sqrt{3}-1)$, $P=25(\\sqrt{3}-1)$",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          340,
+          160
+        ],
+        "items": [
+          {
+            "poly": [
+              [
+                20,
+                130
+              ],
+              [
+                320,
+                130
+              ],
+              [
+                210,
+                20
+              ]
+            ]
+          },
+          {
+            "line": [
+              210,
+              20,
+              210,
+              130
+            ],
+            "style": "ghost"
+          },
+          {
+            "text": "A",
+            "at": [
+              14,
+              148
+            ]
+          },
+          {
+            "text": "B",
+            "at": [
+              326,
+              148
+            ]
+          },
+          {
+            "text": "C",
+            "at": [
+              212,
+              12
+            ]
+          },
+          {
+            "text": "h",
+            "at": [
+              198,
+              85
+            ]
+          },
+          {
+            "text": "30°",
+            "at": [
+              66,
+              122
+            ]
+          },
+          {
+            "text": "45°",
+            "at": [
+              286,
+              122
+            ]
+          },
+          {
+            "text": "D",
+            "at": [
+              210,
+              148
+            ]
+          }
+        ],
+        "alt": "Trójkąt ABC z wysokością h dzielącą podstawę"
+      },
+      "trap": "Założenie, że wysokość dzieli podstawę na połowy. Tak jest tylko w trójkącie równoramiennym.",
+      "verify": "$h\\approx 3{,}66$, więc $|AD|\\approx 6{,}34$ i $|DB|\\approx 3{,}66$. Razem $10$."
+    },
+    {
+      "id": "mp-tr-26",
+      "topic": "trygonometria",
+      "type": "single",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "rozwarte",
+      "question": "Kąt $\\alpha$ jest rozwarty i $\\cos\\alpha=-\\dfrac13$. Wtedy $\\operatorname{tg}\\alpha$ jest równy",
+      "options": [
+        "$2\\sqrt{2}$",
+        "$-2\\sqrt{2}$",
+        "$-\\dfrac{\\sqrt{2}}{4}$",
+        "$-3$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Sinus jest dodatni, cosinus ujemny, więc iloraz jest ujemny.",
+        "2": "Odwrócony iloraz: cosinus przez sinus.",
+        "3": "To odwrotność cosinusa. Tangens to sinus przez cosinus."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "2": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Najpierw oblicz $\\sin\\alpha$."
+      ],
+      "idea": "Tangens to sinus przez cosinus. Sinusa brakuje, więc wyznaczamy go z jedynki trygonometrycznej.",
+      "steps": [
+        {
+          "text": "$\\sin^{2}\\alpha=1-\\dfrac19=\\dfrac89$, więc $\\sin\\alpha=\\dfrac{2\\sqrt2}{3}$.",
+          "why": "Sinus kąta rozwartego jest dodatni. $\\sqrt8=2\\sqrt2$."
+        },
+        {
+          "text": "$\\operatorname{tg}\\alpha=\\dfrac{2\\sqrt2}{3}:\\left(-\\dfrac13\\right)=-2\\sqrt2$",
+          "why": "Dzielenie przez $-\\frac13$ to mnożenie przez $-3$."
+        }
+      ],
+      "solution": "$-2\\sqrt{2}$, odpowiedź B.",
+      "trap": "Zgubienie znaku na końcu.",
+      "verify": "Kąt ma około $109^\\circ$, a tangens tuż za $90^\\circ$ jest mocno ujemny: $-2\\sqrt2\\approx -2{,}83$."
+    },
+    {
+      "id": "mp-tr-27",
+      "topic": "trygonometria",
+      "type": "truefalse",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "trojkat",
+      "question": "Kąty $\\alpha$ i $\\beta$ są ostre. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Dla każdego kąta ostrego $\\alpha$ prawdziwa jest nierówność $\\sin\\alpha+\\cos\\alpha>1$.",
+          "answer": true,
+          "why": "Suma przyprostokątnych jest większa od przeciwprostokątnej."
+        },
+        {
+          "text": "Jeżeli $\\alpha>\\beta$, to $\\cos\\alpha>\\cos\\beta$.",
+          "answer": false,
+          "why": "Cosinus kąta ostrego **maleje**, gdy kąt rośnie, np. $\\cos 60^\\circ<\\cos 30^\\circ$."
+        }
+      ],
+      "mistakes": {
+        "0": "Suma przyprostokątnych jest większa od przeciwprostokątnej.",
+        "1": "Cosinus kąta ostrego **maleje**, gdy kąt rośnie, np. $\\cos 60^\\circ<\\cos 30^\\circ$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor"
+      },
+      "hints": [
+        "Zapisz $\\sin\\alpha+\\cos\\alpha$ za pomocą boków trójkąta."
+      ],
+      "idea": "Oba zdania można rozstrzygnąć, patrząc na trójkąt prostokątny o przeciwprostokątnej $1$.",
+      "steps": [
+        {
+          "text": "$\\sin\\alpha+\\cos\\alpha=\\dfrac{a+b}{c}$, a $a+b>c$ z nierówności trójkąta. Prawda.",
+          "why": "Droga przez dwa boki jest dłuższa niż po trzecim."
+        },
+        {
+          "text": "$60^\\circ>30^\\circ$, ale $\\cos 60^\\circ=\\dfrac12<\\dfrac{\\sqrt3}{2}=\\cos 30^\\circ$. Fałsz.",
+          "why": "Im bardziej stromo stoi drabina, tym bliżej ściany jest jej dolny koniec."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Przeniesienie własności sinusa (rośnie) na cosinus.",
+      "verify": "Dla $45^\\circ$: $\\sqrt2\\approx 1{,}41>1$."
+    }
+  ]
+}

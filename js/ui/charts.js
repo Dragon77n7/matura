@@ -3,11 +3,11 @@
 import { esc, formatDate } from './dom.js';
 
 /**
- * Poziome słupki: wynik w każdym dziale (0–100%).
+ * Poziome słupki: wynik w każdym dziale albo na każdym poziomie trudności (0–100%).
  * Jedna seria danych → bez legendy. Wartości są wypisane obok słupków,
  * przerywana linia oznacza próg zdawalności. Dla dostępności jest też wersja tabelaryczna.
  */
-export function topicBars(byTopic, passPercent = 30) {
+export function topicBars(byTopic, passPercent = 30, groupName = 'Dział') {
   if (!byTopic.length) return '<p class="muted">Brak danych.</p>';
   const rows = byTopic.map((t) => `
     <div class="bar" title="${esc(t.name)}: ${t.score}/${t.max} pkt (${t.percent}%)">
@@ -22,7 +22,7 @@ export function topicBars(byTopic, passPercent = 30) {
   const table = `<details class="table-view">
     <summary>Pokaż jako tabelę</summary>
     <table class="table">
-      <thead><tr><th>Dział</th><th>Punkty</th><th>Wynik</th><th>Ocena</th></tr></thead>
+      <thead><tr><th>${groupName}</th><th>Punkty</th><th>Wynik</th><th>Ocena</th></tr></thead>
       <tbody>${byTopic.map((t) => `<tr><td>${esc(t.name)}</td><td>${t.score}/${t.max}</td><td>${t.percent}%</td><td>${esc(t.level.label)}</td></tr>`).join('')}</tbody>
     </table>
   </details>`;

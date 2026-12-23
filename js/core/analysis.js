@@ -42,6 +42,29 @@ export function resultsByTopic(attempt, taskById, topics) {
     });
 }
 
+/** Sumuje wyniki zadań w grupach. groupOf(zadanie) → klucz grupy; groups – [[klucz, nazwa], …]. */
+function resultsBy(attempt, taskById, groups, groupOf) {
+  return groups.map(([key, label]) => {
+    const list = attempt.taskIds.filter((id) => taskById.has(id) && attempt.results[id] && groupOf(taskById.get(id)) === key);
+    const score = list.reduce((s, id) => s + attempt.results[id].points, 0);
+    const max = list.reduce((s, id) => s + attempt.results[id].max, 0);
+    const percent = percentOf(score, max);
+    return { key, name: label, short: label, tasks: list.length, score, max, percent, level: levelFor(percent) };
+  }).filter((g) => g.tasks);
+}
+
+/** Na maturze zadania z krótką odpowiedzią należą do otwartych. */
+export const isOpenTask = (task) => task.type === 'open' || task.type === 'short';
+
+/** Komentarz do wyników według trudności: od czego zacząć. */
+export function describeDifficulty(byDifficulty) {
+  const at = (k) => byDifficulty.find((d) => d.key === k);
+  if (at(1) && at(1).percent < 70) return 'Uciekają punkty w zadaniach łatwych. Zacznij od nich – to najszybszy sposób na lepszy wynik.';
+  if (at(2) && at(2).percent < 60) return 'Podstawy są w porządku. Największy zapas punktów masz teraz w zadaniach średnich.';
+  if (at(3) && at(3).percent < 60) return 'Zadania łatwe i średnie idą dobrze. Pora na trudne: wielokrokowe i dowody.';
+  return 'Wynik jest wyrównany na wszystkich poziomach trudności.';
+}
+
 /**
  * Pełna analiza.
  * @param history – wcześniejsze podejścia z tego przedmiotu (dowolna kolejność); służą do wykresu postępu.
@@ -54,9 +77,12 @@ export function analyzeAttempt(attempt, { taskById, topics, passPercent = 30, hi
 
   const byTopic = resultsByTopic(attempt, taskById, topics);
 
+  const byDifficulty = resultsBy(attempt, taskById, [[1, 'łatwe'], [2, 'średnie'], [3, 'trudne']], (t) => t.difficulty);
+  const byForm = resultsBy(attempt, taskById, [[false, 'zamknięte'], [true, 'otwarte']], isOpenTask);
+
   // Najmocniejsze: od najlepszego, tylko wyraźnie dobre. Najsłabsze: od najgorszego, poniżej 80%.
   const strongest = [...byTopic].filter((t) => t.percent >= 80).sort((a, b) => b.percent - a.percent).slice(0, 3);
-  const weakest = [...byTopic].filter((t) => t.percent < 80).sort((a, b) => a.percent - b.percent).slice(0, 3);
+  const weakest = [...byTopic].filter((t) => t.percent < 80).sort((a, b) => a.percent - b.percent || (b.max - b.score) - (a.max - a.score)).slice(0, 3);
 
   // Typowe błędy: wyjaśnienia przypięte do błędnych odpowiedzi (bez powtórzeń).
   const topicName = new Map(topics.map((t) => [t.id, t.name]));
@@ -82,12 +108,10 @@ export function analyzeAttempt(attempt, { taskById, topics, passPercent = 30, hi
   const previous = progress.length > 1 ? progress[progress.length - 2] : null;
   const change = previous ? percent - previous.percent : null;
 
-  // Zalecenie: powtórz najsłabsze działy, potem ćwicz je (od najłatwiejszych zadań).
-  const toRepeat = weakest.filter((t) => t.percent < 50);
-  const repeat = toRepeat.length ? toRepeat : weakest.slice(0, 2);
-  const recommendation = buildRecommendation(repeat, byTopic, passed);
+  // Zalecenie: do trzech najsłabszych działów (poniżej 80%), od najpilniejszego.
+  const recommendation = buildRecommendation(weakest, byTopic, passed);
 
-  return { score, max, percent, passed, passPercent, byTopic, strongest, weakest, mistakes, skipped, progress, change, recommendation };
+  return { score, max, percent, passed, passPercent, byTopic, byDifficulty, byForm, strongest, weakest, mistakes, skipped, progress, change, recommendation };
 }
 
 /** Krótkie osobiste zalecenie prostym językiem. */
@@ -101,10 +125,10 @@ function buildRecommendation(repeat, byTopic, passed) {
   }
   const names = repeat.map((t) => t.name);
   const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' i ' + names[names.length - 1] : names[0];
-  const start = passed ? 'Masz już dobrą bazę.' : 'Nie martw się – od tego jest diagnoza.';
+  const start = passed ? 'Masz już dobrą bazę.' : 'Nie martw się – po to jest ten test.';
   return {
     repeat,
-    text: `${start} Powtórz: ${list} – przeczytaj lekcje z tych działów (teoria, wzory, przykłady). Potem zrób zadania: zacznij od najłatwiejszych i korzystaj ze wskazówek, gdy utkniesz.`,
+    text: `${start} Powtórz: ${list} – niżej masz konkretne sekcje lekcji i numery zadań. Idź po kolei: najpierw lekcja, potem zadania.`,
   };
 }
 

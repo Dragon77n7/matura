@@ -25,14 +25,21 @@ function tex(source, display) {
  */
 export function rich(text) {
   const parts = String(text ?? '').split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/g);
+  // Wzory odkładamy na bok (znacznik \u0001nr\u0001), żeby **pogrubienie** mogło obejmować też wzór.
+  const math = [];
+  const keep = (html) => `\u0001${math.push(html) - 1}\u0001`;
   return parts
-    .map((p) => {
-      if (p.startsWith('$$') && p.endsWith('$$') && p.length > 4) return tex(p.slice(2, -2), true);
-      if (p.startsWith('$') && p.endsWith('$') && p.length > 2) return tex(p.slice(1, -1), false);
-      // **pogrubienie** (tylko w zwykłym tekście, poza wzorami)
-      return esc(p).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+    .map((p, i) => {
+      // niewidoczny łącznik: kropka lub przecinek po wzorze nie spadnie do następnej linii
+      if (i % 2 === 0 && i > 0 && /^[.,;:?!)]/.test(p)) p = '\u2060' + p;
+      if (p.startsWith('$$') && p.endsWith('$$') && p.length > 4) return keep(tex(p.slice(2, -2), true));
+      if (p.startsWith('$') && p.endsWith('$') && p.length > 2) return keep(tex(p.slice(1, -1), false));
+      return esc(p);
     })
-    .join('');
+    .join('')
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/\n/g, '<br>')
+    .replace(/\u0001(\d+)\u0001/g, (_, i) => math[i]);
 }
 
 /**

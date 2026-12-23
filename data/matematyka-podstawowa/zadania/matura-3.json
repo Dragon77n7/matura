@@ -1,0 +1,1596 @@
+{
+  "subjectId": "matematyka-podstawowa",
+  "test": "matura-3",
+  "tasks": [
+    {
+      "id": "mp-m3-01",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "potegi",
+      "question": "Liczba $\\dfrac{2^{5}\\cdot 4^{3}}{8^{2}}$ jest równa",
+      "options": [
+        "$2^{2}$",
+        "$2^{17}$",
+        "$2^{5}$",
+        "$2^{6}$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "$4^{3}$ to $2^{6}$, a nie $2^{3}$.",
+        "1": "Przy dzieleniu wykładniki się odejmuje.",
+        "3": "Od $11$ odjęto $5$ zamiast $6$: $8^{2}=2^{6}$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "znak",
+        "3": "rachunek"
+      },
+      "idea": "$2$, $4$ i $8$ to potęgi dwójki, więc wszystko da się zapisać przy jednej podstawie.",
+      "steps": [
+        {
+          "text": "$4^{3}=2^{6}$, $8^{2}=2^{6}$",
+          "why": "$4=2^{2}$, $8=2^{3}$ – wykładniki mnożymy."
+        },
+        {
+          "text": "$\\dfrac{2^{5}\\cdot 2^{6}}{2^{6}}=2^{5}$",
+          "why": "Jednakowe czynniki się skracają."
+        }
+      ],
+      "solution": "$2^{5}$, odpowiedź C.",
+      "trap": "Dodanie wykładników przy potęgowaniu potęgi.",
+      "verify": "$\\dfrac{32\\cdot 64}{64}=32$."
+    },
+    {
+      "id": "mp-m3-02",
+      "topic": "potegi-pierwiastki-logarytmy",
+      "type": "truefalse",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "logarytm",
+      "question": "Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "$\\log_{2}\\dfrac18=-3$",
+          "answer": true,
+          "why": "$2^{-3}=\\frac18$."
+        },
+        {
+          "text": "$\\log 2+\\log 5=1$",
+          "answer": true,
+          "why": "$\\log(2\\cdot 5)=\\log 10=1$."
+        }
+      ],
+      "mistakes": {
+        "0": "$2^{-3}=\\frac18$.",
+        "1": "$\\log(2\\cdot 5)=\\log 10=1$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "wzor"
+      },
+      "idea": "W pierwszym zdaniu pytamy o wykładnik, w drugim łączymy dwa logarytmy w jeden.",
+      "steps": [
+        {
+          "text": "$2^{-3}=\\dfrac18$. Prawda.",
+          "why": "Logarytm to wykładnik."
+        },
+        {
+          "text": "$\\log 2+\\log 5=\\log 10=1$. Prawda.",
+          "why": "Suma logarytmów to logarytm iloczynu; $\\log$ bez podstawy ma podstawę $10$."
+        }
+      ],
+      "solution": "1 – prawda, 2 – prawda.",
+      "trap": "Zapis $\\log 2+\\log 5=\\log 7$.",
+      "verify": "$0{,}301+0{,}699=1$."
+    },
+    {
+      "id": "mp-m3-03",
+      "topic": "procenty",
+      "type": "matching",
+      "difficulty": 1,
+      "points": 2,
+      "lesson": "jaki-procent",
+      "question": "Każdemu opisowi przyporządkuj właściwą liczbę.",
+      "scoring": "perItem",
+      "left": [
+        "liczba, której $15\\%$ jest równe $45$",
+        "liczba o $15\\%$ większa od $300$"
+      ],
+      "right": [
+        "$300$",
+        "$345$",
+        "$255$",
+        "$315$"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        "$45:0{,}15=300$.",
+        "$300\\cdot 1{,}15=345$."
+      ],
+      "mistakes": {
+        "0": "$45:0{,}15=300$.",
+        "1": "$300\\cdot 1{,}15=345$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "przypadek"
+      },
+      "idea": "W pierwszym opisie szukamy całości, w drugim ją znamy.",
+      "steps": [
+        {
+          "text": "$0{,}15x=45$, więc $x=45:0{,}15=300$.",
+          "why": "Znamy część, szukamy całości."
+        },
+        {
+          "text": "$300\\cdot 1{,}15=345$",
+          "why": "$100\\%+15\\%=115\\%$."
+        }
+      ],
+      "solution": "1 – A, 2 – B.",
+      "trap": "Dodanie $15$ zamiast $15\\%$.",
+      "verify": "$10\\%$ z $300$ to $30$, a $5\\%$ to $15$ – razem $45$."
+    },
+    {
+      "id": "mp-m3-04",
+      "topic": "procenty",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "kolejne",
+      "question": "Cenę towaru podwyższono o $30\\%$, a potem nową cenę obniżono o $10\\%$. W porównaniu z ceną początkową cena końcowa jest wyższa o",
+      "options": [
+        "$20\\%$",
+        "$17\\%$",
+        "$27\\%$",
+        "$43\\%$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Procentów liczonych od różnych kwot nie wolno odejmować.",
+        "2": "Od $130$ odjęto $3$ zamiast $13$.",
+        "3": "Drugą zmianę potraktowano jak podwyżkę."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "rachunek",
+        "3": "znak"
+      },
+      "idea": "Każda zmiana to mnożnik, a drugi działa już na nową cenę.",
+      "steps": [
+        {
+          "text": "$1{,}3\\cdot 0{,}9=1{,}17$",
+          "why": "Podwyżka o $30\\%$ i obniżka o $10\\%$."
+        },
+        {
+          "text": "$1{,}17-1=0{,}17=17\\%$",
+          "why": "Porównujemy z ceną początkową."
+        }
+      ],
+      "solution": "$17\\%$, odpowiedź B.",
+      "trap": "Obliczenie $30-10$.",
+      "verify": "$100\\to 130\\to 117$."
+    },
+    {
+      "id": "mp-m3-05",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "wzory",
+      "question": "Liczba $(\\sqrt7-\\sqrt3)^{2}$ jest równa",
+      "options": [
+        "$4$",
+        "$10+2\\sqrt{21}$",
+        "$4-2\\sqrt{21}$",
+        "$10-2\\sqrt{21}$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Pominięto środkowy wyraz: $-2\\sqrt{21}$.",
+        "1": "To kwadrat sumy.",
+        "2": "Ostatni wyraz wzoru, $b^{2}$, ma plus: $7+3$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "znak",
+        "2": "znak"
+      },
+      "idea": "To kwadrat różnicy, a kwadraty pierwiastków są zwykłymi liczbami.",
+      "steps": [
+        {
+          "text": "$(\\sqrt7)^{2}-2\\cdot\\sqrt7\\cdot\\sqrt3+(\\sqrt3)^{2}$",
+          "why": "Wzór $(a-b)^{2}=a^{2}-2ab+b^{2}$."
+        },
+        {
+          "text": "$7-2\\sqrt{21}+3=10-2\\sqrt{21}$",
+          "why": "$\\sqrt7\\cdot\\sqrt3=\\sqrt{21}$."
+        }
+      ],
+      "solution": "$10-2\\sqrt{21}$, odpowiedź D.",
+      "trap": "Podniesienie do kwadratu każdego składnika osobno.",
+      "verify": "$(2{,}646-1{,}732)^{2}\\approx 0{,}84$ i $10-9{,}17\\approx 0{,}83$ – zgodne z dokładnością do zaokrągleń."
+    },
+    {
+      "id": "mp-m3-06",
+      "topic": "wyrazenia-algebraiczne",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "dowody",
+      "question": "Wykaż, że suma kwadratów trzech kolejnych liczb całkowitych przy dzieleniu przez $3$ daje resztę $2$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie sumy w postaci $3n^{2}+2$ (lub $3n^{2}+6n+5$ przy innym oznaczeniu)."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie w postaci $3k+2$ z całkowitym $k$ i wniosek."
+        }
+      ],
+      "noPoints": [
+        "Sprawdzenie dla kilku trójek liczb.",
+        "Zapisanie kwadratu sumy zamiast sumy kwadratów."
+      ],
+      "final": [],
+      "idea": "Wygodnie nazwać $n$ liczbę **środkową**. Wtedy wyrazy z $n$ się zniosą.",
+      "steps": [
+        {
+          "text": "$(n-1)^{2}+n^{2}+(n+1)^{2}$, gdzie $n$ jest liczbą całkowitą",
+          "why": "Trzy kolejne liczby całkowite."
+        },
+        {
+          "text": "$=n^{2}-2n+1+n^{2}+n^{2}+2n+1=3n^{2}+2$",
+          "why": "$-2n$ i $2n$ się znoszą."
+        },
+        {
+          "text": "$n^{2}$ jest liczbą całkowitą, więc suma to wielokrotność trójki powiększona o $2$. To kończy dowód.",
+          "why": "Reszta $2$ oznacza dokładnie zapis $3k+2$."
+        }
+      ],
+      "solution": "Suma jest równa $3n^{2}+2$, więc daje resztę $2$.",
+      "trap": "Zatrzymanie się na rachunku bez wniosku.",
+      "verify": "$1+4+9=14=3\\cdot 4+2$."
+    },
+    {
+      "id": "mp-m3-07",
+      "topic": "rownania-nierownosci",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wartosc-bezwzgledna",
+      "question": "Rozwiązaniami równania $|x+3|=7$ są liczby",
+      "options": [
+        "$-10$ i $4$",
+        "$-4$ i $10$",
+        "$4$ i $-4$",
+        "$-7$ i $7$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "To rozwiązania równania $|x-3|=7$.",
+        "2": "Drugi przypadek to $x+3=-7$, a nie zmiana znaku wyniku.",
+        "3": "To możliwe wartości $x+3$, a nie $x$."
+      },
+      "mistakeKinds": {
+        "1": "znak",
+        "2": "przypadek",
+        "3": "przypadek"
+      },
+      "idea": "$|x+3|$ to odległość liczby $x$ od $-3$. Szukamy liczb odległych od $-3$ o $7$.",
+      "steps": [
+        {
+          "text": "$x+3=7$, więc $x=4$.",
+          "why": "Pierwszy przypadek."
+        },
+        {
+          "text": "$x+3=-7$, więc $x=-10$.",
+          "why": "Liczba $-7$ też ma wartość bezwzględną $7$."
+        }
+      ],
+      "solution": "$-10$ i $4$, odpowiedź A.",
+      "trap": "Rozwiązanie tylko jednego przypadku.",
+      "verify": "$|-10+3|=|-7|=7$."
+    },
+    {
+      "id": "mp-m3-08",
+      "topic": "rownania-nierownosci",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "tekstowe",
+      "question": "Na seans sprzedano $50$ biletów: normalne po $28$ zł i ulgowe po $18$ zł. Wpływy wyniosły $1180$ zł. Ile sprzedano biletów normalnych, a ile ulgowych?",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie układu równań (lub jednego równania) opisującego sytuację."
+        },
+        {
+          "points": 1,
+          "text": "Podanie odpowiedzi: $28$ normalnych i $22$ ulgowe."
+        }
+      ],
+      "noPoints": [
+        "Podanie odpowiedzi bez uzasadnienia.",
+        "Zapisanie tylko jednego z dwóch warunków."
+      ],
+      "final": [
+        "x=28",
+        "y=22"
+      ],
+      "idea": "Są dwie informacje: o liczbie biletów i o pieniądzach. Każda daje jedno równanie.",
+      "steps": [
+        {
+          "text": "$x+y=50$, $28x+18y=1180$",
+          "why": "$x$ – bilety normalne, $y$ – ulgowe."
+        },
+        {
+          "text": "$28x+18(50-x)=1180$",
+          "why": "Podstawiamy $y=50-x$."
+        },
+        {
+          "text": "$10x=280$, więc $x=28$ i $y=22$.",
+          "why": "$1180-900=280$."
+        }
+      ],
+      "solution": "Sprzedano $x=28$ biletów normalnych i $y=22$ ulgowe.",
+      "trap": "Zamiana cen biletów.",
+      "verify": "$28\\cdot 28+22\\cdot 18=784+396=1180$."
+    },
+    {
+      "id": "mp-m3-09",
+      "topic": "rownania-nierownosci",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "liniowe",
+      "question": "Rozwiąż równanie $\\dfrac{x}{2}+\\dfrac{x}{3}=10$.",
+      "answer": [
+        "12"
+      ],
+      "answerDisplay": "$x=12$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "25",
+          "kind": "wzor",
+          "text": "Dodano ułamki jako $\\frac{2x}{5}$. Mianowników się nie dodaje."
+        },
+        {
+          "value": "2",
+          "kind": "rachunek",
+          "text": "Prawej strony nie pomnożono przez $6$."
+        }
+      ],
+      "idea": "Pozbywamy się ułamków, mnożąc obie strony przez wspólny mianownik.",
+      "steps": [
+        {
+          "text": "$3x+2x=60$",
+          "why": "Mnożymy **wszystko** przez $6$."
+        },
+        {
+          "text": "$x=12$",
+          "why": "$5x=60$."
+        }
+      ],
+      "solution": "Odpowiedź: $x=12$.",
+      "trap": "Pominięcie prawej strony przy mnożeniu.",
+      "verify": "$6+4=10$."
+    },
+    {
+      "id": "mp-m3-10",
+      "topic": "funkcja-liniowa",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "rownoleglosc",
+      "question": "Prosta o równaniu $y=(m-1)x+3$ jest równoległa do prostej $y=4x-2$. Wtedy",
+      "options": [
+        "$m=4$",
+        "$m=3$",
+        "$m=5$",
+        "$m=\\dfrac34$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Współczynnikiem kierunkowym jest $m-1$, a nie samo $m$.",
+        "1": "$m-1=4$ daje $m=4+1$.",
+        "3": "To byłaby prostopadłość: $m-1=-\\frac14$."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "znak",
+        "3": "wzor"
+      },
+      "idea": "Równoległe proste mają równe współczynniki kierunkowe.",
+      "steps": [
+        {
+          "text": "$m-1=4$",
+          "why": "Porównujemy liczby stojące przy $x$."
+        },
+        {
+          "text": "$m=5$",
+          "why": "Dodajemy $1$."
+        }
+      ],
+      "solution": "$m=5$, odpowiedź C.",
+      "trap": "Porównanie samego $m$ z $4$.",
+      "verify": "Dla $m=5$: $y=4x+3$ – nachylenie to samo, wyraz wolny inny."
+    },
+    {
+      "id": "mp-m3-11",
+      "topic": "funkcja-liniowa",
+      "type": "matching",
+      "difficulty": 1,
+      "points": 2,
+      "lesson": "zastosowania",
+      "question": "Ze zbiornika, w którym jest $240$ litrów wody, co minutę wypływa $15$ litrów. Każdej wielkości przyporządkuj jej wartość liczbową.",
+      "scoring": "perItem",
+      "left": [
+        "liczba litrów wody w zbiorniku po $6$ minutach",
+        "liczba minut, po których zbiornik będzie pusty"
+      ],
+      "right": [
+        "$150$",
+        "$16$",
+        "$90$",
+        "$225$"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        "$240-15\\cdot 6=150$.",
+        "$240:15=16$."
+      ],
+      "mistakes": {
+        "0": "$240-15\\cdot 6=150$.",
+        "1": "$240:15=16$."
+      },
+      "mistakeKinds": {
+        "0": "pytanie",
+        "1": "rachunek"
+      },
+      "idea": "Ilość wody maleje o stałą wartość, więc opisuje ją funkcja liniowa.",
+      "steps": [
+        {
+          "text": "$V(t)=240-15t$",
+          "why": "Stan początkowy minus to, co wypłynęło."
+        },
+        {
+          "text": "$V(6)=240-15\\cdot 6=150$",
+          "why": "Podstawiamy $t=6$."
+        },
+        {
+          "text": "$240-15t=0$, więc $t=16$.",
+          "why": "Pusty zbiornik to $V(t)=0$."
+        }
+      ],
+      "solution": "1 – A, 2 – B.",
+      "trap": "Podanie ilości, która **wypłynęła** ($90$), zamiast tej, która została.",
+      "verify": "$16\\cdot 15=240$."
+    },
+    {
+      "id": "mp-m3-12",
+      "topic": "funkcja-kwadratowa",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "nierownosci",
+      "question": "Rozwiąż nierówność $2x^{2}+x-6>0$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Wyznaczenie pierwiastków: $-2$ i $\\dfrac32$."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie zbioru: $(-\\infty,-2)\\cup\\left(\\dfrac32,+\\infty\\right)$."
+        }
+      ],
+      "noPoints": [
+        "Podanie przedziału między pierwiastkami.",
+        "Domknięcie przedziałów przy pierwiastkach."
+      ],
+      "final": [
+        "(-\\infty,-2)\\cup(\\dfrac{3}{2},+\\infty)"
+      ],
+      "idea": "Szukamy miejsc, w których parabola jest **nad** osią. Ramiona idą w górę, więc to części na zewnątrz pierwiastków.",
+      "steps": [
+        {
+          "text": "$\\Delta=1^{2}-4\\cdot 2\\cdot(-6)=49$",
+          "why": "Potrzebne są miejsca zerowe."
+        },
+        {
+          "text": "$x_1=\\dfrac{-1-7}{4}=-2$, $x_2=\\dfrac{-1+7}{4}=\\dfrac32$",
+          "why": "W mianowniku jest $2a=4$."
+        },
+        {
+          "text": "$x<-2$ lub $x>\\dfrac32$",
+          "why": "Ramiona w górę; znak $>$ nie dołącza końców."
+        }
+      ],
+      "solution": "$x\\in(-\\infty,-2)\\cup(\\dfrac{3}{2},+\\infty)$",
+      "solutionGraph": {
+        "x": [
+          -5,
+          5
+        ],
+        "y": [
+          -8,
+          8
+        ],
+        "curves": [
+          {
+            "f": "2x^2+x-6"
+          }
+        ],
+        "points": [
+          {
+            "x": -2,
+            "y": 0,
+            "open": true
+          },
+          {
+            "x": 1.5,
+            "y": 0,
+            "open": true
+          }
+        ],
+        "alt": "Parabola z miejscami zerowymi -2 i 1,5, ramiona w górę"
+      },
+      "trap": "Zapis „$x>-2$ i $x>\\dfrac32$”.",
+      "verify": "Dla $x=0$: $-6>0$ (fałsz), a $0$ leży między pierwiastkami."
+    },
+    {
+      "id": "mp-m3-13",
+      "topic": "funkcja-kwadratowa",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "postac-iloczynowa",
+      "question": "Na rysunku przedstawiono fragment wykresu funkcji kwadratowej $f$. Funkcję $f$ opisuje wzór",
+      "graph": {
+        "x": [
+          -4,
+          6
+        ],
+        "y": [
+          -6,
+          6
+        ],
+        "curves": [
+          {
+            "f": "(x+1)(x-3)"
+          }
+        ],
+        "points": [
+          {
+            "x": -1,
+            "y": 0,
+            "label": "−1",
+            "pos": "nw"
+          },
+          {
+            "x": 3,
+            "y": 0,
+            "label": "3",
+            "pos": "ne"
+          },
+          {
+            "x": 0,
+            "y": -3,
+            "label": "−3",
+            "pos": "sw"
+          }
+        ],
+        "alt": "Parabola z ramionami w górę, miejsca zerowe -1 i 3, przecina oś Oy w punkcie -3"
+      },
+      "options": [
+        "$f(x)=(x+1)(x-3)$",
+        "$f(x)=(x-1)(x+3)$",
+        "$f(x)=-(x+1)(x-3)$",
+        "$f(x)=2(x+1)(x-3)$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Ta funkcja ma miejsca zerowe $1$ i $-3$.",
+        "2": "Miejsca zerowe się zgadzają, ale ramiona byłyby skierowane w dół.",
+        "3": "Ta parabola przecina oś $Oy$ w $-6$, a nie w $-3$."
+      },
+      "mistakeKinds": {
+        "1": "znak",
+        "2": "odczyt",
+        "3": "przypadek"
+      },
+      "idea": "Miejsca zerowe dają nawiasy, a punkt na osi $Oy$ pozwala sprawdzić współczynnik $a$.",
+      "steps": [
+        {
+          "text": "$f(x)=a(x+1)(x-3)$",
+          "why": "Miejsca zerowe: $-1$ i $3$."
+        },
+        {
+          "text": "$-3=a\\cdot 1\\cdot(-3)$, więc $a=1$.",
+          "why": "Punkt $(0,-3)$ leży na wykresie."
+        }
+      ],
+      "solution": "$f(x)=(x+1)(x-3)$, odpowiedź A.",
+      "trap": "Przepisanie miejsc zerowych do nawiasów bez zmiany znaku.",
+      "verify": "Wierzchołek: $f(1)=2\\cdot(-2)=-4$ – zgodnie z rysunkiem."
+    },
+    {
+      "id": "mp-m3-14",
+      "topic": "funkcja-kwadratowa",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "postac-ogolna",
+      "question": "Dana jest funkcja $f(x)=x^{2}+2x+5$. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Funkcja $f$ nie ma miejsc zerowych.",
+          "answer": true,
+          "why": "$\\Delta=4-20=-16<0$."
+        },
+        {
+          "text": "Funkcja $f$ jest malejąca w przedziale $(-\\infty,1]$.",
+          "answer": false,
+          "why": "Wierzchołek jest w $p=-1$, więc od $-1$ do $1$ funkcja rośnie."
+        }
+      ],
+      "mistakes": {
+        "0": "$\\Delta=4-20=-16<0$.",
+        "1": "Wierzchołek jest w $p=-1$, więc od $-1$ do $1$ funkcja rośnie."
+      },
+      "mistakeKinds": {
+        "0": "rachunek",
+        "1": "znak"
+      },
+      "idea": "Pierwsze zdanie rozstrzyga delta, drugie – położenie wierzchołka.",
+      "steps": [
+        {
+          "text": "$\\Delta=2^{2}-4\\cdot 1\\cdot 5=-16$. Prawda.",
+          "why": "Ujemna delta – brak miejsc zerowych."
+        },
+        {
+          "text": "$p=\\dfrac{-2}{2}=-1$, więc funkcja maleje w $(-\\infty,-1]$. Fałsz.",
+          "why": "Ramiona w górę: maleje do wierzchołka, potem rośnie."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Zgubiony minus we wzorze na $p$.",
+      "verify": "$f(-1)=4$, $f(0)=5$, $f(1)=8$ – funkcja już rośnie."
+    },
+    {
+      "id": "mp-m3-15",
+      "topic": "ciagi",
+      "type": "open",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "zastosowania",
+      "question": "Kasia odkłada pieniądze co tydzień. W pierwszym tygodniu odłożyła $10$ zł, a w każdym następnym o $4$ zł więcej niż w poprzednim. Ile złotych odłoży łącznie przez $15$ tygodni? W którym tygodniu po raz pierwszy odłoży więcej niż $50$ zł?",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie $a_{15}=66$ (lub zapisanie wzoru $a_n=4n+6$)."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie sumy: $570$ zł."
+        },
+        {
+          "points": 1,
+          "text": "Wskazanie dwunastego tygodnia z uzasadnieniem."
+        }
+      ],
+      "noPoints": [
+        "Podanie jedenastego tygodnia, w którym kwota jest równa $50$ zł.",
+        "Przyjęcie piętnastu różnic zamiast czternastu."
+      ],
+      "final": [
+        "570",
+        "n=12"
+      ],
+      "idea": "Kwoty tworzą ciąg arytmetyczny. Pierwsze pytanie dotyczy sumy, a drugie pojedynczego wyrazu.",
+      "steps": [
+        {
+          "text": "$a_n=10+4(n-1)=4n+6$",
+          "why": "Pierwszy wyraz $10$, różnica $4$."
+        },
+        {
+          "text": "$a_{15}=66$, $S_{15}=\\dfrac{10+66}{2}\\cdot 15=570$",
+          "why": "Średnia skrajnych wyrazów razy ich liczba."
+        },
+        {
+          "text": "$4n+6>50$, czyli $n>11$, więc $n=12$.",
+          "why": "Nierówność jest ostra: w $11.$ tygodniu jest dokładnie $50$ zł."
+        }
+      ],
+      "solution": "Łącznie $570$ zł. Ponad $50$ zł odłoży pierwszy raz w tygodniu $n=12$.",
+      "trap": "Wybranie $n=11$.",
+      "verify": "$a_{11}=50$, $a_{12}=54$."
+    },
+    {
+      "id": "mp-m3-16",
+      "topic": "ciagi",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "geometryczny",
+      "question": "W ciągu geometrycznym $(a_n)$ dane są $a_2=6$ i $a_5=48$. Pierwszy wyraz tego ciągu jest równy",
+      "options": [
+        "$2$",
+        "$3$",
+        "$12$",
+        "$-8$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "To iloraz ciągu.",
+        "2": "To $a_3$. Do pierwszego wyrazu trzeba się cofnąć, czyli podzielić.",
+        "3": "Policzono jak w ciągu arytmetycznym z różnicą $14$."
+      },
+      "mistakeKinds": {
+        "0": "pytanie",
+        "2": "znak",
+        "3": "wzor"
+      },
+      "idea": "Od drugiego do piątego wyrazu są trzy mnożenia przez iloraz.",
+      "steps": [
+        {
+          "text": "$q^{3}=48:6=8$, więc $q=2$.",
+          "why": "$5-2=3$ kroki."
+        },
+        {
+          "text": "$a_1=6:2=3$",
+          "why": "Cofamy się o jeden wyraz."
+        }
+      ],
+      "solution": "$3$, odpowiedź B.",
+      "trap": "Podanie ilorazu zamiast wyrazu.",
+      "verify": "Wyrazy: $3,6,12,24,48$."
+    },
+    {
+      "id": "mp-m3-17",
+      "topic": "ciagi",
+      "type": "truefalse",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "ciag",
+      "question": "Dany jest ciąg $a_n=(-1)^{n}\\cdot n$, określony dla $n\\ge 1$. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Piąty wyraz tego ciągu jest równy $-5$.",
+          "answer": true,
+          "why": "$(-1)^{5}=-1$."
+        },
+        {
+          "text": "Ciąg $(a_n)$ jest rosnący.",
+          "answer": false,
+          "why": "$a_2=2$, a $a_3=-3$, więc wyraz się zmniejszył."
+        }
+      ],
+      "mistakes": {
+        "0": "$(-1)^{5}=-1$.",
+        "1": "$a_2=2$, a $a_3=-3$, więc wyraz się zmniejszył."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "przypadek"
+      },
+      "idea": "Czynnik $(-1)^{n}$ zmienia tylko znak: minus dla nieparzystych $n$, plus dla parzystych.",
+      "steps": [
+        {
+          "text": "$a_5=(-1)^{5}\\cdot 5=-5$. Prawda.",
+          "why": "Nieparzysta potęga liczby ujemnej jest ujemna."
+        },
+        {
+          "text": "$a_2=2>a_3=-3$. Fałsz.",
+          "why": "W ciągu rosnącym każdy wyraz jest większy od poprzedniego."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Sprawdzenie tylko pary $a_1<a_2$.",
+      "verify": "Wyrazy: $-1,2,-3,4,-5$."
+    },
+    {
+      "id": "mp-m3-18",
+      "topic": "trygonometria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "zastosowania",
+      "question": "Z punktu na poziomym podłożu, odległego o $20$ m od podstawy masztu, wierzchołek masztu widać pod kątem $60^\\circ$ do poziomu. Wysokość masztu jest równa",
+      "options": [
+        "$10$ m",
+        "$10\\sqrt3$ m",
+        "$\\dfrac{20\\sqrt3}{3}$ m",
+        "$20\\sqrt3$ m"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Pomnożono przez cosinus. Żaden z potrzebnych boków nie jest przeciwprostokątną.",
+        "1": "Pomnożono przez sinus. $20$ m to przyprostokątna, a nie przeciwprostokątna.",
+        "2": "Podzielono przez tangens zamiast pomnożyć."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "2": "wzor"
+      },
+      "idea": "Znamy bok przy kącie, a szukamy boku naprzeciw kąta. Łączy je tangens.",
+      "steps": [
+        {
+          "text": "$\\operatorname{tg}60^\\circ=\\dfrac{h}{20}$",
+          "why": "Naprzeciw przez przyległą."
+        },
+        {
+          "text": "$h=20\\sqrt3$",
+          "why": "$\\operatorname{tg}60^\\circ=\\sqrt3$."
+        }
+      ],
+      "solution": "$20\\sqrt3$ m, odpowiedź D.",
+      "trap": "Uznanie odległości $20$ m za przeciwprostokątną.",
+      "verify": "Dla $45^\\circ$ maszt miałby $20$ m. Kąt jest większy, więc maszt jest wyższy: $20\\sqrt3\\approx 34{,}6$."
+    },
+    {
+      "id": "mp-m3-19",
+      "topic": "trygonometria",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "rozwarte",
+      "question": "Każdemu wyrażeniu przyporządkuj jego wartość.",
+      "scoring": "perItem",
+      "left": [
+        "$\\cos 120^\\circ$",
+        "$\\sin 150^\\circ$"
+      ],
+      "right": [
+        "$-\\dfrac12$",
+        "$\\dfrac12$",
+        "$-\\dfrac{\\sqrt3}{2}$",
+        "$\\dfrac{\\sqrt3}{2}$"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        "$\\cos 120^\\circ=-\\cos 60^\\circ=-\\frac12$.",
+        "$\\sin 150^\\circ=\\sin 30^\\circ=\\frac12$."
+      ],
+      "mistakes": {
+        "0": "$\\cos 120^\\circ=-\\cos 60^\\circ=-\\frac12$.",
+        "1": "$\\sin 150^\\circ=\\sin 30^\\circ=\\frac12$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "wzor"
+      },
+      "idea": "Każdy z tych kątów porównujemy z kątem ostrym, który dopełnia go do $180^\\circ$.",
+      "steps": [
+        {
+          "text": "$\\cos 120^\\circ=-\\cos 60^\\circ=-\\dfrac12$",
+          "why": "Cosinus zmienia znak."
+        },
+        {
+          "text": "$\\sin 150^\\circ=\\sin 30^\\circ=\\dfrac12$",
+          "why": "Sinus zostaje bez zmian."
+        }
+      ],
+      "solution": "1 – A, 2 – B.",
+      "trap": "Zmiana znaku także przy sinusie.",
+      "verify": "Punkt okręgu dla $150^\\circ$ leży nad osią $Ox$, na wysokości $\\frac12$."
+    },
+    {
+      "id": "mp-m3-20",
+      "topic": "trygonometria",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "tozsamosci",
+      "question": "Kąt $\\alpha$ jest ostry i $\\sin\\alpha=0{,}6$. Oblicz $\\cos\\alpha$.",
+      "answer": [
+        "0,8"
+      ],
+      "answerDisplay": "$\\cos\\alpha=0{,}8$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "0,4",
+          "kind": "wzor",
+          "text": "Odjęto $1-0{,}6$ bez kwadratów."
+        },
+        {
+          "value": "0,64",
+          "kind": "przypadek",
+          "text": "To $\\cos^{2}\\alpha$. Brakuje pierwiastka."
+        },
+        {
+          "value": "-0,8",
+          "kind": "znak",
+          "text": "Kąt jest ostry, więc cosinus jest dodatni."
+        }
+      ],
+      "idea": "Znamy jedną funkcję tego samego kąta, a szukamy drugiej – pomaga jedynka trygonometryczna.",
+      "steps": [
+        {
+          "text": "$\\cos^{2}\\alpha=1-0{,}6^{2}=0{,}64$",
+          "why": "$\\sin^{2}\\alpha+\\cos^{2}\\alpha=1$."
+        },
+        {
+          "text": "$\\cos\\alpha=0{,}8$",
+          "why": "Dodatni pierwiastek, bo kąt jest ostry."
+        }
+      ],
+      "solution": "Odpowiedź: $\\cos\\alpha=0{,}8$.",
+      "trap": "Zatrzymanie się na $0{,}64$.",
+      "verify": "$0{,}36+0{,}64=1$."
+    },
+    {
+      "id": "mp-m3-21",
+      "topic": "planimetria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "katy-okrag",
+      "question": "Kąt środkowy i kąt wpisany są oparte na tym samym łuku. Suma ich miar jest równa $120^\\circ$. Kąt wpisany ma miarę",
+      "options": [
+        "$60^\\circ$",
+        "$40^\\circ$",
+        "$80^\\circ$",
+        "$30^\\circ$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Podzielono sumę na dwie równe części, a kąt środkowy jest dwa razy większy.",
+        "2": "To kąt środkowy.",
+        "3": "Sumę podzielono przez $4$ zamiast przez $3$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "pytanie",
+        "3": "wzor"
+      },
+      "idea": "Kąt środkowy jest dwa razy większy, więc razem są to trzy kąty wpisane.",
+      "steps": [
+        {
+          "text": "$\\alpha+2\\alpha=120^\\circ$",
+          "why": "$\\alpha$ – kąt wpisany."
+        },
+        {
+          "text": "$\\alpha=40^\\circ$",
+          "why": "Dzielimy przez $3$."
+        }
+      ],
+      "solution": "$40^\\circ$, odpowiedź B.",
+      "trap": "Podanie kąta środkowego.",
+      "verify": "$40+80=120$."
+    },
+    {
+      "id": "mp-m3-22",
+      "topic": "planimetria",
+      "type": "open",
+      "difficulty": 3,
+      "points": 4,
+      "lesson": "optymalizacja",
+      "question": "W prostokącie $ABCD$ boki mają długości $|AB|=12$ i $|BC|=8$. Punkt $E$ leży na boku $BC$, a punkt $F$ na boku $CD$, przy czym $|CF|=2\\cdot|BE|$. Oblicz długość odcinka $BE$, dla której pole trójkąta $AEF$ jest najmniejsze, oraz to najmniejsze pole.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie długości odcinków za pomocą $x=|BE|$: $|CE|=8-x$, $|CF|=2x$, $|DF|=12-2x$."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie pola: $P(x)=x^{2}-6x+48$ z dziedziną."
+        },
+        {
+          "points": 1,
+          "text": "Wyznaczenie $x=3$ z uzasadnieniem, że to minimum."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie najmniejszego pola: $39$."
+        }
+      ],
+      "noPoints": [
+        "Założenie, że trójkąt $AEF$ jest prostokątny lub równoramienny.",
+        "Podanie samego $x$ bez pola (za ostatni punkt)."
+      ],
+      "final": [
+        "x=3",
+        "39"
+      ],
+      "idea": "Pola trójkąta $AEF$ nie widać od razu, ale pozostałe trzy trójkąty są prostokątne. Odejmujemy je od prostokąta.",
+      "steps": [
+        {
+          "text": "$x=|BE|$, $|CE|=8-x$, $|CF|=2x$, $|DF|=12-2x$, gdzie $0\\le x\\le 6$.",
+          "why": "Punkt $F$ leży na boku $CD$, więc $2x\\le 12$."
+        },
+        {
+          "text": "$P_{ABE}=6x$, $P_{ECF}=\\dfrac12(8-x)\\cdot 2x=8x-x^{2}$, $P_{FDA}=\\dfrac12\\cdot 8(12-2x)=48-8x$",
+          "why": "Połowa iloczynu przyprostokątnych."
+        },
+        {
+          "text": "$P(x)=96-6x-(8x-x^{2})-(48-8x)=x^{2}-6x+48$",
+          "why": "Pole prostokąta to $12\\cdot 8=96$."
+        },
+        {
+          "text": "$x=\\dfrac{6}{2}=3$, $P(3)=9-18+48=39$",
+          "why": "Ramiona w górę, a $3$ należy do dziedziny, więc w wierzchołku jest minimum."
+        }
+      ],
+      "solution": "Najmniejsze pole jest równe $39$ dla $x=3$.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          340,
+          240
+        ],
+        "items": [
+          {
+            "poly": [
+              [
+                30,
+                210
+              ],
+              [
+                306,
+                210
+              ],
+              [
+                306,
+                26
+              ],
+              [
+                30,
+                26
+              ]
+            ]
+          },
+          {
+            "line": [
+              30,
+              210,
+              306,
+              141
+            ]
+          },
+          {
+            "line": [
+              306,
+              141,
+              168,
+              26
+            ]
+          },
+          {
+            "line": [
+              168,
+              26,
+              30,
+              210
+            ]
+          },
+          {
+            "text": "A",
+            "at": [
+              18,
+              224
+            ]
+          },
+          {
+            "text": "B",
+            "at": [
+              318,
+              224
+            ]
+          },
+          {
+            "text": "C",
+            "at": [
+              318,
+              20
+            ]
+          },
+          {
+            "text": "D",
+            "at": [
+              18,
+              20
+            ]
+          },
+          {
+            "text": "E",
+            "at": [
+              320,
+              146
+            ]
+          },
+          {
+            "text": "F",
+            "at": [
+              168,
+              15
+            ]
+          },
+          {
+            "text": "x",
+            "at": [
+              318,
+              184
+            ]
+          },
+          {
+            "text": "2x",
+            "at": [
+              238,
+              15
+            ]
+          },
+          {
+            "text": "8 − x",
+            "at": [
+              280,
+              90
+            ]
+          }
+        ],
+        "alt": "Prostokąt ABCD z trójkątem AEF"
+      },
+      "trap": "Zgubienie znaków przy odejmowaniu nawiasów.",
+      "verify": "$P(2)=40$ i $P(4)=40$ – po obu stronach pole jest większe."
+    },
+    {
+      "id": "mp-m3-23",
+      "topic": "planimetria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "wycinki",
+      "question": "Łuk okręgu o promieniu $9$ jest wyznaczony przez kąt środkowy $80^\\circ$. Długość tego łuku jest równa",
+      "options": [
+        "$4\\pi$",
+        "$18\\pi$",
+        "$2\\pi$",
+        "$8\\pi$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "To długość całego okręgu (i zarazem pole wycinka).",
+        "2": "Zgubiono dwójkę we wzorze $2\\pi r$.",
+        "3": "Użyto kąta dwa razy większego niż podany."
+      },
+      "mistakeKinds": {
+        "1": "pytanie",
+        "2": "wzor",
+        "3": "rachunek"
+      },
+      "idea": "Łuk to część okręgu – taka, jaką częścią $360^\\circ$ jest jego kąt.",
+      "steps": [
+        {
+          "text": "$\\dfrac{80}{360}=\\dfrac29$",
+          "why": "Jaka to część okręgu."
+        },
+        {
+          "text": "$\\dfrac29\\cdot 2\\pi\\cdot 9=4\\pi$",
+          "why": "Ta część długości całego okręgu."
+        }
+      ],
+      "solution": "$4\\pi$, odpowiedź A.",
+      "trap": "Obliczenie pola wycinka zamiast długości łuku.",
+      "verify": "Kąt pełny jest $4{,}5$ raza większy, a $4{,}5\\cdot 4\\pi=18\\pi$ to cały okrąg."
+    },
+    {
+      "id": "mp-m3-24",
+      "topic": "geometria-analityczna",
+      "type": "open",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "figury",
+      "question": "Punkty $A=(-4,0)$, $B=(2,-2)$, $C=(4,6)$ są kolejnymi wierzchołkami równoległoboku $ABCD$. Oblicz współrzędne punktu przecięcia przekątnych, współrzędne wierzchołka $D$ i długość przekątnej $AC$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie środka przekątnej: $(0,3)$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie $D=(-2,8)$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie $|AC|=10$."
+        }
+      ],
+      "noPoints": [
+        "Obliczenie środka boku zamiast przekątnej.",
+        "Odczytanie współrzędnych tylko z rysunku."
+      ],
+      "final": [
+        "x_D=-2",
+        "y_D=8",
+        "|AC|=10"
+      ],
+      "idea": "Przekątne równoległoboku dzielą się na połowy, więc mają wspólny środek.",
+      "steps": [
+        {
+          "text": "$S=\\left(\\dfrac{-4+4}{2},\\dfrac{0+6}{2}\\right)=(0,3)$",
+          "why": "Środek przekątnej $AC$."
+        },
+        {
+          "text": "$\\dfrac{2+x_D}{2}=0$, więc $x_D=-2$; $\\dfrac{-2+y_D}{2}=3$, więc $y_D=8$.",
+          "why": "$S$ jest też środkiem przekątnej $BD$."
+        },
+        {
+          "text": "$|AC|=\\sqrt{8^{2}+6^{2}}=10$",
+          "why": "Różnice współrzędnych: $4-(-4)=8$ i $6-0=6$."
+        }
+      ],
+      "solution": "Punkt przecięcia: $(0,3)$, $x_D=-2$, $y_D=8$, $|AC|=10$.",
+      "trap": "Pomylenie kolejności wierzchołków.",
+      "verify": "Przesunięcie z $B$ do $C$ to $(2,8)$, a z $A$ do $D$: $(-4+2,0+8)$, czyli też $(2,8)$."
+    },
+    {
+      "id": "mp-m3-25",
+      "topic": "geometria-analityczna",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "przeciecie",
+      "question": "Każdemu opisowi przyporządkuj właściwy punkt.",
+      "scoring": "perItem",
+      "left": [
+        "punkt wspólny prostych $y=2x-1$ i $y=-x+5$",
+        "obraz punktu $(3,-2)$ w symetrii względem początku układu współrzędnych"
+      ],
+      "right": [
+        "$(2,3)$",
+        "$(-3,2)$",
+        "$(3,2)$",
+        "$(3,5)$"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        "$2x-1=-x+5$ daje $x=2$, $y=3$.",
+        "Obie współrzędne zmieniają znak: $(-3,2)$."
+      ],
+      "mistakes": {
+        "0": "$2x-1=-x+5$ daje $x=2$, $y=3$.",
+        "1": "Obie współrzędne zmieniają znak: $(-3,2)$."
+      },
+      "mistakeKinds": {
+        "0": "rachunek",
+        "1": "znak"
+      },
+      "idea": "Punkt wspólny spełnia oba równania. Symetria względem początku układu zmienia oba znaki.",
+      "steps": [
+        {
+          "text": "$2x-1=-x+5$, więc $3x=6$ i $x=2$, $y=3$.",
+          "why": "W punkcie wspólnym wartości $y$ są równe."
+        },
+        {
+          "text": "$(3,-2)\\to(-3,2)$",
+          "why": "Obrót o pół obrotu wokół początku układu."
+        }
+      ],
+      "solution": "1 – A, 2 – B.",
+      "trap": "Zmiana znaku tylko jednej współrzędnej.",
+      "verify": "$-2+5=3$ – punkt $(2,3)$ leży też na drugiej prostej."
+    },
+    {
+      "id": "mp-m3-26",
+      "topic": "geometria-analityczna",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "okrag",
+      "question": "Okrąg o środku $(1,-2)$ przechodzi przez punkt $(4,2)$. Równanie tego okręgu to",
+      "options": [
+        "$(x+1)^{2}+(y-2)^{2}=25$",
+        "$(x-1)^{2}+(y+2)^{2}=5$",
+        "$(x-1)^{2}+(y+2)^{2}=25$",
+        "$(x-4)^{2}+(y-2)^{2}=25$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Środkiem tego okręgu jest $(-1,2)$.",
+        "1": "Po prawej stronie jest $r^{2}$, a nie $r$.",
+        "3": "Środkiem jest tu punkt, który ma leżeć na okręgu."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "wzor",
+        "3": "odczyt"
+      },
+      "idea": "Promień to odległość środka od danego punktu okręgu.",
+      "steps": [
+        {
+          "text": "$r^{2}=(4-1)^{2}+(2+2)^{2}=9+16=25$",
+          "why": "Do równania potrzebny jest od razu kwadrat promienia."
+        },
+        {
+          "text": "$(x-1)^{2}+(y+2)^{2}=25$",
+          "why": "Znaki współrzędnych środka się odwracają."
+        }
+      ],
+      "solution": "$(x-1)^{2}+(y+2)^{2}=25$, odpowiedź C.",
+      "trap": "Przepisanie znaków środka.",
+      "verify": "Punkt $(4,2)$: $3^{2}+4^{2}=25$."
+    },
+    {
+      "id": "mp-m3-27",
+      "topic": "stereometria",
+      "type": "open",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "obrotowe",
+      "question": "Przekrój osiowy stożka jest trójkątem równobocznym o boku $12$. Oblicz objętość i pole powierzchni całkowitej tego stożka.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Wyznaczenie $r=6$, $l=12$ i $h=6\\sqrt3$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie objętości: $72\\sqrt3\\pi$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie pola powierzchni całkowitej: $108\\pi$."
+        }
+      ],
+      "noPoints": [
+        "Przyjęcie $r=12$ (bok przekroju to średnica).",
+        "Pominięcie $\\dfrac13$ we wzorze na objętość."
+      ],
+      "final": [
+        "72\\sqrt{3}\\pi",
+        "108\\pi"
+      ],
+      "idea": "Podstawa przekroju to średnica stożka, ramię to tworząca, a wysokość trójkąta to wysokość stożka.",
+      "steps": [
+        {
+          "text": "$r=6$, $l=12$, $h=\\dfrac{12\\sqrt3}{2}=6\\sqrt3$",
+          "why": "Wysokość trójkąta równobocznego."
+        },
+        {
+          "text": "$V=\\dfrac13\\pi\\cdot 6^{2}\\cdot 6\\sqrt3=72\\sqrt3\\pi$",
+          "why": "Jedna trzecia pola podstawy razy wysokość."
+        },
+        {
+          "text": "$P_c=\\pi\\cdot 6^{2}+\\pi\\cdot 6\\cdot 12=36\\pi+72\\pi=108\\pi$",
+          "why": "Podstawa i powierzchnia boczna."
+        }
+      ],
+      "solution": "$V=72\\sqrt{3}\\pi$, $P_c=108\\pi$",
+      "trap": "Wzięcie średnicy zamiast promienia.",
+      "verify": "$r^{2}+h^{2}=36+108=144=12^{2}$."
+    },
+    {
+      "id": "mp-m3-28",
+      "topic": "stereometria",
+      "type": "truefalse",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "podobne",
+      "question": "Każdą krawędź sześcianu wydłużono trzy razy. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Pole powierzchni całkowitej wzrosło $9$ razy.",
+          "answer": true,
+          "why": "Pola rosną $3^{2}$ razy."
+        },
+        {
+          "text": "Objętość wzrosła $9$ razy.",
+          "answer": false,
+          "why": "Objętość wzrosła $3^{3}=27$ razy."
+        }
+      ],
+      "mistakes": {
+        "0": "Pola rosną $3^{2}$ razy.",
+        "1": "Objętość wzrosła $3^{3}=27$ razy."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor"
+      },
+      "idea": "Pole ma dwa wymiary, a objętość trzy – tyle razy działa skala.",
+      "steps": [
+        {
+          "text": "$6\\cdot(3a)^{2}=9\\cdot 6a^{2}$. Prawda.",
+          "why": "$3^{2}=9$."
+        },
+        {
+          "text": "$(3a)^{3}=27a^{3}$. Fałsz.",
+          "why": "$3^{3}=27$."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Użycie tej samej liczby dla pola i objętości.",
+      "verify": "Krawędź $1$ i $3$: pola $6$ i $54$, objętości $1$ i $27$."
+    },
+    {
+      "id": "mp-m3-29",
+      "topic": "stereometria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "graniastoslupy",
+      "question": "Krawędź podstawy graniastosłupa prawidłowego trójkątnego ma długość $4$, a krawędź boczna – $5$. Objętość tego graniastosłupa jest równa",
+      "options": [
+        "$80$",
+        "$\\dfrac{20\\sqrt3}{3}$",
+        "$40\\sqrt3$",
+        "$20\\sqrt3$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Pole podstawy policzono jak dla kwadratu.",
+        "1": "Jedna trzecia jest we wzorze na ostrosłup.",
+        "2": "Podzielono przez $2$ zamiast przez $4$ w polu trójkąta równobocznego."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "2": "wzor"
+      },
+      "idea": "W podstawie jest trójkąt równoboczny. Mnożymy jego pole przez wysokość bryły.",
+      "steps": [
+        {
+          "text": "$P_p=\\dfrac{4^{2}\\sqrt3}{4}=4\\sqrt3$",
+          "why": "Wzór na pole trójkąta równobocznego."
+        },
+        {
+          "text": "$V=4\\sqrt3\\cdot 5=20\\sqrt3$",
+          "why": "W graniastosłupie prawidłowym krawędź boczna jest wysokością."
+        }
+      ],
+      "solution": "$20\\sqrt3$, odpowiedź D.",
+      "trap": "Użycie wzoru na ostrosłup.",
+      "verify": "Pole podstawy: $\\dfrac12\\cdot 4\\cdot 2\\sqrt3=4\\sqrt3$."
+    },
+    {
+      "id": "mp-m3-30",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "zliczanie",
+      "question": "W karcie dań są $4$ zupy, $5$ drugich dań i $3$ desery. Klient wybiera jedną zupę, jedno drugie danie oraz deser, ale z deseru może zrezygnować. Możliwych zamówień jest",
+      "options": [
+        "$60$",
+        "$80$",
+        "$12$",
+        "$23$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Pominięto zamówienia bez deseru.",
+        "2": "Możliwości dodano zamiast pomnożyć.",
+        "3": "$4\\cdot 5+3$: deser trzeba połączyć z każdym obiadem, czyli pomnożyć."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "2": "wzor",
+        "3": "przypadek"
+      },
+      "idea": "Rezygnacja z deseru to po prostu jeszcze jedna możliwość przy trzecim wyborze.",
+      "steps": [
+        {
+          "text": "Deser: $3+1=4$ możliwości.",
+          "why": "Jeden z trzech albo żaden."
+        },
+        {
+          "text": "$4\\cdot 5\\cdot 4=80$",
+          "why": "Reguła mnożenia."
+        }
+      ],
+      "solution": "$80$, odpowiedź B.",
+      "trap": "Pominięcie możliwości „bez deseru”.",
+      "verify": "Z deserem $60$, bez deseru $20$. Razem $80$."
+    },
+    {
+      "id": "mp-m3-31",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "drzewa",
+      "question": "W pudełku jest $5$ kul białych i $3$ czarne. Losujemy kolejno bez zwracania dwie kule. Oblicz prawdopodobieństwo, że obie będą tego samego koloru.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie prawdopodobieństw obu zdarzeń (dwie białe, dwie czarne) lub zliczenie wyników: $26$ z $56$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie prawdopodobieństwa: $\\dfrac{13}{28}$."
+        }
+      ],
+      "noPoints": [
+        "Obliczenie tylko dla kul białych.",
+        "Losowanie potraktowane jako „ze zwracaniem”."
+      ],
+      "final": [
+        "\\dfrac{13}{28}"
+      ],
+      "idea": "„Ten sam kolor” to dwie rozłączne możliwości. Liczymy każdą i dodajemy.",
+      "steps": [
+        {
+          "text": "Dwie białe: $\\dfrac58\\cdot\\dfrac47=\\dfrac{20}{56}$",
+          "why": "Po wyjęciu białej zostają $4$ białe z $7$ kul."
+        },
+        {
+          "text": "Dwie czarne: $\\dfrac38\\cdot\\dfrac27=\\dfrac{6}{56}$",
+          "why": "Po wyjęciu czarnej zostają $2$ czarne z $7$ kul."
+        },
+        {
+          "text": "$\\dfrac{20}{56}+\\dfrac{6}{56}=\\dfrac{26}{56}=\\dfrac{13}{28}$",
+          "why": "Dodajemy różne gałęzie drzewa."
+        }
+      ],
+      "solution": "Odpowiedź: $\\dfrac{13}{28}$.",
+      "trap": "Pozostawienie mianownika $8$ przy drugim losowaniu.",
+      "verify": "Różne kolory: $\\dfrac{30}{56}$, a $\\dfrac{26}{56}+\\dfrac{30}{56}=1$."
+    },
+    {
+      "id": "mp-m3-32",
+      "topic": "statystyka",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "srednia",
+      "question": "Średnia arytmetyczna liczb $3$, $x$, $8$, $5$, $2x$ jest równa $6{,}2$. Oblicz $x$ i medianę tego zestawu danych.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie $x=5$."
+        },
+        {
+          "points": 1,
+          "text": "Uporządkowanie danych i podanie mediany: $5$."
+        }
+      ],
+      "noPoints": [
+        "Podanie mediany bez uporządkowania danych (jako liczby $8$ stojącej w środku)."
+      ],
+      "final": [
+        "x=5",
+        "5"
+      ],
+      "idea": "Średnia daje sumę, a z sumy wyznaczymy $x$. Dopiero potem można ustawić dane w kolejności.",
+      "steps": [
+        {
+          "text": "$16+3x=5\\cdot 6{,}2=31$",
+          "why": "Suma to średnia razy liczba danych; $3+8+5=16$."
+        },
+        {
+          "text": "$3x=15$, więc $x=5$.",
+          "why": "Odejmujemy $16$ i dzielimy przez $3$."
+        },
+        {
+          "text": "Dane: $3,5,5,8,10$. Mediana: $5$.",
+          "why": "Trzecia z pięciu uporządkowanych liczb."
+        }
+      ],
+      "solution": "$x=5$, mediana jest równa $5$.",
+      "trap": "Zapomnienie, że $2x$ to też jedna z danych.",
+      "verify": "$\\dfrac{3+5+8+5+10}{5}=\\dfrac{31}{5}=6{,}2$."
+    }
+  ]
+}

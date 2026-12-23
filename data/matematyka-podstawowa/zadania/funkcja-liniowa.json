@@ -1,0 +1,1756 @@
+{
+  "subjectId": "matematyka-podstawowa",
+  "topic": "funkcja-liniowa",
+  "tasks": [
+    {
+      "id": "mp-fl-01",
+      "topic": "funkcja-liniowa",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "miejsce-zerowe",
+      "question": "Miejscem zerowym funkcji liniowej $f(x)=2x-6$ jest liczba",
+      "options": [
+        "$3$",
+        "$-6$",
+        "$-3$",
+        "$6$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "$-6$ to wyraz wolny – druga współrzędna punktu na osi $Oy$, a nie miejsce zerowe.",
+        "2": "Błąd znaku przy przenoszeniu $-6$.",
+        "3": "Zapomniano podzielić przez współczynnik $2$."
+      },
+      "mistakeKinds": {
+        "1": "odczyt",
+        "2": "znak",
+        "3": "rachunek"
+      },
+      "hints": [
+        "Miejsce zerowe to taki argument $x$, dla którego $f(x)=0$."
+      ],
+      "idea": "Miejsce zerowe to miejsce, w którym wykres przecina oś $Ox$. Tam wartość funkcji jest równa zero.",
+      "steps": [
+        {
+          "text": "$2x-6=0$",
+          "why": "Zapisujemy warunek $f(x)=0$."
+        },
+        {
+          "text": "$2x=6$, więc $x=3$.",
+          "why": "Rozwiązujemy zwykłe równanie liniowe."
+        }
+      ],
+      "solution": "$3$, odpowiedź A.",
+      "solutionGraph": {
+        "x": [
+          -1,
+          6
+        ],
+        "y": [
+          -7,
+          5
+        ],
+        "curves": [
+          {
+            "f": "2x-6"
+          }
+        ],
+        "points": [
+          {
+            "x": 3,
+            "y": 0,
+            "label": "3",
+            "pos": "se"
+          },
+          {
+            "x": 0,
+            "y": -6,
+            "label": "(0, −6)",
+            "pos": "e"
+          }
+        ],
+        "alt": "Wykres funkcji liniowej"
+      },
+      "trap": "Odczytanie $-6$ ze wzoru. To punkt na osi $Oy$.",
+      "verify": "$f(3)=6-6=0$."
+    },
+    {
+      "id": "mp-fl-04",
+      "topic": "funkcja-liniowa",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "wspolczynniki",
+      "question": "Wykres funkcji $f(x)=-3x+5$ przecina oś $Oy$ w punkcie",
+      "options": [
+        "$(5,0)$",
+        "$(0,5)$",
+        "$(0,-3)$",
+        "$\\left(\\dfrac{5}{3},0\\right)$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Zamienione współrzędne. Na osi $Oy$ **pierwsza** współrzędna jest zerem.",
+        "2": "$-3$ to współczynnik kierunkowy, a nie wyraz wolny.",
+        "3": "To przecięcie z osią $Ox$, czyli miejsce zerowe."
+      },
+      "mistakeKinds": {
+        "0": "odczyt",
+        "2": "odczyt",
+        "3": "pytanie"
+      },
+      "hints": [
+        "Ile jest równy $x$ na osi $Oy$?"
+      ],
+      "idea": "Na osi $Oy$ leżą punkty z $x=0$. Wystarczy obliczyć $f(0)$.",
+      "steps": [
+        {
+          "text": "$f(0)=-3\\cdot 0+5=5$",
+          "why": "Dla $x=0$ wyraz z $x$ znika i zostaje wyraz wolny."
+        },
+        {
+          "text": "Punkt: $(0,5)$.",
+          "why": "Najpierw argument, potem wartość."
+        }
+      ],
+      "solution": "$(0,5)$, odpowiedź B.",
+      "solutionGraph": {
+        "x": [
+          -2,
+          4
+        ],
+        "y": [
+          -3,
+          7
+        ],
+        "curves": [
+          {
+            "f": "-3x+5"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 5,
+            "label": "(0, 5)",
+            "pos": "e"
+          }
+        ],
+        "alt": "Wykres funkcji liniowej"
+      },
+      "trap": "Zamiana kolejności współrzędnych.",
+      "verify": "Punkt $(0,5)$ leży na osi $Oy$ i spełnia wzór: $5=-3\\cdot 0+5$."
+    },
+    {
+      "id": "mp-fl-05",
+      "topic": "funkcja-liniowa",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "pojecia",
+      "question": "Dana jest funkcja $f(x)=4x-1$. Oblicz $f(-2)$.",
+      "answer": [
+        "-9"
+      ],
+      "answerDisplay": "$-9$",
+      "inputHint": "np. -5",
+      "mistakes": [
+        {
+          "value": "7",
+          "kind": "znak",
+          "text": "$4\\cdot(-2)=-8$, a nie $8$."
+        },
+        {
+          "value": "-7",
+          "kind": "znak",
+          "text": "Dodano $1$ zamiast odjąć."
+        }
+      ],
+      "hints": [
+        "Wstaw $-2$ za $x$ (w nawiasie)."
+      ],
+      "idea": "Zapis $f(-2)$ to pytanie: co zwraca funkcja, gdy wrzucimy do niej $-2$?",
+      "steps": [
+        {
+          "text": "$f(-2)=4\\cdot(-2)-1$",
+          "why": "Zamieniamy każdy $x$ na $(-2)$."
+        },
+        {
+          "text": "$=-8-1=-9$",
+          "why": "Najpierw mnożenie, potem odejmowanie."
+        }
+      ],
+      "solution": "Odpowiedź: $-9$.",
+      "trap": "Rozwiązanie równania $f(x)=-2$ zamiast obliczenia $f(-2)$. Liczba w nawiasie to argument.",
+      "verify": "Na wykresie: krok w lewo o $2$ od $(0,-1)$ to spadek o $8$, czyli $-9$."
+    },
+    {
+      "id": "mp-fl-06",
+      "topic": "funkcja-liniowa",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "wspolczynniki",
+      "question": "Która z podanych funkcji jest malejąca?",
+      "options": [
+        "$y=2x-7$",
+        "$y=\\dfrac{1}{3}x-1$",
+        "$y=4-\\dfrac{1}{2}x$",
+        "$y=-5$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Współczynnik $a=2$ jest dodatni. Ujemny wyraz wolny nie wpływa na monotoniczność.",
+        "1": "$a=\\frac13>0$ – funkcja rośnie, choć powoli.",
+        "3": "Funkcja stała: $a=0$. Ani nie rośnie, ani nie maleje."
+      },
+      "mistakeKinds": {
+        "0": "odczyt",
+        "1": "odczyt",
+        "3": "odczyt"
+      },
+      "hints": [
+        "Znajdź liczbę stojącą przy $x$."
+      ],
+      "idea": "O tym, czy funkcja liniowa rośnie, decyduje tylko znak współczynnika przy $x$ – niezależnie od kolejności zapisu.",
+      "steps": [
+        {
+          "text": "W $y=4-\\dfrac12x$ przy $x$ stoi $-\\dfrac12$.",
+          "why": "Kolejność składników nie ma znaczenia: $4-\\frac12x=-\\frac12x+4$."
+        },
+        {
+          "text": "$-\\dfrac12<0$, więc funkcja jest malejąca.",
+          "why": "Każdy krok w prawo zmniejsza wartość o $\\frac12$."
+        }
+      ],
+      "solution": "$y=4-\\dfrac{1}{2}x$, odpowiedź C.",
+      "trap": "Czytanie pierwszej liczby we wzorze jako współczynnika kierunkowego.",
+      "verify": "Dla $x=0$: $4$, dla $x=2$: $3$. Wartość zmalała."
+    },
+    {
+      "id": "mp-fl-07",
+      "topic": "funkcja-liniowa",
+      "type": "truefalse",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "pojecia",
+      "question": "Dana jest funkcja $f(x)=2x+1$. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Punkt $(3,7)$ należy do wykresu tej funkcji.",
+          "answer": true,
+          "why": "$f(3)=2\\cdot 3+1=7$."
+        },
+        {
+          "text": "Funkcja przyjmuje wartość $5$ dla argumentu $11$.",
+          "answer": false,
+          "why": "$f(11)=23$. Wartość $5$ jest dla $x=2$. Zamieniono argument z wartością."
+        }
+      ],
+      "mistakes": {
+        "0": "$f(3)=2\\cdot 3+1=7$.",
+        "1": "$f(11)=23$. Wartość $5$ jest dla $x=2$. Zamieniono argument z wartością."
+      },
+      "mistakeKinds": {
+        "0": "rachunek",
+        "1": "odczyt"
+      },
+      "hints": [
+        "Punkt $(x,y)$ leży na wykresie, gdy $y=f(x)$."
+      ],
+      "idea": "W obu zdaniach trzeba wiedzieć, która liczba jest argumentem ($x$), a która wartością ($y$).",
+      "steps": [
+        {
+          "text": "$f(3)=7$, więc punkt $(3,7)$ leży na wykresie. Prawda.",
+          "why": "Podstawiamy pierwszą współrzędną i porównujemy z drugą."
+        },
+        {
+          "text": "$2x+1=5$ daje $x=2$, a nie $11$. Fałsz.",
+          "why": "$11$ to $f(5)$ – role liczb zostały odwrócone."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Mylenie argumentu z wartością.",
+      "verify": "$f(2)=5$, $f(5)=11$."
+    },
+    {
+      "id": "mp-fl-08",
+      "topic": "funkcja-liniowa",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "rownoleglosc",
+      "question": "Proste $y=(m-1)x+4$ oraz $y=3x-2$ są równoległe. Wyznacz $m$.",
+      "answer": [
+        "4"
+      ],
+      "answerDisplay": "$m=4$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "3",
+          "kind": "odczyt",
+          "text": "Współczynnikiem kierunkowym jest całe $m-1$, a nie samo $m$."
+        },
+        {
+          "value": "2",
+          "kind": "znak",
+          "text": "$m-1=3$ daje $m=4$ – trzeba dodać $1$."
+        }
+      ],
+      "hints": [
+        "Proste równoległe mają takie same współczynniki kierunkowe."
+      ],
+      "idea": "Równoległe proste są tak samo strome, więc liczby przy $x$ muszą być równe.",
+      "steps": [
+        {
+          "text": "$m-1=3$",
+          "why": "Współczynnik kierunkowy pierwszej prostej to całe wyrażenie przy $x$."
+        },
+        {
+          "text": "$m=4$",
+          "why": "Dodajemy $1$ do obu stron."
+        }
+      ],
+      "solution": "Odpowiedź: $m=4$.",
+      "trap": "Porównanie wyrazów wolnych. One mówią tylko, gdzie prosta przecina oś $Oy$.",
+      "verify": "Dla $m=4$: $y=3x+4$ i $y=3x-2$ – ten sam współczynnik, różne wyrazy wolne."
+    },
+    {
+      "id": "mp-fl-09",
+      "topic": "funkcja-liniowa",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "przeksztalcenia",
+      "question": "Wykres funkcji $y=g(x)$ powstał z wykresu $y=f(x)$ przez przesunięcie o $3$ jednostki w górę. Zatem",
+      "options": [
+        "$g(x)=f(x+3)$",
+        "$g(x)=f(x)-3$",
+        "$g(x)=f(x-3)$",
+        "$g(x)=f(x)+3$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "To przesunięcie w **lewo** o $3$.",
+        "1": "To przesunięcie w dół.",
+        "2": "To przesunięcie w prawo o $3$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "znak",
+        "2": "wzor"
+      },
+      "hints": [
+        "Przesunięcie w górę zwiększa wartości funkcji."
+      ],
+      "idea": "W górę znaczy: każdy punkt ma większą drugą współrzędną. Zmienia się więc **wartość**, a nie argument.",
+      "steps": [
+        {
+          "text": "Każda wartość rośnie o $3$, więc $g(x)=f(x)+3$.",
+          "why": "Liczba poza nawiasem działa na wartości – w pionie."
+        }
+      ],
+      "solution": "$g(x)=f(x)+3$, odpowiedź D.",
+      "trap": "Wpisanie trójki do nawiasu. Zmiany w nawiasie przesuwają wykres w poziomie.",
+      "verify": "Dla $f(x)=x$: $g(0)=3$, czyli punkt $(0,0)$ przeszedł na $(0,3)$ – w górę."
+    },
+    {
+      "id": "mp-fl-10",
+      "topic": "funkcja-liniowa",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "zastosowania",
+      "question": "Taksówka kosztuje $8$ zł za rozpoczęcie kursu i $3$ zł za każdy kilometr. Koszt kursu $K$ (w złotych) na odległość $x$ kilometrów opisuje wzór",
+      "options": [
+        "$K(x)=3x+8$",
+        "$K(x)=8x+3$",
+        "$K(x)=11x$",
+        "$K(x)=3x-8$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Zamienione role: stała opłata nie mnoży się przez kilometry.",
+        "2": "Opłata początkowa jest pobierana raz, a nie za każdy kilometr.",
+        "3": "Opłata początkowa zwiększa koszt."
+      },
+      "mistakeKinds": {
+        "1": "odczyt",
+        "2": "odczyt",
+        "3": "znak"
+      },
+      "hints": [
+        "Która kwota zależy od liczby kilometrów?"
+      ],
+      "idea": "To, co zmienia się z każdym kilometrem, stoi przy $x$. To, co płacimy raz, jest wyrazem wolnym.",
+      "steps": [
+        {
+          "text": "Za $x$ kilometrów płacimy $3x$ zł.",
+          "why": "Każdy kilometr dodaje tyle samo – stąd funkcja liniowa."
+        },
+        {
+          "text": "Dodajemy opłatę początkową: $K(x)=3x+8$.",
+          "why": "Dla $x=0$ koszt to $8$ zł."
+        }
+      ],
+      "solution": "$K(x)=3x+8$, odpowiedź A.",
+      "trap": "Zamiana kwoty stałej i zmiennej.",
+      "verify": "Kurs na $2$ km: $3\\cdot 2+8=14$ zł, czyli $8+3+3$."
+    },
+    {
+      "id": "mp-fl-02",
+      "topic": "funkcja-liniowa",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wzor-prostej",
+      "question": "Prosta przechodzi przez punkty $A=(1,2)$ i $B=(3,8)$. Współczynnik kierunkowy tej prostej jest równy",
+      "options": [
+        "$3$",
+        "$\\dfrac{1}{3}$",
+        "$5$",
+        "$-3$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Odwrócony iloraz: dzielimy różnicę $y$ przez różnicę $x$, nie odwrotnie.",
+        "2": "Dodano współrzędne: $\\frac{8+2}{3-1}$. Potrzebna jest różnica.",
+        "3": "Gdy $x$ rośnie i $y$ rośnie, współczynnik jest dodatni."
+      },
+      "mistakeKinds": {
+        "1": "wzor",
+        "2": "wzor",
+        "3": "znak"
+      },
+      "hints": [
+        "$a=\\dfrac{y_B-y_A}{x_B-x_A}$ – zmiana $y$ podzielona przez zmianę $x$."
+      ],
+      "idea": "Współczynnik kierunkowy mówi, o ile zmienia się $y$, gdy $x$ rośnie o $1$. Dzielimy więc wzrost w górę przez krok w prawo.",
+      "steps": [
+        {
+          "text": "Zmiana $y$: $8-2=6$. Zmiana $x$: $3-1=2$.",
+          "why": "W obu różnicach zaczynamy od tego samego punktu."
+        },
+        {
+          "text": "$a=\\dfrac{6}{2}=3$",
+          "why": "Dwa kroki w prawo dają $6$ w górę, więc jeden krok daje $3$."
+        }
+      ],
+      "solution": "$3$, odpowiedź A.",
+      "solutionGraph": {
+        "x": [
+          -1,
+          5
+        ],
+        "y": [
+          -3,
+          10
+        ],
+        "curves": [
+          {
+            "f": "3x-1"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 2,
+            "label": "A",
+            "pos": "nw"
+          },
+          {
+            "x": 3,
+            "y": 8,
+            "label": "B",
+            "pos": "nw"
+          }
+        ],
+        "alt": "Wykres funkcji liniowej"
+      },
+      "trap": "Różne kolejności w liczniku i mianowniku, np. $\\frac{8-2}{1-3}$.",
+      "verify": "Prosta $y=3x-1$: dla $x=1$ daje $2$, dla $x=3$ daje $8$."
+    },
+    {
+      "id": "mp-fl-03",
+      "topic": "funkcja-liniowa",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "wspolczynniki",
+      "question": "Dopasuj do każdej funkcji (1–3) zdanie (A–D), które ją poprawnie opisuje. Jedno zdanie zostanie niewykorzystane.",
+      "scoring": "perItem",
+      "left": [
+        "$f(x)=-3x+2$",
+        "$g(x)=4$",
+        "$h(x)=\\dfrac{1}{2}x-1$"
+      ],
+      "right": [
+        "Funkcja jest stała.",
+        "Funkcja jest malejąca.",
+        "Funkcja jest rosnąca, a jej wykres przecina oś $Oy$ w punkcie $(0,-1)$.",
+        "Funkcja jest rosnąca, a jej miejscem zerowym jest $-2$."
+      ],
+      "answer": [
+        1,
+        0,
+        2
+      ],
+      "why": [
+        "$a=-3<0$, więc funkcja maleje.",
+        "Nie ma $x$, czyli $a=0$. Wartość jest zawsze taka sama.",
+        "$a=\\frac12>0$ i $b=-1$. Miejsce zerowe to $2$, a nie $-2$ – częsty błąd znaku."
+      ],
+      "mistakes": {
+        "0": "$a=-3<0$, więc funkcja maleje.",
+        "1": "Nie ma $x$, czyli $a=0$. Wartość jest zawsze taka sama.",
+        "2": "$a=\\frac12>0$ i $b=-1$. Miejsce zerowe to $2$, a nie $-2$ – częsty błąd znaku."
+      },
+      "mistakeKinds": {
+        "0": "odczyt",
+        "1": "odczyt",
+        "2": "znak"
+      },
+      "hints": [
+        "Patrz na współczynnik $a$ w $y=ax+b$: $a>0$ – rosnąca, $a<0$ – malejąca, $a=0$ – stała.",
+        "Wyraz wolny $b$ to druga współrzędna punktu przecięcia z osią $Oy$."
+      ],
+      "idea": "Znak $a$ rozstrzyga dwie pierwsze funkcje. Przy trzeciej trzeba sprawdzić, które z dwóch zdań o funkcji rosnącej jest prawdziwe.",
+      "steps": [
+        {
+          "text": "$f$: $a=-3$ – malejąca.",
+          "why": "Każdy krok w prawo obniża wykres o $3$."
+        },
+        {
+          "text": "$g$: $a=0$ – stała.",
+          "why": "Wykres to pozioma prosta na wysokości $4$."
+        },
+        {
+          "text": "$h$: $a=\\dfrac12$, $b=-1$. Miejsce zerowe: $\\dfrac12x=1$, czyli $x=2$.",
+          "why": "Zdanie o miejscu zerowym $-2$ jest więc fałszywe, a o punkcie $(0,-1)$ prawdziwe."
+        }
+      ],
+      "solution": "1 – B, 2 – A, 3 – C.",
+      "trap": "Zatrzymanie się na słowie „rosnąca”, bez sprawdzenia drugiej części zdania.",
+      "verify": "$h(0)=-1$, $h(2)=0$, $h(-2)=-2$."
+    },
+    {
+      "id": "mp-fl-11",
+      "topic": "funkcja-liniowa",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "wzor-prostej",
+      "question": "Wyznacz wzór funkcji liniowej, której wykres przechodzi przez punkty $A=(-1,5)$ i $B=(2,-4)$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie $a=-3$ albo zapisanie poprawnego układu równań."
+        },
+        {
+          "points": 1,
+          "text": "Podanie wzoru $f(x)=-3x+2$."
+        }
+      ],
+      "noPoints": [
+        "Podanie samych liczb $a$ i $b$ z błędnym znakiem jednej z nich.",
+        "Odwrócony iloraz przy obliczaniu $a$."
+      ],
+      "final": [
+        "f(x)=-3x+2"
+      ],
+      "hints": [
+        "Najpierw współczynnik kierunkowy, potem $b$."
+      ],
+      "idea": "Dwa punkty wyznaczają prostą. Z nich dostajemy $a$, a potem jeden punkt wystarcza, żeby obliczyć $b$.",
+      "steps": [
+        {
+          "text": "$a=\\dfrac{-4-5}{2-(-1)}=\\dfrac{-9}{3}=-3$",
+          "why": "Zmiana $y$ przez zmianę $x$. Przy ujemnych współrzędnych piszemy nawiasy."
+        },
+        {
+          "text": "$y=-3x+b$, a punkt $A$: $5=-3\\cdot(-1)+b$, więc $b=2$.",
+          "why": "Punkt leży na prostej, więc jego współrzędne spełniają wzór."
+        },
+        {
+          "text": "$f(x)=-3x+2$",
+          "why": "Zapisujemy pełny wzór – to jest odpowiedź."
+        }
+      ],
+      "solution": "Odpowiedź: $f(x)=-3x+2$.",
+      "solutionGraph": {
+        "x": [
+          -3,
+          4
+        ],
+        "y": [
+          -6,
+          7
+        ],
+        "curves": [
+          {
+            "f": "-3x+2"
+          }
+        ],
+        "points": [
+          {
+            "x": -1,
+            "y": 5,
+            "label": "A",
+            "pos": "ne"
+          },
+          {
+            "x": 2,
+            "y": -4,
+            "label": "B",
+            "pos": "ne"
+          }
+        ],
+        "alt": "Wykres funkcji liniowej"
+      },
+      "trap": "Mianownik $2-1$ zamiast $2-(-1)$.",
+      "alt": {
+        "title": "układ równań",
+        "steps": [
+          {
+            "text": "$-a+b=5$ oraz $2a+b=-4$. Po odjęciu: $3a=-9$, więc $a=-3$ i $b=2$.",
+            "why": "Każdy punkt daje jedno równanie z niewiadomymi $a$ i $b$."
+          }
+        ]
+      },
+      "verify": "Punkt $B$: $-3\\cdot 2+2=-4$. Zgadza się."
+    },
+    {
+      "id": "mp-fl-12",
+      "topic": "funkcja-liniowa",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "rownoleglosc",
+      "question": "Prosta prostopadła do prostej $y=\\dfrac{2}{3}x-1$ i przechodząca przez punkt $(0,4)$ ma równanie",
+      "extra": true,
+      "options": [
+        "$y=\\dfrac{2}{3}x+4$",
+        "$y=\\dfrac{3}{2}x+4$",
+        "$y=-\\dfrac{3}{2}x+4$",
+        "$y=-\\dfrac{2}{3}x+4$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "To prosta równoległa – ma ten sam współczynnik.",
+        "1": "Odwrotność jest dobra, ale trzeba jeszcze zmienić znak.",
+        "3": "Zmieniono znak, ale nie odwrócono ułamka."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "znak",
+        "3": "wzor"
+      },
+      "hints": [
+        "Iloczyn współczynników prostych prostopadłych to $-1$."
+      ],
+      "idea": "Współczynnik prostej prostopadłej to odwrotność **ze zmienionym znakiem**. Punkt $(0,4)$ leży na osi $Oy$, więc od razu daje $b$.",
+      "steps": [
+        {
+          "text": "$\\dfrac{2}{3}\\cdot a=-1$, więc $a=-\\dfrac{3}{2}$.",
+          "why": "Obrót o $90^\\circ$ zamienia krok w prawo z krokiem w górę i zmienia jeden kierunek na przeciwny."
+        },
+        {
+          "text": "$b=4$, czyli $y=-\\dfrac32x+4$.",
+          "why": "Dla $x=0$ wartość ma być równa $4$."
+        }
+      ],
+      "solution": "$y=-\\dfrac{3}{2}x+4$, odpowiedź C.",
+      "trap": "Wykonanie tylko jednej z dwóch zmian.",
+      "verify": "$\\dfrac23\\cdot\\left(-\\dfrac32\\right)=-1$."
+    },
+    {
+      "id": "mp-fl-13",
+      "topic": "funkcja-liniowa",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "miejsce-zerowe",
+      "question": "Funkcja liniowa $f(x)=ax+6$ ma miejsce zerowe $x=4$. Oblicz $a$.",
+      "answer": [
+        "-3/2"
+      ],
+      "answerDisplay": "$a=-\\dfrac{3}{2}$",
+      "inputHint": "np. -2/5",
+      "mistakes": [
+        {
+          "value": "3/2",
+          "kind": "znak",
+          "text": "Zgubiony minus: $4a=-6$."
+        },
+        {
+          "value": "-2/3",
+          "kind": "wzor",
+          "text": "Odwrócone dzielenie: $a=\\frac{-6}{4}$, a nie $\\frac{4}{-6}$."
+        },
+        {
+          "value": "-24",
+          "kind": "rachunek",
+          "text": "Pomnożono zamiast podzielić."
+        }
+      ],
+      "hints": [
+        "Wstaw $x=4$ i przyrównaj wartość do zera."
+      ],
+      "idea": "Zdanie „miejscem zerowym jest $4$” to po prostu równość $f(4)=0$.",
+      "steps": [
+        {
+          "text": "$4a+6=0$",
+          "why": "Podstawiamy $x=4$ i wartość $0$."
+        },
+        {
+          "text": "$4a=-6$, więc $a=-\\dfrac{6}{4}=-\\dfrac{3}{2}$.",
+          "why": "Dzielimy przez $4$ i skracamy."
+        }
+      ],
+      "solution": "Odpowiedź: $a=-\\dfrac{3}{2}$.",
+      "trap": "Wstawienie $4$ jako wartości: $f(0)=4$ to inna informacja.",
+      "verify": "$-\\dfrac32\\cdot 4+6=-6+6=0$."
+    },
+    {
+      "id": "mp-fl-14",
+      "topic": "funkcja-liniowa",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "przeksztalcenia",
+      "question": "Wykres funkcji $f(x)=2x$ przesunięto o $3$ jednostki w prawo i otrzymano wykres funkcji $g$. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Funkcja $g$ jest określona wzorem $g(x)=2x+3$.",
+          "answer": false,
+          "why": "Przesunięcie w prawo zmienia argument: $g(x)=2(x-3)=2x-6$."
+        },
+        {
+          "text": "Miejscem zerowym funkcji $g$ jest liczba $3$.",
+          "answer": true,
+          "why": "Miejsce zerowe przesuwa się razem z wykresem: z $0$ na $3$."
+        }
+      ],
+      "mistakes": {
+        "0": "Przesunięcie w prawo zmienia argument: $g(x)=2(x-3)=2x-6$.",
+        "1": "Miejsce zerowe przesuwa się razem z wykresem: z $0$ na $3$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "odczyt"
+      },
+      "hints": [
+        "Przesunięcie w prawo o $p$: $y=f(x-p)$."
+      ],
+      "idea": "Zmiana w poziomie działa na argument. Najłatwiej ją kontrolować, śledząc jeden charakterystyczny punkt.",
+      "steps": [
+        {
+          "text": "$g(x)=f(x-3)=2(x-3)=2x-6$. Zdanie 1 jest fałszywe.",
+          "why": "Żeby dostać tę samą wartość co wcześniej, trzeba wziąć argument o $3$ większy – stąd minus."
+        },
+        {
+          "text": "$g(3)=0$. Zdanie 2 jest prawdziwe.",
+          "why": "Punkt $(0,0)$ przeszedł na $(3,0)$."
+        }
+      ],
+      "solution": "1 – fałsz, 2 – prawda.",
+      "solutionGraph": {
+        "x": [
+          -3,
+          6
+        ],
+        "y": [
+          -7,
+          7
+        ],
+        "curves": [
+          {
+            "f": "2x-6"
+          },
+          {
+            "f": "2x",
+            "style": "ghost"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 0,
+            "label": "3",
+            "pos": "se"
+          }
+        ],
+        "alt": "Dwie równoległe proste, druga przesunięta o 3 w prawo"
+      },
+      "trap": "Plus przy przesunięciu w prawo.",
+      "verify": "$f(1)=2$ i $g(4)=8-6=2$ – ta sama wysokość, argument o $3$ większy."
+    },
+    {
+      "id": "mp-fl-15",
+      "topic": "funkcja-liniowa",
+      "type": "open",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "zastosowania",
+      "question": "Firma A wynajmuje rower za $20$ zł opłaty stałej i $6$ zł za godzinę. Firma B pobiera $10$ zł za godzinę i nie ma opłaty stałej.\n\na) Zapisz wzory funkcji opisujących koszt wynajmu na $x$ godzin w każdej firmie.\nb) Dla jakiej liczby godzin koszty są równe?\nc) Która firma jest tańsza przy wynajmie na $8$ godzin i o ile złotych?",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie obu wzorów."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie, że koszty są równe dla $5$ godzin."
+        },
+        {
+          "points": 1,
+          "text": "Wskazanie firmy A i różnicy $12$ zł."
+        }
+      ],
+      "noPoints": [
+        "Opłata stała pomnożona przez liczbę godzin.",
+        "Wskazanie tańszej firmy bez obliczeń."
+      ],
+      "final": [
+        "A(x)=6x+20",
+        "B(x)=10x",
+        "5",
+        "12"
+      ],
+      "hints": [
+        "Równe koszty to punkt przecięcia wykresów."
+      ],
+      "idea": "Koszt w każdej firmie rośnie liniowo. Firma B startuje niżej, ale rośnie szybciej, więc w pewnym momencie przestaje być tańsza.",
+      "steps": [
+        {
+          "text": "a) $A(x)=6x+20$ oraz $B(x)=10x$.",
+          "why": "Stawka godzinowa stoi przy $x$, opłata stała jest wyrazem wolnym."
+        },
+        {
+          "text": "b) $6x+20=10x$, więc $4x=20$ i $x=5$.",
+          "why": "Równe koszty oznaczają równe wartości obu funkcji."
+        },
+        {
+          "text": "c) $A(8)=6\\cdot 8+20=68$, $B(8)=10\\cdot 8=80$.",
+          "why": "Podstawiamy $8$ do obu wzorów."
+        },
+        {
+          "text": "$80-68=12$, więc firma A jest tańsza o $12$ zł.",
+          "why": "Po przekroczeniu $5$ godzin tańsza jest firma z niższą stawką godzinową."
+        }
+      ],
+      "solution": "a) $A(x)=6x+20$, $B(x)=10x$; b) $5$ godzin; c) firma A, o $12$ zł.",
+      "solutionGraph": {
+        "x": [
+          0,
+          10
+        ],
+        "y": [
+          0,
+          100
+        ],
+        "curves": [
+          {
+            "f": "6x+20"
+          },
+          {
+            "f": "10x",
+            "style": "alt"
+          }
+        ],
+        "points": [
+          {
+            "x": 5,
+            "y": 50,
+            "label": "(5, 50)",
+            "pos": "se"
+          }
+        ],
+        "xLabel": "x (h)",
+        "yLabel": "koszt (zł)",
+        "alt": "Dwie proste przecinające się w punkcie (5, 50)"
+      },
+      "trap": "Porównanie samych stawek godzinowych, bez opłaty stałej.",
+      "verify": "Dla $5$ godzin: $30+20=50$ i $50$ zł."
+    },
+    {
+      "id": "mp-fl-16",
+      "topic": "funkcja-liniowa",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "pojecia",
+      "question": "Na rysunku przedstawiono wykres funkcji $f$ określonej na przedziale $[-3,4]$. Zbiorem wartości tej funkcji jest",
+      "graph": {
+        "x": [
+          -5,
+          6
+        ],
+        "y": [
+          -4,
+          5
+        ],
+        "curves": [
+          {
+            "f": "-x-1",
+            "from": -3,
+            "to": 1
+          },
+          {
+            "f": "2x-4",
+            "from": 1,
+            "to": 4
+          }
+        ],
+        "points": [
+          {
+            "x": -3,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": -2
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "alt": "Łamana przez punkty (-3, 2), (1, -2) i (4, 4)"
+      },
+      "options": [
+        "$[-3,4]$",
+        "$[-2,4]$",
+        "$[2,4]$",
+        "$[-2,2]$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "To dziedzina, czyli zakres na osi $Ox$. Zbiór wartości czytamy z osi $Oy$.",
+        "2": "Wzięto wartości na końcach wykresu. Funkcja schodzi jednak niżej, do $-2$.",
+        "3": "Uwzględniono tylko lewą część wykresu."
+      },
+      "mistakeKinds": {
+        "0": "odczyt",
+        "2": "odczyt",
+        "3": "przypadek"
+      },
+      "hints": [
+        "Znajdź najniższy i najwyższy punkt wykresu."
+      ],
+      "idea": "Zbiór wartości to wszystkie wysokości, na których leży wykres. Czytamy je z osi $Oy$.",
+      "steps": [
+        {
+          "text": "Najniższy punkt: $(1,-2)$, najwyższy: $(4,4)$.",
+          "why": "Szukamy skrajnych wartości na całym wykresie, a nie tylko na końcach."
+        },
+        {
+          "text": "Wykres jest nieprzerwany, więc przyjmuje wszystkie wartości między nimi: $[-2,4]$.",
+          "why": "Kropki są pełne, stąd nawiasy kwadratowe."
+        }
+      ],
+      "solution": "$[-2,4]$, odpowiedź B.",
+      "trap": "Mylenie dziedziny ze zbiorem wartości.",
+      "verify": "Dziedzina to $[-3,4]$, a wysokości wahają się od $-2$ do $4$."
+    },
+    {
+      "id": "mp-fl-17",
+      "topic": "funkcja-liniowa",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "pojecia",
+      "question": "Funkcja $f$ jest określona wzorem $f(x)=\\dfrac{12}{x}$ dla $x\\ne 0$. Dla jakiego argumentu funkcja przyjmuje wartość $-4$?",
+      "answer": [
+        "-3"
+      ],
+      "answerDisplay": "$x=-3$",
+      "inputHint": "np. -8",
+      "mistakes": [
+        {
+          "value": "3",
+          "kind": "znak",
+          "text": "$\\frac{12}{3}=4$, a wartość ma być ujemna."
+        },
+        {
+          "value": "-48",
+          "kind": "rachunek",
+          "text": "Pomnożono $12\\cdot(-4)$ zamiast podzielić."
+        }
+      ],
+      "hints": [
+        "Zapisz równanie $f(x)=-4$."
+      ],
+      "idea": "Znamy wartość, szukamy argumentu – odwrotnie niż przy obliczaniu $f(-4)$. To proporcjonalność odwrotna: iloczyn $x\\cdot y$ jest stały.",
+      "steps": [
+        {
+          "text": "$\\dfrac{12}{x}=-4$",
+          "why": "Wartość funkcji to $-4$."
+        },
+        {
+          "text": "$12=-4x$, więc $x=-3$.",
+          "why": "Mnożymy obie strony przez $x$, różne od zera."
+        }
+      ],
+      "solution": "Odpowiedź: $x=-3$.",
+      "trap": "Obliczenie $f(-4)$. Tu wychodzi przypadkiem tyle samo, $-3$, ale przy innych funkcjach nie musi.",
+      "verify": "$\\dfrac{12}{-3}=-4$."
+    },
+    {
+      "id": "mp-fl-18",
+      "topic": "funkcja-liniowa",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wspolczynniki",
+      "question": "Wykres funkcji $f(x)=ax+b$ przechodzi przez I, II i IV ćwiartkę układu współrzędnych. Wynika stąd, że",
+      "options": [
+        "$a>0$ i $b>0$",
+        "$a>0$ i $b<0$",
+        "$a<0$ i $b<0$",
+        "$a<0$ i $b>0$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Taka prosta przechodzi przez I, II i **III** ćwiartkę.",
+        "1": "Taka prosta przechodzi przez I, III i IV ćwiartkę.",
+        "2": "Taka prosta przechodzi przez II, III i IV ćwiartkę."
+      },
+      "mistakeKinds": {
+        "0": "odczyt",
+        "1": "odczyt",
+        "2": "odczyt"
+      },
+      "hints": [
+        "Naszkicuj prostą omijającą III ćwiartkę."
+      ],
+      "idea": "Prosta, która omija ćwiartkę lewą dolną, musi schodzić z lewej góry na prawy dół, przecinając oś $Oy$ nad zerem.",
+      "steps": [
+        {
+          "text": "Prosta idzie z II do IV ćwiartki, więc maleje: $a<0$.",
+          "why": "Funkcja rosnąca musi przejść przez III ćwiartkę albo zaczynać się w niej."
+        },
+        {
+          "text": "Przechodzi też przez I ćwiartkę, więc przecina oś $Oy$ powyżej zera: $b>0$.",
+          "why": "Gdyby $b$ było ujemne, prosta przeszłaby pod początkiem układu."
+        }
+      ],
+      "solution": "$a<0$ i $b>0$, odpowiedź D.",
+      "solutionGraph": {
+        "x": [
+          -4,
+          6
+        ],
+        "y": [
+          -4,
+          7
+        ],
+        "curves": [
+          {
+            "f": "-x+3"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 3,
+            "label": "b > 0",
+            "pos": "ne"
+          }
+        ],
+        "alt": "Wykres funkcji liniowej"
+      },
+      "trap": "Mylenie numeracji ćwiartek. Liczymy od prawej górnej, przeciwnie do ruchu wskazówek zegara.",
+      "verify": "Przykład $y=-x+3$: punkty $(1,2)$, $(-1,4)$ i $(5,-2)$ leżą w I, II i IV ćwiartce."
+    },
+    {
+      "id": "mp-fl-19",
+      "topic": "funkcja-liniowa",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "miejsce-zerowe",
+      "question": "Oblicz pole trójkąta ograniczonego osiami układu współrzędnych i prostą $y=-\\dfrac{3}{4}x+6$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Wyznaczenie punktów przecięcia z osiami: $(8,0)$ i $(0,6)$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie pola: $24$."
+        }
+      ],
+      "noPoints": [
+        "Pole prostokąta zamiast trójkąta ($48$).",
+        "Jeden z punktów przecięcia obliczony błędnie."
+      ],
+      "final": [
+        "24"
+      ],
+      "hints": [
+        "Znajdź punkty przecięcia prostej z osiami."
+      ],
+      "idea": "Osie są prostopadłe, więc trójkąt jest prostokątny. Jego przyprostokątne to odcinki od początku układu do punktów przecięcia.",
+      "steps": [
+        {
+          "text": "Z osią $Oy$: $(0,6)$.",
+          "why": "Dla $x=0$ zostaje wyraz wolny."
+        },
+        {
+          "text": "Z osią $Ox$: $-\\dfrac34x+6=0$, więc $\\dfrac34x=6$ i $x=8$.",
+          "why": "Dzielenie przez $\\frac34$ to mnożenie przez $\\frac43$: $6\\cdot\\frac43=8$."
+        },
+        {
+          "text": "$P=\\dfrac12\\cdot 8\\cdot 6=24$",
+          "why": "Pole trójkąta prostokątnego to połowa iloczynu przyprostokątnych."
+        }
+      ],
+      "solution": "Odpowiedź: $P=24$.",
+      "solutionGraph": {
+        "x": [
+          -2,
+          10
+        ],
+        "y": [
+          -2,
+          8
+        ],
+        "curves": [
+          {
+            "f": "-3/4*x+6"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 6,
+            "label": "6",
+            "pos": "ne"
+          },
+          {
+            "x": 8,
+            "y": 0,
+            "label": "8",
+            "pos": "ne"
+          },
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "alt": "Wykres funkcji liniowej"
+      },
+      "trap": "Pominięcie $\\frac12$.",
+      "verify": "Prostokąt $8$ na $6$ ma pole $48$, a prosta dzieli go po przekątnej na połowy."
+    },
+    {
+      "id": "mp-fl-20",
+      "topic": "funkcja-liniowa",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "wzor-prostej",
+      "question": "Funkcja liniowa $f$ spełnia warunki $f(2)=1$ oraz $f(6)=3$. Wtedy $f(10)$ jest równe",
+      "options": [
+        "$5$",
+        "$4$",
+        "$7$",
+        "$6$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Dodano $1$, ale od $6$ do $10$ jest tyle samo co od $2$ do $6$, więc trzeba dodać $2$.",
+        "2": "Dodano $4$ (krok argumentu) zamiast $2$ (przyrost wartości).",
+        "3": "Podwojono $f(6)$. Funkcja liniowa nie musi być proporcjonalna."
+      },
+      "mistakeKinds": {
+        "1": "rachunek",
+        "2": "rachunek",
+        "3": "wzor"
+      },
+      "hints": [
+        "O ile rośnie wartość, gdy argument rośnie o $4$?"
+      ],
+      "idea": "W funkcji liniowej równe kroki argumentu dają równe przyrosty wartości. Tu krok wynosi $4$ i powtarza się dokładnie dwa razy.",
+      "steps": [
+        {
+          "text": "Od $2$ do $6$ (krok $4$) wartość rośnie z $1$ do $3$, czyli o $2$.",
+          "why": "To przyrost na każde $4$ jednostki."
+        },
+        {
+          "text": "Od $6$ do $10$ jest znów krok $4$, więc $f(10)=3+2=5$.",
+          "why": "Stałe tempo zmian to najważniejsza cecha funkcji liniowej."
+        }
+      ],
+      "solution": "$5$, odpowiedź A.",
+      "trap": "Traktowanie funkcji jak proporcjonalności: $f(10)=\\frac{10}{6}\\cdot 3$.",
+      "alt": {
+        "title": "wzór funkcji",
+        "steps": [
+          {
+            "text": "$a=\\dfrac{3-1}{6-2}=\\dfrac12$, $b=0$, więc $f(10)=\\dfrac12\\cdot 10=5$.",
+            "why": "Zawsze działa, ale wymaga więcej rachunków."
+          }
+        ]
+      },
+      "verify": "$f(x)=\\dfrac12x$: $f(2)=1$, $f(6)=3$, $f(10)=5$."
+    },
+    {
+      "id": "mp-fl-21",
+      "topic": "funkcja-liniowa",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "przeksztalcenia",
+      "question": "Dziedziną funkcji $f$ jest przedział $[-1,5]$, a zbiorem wartości przedział $[2,6]$. Dziedziną funkcji $g(x)=f(x+2)$ jest",
+      "options": [
+        "$[1,7]$",
+        "$[-1,5]$",
+        "$[-3,3]$",
+        "$[4,8]$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Przesunięto w prawo, a $f(x+2)$ to przesunięcie w **lewo**.",
+        "1": "Zmiana w nawiasie przesuwa wykres w poziomie, więc dziedzina się zmienia.",
+        "3": "Zmieniono zbiór wartości zamiast dziedziny, i to jak dla $f(x)+2$."
+      },
+      "mistakeKinds": {
+        "0": "znak",
+        "1": "wzor",
+        "3": "odczyt"
+      },
+      "hints": [
+        "Argument funkcji $f$, czyli $x+2$, musi leżeć w przedziale $[-1,5]$."
+      ],
+      "idea": "Do funkcji $f$ wchodzi teraz $x+2$, więc to ta liczba musi mieścić się w starej dziedzinie.",
+      "steps": [
+        {
+          "text": "$-1\\le x+2\\le 5$",
+          "why": "Tylko dla takich liczb $f(x+2)$ istnieje."
+        },
+        {
+          "text": "$-3\\le x\\le 3$",
+          "why": "Odejmujemy $2$ od każdej części."
+        }
+      ],
+      "solution": "$[-3,3]$, odpowiedź C.",
+      "trap": "Intuicja „plus to w prawo”. W nawiasie działa odwrotnie.",
+      "verify": "Dla $x=-3$: $f(-1)$ istnieje. Dla $x=4$: $f(6)$ już nie."
+    },
+    {
+      "id": "mp-fl-22",
+      "topic": "funkcja-liniowa",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "rownoleglosc",
+      "question": "Prosta nachylona do osi $Ox$ pod kątem $60^\\circ$ i przechodząca przez początek układu współrzędnych ma równanie",
+      "options": [
+        "$y=60x$",
+        "$y=\\sqrt{3}\\,x$",
+        "$y=\\dfrac{\\sqrt{3}}{3}x$",
+        "$y=\\dfrac{\\sqrt{3}}{2}x$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Współczynnik to **tangens** kąta, a nie sama miara.",
+        "2": "To $\\operatorname{tg}30^\\circ$. Taka prosta jest mniej stroma.",
+        "3": "To $\\sin 60^\\circ$. Potrzebny jest tangens."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "$a=\\operatorname{tg}\\alpha$"
+      ],
+      "idea": "Współczynnik kierunkowy to „w górę przez w prawo”, czyli dokładnie tangens kąta nachylenia.",
+      "steps": [
+        {
+          "text": "$a=\\operatorname{tg}60^\\circ=\\sqrt3$",
+          "why": "W trójkącie prostokątnym pod prostą przyprostokątne to zmiana $y$ i zmiana $x$."
+        },
+        {
+          "text": "Prosta przechodzi przez $(0,0)$, więc $b=0$ i $y=\\sqrt3\\,x$.",
+          "why": "Wyraz wolny to wysokość na osi $Oy$."
+        }
+      ],
+      "solution": "$y=\\sqrt{3}\\,x$, odpowiedź B.",
+      "trap": "Pomylenie wartości dla $30^\\circ$ i $60^\\circ$. Prosta bardziej stroma niż $y=x$ ma współczynnik większy od $1$.",
+      "verify": "$\\sqrt3\\approx 1{,}73>1$, a kąt $60^\\circ$ jest większy od $45^\\circ$ – zgadza się."
+    },
+    {
+      "id": "mp-fl-23",
+      "topic": "funkcja-liniowa",
+      "type": "open",
+      "difficulty": 3,
+      "points": 4,
+      "lesson": "zastosowania",
+      "question": "Świeca A ma $24$ cm wysokości i spala się równomiernie, skracając się o $2$ cm na godzinę. Świeca B ma $30$ cm i skraca się o $3$ cm na godzinę. Zapalono je jednocześnie.\n\na) Zapisz wzory funkcji opisujących wysokość każdej świecy po $t$ godzinach.\nb) Po ilu godzinach świece będą miały równą wysokość i jaka to będzie wysokość?\nc) Która świeca zgaśnie (wypali się) wcześniej i o ile godzin?",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie obu wzorów."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie $t=6$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie wspólnej wysokości $12$ cm."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie czasów $12$ h i $10$ h oraz odpowiedź: świeca B, o $2$ godziny."
+        }
+      ],
+      "noPoints": [
+        "Wzory z dodatnim współczynnikiem przy $t$.",
+        "Odpowiedź do c) bez obliczeń."
+      ],
+      "final": [
+        "6",
+        "12",
+        "2"
+      ],
+      "hints": [
+        "Wysokość maleje, więc współczynnik przy $t$ jest ujemny.",
+        "Świeca wypala się, gdy jej wysokość jest równa zero."
+      ],
+      "idea": "Każde pytanie ma swój odpowiednik na wykresie: równe wysokości to punkt przecięcia, a wypalenie – miejsce zerowe.",
+      "steps": [
+        {
+          "text": "a) $A(t)=24-2t$, $B(t)=30-3t$",
+          "why": "Wysokość początkowa jest wyrazem wolnym, a tempo spalania – współczynnikiem ze znakiem minus."
+        },
+        {
+          "text": "b) $24-2t=30-3t$, więc $t=6$.",
+          "why": "Dodajemy $3t$ i odejmujemy $24$."
+        },
+        {
+          "text": "Wysokość: $24-2\\cdot 6=12$ (cm).",
+          "why": "Podstawiamy $t=6$ do dowolnego wzoru."
+        },
+        {
+          "text": "c) $24-2t=0$ dla $t=12$, $30-3t=0$ dla $t=10$.",
+          "why": "Szukamy miejsc zerowych obu funkcji."
+        },
+        {
+          "text": "Świeca B wypali się wcześniej, o $12-10=2$ godziny.",
+          "why": "Jest wyższa, ale spala się szybciej."
+        }
+      ],
+      "solution": "a) $A(t)=24-2t$, $B(t)=30-3t$; b) po $6$ godzinach, $12$ cm; c) świeca B, o $2$ godziny.",
+      "solutionGraph": {
+        "x": [
+          0,
+          14
+        ],
+        "y": [
+          0,
+          32
+        ],
+        "curves": [
+          {
+            "f": "24-2x"
+          },
+          {
+            "f": "30-3x",
+            "style": "alt"
+          }
+        ],
+        "points": [
+          {
+            "x": 6,
+            "y": 12,
+            "label": "(6, 12)",
+            "pos": "ne"
+          },
+          {
+            "x": 12,
+            "y": 0
+          },
+          {
+            "x": 10,
+            "y": 0
+          }
+        ],
+        "xLabel": "t (h)",
+        "yLabel": "cm",
+        "alt": "Dwie malejące proste przecinające się w punkcie (6, 12)"
+      },
+      "trap": "Wniosek „wyższa świeca wypali się później”.",
+      "verify": "Po $6$ godzinach: $24-12=12$ i $30-18=12$."
+    },
+    {
+      "id": "mp-fl-24",
+      "topic": "funkcja-liniowa",
+      "type": "open",
+      "difficulty": 3,
+      "points": 3,
+      "lesson": "rownoleglosc",
+      "question": "Dane są punkty $A=(-2,1)$ i $B=(4,5)$. Wyznacz równanie symetralnej odcinka $AB$.",
+      "extra": true,
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie środka odcinka: $S=(1,3)$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie współczynnika symetralnej: $-\\dfrac32$."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie równania $y=-\\dfrac32x+\\dfrac92$."
+        }
+      ],
+      "noPoints": [
+        "Prosta równoległa do $AB$.",
+        "Prosta prostopadła, ale przechodząca przez $A$ lub $B$."
+      ],
+      "final": [
+        "y=-\\dfrac{3}{2}x+\\dfrac{9}{2}"
+      ],
+      "hints": [
+        "Symetralna przechodzi przez środek odcinka i jest do niego prostopadła."
+      ],
+      "idea": "Do wyznaczenia prostej potrzeba punktu i współczynnika. Definicja symetralnej daje oba: środek odcinka i kierunek prostopadły.",
+      "steps": [
+        {
+          "text": "Środek: $S=\\left(\\dfrac{-2+4}{2},\\dfrac{1+5}{2}\\right)=(1,3)$.",
+          "why": "Średnie współrzędnych końców."
+        },
+        {
+          "text": "Współczynnik prostej $AB$: $\\dfrac{5-1}{4-(-2)}=\\dfrac{4}{6}=\\dfrac23$, więc symetralna ma $a=-\\dfrac32$.",
+          "why": "Iloczyn współczynników prostych prostopadłych jest równy $-1$."
+        },
+        {
+          "text": "$3=-\\dfrac32\\cdot 1+b$, więc $b=\\dfrac92$.",
+          "why": "Wstawiamy współrzędne środka $S$, a nie punktu $A$ lub $B$."
+        },
+        {
+          "text": "$y=-\\dfrac32x+\\dfrac92$",
+          "why": "Zapisujemy równanie."
+        }
+      ],
+      "solution": "$y=-\\dfrac{3}{2}x+\\dfrac{9}{2}$",
+      "solutionGraph": {
+        "x": [
+          -4,
+          6
+        ],
+        "y": [
+          -2,
+          8
+        ],
+        "curves": [
+          {
+            "f": "-3/2*x+9/2"
+          },
+          {
+            "f": "2/3*x+7/3",
+            "style": "alt",
+            "from": -2,
+            "to": 4
+          }
+        ],
+        "points": [
+          {
+            "x": -2,
+            "y": 1,
+            "label": "A",
+            "pos": "w"
+          },
+          {
+            "x": 4,
+            "y": 5,
+            "label": "B",
+            "pos": "e"
+          },
+          {
+            "x": 1,
+            "y": 3,
+            "label": "S",
+            "pos": "e"
+          }
+        ],
+        "alt": "Odcinek AB i jego symetralna przechodząca przez środek S"
+      },
+      "trap": "Poprowadzenie prostej prostopadłej przez punkt $A$ zamiast przez środek.",
+      "alt": {
+        "title": "równe odległości",
+        "steps": [
+          {
+            "text": "Punkt $(x,y)$ symetralnej spełnia $(x+2)^{2}+(y-1)^{2}=(x-4)^{2}+(y-5)^{2}$.",
+            "why": "Symetralna to zbiór punktów równo odległych od $A$ i $B$."
+          },
+          {
+            "text": "Po uproszczeniu $12x+8y=36$, czyli $y=-\\dfrac32x+\\dfrac92$.",
+            "why": "Kwadraty $x^{2}$ i $y^{2}$ się skracają."
+          }
+        ]
+      },
+      "verify": "Punkt $(3,0)$ leży na symetralnej: kwadrat odległości od $A$ to $25+1=26$, a od $B$: $1+25=26$."
+    },
+    {
+      "id": "mp-fl-25",
+      "topic": "funkcja-liniowa",
+      "type": "short",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "miejsce-zerowe",
+      "question": "Proste $y=x+2$ i $y=-2x+11$ przecinają się w punkcie $P$. Oblicz pole trójkąta, którego wierzchołkami są punkt $P$ i punkty przecięcia tych prostych z osią $Ox$.",
+      "answer": [
+        "75/4"
+      ],
+      "answerDisplay": "$\\dfrac{75}{4}$",
+      "inputHint": "np. 7,5",
+      "mistakes": [
+        {
+          "value": "75/2",
+          "kind": "wzor",
+          "text": "Pominięto $\\frac12$ we wzorze na pole trójkąta."
+        },
+        {
+          "value": "37,5",
+          "kind": "wzor",
+          "text": "Pominięto $\\frac12$ we wzorze na pole trójkąta."
+        },
+        {
+          "value": "8,75",
+          "kind": "znak",
+          "text": "Podstawa ma długość $5{,}5-(-2)=7{,}5$, a nie $3{,}5$."
+        }
+      ],
+      "hints": [
+        "Podstawa leży na osi $Ox$, a wysokość to druga współrzędna punktu $P$."
+      ],
+      "idea": "Dwa wierzchołki leżą na osi $Ox$, więc podstawę i wysokość trójkąta odczytamy ze współrzędnych.",
+      "steps": [
+        {
+          "text": "$x+2=-2x+11$, więc $3x=9$, $x=3$, $y=5$. Zatem $P=(3,5)$.",
+          "why": "W punkcie przecięcia obie funkcje mają tę samą wartość."
+        },
+        {
+          "text": "Miejsca zerowe: $x=-2$ oraz $x=5{,}5$.",
+          "why": "$x+2=0$ i $-2x+11=0$."
+        },
+        {
+          "text": "Podstawa: $5{,}5-(-2)=7{,}5$, wysokość: $5$.",
+          "why": "Odległość na osi to różnica współrzędnych, większa minus mniejsza."
+        },
+        {
+          "text": "$P=\\dfrac12\\cdot 7{,}5\\cdot 5=18{,}75=\\dfrac{75}{4}$",
+          "why": "Wzór na pole trójkąta."
+        }
+      ],
+      "solution": "$18{,}75$, czyli $\\dfrac{75}{4}$",
+      "solutionGraph": {
+        "x": [
+          -4,
+          8
+        ],
+        "y": [
+          -2,
+          7
+        ],
+        "curves": [
+          {
+            "f": "x+2"
+          },
+          {
+            "f": "-2x+11",
+            "style": "alt"
+          }
+        ],
+        "points": [
+          {
+            "x": 3,
+            "y": 5,
+            "label": "P",
+            "pos": "n"
+          },
+          {
+            "x": -2,
+            "y": 0,
+            "label": "−2",
+            "pos": "nw"
+          },
+          {
+            "x": 5.5,
+            "y": 0,
+            "label": "5,5",
+            "pos": "ne"
+          }
+        ],
+        "alt": "Trójkąt utworzony przez dwie proste i oś Ox"
+      },
+      "trap": "Odejmowanie $5{,}5-2$ i zgubienie minusa.",
+      "verify": "Podział wysokością: $\\dfrac12\\cdot 5\\cdot 5=12{,}5$ i $\\dfrac12\\cdot 2{,}5\\cdot 5=6{,}25$. Razem $18{,}75$."
+    },
+    {
+      "id": "mp-fl-26",
+      "topic": "funkcja-liniowa",
+      "type": "open",
+      "difficulty": 3,
+      "points": 2,
+      "lesson": "wspolczynniki",
+      "question": "Wykaż, że dla każdej liczby rzeczywistej $m$ wykres funkcji $f(x)=mx-2m+3$ przechodzi przez punkt $(2,3)$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie $f(2)=2m-2m+3$ albo zapisanie wzoru jako $m(x-2)+3$."
+        },
+        {
+          "points": 1,
+          "text": "Uzyskanie wartości $3$ niezależnej od $m$ i wniosek o punkcie $(2,3)$."
+        }
+      ],
+      "noPoints": [
+        "Sprawdzenie dla konkretnych wartości $m$."
+      ],
+      "final": [],
+      "hints": [
+        "Oblicz $f(2)$."
+      ],
+      "idea": "Punkt leży na wykresie, gdy jego współrzędne spełniają wzór. Trzeba sprawdzić to z literą $m$, a nie dla wybranych liczb.",
+      "steps": [
+        {
+          "text": "$f(2)=m\\cdot 2-2m+3$",
+          "why": "Podstawiamy pierwszą współrzędną punktu za $x$, a $m$ zostawiamy."
+        },
+        {
+          "text": "$2m-2m+3=3$",
+          "why": "Wyrazy z $m$ się znoszą, dlatego wynik nie zależy od $m$."
+        },
+        {
+          "text": "$f(2)=3$ dla każdego $m$, więc punkt $(2,3)$ należy do wykresu każdej z tych funkcji. Koniec dowodu.",
+          "why": "To bezpośrednie znaczenie zapisu $f(2)=3$."
+        }
+      ],
+      "solution": "$f(2)=2m-2m+3=3$ dla każdej liczby $m$.",
+      "trap": "Narysowanie dwóch lub trzech prostych dla różnych $m$.",
+      "alt": {
+        "title": "przekształcenie wzoru",
+        "steps": [
+          {
+            "text": "$f(x)=m(x-2)+3$. Dla $x=2$ nawias jest zerem, więc wartość to zawsze $3$.",
+            "why": "Wyłączenie $m$ od razu pokazuje, w którym miejscu $m$ przestaje mieć znaczenie."
+          }
+        ]
+      },
+      "verify": "$m=0$: $f(x)=3$, $m=1$: $f(x)=x+1$. Obie dla $x=2$ dają $3$."
+    },
+    {
+      "id": "mp-fl-27",
+      "topic": "funkcja-liniowa",
+      "type": "single",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "wspolczynniki",
+      "question": "Funkcja $f(x)=(4-2m)x+m-5$ jest rosnąca, a jej wykres przecina oś $Oy$ **poniżej** osi $Ox$. Wynika stąd, że",
+      "options": [
+        "$m>5$",
+        "$2<m<5$",
+        "$m<5$",
+        "$m<2$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Wtedy $m-5>0$, a do tego $4-2m<0$ – oba warunki są złamane.",
+        "1": "Dla $m>2$ współczynnik $4-2m$ jest ujemny. Przy dzieleniu przez $-2$ zmienia się zwrot.",
+        "2": "Uwzględniono tylko warunek na wyraz wolny. Dla $m=3$ funkcja maleje."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "znak",
+        "2": "przypadek"
+      },
+      "hints": [
+        "Zapisz dwa warunki: na współczynnik przy $x$ i na wyraz wolny."
+      ],
+      "idea": "Każde słowo z treści to jeden warunek: „rosnąca” – współczynnik dodatni, „poniżej” – wyraz wolny ujemny. Oba muszą zachodzić naraz.",
+      "steps": [
+        {
+          "text": "$4-2m>0$, więc $-2m>-4$ i $m<2$.",
+          "why": "Dzielimy przez $-2$ i zmieniamy zwrot."
+        },
+        {
+          "text": "$m-5<0$, więc $m<5$.",
+          "why": "Wykres przecina oś $Oy$ w punkcie $(0,m-5)$."
+        },
+        {
+          "text": "Część wspólna: $m<2$.",
+          "why": "Każda liczba mniejsza od $2$ jest też mniejsza od $5$."
+        }
+      ],
+      "solution": "$m<2$, odpowiedź D.",
+      "trap": "Brak zmiany zwrotu przy dzieleniu przez $-2$.",
+      "verify": "Dla $m=0$: $f(x)=4x-5$ – rosnąca, przecina oś $Oy$ w $-5$. Dla $m=3$: $f(x)=-2x-2$ – malejąca."
+    },
+    {
+      "id": "mp-fl-28",
+      "topic": "funkcja-liniowa",
+      "type": "truefalse",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "zastosowania",
+      "question": "Zbiornik opróżniano ze stałą prędkością. Po $3$ minutach było w nim $170$ litrów wody, a po $8$ minutach $120$ litrów. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Na początku w zbiorniku było $200$ litrów wody.",
+          "answer": true,
+          "why": "Ubywa $10$ litrów na minutę, więc na początku było $170+30=200$."
+        },
+        {
+          "text": "Zbiornik będzie pusty po $17$ minutach od rozpoczęcia opróżniania.",
+          "answer": false,
+          "why": "$200:10=20$ minut. Liczba $17$ to czas liczony od trzeciej minuty."
+        }
+      ],
+      "mistakes": {
+        "0": "Ubywa $10$ litrów na minutę, więc na początku było $170+30=200$.",
+        "1": "$200:10=20$ minut. Liczba $17$ to czas liczony od trzeciej minuty."
+      },
+      "mistakeKinds": {
+        "0": "rachunek",
+        "1": "pytanie"
+      },
+      "hints": [
+        "Ile litrów ubywa w ciągu minuty?"
+      ],
+      "idea": "Stała prędkość oznacza funkcję liniową. Dwa pomiary dają tempo ubywania, a potem można cofnąć się do początku.",
+      "steps": [
+        {
+          "text": "W ciągu $8-3=5$ minut ubyło $170-120=50$ litrów, czyli $10$ litrów na minutę.",
+          "why": "To współczynnik kierunkowy: $a=-10$."
+        },
+        {
+          "text": "Na początku: $170+3\\cdot 10=200$. Zdanie 1 jest prawdziwe.",
+          "why": "Cofamy się o $3$ minuty."
+        },
+        {
+          "text": "Pusty po $200:10=20$ minutach. Zdanie 2 jest fałszywe.",
+          "why": "Rozwiązujemy $200-10t=0$."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Liczenie czasu od chwili pierwszego pomiaru: $170:10=17$.",
+      "verify": "$W(t)=200-10t$: $W(3)=170$, $W(8)=120$, $W(20)=0$."
+    }
+  ]
+}

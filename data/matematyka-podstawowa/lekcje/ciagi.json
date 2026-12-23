@@ -1,96 +1,483 @@
 {
   "topic": "ciagi",
   "title": "Ciągi",
-  "minutes": 30,
-  "intro": "Ciąg to ponumerowana lista liczb: pierwszy wyraz, drugi, trzeci… Na maturze najważniejsze są dwa rodzaje: ciąg arytmetyczny (stale dodajemy tę samą liczbę) i geometryczny (stale mnożymy przez tę samą liczbę).",
+  "minutes": 75,
+  "intro": "Ciąg to po prostu lista liczb z numerami. Na maturze liczą się dwa rodzaje: **arytmetyczny**, w którym ciągle dodajesz to samo, i **geometryczny**, w którym ciągle mnożysz przez to samo. Prawie wszystkie wzory z tego działu wynikają z liczenia kroków.",
   "sections": [
     {
-      "type": "definition",
-      "title": "Ciąg liczbowy",
-      "term": "Ciąg",
-      "body": "Ciąg $(a_n)$ to funkcja, która każdej liczbie naturalnej $n\\ge 1$ przyporządkowuje liczbę $a_n$ – $n$-ty wyraz ciągu.\n\n**Wzór ogólny** pozwala obliczyć dowolny wyraz, np. dla $a_n=n^{2}-1$: $a_1=0$, $a_2=3$, $a_5=24$.\n\n**Monotoniczność** badamy przez różnicę $a_{n+1}-a_n$:\n- $a_{n+1}-a_n>0$ dla każdego $n$ – ciąg rosnący,\n- $a_{n+1}-a_n<0$ – malejący,\n- $a_{n+1}-a_n=0$ – stały."
+      "type": "text",
+      "id": "ciag",
+      "title": "Ciąg – lista z numerami",
+      "body": "Zapis $a_1,a_2,a_3,\\ldots$ oznacza pierwszą, drugą, trzecią liczbę z listy. Mały numer na dole ($n$) to **miejsce w kolejce**, a $a_n$ – **liczba stojąca na tym miejscu**. Nie myl ich.\n\nCiąg zwykle podaje się wzorem, np. $a_n=n^{2}+1$. Żeby poznać czwarty wyraz, wstaw $n=4$: $a_4=17$.\n\nPytania o ciąg to często równania i nierówności, w których $n$ jest **liczbą naturalną dodatnią**:\n\n- „który wyraz jest równy $50$?” – rozwiąż $a_n=50$ i sprawdź, czy $n$ jest naturalne,\n- „ile wyrazów jest ujemnych?” – rozwiąż $a_n<0$ i policz pasujące $n$.\n\nCiąg jest **rosnący**, gdy każdy następny wyraz jest większy od poprzedniego, czyli $a_{n+1}-a_n>0$ dla każdego $n$."
+    },
+    {
+      "type": "example",
+      "level": 1,
+      "title": "Przykład 1 – ile wyrazów ujemnych",
+      "problem": "Ile wyrazów ujemnych ma ciąg $a_n=n^{2}-5n-6$ dla $n\\ge 1$?",
+      "idea": "Rozwiązujemy nierówność i liczymy liczby naturalne.",
+      "steps": [
+        {
+          "text": "$n^{2}-5n-6<0$, czyli $(n-6)(n+1)<0$.",
+          "why": "Suma pierwiastków $5$ i iloczyn $-6$ dają liczby $6$ i $-1$."
+        },
+        {
+          "text": "$n\\in(-1,6)$",
+          "why": "Parabola z ramionami w górę jest pod osią między miejscami zerowymi."
+        },
+        {
+          "text": "Pasują $n=1,2,3,4,5$.",
+          "why": "Numer jest naturalny i dodatni. Szóstka nie pasuje, bo $a_6=0$."
+        }
+      ],
+      "answer": "Pięć wyrazów."
+    },
+    {
+      "type": "text",
+      "id": "arytmetyczny",
+      "title": "Ciąg arytmetyczny – stały krok",
+      "body": "Zaczynasz w $a_1$ i za każdym razem dodajesz tę samą liczbę $r$ (**różnicę**): $5,8,11,14,\\ldots$\n\nIle kroków jest od pierwszego do dziesiątego wyrazu? **Dziewięć**, bo na pierwszym już stoisz. Dlatego\n\n$$a_n=a_1+(n-1)\\cdot r$$\n\nTo samo działa między dowolnymi wyrazami: od $a_4$ do $a_9$ jest pięć kroków, więc $a_9-a_4=5r$.\n\n**Trzy kolejne wyrazy:** środkowy leży dokładnie w połowie drogi, więc jest średnią sąsiadów.\n\nTen ciąg to funkcja liniowa oglądana tylko w punktach $1,2,3,\\ldots$, a różnica $r$ jest współczynnikiem kierunkowym.",
+      "graph": {
+        "x": [
+          0,
+          7
+        ],
+        "y": [
+          0,
+          14
+        ],
+        "curves": [
+          {
+            "f": "2x+1",
+            "style": "ghost"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 7
+          },
+          {
+            "x": 4,
+            "y": 9
+          },
+          {
+            "x": 5,
+            "y": 11
+          },
+          {
+            "x": 6,
+            "y": 13
+          }
+        ],
+        "xLabel": "n",
+        "yLabel": "aₙ",
+        "alt": "Punkty ciągu arytmetycznego leżące na prostej",
+        "caption": "Ciąg aₙ = 2n + 1: same punkty, bez linii między nimi. Każdy następny jest o 2 wyżej."
+      }
     },
     {
       "type": "definition",
       "title": "Ciąg arytmetyczny",
       "term": "Ciąg arytmetyczny",
-      "body": "Każdy kolejny wyraz powstaje przez **dodanie** stałej liczby $r$ (różnicy ciągu): $a_{n+1}=a_n+r$.\n\nPrzykład: $3, 7, 11, 15,\\ldots$ – tu $r=4$. Ciąg arytmetyczny jest rosnący dla $r>0$, malejący dla $r<0$ i stały dla $r=0$."
+      "body": "Ciąg, w którym różnica każdych dwóch kolejnych wyrazów jest stała: $a_{n+1}-a_n=r$.\n\nDla $r>0$ jest rosnący, dla $r<0$ malejący, dla $r=0$ stały. Żeby **wykazać**, że ciąg jest arytmetyczny, trzeba obliczyć $a_{n+1}-a_n$ dla ogólnego $n$."
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 2 – z dwóch wyrazów",
+      "problem": "W ciągu arytmetycznym $a_3=14$ i $a_8=-1$. Wyznacz wzór ogólny.",
+      "idea": "Liczymy kroki między znanymi wyrazami.",
+      "steps": [
+        {
+          "text": "$a_8-a_3=5r$, czyli $-15=5r$ i $r=-3$.",
+          "why": "Od trzeciego do ósmego jest pięć kroków."
+        },
+        {
+          "text": "$a_1=a_3-2r=14+6=20$",
+          "why": "Cofamy się o dwa kroki. Odjęcie liczby ujemnej to dodanie."
+        },
+        {
+          "text": "$a_n=20+(n-1)\\cdot(-3)=23-3n$",
+          "why": "Podstawiamy do wzoru i porządkujemy."
+        }
+      ],
+      "answer": "$a_n=23-3n$"
     },
     {
       "type": "formulas",
-      "title": "Wzory – ciąg arytmetyczny",
+      "title": "Ciąg arytmetyczny – wzory",
       "items": [
-        { "name": "Wyraz ogólny", "formula": "a_n=a_1+(n-1)r" },
-        { "name": "Suma n początkowych wyrazów", "formula": "S_n=\\dfrac{a_1+a_n}{2}\\cdot n=\\dfrac{2a_1+(n-1)r}{2}\\cdot n" },
-        { "name": "Własność trzech kolejnych wyrazów", "formula": "a_n=\\dfrac{a_{n-1}+a_{n+1}}{2}", "note": "Środkowy wyraz to średnia arytmetyczna sąsiadów: liczby $x, y, z$ tworzą ciąg arytmetyczny $\\iff 2y=x+z$." },
-        { "name": "Różnica z dwóch dowolnych wyrazów", "formula": "a_m-a_k=(m-k)\\cdot r" }
+        {
+          "name": "Wyraz ogólny",
+          "formula": "a_n=a_1+(n-1)r"
+        },
+        {
+          "name": "Własność trzech kolejnych wyrazów",
+          "formula": "a_n=\\dfrac{a_{n-1}+a_{n+1}}{2}"
+        },
+        {
+          "name": "Różnica z dwóch dowolnych wyrazów",
+          "formula": "a_m-a_k=(m-k)\\cdot r"
+        }
       ]
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "W ciągu arytmetycznym $a_1=10$, $r=-2$. Wtedy $a_6$ to",
+          "options": [
+            "$-2$",
+            "$0$",
+            "$20$"
+          ],
+          "answer": 1,
+          "why": [
+            "Odjęto dwójkę sześć razy, a kroków jest pięć.",
+            "$10-5\\cdot 2=0$.",
+            "Różnica jest ujemna, więc wyrazy maleją."
+          ]
+        },
+        {
+          "question": "Między $a_7$ a $a_{12}$ jest",
+          "options": [
+            "$5$ kroków",
+            "$6$ kroków",
+            "$19$ kroków"
+          ],
+          "answer": 0,
+          "why": [
+            "$12-7=5$.",
+            "$6$ to liczba wyrazów od $a_7$ do $a_{12}$ łącznie z końcami.",
+            "Numery trzeba odjąć, a nie dodać."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "geometryczny",
+      "title": "Ciąg geometryczny – stałe mnożenie",
+      "body": "Teraz każdy krok to **mnożenie** przez tę samą liczbę $q$ (**iloraz**): $2,6,18,54,\\ldots$\n\nKroków znów jest $n-1$, ale tym razem mnożymy, więc pojawia się potęga:\n\n$$a_n=a_1\\cdot q^{n-1}$$\n\n- $q>1$ (i $a_1>0$) – ciąg rośnie coraz szybciej,\n- $0<q<1$ (i $a_1>0$) – maleje i zbliża się do zera,\n- $q<0$ – znaki są na przemian, więc ciąg nie jest ani rosnący, ani malejący.\n\n**Trzy kolejne wyrazy:** $\\dfrac{a_2}{a_1}=\\dfrac{a_3}{a_2}$, a po pomnożeniu na krzyż $a_2^{2}=a_1\\cdot a_3$.\n\nUwaga na znak: z $q^{2}=9$ wynika $q=3$ **lub** $q=-3$. O wyborze decyduje treść."
     },
     {
       "type": "definition",
       "title": "Ciąg geometryczny",
       "term": "Ciąg geometryczny",
-      "body": "Każdy kolejny wyraz powstaje przez **pomnożenie** przez stałą liczbę $q$ (iloraz ciągu): $a_{n+1}=a_n\\cdot q$.\n\nPrzykład: $2, 6, 18, 54,\\ldots$ – tu $q=3$. Przykład z ujemnym ilorazem: $1, -2, 4, -8,\\ldots$ – tu $q=-2$, znaki się przeplatają."
+      "body": "Ciąg, w którym każdy wyraz (oprócz pierwszego) powstaje z poprzedniego przez pomnożenie przez stałą liczbę $q$. Dla wyrazów różnych od zera: $\\dfrac{a_{n+1}}{a_n}=q$."
     },
     {
       "type": "formulas",
-      "title": "Wzory – ciąg geometryczny",
+      "title": "Ciąg geometryczny – wzory",
       "items": [
-        { "name": "Wyraz ogólny", "formula": "a_n=a_1\\cdot q^{n-1}" },
-        { "name": "Suma n początkowych wyrazów", "formula": "S_n=a_1\\cdot\\dfrac{1-q^{n}}{1-q}\\ \\text{ dla } q\\ne 1,\\qquad S_n=n\\cdot a_1\\ \\text{ dla } q=1" },
-        { "name": "Własność trzech kolejnych wyrazów", "formula": "a_n^{2}=a_{n-1}\\cdot a_{n+1}", "note": "Liczby $x, y, z$ tworzą ciąg geometryczny $\\iff y^{2}=x\\cdot z$ (dla wyrazów różnych od zera)." }
+        {
+          "name": "Wyraz ogólny",
+          "formula": "a_n=a_1\\cdot q^{n-1}"
+        },
+        {
+          "name": "Własność trzech kolejnych wyrazów",
+          "formula": "a_n^{2}=a_{n-1}\\cdot a_{n+1}"
+        }
       ]
     },
     {
       "type": "example",
-      "title": "Przykład 1 – ile wyrazów ujemnych",
-      "problem": "Ile ujemnych wyrazów ma ciąg $a_n=2n-11$?",
+      "level": 1,
+      "title": "Przykład 3 – kolejny wyraz",
+      "problem": "Ciąg geometryczny zaczyna się od $40,\\ -20,\\ 10$. Oblicz $a_5$.",
+      "idea": "Szukamy ilorazu i robimy dwa kroki dalej.",
       "steps": [
-        "Rozwiązujemy nierówność $2n-11<0$, czyli $n<5{,}5$.",
-        "$n$ jest liczbą naturalną $\\ge 1$, więc $n\\in\\{1,2,3,4,5\\}$."
+        {
+          "text": "$q=\\dfrac{-20}{40}=-\\dfrac12$",
+          "why": "Wyraz następny przez poprzedni."
+        },
+        {
+          "text": "$a_4=10\\cdot\\left(-\\dfrac12\\right)=-5$, $a_5=-5\\cdot\\left(-\\dfrac12\\right)=2{,}5$",
+          "why": "Znaki są na przemian."
+        }
       ],
-      "answer": "$5$ wyrazów"
+      "answer": "$2{,}5$"
     },
     {
       "type": "example",
-      "title": "Przykład 2 – ciąg arytmetyczny",
-      "problem": "W ciągu arytmetycznym $a_3=7$ i $a_7=19$. Oblicz $a_1$, $r$ i sumę dziesięciu początkowych wyrazów.",
+      "level": 2,
+      "title": "Przykład 4 – trzy liczby",
+      "problem": "Liczby $x,\\ x+3,\\ x+9$ tworzą ciąg geometryczny. Oblicz $x$.",
+      "idea": "Kwadrat środkowego wyrazu to iloczyn sąsiadów.",
       "steps": [
-        "$a_7-a_3=4r$, więc $19-7=4r$ i $r=3$.",
-        "$a_3=a_1+2r$: $7=a_1+6$, więc $a_1=1$.",
-        "$a_{10}=1+9\\cdot 3=28$, $S_{10}=\\dfrac{1+28}{2}\\cdot 10=145$."
+        {
+          "text": "$(x+3)^{2}=x(x+9)$",
+          "why": "Własność trzech kolejnych wyrazów."
+        },
+        {
+          "text": "$x^{2}+6x+9=x^{2}+9x$, więc $9=3x$ i $x=3$.",
+          "why": "$x^{2}$ się skraca – zostaje równanie liniowe."
+        }
       ],
-      "answer": "$a_1=1$, $r=3$, $S_{10}=145$"
+      "answer": "$x=3$ (liczby $3,6,12$)"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Ciąg $5,\\ 10,\\ 20$ jest",
+          "options": [
+            "arytmetyczny",
+            "ani taki, ani taki",
+            "geometryczny"
+          ],
+          "answer": 2,
+          "why": [
+            "Różnice $5$ i $10$ nie są równe.",
+            "Sprawdź ilorazy: $10:5$ i $20:10$.",
+            "Iloraz jest stały i równy $2$."
+          ]
+        },
+        {
+          "question": "W ciągu geometrycznym $a_1=1$, $q=2$. Wtedy $a_{11}$ to",
+          "options": [
+            "$1024$",
+            "$2048$",
+            "$21$"
+          ],
+          "answer": 0,
+          "why": [
+            "$2^{10}=1024$.",
+            "To $2^{11}$, a kroków jest $10$.",
+            "Dodawano $2$ zamiast mnożyć."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "rekurencja",
+      "title": "Ciąg określony rekurencyjnie",
+      "body": "Zwykły wzór, np. $a_n=3n-2$, daje dowolny wyraz od razu. Wzór **rekurencyjny** mówi tylko, jak przejść do następnego wyrazu, i podaje pierwszy:\n\n$$a_1=2,\\qquad a_{n+1}=3a_n-1$$\n\nCzytaj to tak: „następny wyraz to trzy razy **poprzedni wyraz** minus jeden”. Dlatego trzeba iść po kolei: $2,\\ 5,\\ 14,\\ 41,\\ldots$\n\nZnane ciągi też można tak zapisać: arytmetyczny to $a_{n+1}=a_n+r$, a geometryczny $a_{n+1}=a_n\\cdot q$."
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Dla $a_1=5$ i $a_{n+1}=a_n+n$ trzeci wyraz to",
+          "options": [
+            "$7$",
+            "$10$",
+            "$8$"
+          ],
+          "answer": 2,
+          "why": [
+            "Dwa razy dodano $1$. W drugim kroku $n=2$, więc dodajemy $2$.",
+            "Od razu dodano $2$ i $3$. Pierwszy krok jest dla $n=1$.",
+            "$a_2=5+1=6$, $a_3=6+2=8$."
+          ]
+        },
+        {
+          "question": "Zapis $a_{n+1}=2a_n$ opisuje ciąg",
+          "options": [
+            "geometryczny",
+            "arytmetyczny",
+            "stały"
+          ],
+          "answer": 0,
+          "why": [
+            "Każdy następny wyraz jest dwa razy większy.",
+            "W ciągu arytmetycznym dodajemy, a tu mnożymy.",
+            "Byłby stały tylko dla $a_1=0$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "suma",
+      "title": "Sumy – sprytne dodawanie",
+      "body": "**Ciąg arytmetyczny.** Dodaj $1+2+\\ldots+20$. Pierwsza i ostatnia liczba dają $21$, druga i przedostatnia też $21$ – i tak każda para. Par jest $10$, więc suma to $210$. Ogólnie: średnia pierwszego i ostatniego wyrazu razy liczba wyrazów.\n\n$$S_n=\\dfrac{a_1+a_n}{2}\\cdot n$$\n\n**Ciąg geometryczny.** Niech $S=2+6+18+54$. Pomnóż przez iloraz: $3S=6+18+54+162$. Prawie wszystko się powtarza! Po odjęciu: $3S-S=162-2$, więc $S=80$. Z tego pomysłu powstaje wzór z ułamkiem.\n\n**Uwaga:** $S_n$ to suma, a $a_n$ – jeden wyraz. Zależność: $a_n=S_n-S_{n-1}$ dla $n\\ge 2$ oraz $a_1=S_1$."
+    },
+    {
+      "type": "formulas",
+      "title": "Sumy początkowych wyrazów",
+      "items": [
+        {
+          "name": "Ciąg arytmetyczny",
+          "formula": "S_n=\\dfrac{a_1+a_n}{2}\\cdot n=\\dfrac{2a_1+(n-1)r}{2}\\cdot n"
+        },
+        {
+          "name": "Ciąg geometryczny",
+          "formula": "S_n=a_1\\cdot\\dfrac{1-q^{n}}{1-q}",
+          "note": "Dla $q\\ne 1$. Gdy $q=1$, wszystkie wyrazy są równe i $S_n=n\\cdot a_1$."
+        }
+      ]
     },
     {
       "type": "example",
-      "title": "Przykład 3 – trzy liczby tworzą ciąg",
-      "problem": "Dla jakich $x$ liczby $2, x, 18$ tworzą ciąg geometryczny? A dla jakich – arytmetyczny?",
+      "level": 2,
+      "title": "Przykład 5 – suma liczb nieparzystych",
+      "problem": "Oblicz sumę wszystkich liczb nieparzystych od $1$ do $99$.",
+      "idea": "To ciąg arytmetyczny o różnicy $2$; brakuje tylko liczby wyrazów.",
       "steps": [
-        "Geometryczny: $x^{2}=2\\cdot 18=36$, więc $x=6$ lub $x=-6$.",
-        "Arytmetyczny: $2x=2+18$, więc $x=10$."
+        {
+          "text": "$1+(n-1)\\cdot 2=99$, więc $n=50$.",
+          "why": "Liczbę wyrazów wyznaczamy z ostatniego wyrazu."
+        },
+        {
+          "text": "$S_{50}=\\dfrac{1+99}{2}\\cdot 50=2500$",
+          "why": "Średnia $50$ razy pięćdziesiąt wyrazów."
+        }
       ],
-      "answer": "Geometryczny: $x=6$ lub $x=-6$; arytmetyczny: $x=10$."
+      "answer": "$2500$"
+    },
+    {
+      "type": "text",
+      "id": "zastosowania",
+      "title": "Który ciąg w zadaniu tekstowym?",
+      "body": "Zwróć uwagę na jedno słowo:\n\n- „o tyle samo **więcej/mniej**” – dodawanie, ciąg **arytmetyczny** (rzędy w kinie, stała rata, codziennie dwie strony więcej),\n- „tyle samo **razy**”, „o tyle samo **procent**” – mnożenie, ciąg **geometryczny** (lokata, bakterie, spadek wartości auta).\n\nPrzy procentach ilorazem jest mnożnik: wzrost o $5\\%$ to $q=1{,}05$, spadek o $20\\%$ to $q=0{,}8$.\n\nPilnuj numeracji. „Po trzech latach” od stanu początkowego to **trzy mnożenia**, czyli czwarty wyraz, jeśli stan początkowy jest pierwszym."
+    },
+    {
+      "type": "example",
+      "level": 3,
+      "title": "Przykład 6 – spłata pożyczki",
+      "problem": "Pożyczkę spłacono w $12$ ratach. Pierwsza rata wynosiła $400$ zł, a każda następna była o $15$ zł mniejsza. Ile wynosiła ostatnia rata i ile spłacono łącznie?",
+      "idea": "Raty tworzą ciąg arytmetyczny malejący.",
+      "steps": [
+        {
+          "text": "$a_{12}=400+11\\cdot(-15)=235$",
+          "why": "Jedenaście kroków w dół."
+        },
+        {
+          "text": "$S_{12}=\\dfrac{400+235}{2}\\cdot 12=635\\cdot 6=3810$",
+          "why": "Zamiast dzielić $635$ przez $2$, skracamy z $12$."
+        }
+      ],
+      "answer": "Ostatnia rata: $235$ zł, łącznie: $3810$ zł."
+    },
+    {
+      "type": "example",
+      "level": 3,
+      "title": "Przykład 7 – ciąg arytmetyczny i geometryczny naraz",
+      "problem": "Liczby $a,\\ b,\\ 12$ tworzą ciąg arytmetyczny, a liczby $a,\\ b,\\ 16$ geometryczny. Wyrazy są dodatnie. Wyznacz $a$ i $b$.",
+      "idea": "Każda informacja daje jedno równanie.",
+      "steps": [
+        {
+          "text": "$2b=a+12$ oraz $b^{2}=16a$",
+          "why": "Własności trzech kolejnych wyrazów obu ciągów."
+        },
+        {
+          "text": "$a=2b-12$, więc $b^{2}=16(2b-12)$, czyli $b^{2}-32b+192=0$.",
+          "why": "Podstawiamy, żeby została jedna niewiadoma."
+        },
+        {
+          "text": "$\\Delta=1024-768=256$, więc $b=8$ lub $b=24$.",
+          "why": "$\\sqrt{256}=16$, a $\\frac{32\\pm 16}{2}$ to $24$ i $8$."
+        },
+        {
+          "text": "Dla $b=8$: $a=4$. Dla $b=24$: $a=36$.",
+          "why": "Obie pary są dodatnie, więc obie są poprawne. Sprawdzamy: $4,8,16$ i $36,24,16$."
+        }
+      ],
+      "answer": "$a=4,\\ b=8$ lub $a=36,\\ b=24$"
+    },
+    {
+      "type": "example",
+      "level": 3,
+      "title": "Przykład 8 – od sumy do wyrazu",
+      "problem": "Suma $n$ początkowych wyrazów ciągu to $S_n=2n^{2}-n$. Wyznacz wzór na $a_n$.",
+      "idea": "Wyraz to różnica dwóch kolejnych sum.",
+      "steps": [
+        {
+          "text": "$S_{n-1}=2(n-1)^{2}-(n-1)=2n^{2}-5n+3$",
+          "why": "Wstawiamy $n-1$ w miejsce **każdego** $n$."
+        },
+        {
+          "text": "$a_n=S_n-S_{n-1}=2n^{2}-n-2n^{2}+5n-3=4n-3$",
+          "why": "Dla $n\\ge 2$."
+        },
+        {
+          "text": "$a_1=S_1=1$, a wzór też daje $4-3=1$.",
+          "why": "Pierwszy wyraz trzeba sprawdzić osobno, bo $S_0$ nie istnieje."
+        }
+      ],
+      "answer": "$a_n=4n-3$ dla $n\\ge 1$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Suma $2+4+6+\\ldots+100$ ma",
+          "options": [
+            "$100$ składników",
+            "$50$ składników",
+            "$49$ składników"
+          ],
+          "answer": 1,
+          "why": [
+            "Bierzemy tylko liczby parzyste.",
+            "$100:2=50$.",
+            "$49$ to liczba kroków."
+          ]
+        },
+        {
+          "question": "„Co roku liczba mieszkańców maleje o $3\\%$” to ciąg",
+          "options": [
+            "arytmetyczny, $r=-3$",
+            "geometryczny, $q=0{,}03$",
+            "geometryczny, $q=0{,}97$"
+          ],
+          "answer": 2,
+          "why": [
+            "Procent liczony jest od coraz mniejszej liczby, więc spadek nie jest stały.",
+            "Wtedy zostałoby tylko $3\\%$ mieszkańców.",
+            "Co roku zostaje $97\\%$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "exam",
+      "id": "na-maturze",
+      "title": "Na maturze to wygląda tak",
+      "body": "Ciągi to stały punkt arkusza, zwykle za kilka punktów:\n\n- **Obliczenie wyrazu ze wzoru (zwykle 1 pkt).**\n- **Własność trzech kolejnych wyrazów (zwykle 1–2 pkt):** „liczby $x,\\ 2x+1,\\ 9$ tworzą ciąg…”.\n- **Dwa wyrazy znane, szukane $a_1$, $r$ lub suma (zwykle 2 pkt).**\n- **Zadanie tekstowe:** raty, rzędy krzeseł, oszczędzanie.\n- **Ocena prawda/fałsz:** monotoniczność, wyraz o danym numerze.\n\nWzory są w „Wybranych wzorach matematycznych”. Trzeba umieć **rozpoznać** typ ciągu i poprawnie policzyć kroki."
     },
     {
       "type": "traps",
+      "id": "pulapki",
       "title": "Typowe pułapki",
       "items": [
-        "We wzorze $a_n=a_1+(n-1)r$ jest $(n-1)$, a nie $n$ – od pierwszego do $n$-tego wyrazu jest $n-1$ „kroków”.",
-        "Suma $S_n$ to suma **n wyrazów**, a nie $n$-ty wyraz.",
-        "Z równania $x^{2}=36$ wychodzą **dwa** rozwiązania – sprawdź, czy treść nie wyklucza ujemnego.",
-        "W ciągu geometrycznym potęga to $q^{n-1}$, nie $q^{n}$.",
-        "Ciąg geometryczny z ujemnym $q$ nie jest ani rosnący, ani malejący."
+        "**$n$ zamiast $n-1$ kroków** we wzorze na wyraz ogólny.",
+        "**Suma a wyraz.** $S_5$ to nie $a_5$.",
+        "**Numer a wartość.** Odpowiedź „$n=12$” to numer, „$a_{12}=40$” to wartość.",
+        "**Średnia arytmetyczna w ciągu geometrycznym.** Tam działa $a_2^{2}=a_1a_3$.",
+        "**Zgubione $q=-3$**, gdy $q^{2}=9$. Sprawdź, czy treść wyklucza liczby ujemne.",
+        "**Liczba wyrazów.** Od $12$ do $96$ co $4$ są $22$ liczby, a nie $21$.",
+        "**Niecałkowite $n$.** Wtedy szukanego wyrazu nie ma w ciągu.",
+        "**Dowód na trzech wyrazach.** Licz $a_{n+1}-a_n$ ogólnie."
       ]
     },
     {
       "type": "summary",
+      "id": "podsumowanie",
       "title": "Podsumowanie",
       "items": [
-        "Arytmetyczny: dodajemy $r$; $a_n=a_1+(n-1)r$; $S_n=\\frac{a_1+a_n}{2}\\cdot n$.",
-        "Geometryczny: mnożymy przez $q$; $a_n=a_1q^{n-1}$; $S_n=a_1\\frac{1-q^{n}}{1-q}$.",
-        "Trzy kolejne wyrazy: arytmetyczny $2y=x+z$, geometryczny $y^{2}=xz$.",
-        "Monotoniczność: znak różnicy $a_{n+1}-a_n$."
+        "Arytmetyczny: dodajemy $r$, $a_n=a_1+(n-1)r$.",
+        "Geometryczny: mnożymy przez $q$, $a_n=a_1q^{n-1}$.",
+        "Kroków jest zawsze o jeden mniej niż wyrazów.",
+        "Trzy kolejne wyrazy: $2b=a+c$ albo $b^{2}=ac$.",
+        "Suma arytmetycznego: średnia skrajnych razy liczba wyrazów.",
+        "$a_n=S_n-S_{n-1}$ dla $n\\ge 2$.",
+        "„O tyle samo” – arytmetyczny, „tyle samo razy” lub „o tyle samo procent” – geometryczny."
       ]
     }
   ]

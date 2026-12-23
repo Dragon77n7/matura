@@ -1,83 +1,519 @@
 {
   "topic": "wyrazenia-algebraiczne",
   "title": "Wyrażenia algebraiczne",
-  "minutes": 25,
-  "intro": "Wyrażenia algebraiczne to „rachunki na literach”. Najważniejsze są wzory skróconego mnożenia i rozkład na czynniki – przydają się przy równaniach, funkcjach i dowodach.",
+  "minutes": 70,
+  "intro": "Litery w algebrze to liczby, których jeszcze nie znamy – działają na nie te same zasady, co na zwykłe liczby. W tej lekcji zobaczysz, skąd biorą się wzory skróconego mnożenia, jak zamieniać sumę na iloczyn i dlaczego to właśnie iloczyn jest kluczem do równań, ułamków i dowodów.",
   "sections": [
     {
-      "type": "formulas",
-      "title": "Wzory skróconego mnożenia",
+      "type": "text",
+      "id": "dzialania",
+      "title": "Mnożenie nawiasów i łączenie wyrazów",
+      "body": "**Wyrazy podobne** mają te same litery w tych samych potęgach. $3x$ i $5x$ to $8x$, tak jak trzy jabłka i pięć jabłek. Ale $3x+5x^{2}$ zostaje bez zmian – to różne rzeczy.\n\n**Czynnik przed nawiasem** działa na wszystko w środku: $2(x+3)=2x+6$. Dwa zestawy „$x$ i trzy” to dwa iksy i sześć.\n\n**Minus przed nawiasem** to mnożenie przez $-1$, więc zmienia **każdy** znak: $-(x-5)=-x+5$.\n\n**Dwa nawiasy**: każdy wyraz z pierwszego razy każdy z drugiego. Widać to na polu prostokąta podzielonego na cztery części:\n\n$$(a+b)(c+d)=ac+ad+bc+bd$$"
+    },
+    {
+      "type": "text",
+      "id": "wartosc",
+      "title": "Wartość wyrażenia",
+      "body": "Żeby obliczyć wartość, wstawiamy liczbę za każdą literę. Liczbę ujemną zawsze **w nawiasie**: dla $x=-3$ mamy $x^{2}=(-3)^{2}=9$.\n\nCzasem nie warto szukać samych liczb. Jeśli wiesz, że $a+b=7$ i $ab=10$, to $a^{2}+b^{2}$ dostaniesz prosto ze wzoru: $(a+b)^{2}-2ab=49-20=29$.\n\nJeśli wyrażenie jest skomplikowane, **najpierw je uprość**, a dopiero potem podstawiaj."
+    },
+    {
+      "type": "example",
+      "level": 1,
+      "title": "Przykład 1 – uproszczenie i wartość",
+      "problem": "Uprość wyrażenie $3(x-2)-(4-x)$ i oblicz jego wartość dla $x=-1$.",
+      "idea": "Najpierw usuwamy nawiasy, potem podstawiamy.",
+      "steps": [
+        {
+          "text": "$3x-6-4+x$",
+          "why": "Trójka mnoży oba składniki, a minus zmienia oba znaki w drugim nawiasie."
+        },
+        {
+          "text": "$=4x-10$",
+          "why": "Łączymy wyrazy z $x$ i liczby."
+        },
+        {
+          "text": "Dla $x=-1$: $4\\cdot(-1)-10=-14$.",
+          "why": "Podstawiamy do postaci uproszczonej – mniej rachunków."
+        }
+      ],
+      "answer": "$4x-10$; wartość $-14$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
       "items": [
-        { "name": "Kwadrat sumy", "formula": "(a+b)^{2}=a^{2}+2ab+b^{2}" },
-        { "name": "Kwadrat różnicy", "formula": "(a-b)^{2}=a^{2}-2ab+b^{2}" },
-        { "name": "Różnica kwadratów", "formula": "a^{2}-b^{2}=(a-b)(a+b)" },
-        { "name": "Sześcian sumy", "formula": "(a+b)^{3}=a^{3}+3a^{2}b+3ab^{2}+b^{3}" },
-        { "name": "Sześcian różnicy", "formula": "(a-b)^{3}=a^{3}-3a^{2}b+3ab^{2}-b^{3}" },
-        { "name": "Suma i różnica sześcianów", "formula": "a^{3}+b^{3}=(a+b)(a^{2}-ab+b^{2}),\\qquad a^{3}-b^{3}=(a-b)(a^{2}+ab+b^{2})" }
+        {
+          "question": "$5-(x-2)$ to",
+          "options": [
+            "$3-x$",
+            "$7-x$",
+            "$7+x$"
+          ],
+          "answer": 1,
+          "why": [
+            "Minus zmienia też znak dwójki: $5-x+2$.",
+            "$5-x+2=7-x$.",
+            "Znak przy $x$ też się zmienia."
+          ]
+        },
+        {
+          "question": "Dla $x=-2$ wartość $x^{2}+x$ to",
+          "options": [
+            "$2$",
+            "$-6$",
+            "$6$"
+          ],
+          "answer": 0,
+          "why": [
+            "$4-2=2$.",
+            "$(-2)^{2}=+4$, a nie $-4$.",
+            "Dodajemy $-2$, a nie $+2$."
+          ]
+        }
       ]
     },
     {
       "type": "text",
-      "title": "Rozkład na czynniki",
-      "body": "Rozłożyć wyrażenie na czynniki to zapisać je jako **iloczyn**. Kolejność działań, która prawie zawsze działa:\n- **Wyłącz wspólny czynnik przed nawias**: $6x^{2}-9x=3x(2x-3)$.\n- **Szukaj wzoru skróconego mnożenia**: $x^{2}-25=(x-5)(x+5)$, $x^{2}+6x+9=(x+3)^{2}$.\n- **Grupuj wyrazy** (przy czterech składnikach): $x^{3}+2x^{2}-4x-8=x^{2}(x+2)-4(x+2)=(x+2)(x^{2}-4)=(x+2)^{2}(x-2)$.\n- Trójmian kwadratowy rozkładasz z pomocą $\\Delta$ (lekcja o funkcji kwadratowej)."
+      "id": "wzory",
+      "title": "Wzory skróconego mnożenia – skąd się biorą?",
+      "body": "Kwadrat o boku $a+b$ można pociąć na cztery części: kwadrat $a^{2}$, kwadrat $b^{2}$ i **dwa** prostokąty $a\\cdot b$. Dlatego\n\n$$(a+b)^{2}=a^{2}+2ab+b^{2}$$\n\nKto pisze $(a+b)^{2}=a^{2}+b^{2}$ (fałsz), ten gubi oba prostokąty.\n\nDla różnicy wystarczy wstawić $-b$ zamiast $b$. Środkowy wyraz zmienia znak, a ostatni nie, bo $(-b)^{2}=b^{2}$.\n\nTrzeci wzór: $(a-b)(a+b)=a^{2}+ab-ab-b^{2}=a^{2}-b^{2}$. Środkowe wyrazy się znoszą.",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          300,
+          250
+        ],
+        "items": [
+          {
+            "poly": [
+              [
+                50,
+                25
+              ],
+              [
+                250,
+                25
+              ],
+              [
+                250,
+                225
+              ],
+              [
+                50,
+                225
+              ]
+            ]
+          },
+          {
+            "line": [
+              180,
+              25,
+              180,
+              225
+            ]
+          },
+          {
+            "line": [
+              50,
+              155,
+              250,
+              155
+            ]
+          },
+          {
+            "text": "a²",
+            "at": [
+              115,
+              95
+            ]
+          },
+          {
+            "text": "ab",
+            "at": [
+              215,
+              95
+            ]
+          },
+          {
+            "text": "ab",
+            "at": [
+              115,
+              195
+            ]
+          },
+          {
+            "text": "b²",
+            "at": [
+              215,
+              195
+            ]
+          },
+          {
+            "text": "a",
+            "at": [
+              115,
+              18
+            ]
+          },
+          {
+            "text": "b",
+            "at": [
+              215,
+              18
+            ]
+          },
+          {
+            "text": "a",
+            "at": [
+              38,
+              95
+            ]
+          },
+          {
+            "text": "b",
+            "at": [
+              38,
+              195
+            ]
+          }
+        ],
+        "alt": "Kwadrat o boku a + b podzielony na cztery części",
+        "caption": "Pole kwadratu o boku a + b: dwa kwadraty i dwa jednakowe prostokąty."
+      }
+    },
+    {
+      "type": "formulas",
+      "title": "Wzory skróconego mnożenia",
+      "items": [
+        {
+          "name": "Kwadrat sumy",
+          "formula": "(a+b)^{2}=a^{2}+2ab+b^{2}"
+        },
+        {
+          "name": "Kwadrat różnicy",
+          "formula": "(a-b)^{2}=a^{2}-2ab+b^{2}"
+        },
+        {
+          "name": "Różnica kwadratów",
+          "formula": "a^{2}-b^{2}=(a-b)(a+b)"
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "level": 1,
+      "title": "Przykład 2 – rozwijanie kwadratu",
+      "problem": "Rozwiń $(5x-2)^{2}$.",
+      "idea": "W roli $a$ jest całe $5x$, w roli $b$ – liczba $2$.",
+      "steps": [
+        {
+          "text": "$(5x)^{2}-2\\cdot 5x\\cdot 2+2^{2}$",
+          "why": "Podstawiamy do wzoru na kwadrat różnicy."
+        },
+        {
+          "text": "$=25x^{2}-20x+4$",
+          "why": "Do kwadratu podnosimy też piątkę."
+        }
+      ],
+      "answer": "$25x^{2}-20x+4$"
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 3 – odejmowanie kwadratów",
+      "problem": "Uprość $(x+3)^{2}-(x-3)^{2}$.",
+      "idea": "Rozwijamy oba kwadraty, a drugi zostawiamy w nawiasie.",
+      "steps": [
+        {
+          "text": "$x^{2}+6x+9-(x^{2}-6x+9)$",
+          "why": "Nawias jest potrzebny, bo odejmujemy trzy wyrazy."
+        },
+        {
+          "text": "$=x^{2}+6x+9-x^{2}+6x-9=12x$",
+          "why": "Zmieniamy wszystkie znaki w nawiasie i redukujemy."
+        }
+      ],
+      "answer": "$12x$"
+    },
+    {
+      "type": "text",
+      "id": "rozklad",
+      "title": "Rozkład na czynniki – zamiana sumy na iloczyn",
+      "body": "Po co? Bo z iloczynu od razu widać, **kiedy jest zerem**, przez co się **dzieli** i co można **skrócić**. Sprawdzaj metody po kolei:\n\n1. **Wspólny czynnik przed nawias:** $6x^{2}-9x=3x(2x-3)$. Od tego zawsze zaczynaj.\n2. **Wzór skróconego mnożenia:** dwa wyrazy z minusem – różnica kwadratów, trzy wyrazy – kwadrat sumy lub różnicy.\n3. **Grupowanie** (ponad wymagania CKE, ale bywa wygodne)**:** cztery wyrazy dzielimy na pary: $x^{3}+2x^{2}-9x-18=x^{2}(x+2)-9(x+2)=(x+2)(x^{2}-9)$.\n\nNa końcu sprawdź, czy któryś nawias nie rozkłada się dalej: $x^{2}-9=(x-3)(x+3)$.\n\nSuma kwadratów, np. $x^{2}+9$, **nie rozkłada się** na czynniki o współczynnikach rzeczywistych."
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 4 – rozkład do końca",
+      "problem": "Rozłóż na czynniki $2x^{3}-18x$.",
+      "idea": "Najpierw wspólny czynnik, potem wzór.",
+      "steps": [
+        {
+          "text": "$2x(x^{2}-9)$",
+          "why": "Oba wyrazy dzielą się przez $2x$."
+        },
+        {
+          "text": "$=2x(x-3)(x+3)$",
+          "why": "W nawiasie została różnica kwadratów."
+        }
+      ],
+      "answer": "$2x(x-3)(x+3)$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "$(x+5)^{2}$ to",
+          "options": [
+            "$x^{2}+25$",
+            "$x^{2}+5x+25$",
+            "$x^{2}+10x+25$"
+          ],
+          "answer": 2,
+          "why": [
+            "Brakuje podwojonego iloczynu $10x$.",
+            "Iloczyn $5x$ występuje dwa razy.",
+            "$2\\cdot x\\cdot 5=10x$."
+          ]
+        },
+        {
+          "question": "Który rozkład jest poprawny?",
+          "options": [
+            "$x^{2}-16=(x-4)(x+4)$",
+            "$x^{2}-16=(x-4)^{2}$",
+            "$x^{2}-16=(x-8)(x+8)$"
+          ],
+          "answer": 0,
+          "why": [
+            "Różnica kwadratów $x^{2}-4^{2}$.",
+            "Kwadrat różnicy zawiera wyraz $-8x$.",
+            "To byłoby $x^{2}-64$."
+          ]
+        },
+        {
+          "question": "Pierwszy krok w rozkładzie $5x^{2}+10x$ to",
+          "options": [
+            "wzór na kwadrat sumy",
+            "wyłączenie $5x$ przed nawias",
+            "grupowanie"
+          ],
+          "answer": 1,
+          "why": [
+            "Są tylko dwa wyrazy, a $10x$ nie jest kwadratem liczby.",
+            "$5x(x+2)$.",
+            "Do grupowania potrzeba czterech wyrazów."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "wymierne",
+      "title": "Wyrażenia wymierne – ułamki z literami",
+      "body": "Działają na nie zwykłe zasady ułamków, ale dochodzi jedna rzecz: **mianownik nie może być zerem**. Dlatego zaczynamy od założeń.\n\n**Skracanie.** W ułamku $\\dfrac{6}{9}$ skracamy trójkę, bo $\\dfrac{2\\cdot 3}{3\\cdot 3}$. Trójka jest **czynnikiem**. W ułamku $\\dfrac{x+2}{x}$ litera $x$ na górze jest składnikiem sumy i skrócić się jej **nie da**. Sprawdź dla $x=2$: $\\dfrac{4}{2}=2$, a po „skreśleniu” $x$ wyszłoby inaczej.\n\n**Dodawanie** (ponad wymagania CKE)**.** Potrzebny wspólny mianownik. Jeżeli mianowniki nie mają wspólnych czynników, jest nim ich iloczyn."
     },
     {
       "type": "definition",
-      "title": "Wyrażenia wymierne",
-      "term": "Wyrażenie wymierne i jego dziedzina",
-      "body": "Wyrażenie wymierne to iloraz dwóch wielomianów, np. $\\dfrac{x+1}{x^{2}-4}$.\n\n**Dziedzina** to wszystkie liczby, dla których wyrażenie ma sens – **mianownik nie może być zerem**. Tutaj $x^{2}-4\\ne 0$, czyli $x\\ne 2$ i $x\\ne -2$.\n\nWyrażenia wymierne skracamy tylko przez **czynniki** (rzeczy mnożone), nigdy przez składniki."
+      "title": "Dziedzina wyrażenia",
+      "term": "Dziedzina wyrażenia wymiernego",
+      "body": "To zbiór wszystkich liczb, dla których **żaden mianownik nie jest zerem**. Ustalamy ją **przed** skracaniem. Wyrażenie $\\dfrac{x^{2}-4}{x-2}$ skraca się do $x+2$, ale dla $x=2$ nadal nie istnieje."
     },
     {
       "type": "example",
-      "title": "Przykład 1 – rozkład na czynniki",
-      "problem": "Rozłóż na czynniki $x^{3}-4x$.",
+      "level": 2,
+      "title": "Przykład 5 – skracanie z założeniem",
+      "problem": "Uprość $\\dfrac{x^{2}+5x}{x^{2}-25}$ i podaj założenia.",
+      "idea": "Rozkładamy licznik i mianownik na czynniki.",
       "steps": [
-        "Wspólny czynnik $x$: $x^{3}-4x=x(x^{2}-4)$.",
-        "W nawiasie różnica kwadratów: $x^{2}-4=(x-2)(x+2)$."
+        {
+          "text": "Mianownik: $(x-5)(x+5)$, więc $x\\ne 5$ i $x\\ne -5$.",
+          "why": "Założenia ustalamy, zanim cokolwiek skrócimy."
+        },
+        {
+          "text": "Licznik: $x(x+5)$.",
+          "why": "Wspólny czynnik $x$."
+        },
+        {
+          "text": "$\\dfrac{x(x+5)}{(x-5)(x+5)}=\\dfrac{x}{x-5}$",
+          "why": "Skracamy wspólny **czynnik** $x+5$, różny od zera."
+        }
       ],
-      "answer": "$x(x-2)(x+2)$"
+      "answer": "$\\dfrac{x}{x-5}$ dla $x\\ne 5$ i $x\\ne -5$"
     },
     {
       "type": "example",
-      "title": "Przykład 2 – skracanie wyrażenia wymiernego",
-      "problem": "Uprość $\\dfrac{x^{2}-9}{x^{2}+3x}$ i podaj, dla jakich $x$ wyrażenie ma sens.",
+      "level": 2,
+      "title": "Przykład 6 – odejmowanie ułamków",
+      "problem": "Zapisz w postaci jednego ułamka: $\\dfrac{3}{x}-\\dfrac{1}{x-2}$.",
+      "idea": "Wspólny mianownik to $x(x-2)$.",
       "steps": [
-        "Dziedzina: $x^{2}+3x=x(x+3)\\ne 0$, więc $x\\ne 0$ i $x\\ne -3$.",
-        "Licznik: $x^{2}-9=(x-3)(x+3)$. Mianownik: $x(x+3)$.",
-        "Skracamy wspólny czynnik $(x+3)$: $\\dfrac{(x-3)(x+3)}{x(x+3)}=\\dfrac{x-3}{x}$."
+        {
+          "text": "Założenia: $x\\ne 0$ i $x\\ne 2$.",
+          "why": "Zera mianowników."
+        },
+        {
+          "text": "$\\dfrac{3(x-2)}{x(x-2)}-\\dfrac{x}{x(x-2)}$",
+          "why": "Rozszerzamy każdy ułamek przez brakujący czynnik."
+        },
+        {
+          "text": "$=\\dfrac{3x-6-x}{x(x-2)}=\\dfrac{2x-6}{x(x-2)}$",
+          "why": "Odejmujemy liczniki, mianownik zostaje."
+        }
       ],
-      "answer": "$\\dfrac{x-3}{x}$ dla $x\\ne 0$ i $x\\ne -3$"
+      "answer": "$\\dfrac{2x-6}{x(x-2)}$ dla $x\\ne 0$ i $x\\ne 2$",
+      "extra": true
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Dla jakiego $x$ nie istnieje $\\dfrac{x-1}{x+4}$?",
+          "options": [
+            "$1$",
+            "$-4$",
+            "$4$"
+          ],
+          "answer": 1,
+          "why": [
+            "Wtedy zerem jest licznik, a to wolno.",
+            "Mianownik $-4+4=0$.",
+            "Mianownik to wtedy $8$."
+          ]
+        },
+        {
+          "question": "Który ułamek można skrócić przez $x$?",
+          "options": [
+            "$\\dfrac{x(x+1)}{3x}$",
+            "$\\dfrac{x+1}{x}$",
+            "$\\dfrac{x}{x+3}$"
+          ],
+          "answer": 0,
+          "why": [
+            "$x$ jest czynnikiem na górze i na dole.",
+            "Na górze $x$ jest składnikiem sumy.",
+            "Na dole $x$ jest składnikiem sumy."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "dowody",
+      "title": "Dowody algebraiczne – jak je pisać",
+      "body": "„Wykaż, że dla każdej liczby…” znaczy: nie wolno sprawdzić kilku przykładów. Trzeba przekształcić wyrażenie tak, żeby teza stała się oczywista. Najczęstsze pomysły:\n\n- **Nierówność** – doprowadź do kwadratu: $(\\ldots)^{2}\\ge 0$ zawsze.\n- **Podzielność** – zapisz liczbę jako iloczyn, np. $6\\cdot(\\ldots)$.\n- **„Nie zależy od $x$”** – uprość, aż $x$ zniknie.\n\nZapis liczb: parzysta to $2n$, nieparzysta $2n+1$, kolejne liczby całkowite to $n$, $n+1$, $n+2$ (gdzie $n$ jest całkowite).\n\nDowód kończy się **zdaniem**, które wraca do tezy. Pracuj od tego, co wiadomo, do tezy – nie zaczynaj od tezy jak od czegoś pewnego. Jeśli przekształcasz samą nierówność, zaznacz, że kolejne postaci są równoważne."
     },
     {
       "type": "example",
-      "title": "Przykład 3 – dowód",
-      "problem": "Wykaż, że dla dowolnych liczb rzeczywistych $a$, $b$ prawdziwa jest nierówność $a^{2}+b^{2}\\ge 2ab$.",
+      "level": 3,
+      "title": "Przykład 7 – dowód nierówności",
+      "problem": "Wykaż, że dla dowolnych liczb rzeczywistych $a$ i $b$ prawdziwa jest nierówność $a^{2}+b^{2}\\ge 2ab$.",
+      "idea": "Sprawdzamy różnicę stron i szukamy kwadratu.",
       "steps": [
-        "Przenosimy wszystko na lewą stronę: $a^{2}-2ab+b^{2}\\ge 0$.",
-        "Lewa strona to kwadrat różnicy: $(a-b)^{2}\\ge 0$.",
-        "Kwadrat dowolnej liczby jest nieujemny, więc nierówność jest prawdziwa. Przekształcenia były równoważne, co kończy dowód."
+        {
+          "text": "Różnica stron: $a^{2}+b^{2}-2ab=(a-b)^{2}$.",
+          "why": "To wzór na kwadrat różnicy czytany od końca."
+        },
+        {
+          "text": "$(a-b)^{2}\\ge 0$ dla dowolnych $a$, $b$.",
+          "why": "Kwadrat liczby rzeczywistej nie jest ujemny."
+        },
+        {
+          "text": "Różnica stron jest nieujemna, więc $a^{2}+b^{2}\\ge 2ab$.",
+          "why": "Jeśli lewa strona minus prawa to co najmniej zero, to lewa jest większa lub równa. Koniec dowodu."
+        }
       ],
-      "answer": "Nierówność jest równoważna $(a-b)^{2}\\ge 0$, a to zawsze prawda."
+      "answer": "Nierówność wynika z $(a-b)^{2}\\ge 0$."
+    },
+    {
+      "type": "example",
+      "level": 3,
+      "title": "Przykład 8 – dowód z resztą",
+      "problem": "Wykaż, że kwadrat każdej liczby nieparzystej przy dzieleniu przez $4$ daje resztę $1$.",
+      "idea": "Zapisujemy liczbę nieparzystą ogólnie i podnosimy do kwadratu.",
+      "steps": [
+        {
+          "text": "Liczba nieparzysta: $2n+1$, gdzie $n$ jest całkowite.",
+          "why": "Zapis ogólny obejmuje wszystkie liczby nieparzyste naraz."
+        },
+        {
+          "text": "$(2n+1)^{2}=4n^{2}+4n+1=4(n^{2}+n)+1$.",
+          "why": "Wyłączamy $4$, żeby zobaczyć wielokrotność czwórki i resztę."
+        },
+        {
+          "text": "$n^{2}+n$ jest całkowite, więc liczba ma postać $4k+1$, czyli daje resztę $1$.",
+          "why": "Dokładnie to znaczy „reszta $1$ z dzielenia przez $4$”."
+        }
+      ],
+      "answer": "$(2n+1)^{2}=4(n^{2}+n)+1$, co kończy dowód."
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Żeby wykazać podzielność przez $5$, liczbę zapisujemy jako",
+          "options": [
+            "sumę $5+k$",
+            "iloczyn $5\\cdot k$, gdzie $k$ jest całkowite",
+            "potęgę $k^{5}$"
+          ],
+          "answer": 1,
+          "why": [
+            "Suma $5+k$ nie musi dzielić się przez $5$.",
+            "To jest definicja podzielności.",
+            "Potęga piąta nie ma związku z podzielnością przez $5$."
+          ]
+        },
+        {
+          "question": "Które wyrażenie jest dodatnie dla **każdego** $x$?",
+          "options": [
+            "$x^{2}$",
+            "$(x-1)^{2}$",
+            "$(x-1)^{2}+2$"
+          ],
+          "answer": 2,
+          "why": [
+            "Dla $x=0$ jest równe zeru.",
+            "Dla $x=1$ jest równe zeru.",
+            "Kwadrat jest co najmniej zerem, więc całość to co najmniej $2$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "exam",
+      "id": "na-maturze",
+      "title": "Na maturze to wygląda tak",
+      "body": "Algebra pojawia się prawie wszędzie, ale ma też swoje stałe miejsca:\n\n- **Wzory skróconego mnożenia (zwykle 1 pkt):** uproszczenie wyrażenia albo ocena prawda/fałsz.\n- **Wyrażenia wymierne (zwykle 1 pkt):** skrócenie ułamka lub dodanie dwóch ułamków.\n- **Dowód algebraiczny (zwykle 2 pkt):** podzielność albo nierówność. Punktowany jest pomysł i **pełne uzasadnienie**.\n- **Jako narzędzie:** w równaniach, optymalizacji i geometrii.\n\nW dowodzie nawet nieskończone, ale poprawne przekształcenie zwykle daje punkt. Dlatego zawsze zapisz pierwszy krok."
     },
     {
       "type": "traps",
+      "id": "pulapki",
       "title": "Typowe pułapki",
       "items": [
-        "$(a+b)^{2}\\ne a^{2}+b^{2}$ – zawsze pamiętaj o środkowym wyrazie $2ab$.",
-        "$(2x)^{2}=4x^{2}$, a nie $2x^{2}$.",
-        "Minus przed nawiasem zmienia znak **każdego** wyrazu: $-(x-3)=-x+3$.",
-        "Nie skracaj składników: $\\dfrac{x+3}{x}\\ne 3$. Skracać można tylko czynniki.",
-        "W wyrażeniach wymiernych zawsze zapisz dziedzinę **przed** skracaniem."
+        "**$(a+b)^{2}=a^{2}+b^{2}$.** Brakuje $2ab$.",
+        "**Minus przed nawiasem** zmienia wszystkie znaki, nie tylko pierwszy.",
+        "**$(3x)^{2}=3x^{2}$.** Poprawnie $9x^{2}$.",
+        "**Skracanie składników.** Skracać można tylko czynniki.",
+        "**Założenia po skróceniu.** Ustal je na początku, z pierwotnego mianownika.",
+        "**Liczba ujemna bez nawiasu.** $-3^{2}=-9$, ale $(-3)^{2}=9$.",
+        "**Rozkład niedokończony.** $2x(x^{2}-9)$ można rozłożyć dalej.",
+        "**Dowód na przykładach.** Kilka sprawdzonych liczb to nie dowód."
       ]
     },
     {
       "type": "summary",
+      "id": "podsumowanie",
       "title": "Podsumowanie",
       "items": [
-        "Trzy podstawowe wzory: $(a\\pm b)^{2}=a^{2}\\pm 2ab+b^{2}$ i $a^{2}-b^{2}=(a-b)(a+b)$.",
-        "Rozkład: wyłącz przed nawias → wzory → grupowanie.",
-        "Mianownik $\\ne 0$ – to wyznacza dziedzinę.",
-        "Dowód nierówności: przenieś na jedną stronę i zwiń do kwadratu."
+        "Przed nawiasem: czynnik mnoży wszystko, minus zmienia wszystkie znaki.",
+        "Trzy wzory: kwadrat sumy, kwadrat różnicy, różnica kwadratów.",
+        "Rozkład: najpierw wspólny czynnik, potem wzór, na końcu grupowanie.",
+        "Wyrażenie wymierne: najpierw założenia, potem rozkład i skracanie czynników.",
+        "Wartość wyrażenia często da się obliczyć ze wzoru, bez szukania liczb.",
+        "Dowód: ogólny zapis, przekształcenie, zdanie wniosku."
       ]
     }
   ]

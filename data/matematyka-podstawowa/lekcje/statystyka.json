@@ -1,77 +1,485 @@
 {
   "topic": "statystyka",
   "title": "Statystyka",
-  "minutes": 20,
-  "intro": "Statystyka opisuje zestawy danych kilkoma liczbami: średnią, medianą, dominantą i odchyleniem standardowym. Na maturze dane są zwykle podane w liście, tabeli albo na diagramie.",
+  "minutes": 45,
+  "intro": "Statystyka pomaga opisać dużo liczb kilkoma. Zamiast czytać listę wyników całej klasy, podajesz średnią, medianę lub dominantę. To jeden z najłatwiejszych działów na maturze, o ile pamiętasz o porządkowaniu danych i o wagach.",
   "sections": [
     {
+      "type": "text",
+      "id": "srednia",
+      "title": "Średnia, czyli „po równo”",
+      "body": "Trzy osoby mają $2$, $5$ i $11$ cukierków. Gdyby podzieliły się po równo, każda miałaby $(2+5+11):3=6$. To właśnie **średnia arytmetyczna**.\n\nNajważniejsza sztuczka w zadaniach działa w drugą stronę:\n\n**suma = średnia razy liczba danych.**\n\nGdy do grupy ktoś dochodzi lub odchodzi, **nigdy nie działaj na samych średnich**. Przejdź na sumy, wykonaj działanie i dopiero na końcu podziel.\n\nŚrednia zawsze leży między najmniejszą a największą daną – to szybki test wyniku."
+    },
+    {
       "type": "definition",
-      "title": "Miary średnie",
-      "term": "Średnia, mediana, dominanta",
-      "body": "- **Średnia arytmetyczna** – suma wszystkich danych podzielona przez ich liczbę.\n- **Mediana** – wartość środkowa po **uporządkowaniu** danych od najmniejszej do największej. Przy nieparzystej liczbie danych to dokładnie środkowa liczba; przy parzystej – średnia dwóch środkowych.\n- **Dominanta** (moda) – wartość, która występuje najczęściej. Może być kilka dominant albo żadna.\n- **Rozstęp** – różnica między największą a najmniejszą wartością."
+      "title": "Średnia, mediana, dominanta",
+      "term": "Trzy rodzaje „środka”",
+      "body": "**Średnia arytmetyczna** – suma danych podzielona przez ich liczbę.\n\n**Mediana** – środkowa liczba po **uporządkowaniu** danych. Gdy danych jest parzyście wiele, jest to średnia dwóch środkowych.\n\n**Dominanta** – wartość występująca najczęściej."
     },
     {
       "type": "formulas",
-      "title": "Wzory",
+      "title": "Miary statystyczne",
       "items": [
-        { "name": "Średnia arytmetyczna", "formula": "\\bar{x}=\\dfrac{x_1+x_2+\\ldots+x_n}{n}" },
-        { "name": "Średnia ważona", "formula": "\\bar{x}=\\dfrac{w_1x_1+w_2x_2+\\ldots+w_kx_k}{w_1+w_2+\\ldots+w_k}", "note": "Wagi $w_i$ to np. liczebności z tabeli albo wagi ocen." },
-        { "name": "Wariancja", "formula": "\\sigma^{2}=\\dfrac{(x_1-\\bar{x})^{2}+(x_2-\\bar{x})^{2}+\\ldots+(x_n-\\bar{x})^{2}}{n}", "note": "Średnia z kwadratów odchyleń od średniej." },
-        { "name": "Odchylenie standardowe", "formula": "\\sigma=\\sqrt{\\sigma^{2}}", "note": "Mówi, jak bardzo dane są „rozrzucone” wokół średniej. Im mniejsze, tym dane bardziej skupione." }
+        {
+          "name": "Średnia arytmetyczna",
+          "formula": "\\overline{x}=\\dfrac{x_1+x_2+\\ldots+x_n}{n}"
+        },
+        {
+          "name": "Średnia ważona",
+          "formula": "\\overline{x}=\\dfrac{w_1x_1+w_2x_2+\\ldots+w_nx_n}{w_1+w_2+\\ldots+w_n}"
+        },
+        {
+          "name": "Mediana (n nieparzyste)",
+          "formula": "\\text{liczba na miejscu } \\dfrac{n+1}{2}"
+        },
+        {
+          "name": "Mediana (n parzyste)",
+          "formula": "\\text{średnia liczb z miejsc } \\dfrac{n}{2} \\text{ i } \\dfrac{n}{2}+1"
+        }
       ]
     },
     {
       "type": "example",
-      "title": "Przykład 1 – średnia ważona",
-      "problem": "Uczeń ma oceny: $5$ (waga $3$), $4$ (waga $2$) i $3$ (waga $1$). Oblicz średnią ważoną.",
+      "level": 1,
+      "title": "Przykład 1 – brakująca liczba",
+      "problem": "Średnia liczb $3, 8, x, 10$ jest równa $7$. Oblicz $x$.",
+      "idea": "Przechodzimy na sumę.",
       "steps": [
-        "Licznik: $5\\cdot 3+4\\cdot 2+3\\cdot 1=15+8+3=26$.",
-        "Mianownik (suma wag): $3+2+1=6$.",
-        "$\\bar{x}=\\dfrac{26}{6}=\\dfrac{13}{3}\\approx 4{,}33$."
+        {
+          "text": "Suma: $4\\cdot 7=28$.",
+          "why": "Średnia razy liczba danych."
+        },
+        {
+          "text": "$x=28-3-8-10=7$",
+          "why": "Odejmujemy znane liczby."
+        }
       ],
-      "answer": "$\\dfrac{13}{3}\\approx 4{,}33$"
+      "answer": "$x=7$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Średnia sześciu liczb to $5$. Ich suma to",
+          "options": [
+            "$11$",
+            "$30$",
+            "$5$"
+          ],
+          "answer": 1,
+          "why": [
+            "Dodano zamiast pomnożyć.",
+            "$6\\cdot 5=30$.",
+            "To średnia, a nie suma."
+          ]
+        },
+        {
+          "question": "Średnia liczb $-2$ i $8$ to",
+          "options": [
+            "$3$",
+            "$5$",
+            "$6$"
+          ],
+          "answer": 0,
+          "why": [
+            "$(-2+8):2=3$.",
+            "Zgubiono minus.",
+            "To suma – trzeba podzielić przez $2$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "mediana",
+      "title": "Mediana – najpierw porządek",
+      "body": "**Krok 1:** ustaw dane od najmniejszej do największej (powtórzenia też zapisujesz!).\n**Krok 2:** znajdź środek.\n\n- $7$ danych – czwarta liczba,\n- $8$ danych – średnia czwartej i piątej.\n\nPo co mediana, skoro jest średnia? Jedna nietypowa wartość potrafi mocno zmienić średnią, a mediany prawie nie rusza. Jeśli dziewięć osób zarabia po $5$ tys. zł, a dyrektor $25$ tys., to średnia wynosi $7$ tys., chociaż nikt tyle nie zarabia. Mediana to $5$ tys."
+    },
+    {
+      "type": "text",
+      "id": "dominanta",
+      "title": "Dominanta",
+      "body": "Dominanta to wartość **najczęstsza**, a nie największa. Na diagramie słupkowym to podpis **pod** najwyższym słupkiem, a nie jego wysokość.\n\nJeśli kilka wartości występuje najczęściej i po tyle samo razy, zestaw ma kilka dominant."
     },
     {
       "type": "example",
-      "title": "Przykład 2 – odchylenie standardowe",
-      "problem": "Oblicz odchylenie standardowe danych: $2, 4, 6$.",
+      "level": 1,
+      "title": "Przykład 2 – wszystkie miary",
+      "problem": "Dla danych $7, 3, 9, 3, 8, 6$ podaj średnią, medianę i dominantę.",
+      "idea": "Zaczynamy od uporządkowania.",
       "steps": [
-        "Średnia: $\\bar{x}=\\dfrac{2+4+6}{3}=4$.",
-        "Kwadraty odchyleń: $(2-4)^{2}=4$, $(4-4)^{2}=0$, $(6-4)^{2}=4$.",
-        "Wariancja: $\\sigma^{2}=\\dfrac{4+0+4}{3}=\\dfrac83$.",
-        "$\\sigma=\\sqrt{\\dfrac83}=\\dfrac{2\\sqrt6}{3}\\approx 1{,}63$."
+        {
+          "text": "$3,3,6,7,8,9$",
+          "why": "Porządkujemy."
+        },
+        {
+          "text": "Średnia: $36:6=6$.",
+          "why": "Suma to $36$."
+        },
+        {
+          "text": "Mediana: $\\dfrac{6+7}{2}=6{,}5$, dominanta: $3$.",
+          "why": "Środkowe są trzecia i czwarta liczba. $3$ występuje dwa razy."
+        }
       ],
-      "answer": "$\\sigma=\\dfrac{2\\sqrt{6}}{3}\\approx 1{,}63$"
+      "answer": "Średnia $6$, mediana $6{,}5$, dominanta $3$."
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Mediana danych $9, 1, 5$ to",
+          "options": [
+            "$1$",
+            "$9$",
+            "$5$"
+          ],
+          "answer": 2,
+          "why": [
+            "Dane nie zostały uporządkowane.",
+            "To największa liczba.",
+            "Po uporządkowaniu: $1,5,9$."
+          ]
+        },
+        {
+          "question": "Danych jest $20$. Mediana to średnia liczb z miejsc",
+          "options": [
+            "$10$ i $11$",
+            "$9$ i $10$",
+            "$10$ i $20$"
+          ],
+          "answer": 0,
+          "why": [
+            "Po dziewięć danych zostaje z każdej strony.",
+            "Z prawej strony zostałoby więcej danych.",
+            "Mediana dotyczy środka."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "wazona",
+      "title": "Średnia ważona",
+      "body": "Czasem dane nie są równie ważne albo powtarzają się wiele razy. **Waga** mówi, ile razy liczymy daną wartość.\n\nOceny: $5$ z wagą $3$ i $2$ z wagą $1$ to tak, jakby były $5,5,5,2$. Średnia: $\\dfrac{5\\cdot 3+2\\cdot 1}{3+1}=4{,}25$.\n\nW mianowniku jest **suma wag**, a nie liczba różnych wartości.\n\nWagami mogą być też: liczba uczniów w klasie, kilogramy w mieszance, liczba osób z daną oceną. Dlatego średnia ze średnich dwóch grup jest poprawna tylko wtedy, gdy grupy są równe."
     },
     {
       "type": "example",
-      "title": "Przykład 3 – zmiana średniej",
-      "problem": "Średnia pięciu liczb wynosi $6$. Dopisano szóstą liczbę $12$. Jaka jest nowa średnia?",
+      "level": 2,
+      "title": "Przykład 3 – średnia ważona",
+      "problem": "Pracownik zarabiał przez $4$ miesiące po $5000$ zł, a przez $8$ miesięcy po $6500$ zł. Oblicz średnią miesięczną pensję.",
+      "idea": "Wagami są liczby miesięcy.",
       "steps": [
-        "Suma pięciu liczb: $5\\cdot 6=30$.",
-        "Nowa suma: $30+12=42$, liczb jest $6$.",
-        "Nowa średnia: $42:6=7$."
+        {
+          "text": "$4\\cdot 5000+8\\cdot 6500=72\\,000$",
+          "why": "Suma zarobków w całym roku."
+        },
+        {
+          "text": "$72\\,000:12=6000$",
+          "why": "Dzielimy przez liczbę miesięcy."
+        }
       ],
-      "answer": "$7$"
+      "answer": "$6000$ zł"
+    },
+    {
+      "type": "text",
+      "id": "odczyt",
+      "title": "Dane z diagramu i tabeli",
+      "body": "Zanim zaczniesz liczyć, odpowiedz sobie na dwa pytania: co jest na osi **poziomej** (wartości) i co pokazuje **wysokość** słupka (ile razy ta wartość wystąpiła).\n\nDiagram poniżej: $2$ osoby mają $0$ rodzeństwa, $5$ osób – jedno, $3$ osoby – dwoje.\n\n- **Liczba danych:** suma wysokości słupków, $2+5+3=10$.\n- **Średnia:** $\\dfrac{0\\cdot 2+1\\cdot 5+2\\cdot 3}{10}=1{,}1$.\n- **Mediana:** dodawaj słupki od lewej, aż dojdziesz do środka. Piąta i szósta osoba mają po jednym rodzeństwie, więc mediana to $1$.\n- **Dominanta:** wartość pod najwyższym słupkiem, $1$.",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          196,
+          200
+        ],
+        "alt": "Diagram rodzeństwa: 0 – 2 osoby, 1 – 5 osób, 2 – 3 osoby",
+        "items": [
+          {
+            "poly": [
+              [
+                28,
+                160
+              ],
+              [
+                62,
+                160
+              ],
+              [
+                62,
+                112
+              ],
+              [
+                28,
+                112
+              ]
+            ]
+          },
+          {
+            "poly": [
+              [
+                80,
+                160
+              ],
+              [
+                114,
+                160
+              ],
+              [
+                114,
+                40
+              ],
+              [
+                80,
+                40
+              ]
+            ]
+          },
+          {
+            "poly": [
+              [
+                132,
+                160
+              ],
+              [
+                166,
+                160
+              ],
+              [
+                166,
+                88
+              ],
+              [
+                132,
+                88
+              ]
+            ]
+          },
+          {
+            "line": [
+              14,
+              160,
+              186,
+              160
+            ],
+            "style": "axis"
+          },
+          {
+            "text": "2",
+            "at": [
+              45,
+              102
+            ]
+          },
+          {
+            "text": "5",
+            "at": [
+              97,
+              30
+            ]
+          },
+          {
+            "text": "3",
+            "at": [
+              149,
+              78
+            ]
+          },
+          {
+            "text": "0",
+            "at": [
+              45,
+              176
+            ]
+          },
+          {
+            "text": "1",
+            "at": [
+              97,
+              176
+            ]
+          },
+          {
+            "text": "2",
+            "at": [
+              149,
+              176
+            ]
+          },
+          {
+            "text": "liczba rodzeństwa",
+            "at": [
+              98,
+              194
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 4 – tabela ocen",
+      "problem": "W teście $3$ osoby dostały $2$ punkty, $4$ osoby $3$ punkty, a $5$ osób $5$ punktów. Oblicz średnią i medianę.",
+      "idea": "Liczebności są wagami.",
+      "steps": [
+        {
+          "text": "Osób: $3+4+5=12$, suma punktów: $6+12+25=43$.",
+          "why": "Punkty razy liczba osób."
+        },
+        {
+          "text": "Średnia: $\\dfrac{43}{12}\\approx 3{,}58$.",
+          "why": "Dzielimy przez liczbę osób."
+        },
+        {
+          "text": "Mediana: szósta i siódma osoba mają po $3$ punkty, więc $3$.",
+          "why": "Pierwsze trzy osoby mają $2$, a osoby od czwartej do siódmej $3$."
+        }
+      ],
+      "answer": "Średnia $\\dfrac{43}{12}$, mediana $3$."
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Średnia ważona liczb $4$ (waga $1$) i $6$ (waga $3$) to",
+          "options": [
+            "$5$",
+            "$5{,}5$",
+            "$11$"
+          ],
+          "answer": 1,
+          "why": [
+            "To średnia bez wag.",
+            "$\\frac{4+18}{4}=5{,}5$.",
+            "Podzielono przez liczbę danych ($2$) zamiast przez sumę wag."
+          ]
+        },
+        {
+          "question": "Najwyższy słupek ma wysokość $9$ i stoi nad liczbą $4$. Dominanta to",
+          "options": [
+            "$4$",
+            "$9$",
+            "$36$"
+          ],
+          "answer": 0,
+          "why": [
+            "Dominanta to wartość, a nie liczba wystąpień.",
+            "To liczba wystąpień.",
+            "Nie mnożymy wartości przez wysokość."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 5 – zmiana składu grupy",
+      "problem": "Średnia wzrostu $11$ piłkarzy to $180$ cm. Zszedł zawodnik mający $170$ cm, a wszedł mający $192$ cm. Jaka jest nowa średnia?",
+      "idea": "Liczymy, o ile zmieniła się suma.",
+      "steps": [
+        {
+          "text": "Suma wzrosła o $192-170=22$ cm.",
+          "why": "Liczba zawodników się nie zmieniła."
+        },
+        {
+          "text": "Średnia wzrosła o $22:11=2$ cm.",
+          "why": "Zmiana sumy rozkłada się po równo."
+        }
+      ],
+      "answer": "$182$ cm"
+    },
+    {
+      "type": "example",
+      "level": 3,
+      "title": "Przykład 6 – dwie niewiadome",
+      "problem": "Zestaw $2, 4, a, b, 10$ jest uporządkowany rosnąco, ma medianę $5$ i średnią $6$. Oblicz $a$ i $b$.",
+      "idea": "Mediana daje jedną liczbę, średnia drugą.",
+      "steps": [
+        {
+          "text": "$a=5$",
+          "why": "To trzecia z pięciu liczb."
+        },
+        {
+          "text": "$2+4+5+b+10=30$, więc $b=9$.",
+          "why": "Suma to $5\\cdot 6=30$."
+        }
+      ],
+      "answer": "$a=5$, $b=9$"
+    },
+    {
+      "type": "text",
+      "id": "odchylenie",
+      "title": "Dla ciekawych: odchylenie standardowe",
+      "body": "Dwie klasy mogą mieć tę samą średnią, choć w jednej wszyscy mają podobne wyniki, a w drugiej bardzo różne. Rozrzut opisuje **odchylenie standardowe**:\n\n$$\\sigma=\\sqrt{\\dfrac{(x_1-\\overline{x})^{2}+\\ldots+(x_n-\\overline{x})^{2}}{n}}$$\n\nDla danych $2,4,6$ średnia to $4$, a odchylenie: $\\sqrt{\\dfrac{4+0+4}{3}}\\approx 1{,}63$. Im większe, tym dane są bardziej rozrzucone. Tego tematu nie ma w wymaganiach CKE dla poziomu podstawowego.",
+      "extra": true
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Do danych $1, 2, 3$ dopisano liczbę $100$. Najbardziej zmieniła się",
+          "options": [
+            "mediana",
+            "najmniejsza liczba",
+            "średnia"
+          ],
+          "answer": 2,
+          "why": [
+            "Zmieniła się z $2$ na $2{,}5$.",
+            "Nie zmieniła się.",
+            "Zmieniła się z $2$ na $26{,}5$."
+          ]
+        },
+        {
+          "question": "Klasa I ($10$ osób) ma średnią $4$, klasa II ($30$ osób) średnią $3$. Wspólna średnia to",
+          "options": [
+            "$3{,}25$",
+            "$3{,}5$",
+            "$7$"
+          ],
+          "answer": 0,
+          "why": [
+            "$\\frac{40+90}{40}=3{,}25$.",
+            "To średnia ze średnich, bez wag.",
+            "Średnich nie dodajemy."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "exam",
+      "id": "na-maturze",
+      "title": "Na maturze to wygląda tak",
+      "body": "Statystyka to zwykle 1–3 punkty, często w jednym zadaniu z diagramem.\n\n- **Średnia, mediana lub dominanta (zwykle 1 pkt)** z listy, tabeli albo diagramu.\n- **Brakująca dana (zwykle 1–2 pkt):** znana średnia lub mediana i niewiadoma.\n- **Średnia ważona (zwykle 1–2 pkt):** oceny, płace, mieszanki.\n\nŚrednią i medianę można policzyć na kalkulatorze prostym, ale zapisz działanie – punkt jest za metodę."
     },
     {
       "type": "traps",
+      "id": "pulapki",
       "title": "Typowe pułapki",
       "items": [
-        "Medianę liczymy dopiero po **uporządkowaniu** danych.",
-        "Dane z tabeli liczebności: każdą wartość mnożymy przez liczbę jej wystąpień (średnia ważona), a dzielimy przez **sumę liczebności**, nie przez liczbę kolumn.",
-        "W wariancji podnosimy odchylenia do kwadratu – inaczej sumowałyby się do zera.",
-        "Odchylenie standardowe to pierwiastek z wariancji, a nie sama wariancja."
+        "**Mediana bez porządkowania** – najczęstszy błąd.",
+        "**Średnia ze średnich** dla grup różnej wielkości.",
+        "**Dzielenie przez liczbę słupków** zamiast przez liczbę osób.",
+        "**Dominanta to wartość**, a nie liczba wystąpień.",
+        "**Parzysta liczba danych:** mediana to średnia dwóch środkowych.",
+        "**Suma wag w mianowniku**, a nie liczba ocen.",
+        "**Zera też są danymi** – wliczaj je do liczby danych."
       ]
     },
     {
       "type": "summary",
+      "id": "podsumowanie",
       "title": "Podsumowanie",
       "items": [
-        "Średnia = suma / liczba danych; ważona = suma (waga · wartość) / suma wag.",
-        "Mediana – środek uporządkowanych danych.",
-        "Dominanta – wartość najczęstsza.",
-        "$\\sigma$ – pierwiastek ze średniej kwadratów odchyleń."
+        "Średnia: suma przez liczbę danych. Suma: średnia razy liczba danych.",
+        "Mediana: uporządkuj i weź środek.",
+        "Dominanta: najczęstsza wartość.",
+        "Średnia ważona: wartości razy wagi, przez sumę wag.",
+        "Diagram: pod osią wartości, wysokość to liczba wystąpień.",
+        "Nietypowa wartość zmienia średnią, a mediany prawie nie."
       ]
     }
   ]

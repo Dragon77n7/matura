@@ -1,0 +1,3251 @@
+{
+  "subjectId": "matematyka-podstawowa",
+  "topic": "kombinatoryka-prawdopodobienstwo",
+  "tasks": [
+    {
+      "id": "mp-kp-01",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "prawdopodobienstwo",
+      "question": "Rzucamy jeden raz symetryczną sześcienną kostką do gry. Prawdopodobieństwo otrzymania liczby oczek większej od $4$ jest równe",
+      "options": [
+        "$\\dfrac{1}{3}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{2}{3}$",
+        "$\\dfrac{1}{6}$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Wliczono $4$, a „większa od $4$” oznacza $5$ lub $6$.",
+        "2": "To prawdopodobieństwo zdarzenia przeciwnego (co najwyżej $4$).",
+        "3": "Policzono tylko jeden sprzyjający wynik."
+      },
+      "mistakeKinds": {
+        "1": "przypadek",
+        "2": "odczyt",
+        "3": "przypadek"
+      },
+      "hints": [
+        "Wypisz wyniki większe od $4$. Czy $4$ się do nich zalicza?"
+      ],
+      "idea": "Wszystkie ścianki są jednakowo możliwe, więc prawdopodobieństwo to iloraz: ile pasuje do ile jest.",
+      "steps": [
+        {
+          "text": "Wszystkich wyników jest $6$, sprzyjają dwa: $5$ i $6$.",
+          "why": "„Większa od $4$” nie obejmuje $4$."
+        },
+        {
+          "text": "$\\dfrac26=\\dfrac13$",
+          "why": "Dzielimy i skracamy."
+        }
+      ],
+      "solution": "$\\dfrac{1}{3}$, odpowiedź A.",
+      "trap": "Pomylenie „większa” z „nie mniejsza”.",
+      "verify": "Zdarzenie przeciwne ma $\\dfrac46$, a $\\dfrac26+\\dfrac46=1$."
+    },
+    {
+      "id": "mp-kp-04",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "zliczanie",
+      "question": "W stołówce są $3$ zupy, $5$ drugich dań i $2$ desery. Obiad złożony z zupy, drugiego dania i deseru można wybrać na",
+      "options": [
+        "$10$ sposobów",
+        "$15$ sposobów",
+        "$30$ sposobów",
+        "$60$ sposobów"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Dodano możliwości. Wybieramy zupę **i** danie **i** deser, więc mnożymy.",
+        "1": "Pominięto wybór deseru.",
+        "3": "Wynik podwojony – kolejność etapów nie tworzy nowych obiadów."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "przypadek",
+        "3": "rachunek"
+      },
+      "hints": [
+        "Ile deserów pasuje do każdej pary zupa–danie?"
+      ],
+      "idea": "Każdy wybór składa się z trzech etapów, a każdy etap można połączyć z każdym. To reguła mnożenia.",
+      "steps": [
+        {
+          "text": "$3\\cdot 5=15$ par zupa–drugie danie",
+          "why": "Do każdej z trzech zup pasuje pięć dań."
+        },
+        {
+          "text": "$15\\cdot 2=30$",
+          "why": "Do każdej pary można dobrać jeden z dwóch deserów."
+        }
+      ],
+      "solution": "$30$ sposobów, odpowiedź C.",
+      "trap": "Dodawanie zamiast mnożenia.",
+      "verify": "Z samą jedną zupą jest $5\\cdot 2=10$ obiadów, a zupy są trzy."
+    },
+    {
+      "id": "mp-kp-05",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "prawdopodobienstwo",
+      "question": "W pudełku są $4$ kule białe, $6$ czarnych i $2$ zielone. Losujemy jedną kulę. Oblicz prawdopodobieństwo wylosowania kuli czarnej. Wynik zapisz w postaci ułamka.",
+      "answer": [
+        "1/2"
+      ],
+      "answerDisplay": "$\\dfrac12$",
+      "inputHint": "np. 3/7",
+      "mistakes": [
+        {
+          "value": "1",
+          "kind": "wzor",
+          "text": "Porównano czarne z pozostałymi ($6:6$). W mianowniku są **wszystkie** kule."
+        },
+        {
+          "value": "1/6",
+          "kind": "wzor",
+          "text": "W liczniku ma być liczba kul czarnych, a nie jedna kula."
+        }
+      ],
+      "hints": [
+        "Ile jest wszystkich kul?"
+      ],
+      "idea": "Każda kula ma tę samą szansę, więc liczymy czarne wśród wszystkich.",
+      "steps": [
+        {
+          "text": "$4+6+2=12$",
+          "why": "Mianownik to wszystkie kule, razem z czarnymi."
+        },
+        {
+          "text": "$\\dfrac{6}{12}=\\dfrac12$",
+          "why": "Sprzyja $6$ kul."
+        }
+      ],
+      "solution": "Odpowiedź: $\\dfrac12$.",
+      "trap": "Porównanie „czarne do nieczarnych”.",
+      "verify": "Czarnych jest dokładnie połowa."
+    },
+    {
+      "id": "mp-kp-06",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "przeciwne",
+      "question": "Prawdopodobieństwo, że jutro spadnie deszcz, jest równe $0{,}35$. Prawdopodobieństwo, że deszcz nie spadnie, jest równe",
+      "options": [
+        "$0{,}35$",
+        "$0{,}65$",
+        "$0{,}75$",
+        "$1{,}35$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "To prawdopodobieństwo deszczu.",
+        "2": "Błąd w odejmowaniu: $1-0{,}35=0{,}65$.",
+        "3": "Dodano zamiast odjąć. Prawdopodobieństwo nie może być większe od $1$."
+      },
+      "mistakeKinds": {
+        "0": "odczyt",
+        "2": "rachunek",
+        "3": "wzor"
+      },
+      "hints": [
+        "Suma prawdopodobieństw zdarzenia i zdarzenia przeciwnego to $1$."
+      ],
+      "idea": "Deszcz spadnie albo nie – jedno z dwojga na pewno. Razem daje to $1$.",
+      "steps": [
+        {
+          "text": "$1-0{,}35=0{,}65$",
+          "why": "Wzór na zdarzenie przeciwne."
+        }
+      ],
+      "solution": "$0{,}65$, odpowiedź B.",
+      "trap": "Błąd przy odejmowaniu od jedynki.",
+      "verify": "$0{,}35+0{,}65=1$."
+    },
+    {
+      "id": "mp-kp-07",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "truefalse",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "prawdopodobienstwo",
+      "question": "Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Istnieje zdarzenie o prawdopodobieństwie $\\dfrac{7}{5}$.",
+          "answer": false,
+          "why": "Prawdopodobieństwo zawsze leży między $0$ a $1$, a $\\frac75>1$."
+        },
+        {
+          "text": "Jeśli w pięciu rzutach monetą wypadł orzeł, to w szóstym prawdopodobieństwo orła nadal jest równe $\\dfrac12$.",
+          "answer": true,
+          "why": "Moneta nie pamięta poprzednich rzutów."
+        }
+      ],
+      "mistakes": {
+        "0": "Prawdopodobieństwo zawsze leży między $0$ a $1$, a $\\frac75>1$.",
+        "1": "Moneta nie pamięta poprzednich rzutów."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor"
+      },
+      "hints": [
+        "Czy sprzyjających wyników może być więcej niż wszystkich?"
+      ],
+      "idea": "Pierwsze zdanie dotyczy zakresu wartości, drugie – niezależności kolejnych rzutów.",
+      "steps": [
+        {
+          "text": "Sprzyjających wyników jest najwyżej tyle, ile wszystkich, więc iloraz nie przekracza $1$. Fałsz.",
+          "why": "Licznik jest częścią mianownika."
+        },
+        {
+          "text": "W każdym rzucie są dwa jednakowo możliwe wyniki. Prawda.",
+          "why": "Wcześniejsze wyniki niczego nie zmieniają w monecie."
+        }
+      ],
+      "solution": "1 – fałsz, 2 – prawda.",
+      "trap": "Przekonanie, że reszka „teraz się należy”.",
+      "verify": "$\\dfrac75=1{,}4$."
+    },
+    {
+      "id": "mp-kp-08",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "zliczanie",
+      "question": "Wszystkich liczb naturalnych dwucyfrowych jest",
+      "options": [
+        "$90$",
+        "$89$",
+        "$99$",
+        "$100$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Policzono $99-10$. Przy liczeniu „od–do” trzeba dodać $1$.",
+        "2": "Wliczono liczby jednocyfrowe od $1$ do $9$.",
+        "3": "Przyjęto po $10$ możliwości dla każdej cyfry, a dziesiątki nie mogą być zerem."
+      },
+      "mistakeKinds": {
+        "1": "rachunek",
+        "2": "przypadek",
+        "3": "przypadek"
+      },
+      "hints": [
+        "Najmniejsza to $10$, największa $99$."
+      ],
+      "idea": "Można policzyć liczby od $10$ do $99$ albo wybierać cyfry po kolei.",
+      "steps": [
+        {
+          "text": "Cyfra dziesiątek: $9$ możliwości (bez zera), jedności: $10$.",
+          "why": "Zapis „07” nie jest liczbą dwucyfrową."
+        },
+        {
+          "text": "$9\\cdot 10=90$",
+          "why": "Reguła mnożenia."
+        }
+      ],
+      "solution": "$90$, odpowiedź A.",
+      "trap": "Zgubienie jedynki: $99-10=89$.",
+      "alt": {
+        "title": "odejmowanie",
+        "steps": [
+          {
+            "text": "Od $1$ do $99$ jest $99$ liczb, z czego $9$ jednocyfrowych: $99-9=90$.",
+            "why": "Odrzucamy te, które nie pasują."
+          }
+        ]
+      },
+      "verify": "W każdej z $9$ dziesiątek jest $10$ liczb."
+    },
+    {
+      "id": "mp-kp-09",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "zliczanie",
+      "question": "Kod do szafki składa się z trzech cyfr (cyfry mogą się powtarzać, kod może zaczynać się od zera). Ile jest wszystkich takich kodów?",
+      "answer": [
+        "1000"
+      ],
+      "answerDisplay": "$1000$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "30",
+          "kind": "wzor",
+          "text": "Dodano $10+10+10$. Każdą cyfrę łączymy z każdą, więc mnożymy."
+        },
+        {
+          "value": "720",
+          "kind": "przypadek",
+          "text": "To liczba kodów o różnych cyfrach. Tu cyfry mogą się powtarzać."
+        },
+        {
+          "value": "900",
+          "kind": "przypadek",
+          "text": "Wykluczono zero na początku, a kod to nie liczba – może zaczynać się od zera."
+        }
+      ],
+      "hints": [
+        "Dla każdego miejsca jest $10$ możliwości."
+      ],
+      "idea": "Wybieramy cyfrę po cyfrze. Skoro mogą się powtarzać, za każdym razem mamy pełen wybór.",
+      "steps": [
+        {
+          "text": "$10\\cdot 10\\cdot 10=1000$",
+          "why": "Cyfr jest dziesięć: od $0$ do $9$."
+        }
+      ],
+      "solution": "Odpowiedź: $1000$.",
+      "trap": "Traktowanie kodu jak liczby.",
+      "verify": "Kody to $000,001,\\ldots,999$ – razem tysiąc."
+    },
+    {
+      "id": "mp-kp-10",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "prawdopodobienstwo",
+      "question": "Ze zbioru $\\{1,2,3,\\ldots,20\\}$ losujemy jedną liczbę. Prawdopodobieństwo, że będzie podzielna przez $6$, jest równe",
+      "options": [
+        "$\\dfrac{1}{6}$",
+        "$\\dfrac{1}{5}$",
+        "$\\dfrac{3}{10}$",
+        "$\\dfrac{3}{20}$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Co szósta liczba jest podzielna, ale $20$ nie dzieli się przez $6$ – trzeba policzyć dokładnie.",
+        "1": "Policzono cztery liczby. $24$ nie należy do zbioru.",
+        "2": "W mianowniku jest $20$, a nie $10$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "przypadek",
+        "2": "wzor"
+      },
+      "hints": [
+        "Wypisz wielokrotności liczby $6$."
+      ],
+      "idea": "Najpewniej po prostu wypisać pasujące liczby.",
+      "steps": [
+        {
+          "text": "Wielokrotności: $6,12,18$ – trzy liczby.",
+          "why": "Następna, $24$, jest już za duża."
+        },
+        {
+          "text": "$\\dfrac{3}{20}$",
+          "why": "Wszystkich liczb jest $20$."
+        }
+      ],
+      "solution": "$\\dfrac{3}{20}$, odpowiedź D.",
+      "trap": "Skrót myślowy „co szósta, więc $\\frac16$”.",
+      "verify": "$20=3\\cdot 6+2$, więc wielokrotności są trzy."
+    },
+    {
+      "id": "mp-kp-02",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "zliczanie",
+      "question": "Wszystkich liczb naturalnych dwucyfrowych, w których obie cyfry są parzyste, jest",
+      "options": [
+        "$20$",
+        "$25$",
+        "$16$",
+        "$10$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Zero nie może być cyfrą dziesiątek (np. „04” nie jest liczbą dwucyfrową).",
+        "2": "Zero **może** być cyfrą jedności (np. $20$).",
+        "3": "Cyfry dziesiątek i jedności wybieramy niezależnie, więc możliwości mnożymy, a nie dodajemy."
+      },
+      "mistakeKinds": {
+        "1": "przypadek",
+        "2": "przypadek",
+        "3": "wzor"
+      },
+      "hints": [
+        "Cyfra dziesiątek nie może być zerem.",
+        "Reguła mnożenia: liczba możliwości dla dziesiątek razy liczba możliwości dla jedności."
+      ],
+      "idea": "Wybieramy cyfry po kolei. Zero jest parzyste, ale nie na każdym miejscu może stać.",
+      "steps": [
+        {
+          "text": "Dziesiątki: $2,4,6,8$ – cztery możliwości.",
+          "why": "Zero na początku nie daje liczby dwucyfrowej."
+        },
+        {
+          "text": "Jedności: $0,2,4,6,8$ – pięć możliwości.",
+          "why": "Na końcu zero jest dozwolone."
+        },
+        {
+          "text": "$4\\cdot 5=20$",
+          "why": "Reguła mnożenia."
+        }
+      ],
+      "solution": "$20$, odpowiedź A.",
+      "trap": "Zapomnienie o zerze albo wstawienie go wszędzie.",
+      "verify": "W każdej z czterech dziesiątek ($20$, $40$, $60$, $80$) jest pięć takich liczb."
+    },
+    {
+      "id": "mp-kp-11",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "prawdopodobienstwo",
+      "question": "Rzucamy dwa razy symetryczną sześcienną kostką. Oblicz prawdopodobieństwo, że suma wyrzuconych oczek będzie równa $8$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Podanie liczby wszystkich wyników ($36$) lub wypisanie wszystkich pięciu par sprzyjających."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie prawdopodobieństwa: $\\dfrac{5}{36}$."
+        }
+      ],
+      "noPoints": [
+        "Przyjęcie, że wszystkich wyników jest $11$ (możliwych sum).",
+        "Pominięcie par różniących się kolejnością."
+      ],
+      "final": [
+        "\\dfrac{5}{36}"
+      ],
+      "hints": [
+        "Wypisz pary $(I,II)$ o sumie $8$."
+      ],
+      "idea": "Wynikiem doświadczenia jest para: pierwszy i drugi rzut. Kolejność ma znaczenie, więc $(2,6)$ i $(6,2)$ to dwa wyniki.",
+      "steps": [
+        {
+          "text": "Wszystkich wyników: $6\\cdot 6=36$.",
+          "why": "Reguła mnożenia dla dwóch rzutów."
+        },
+        {
+          "text": "Suma $8$: $(2,6),(3,5),(4,4),(5,3),(6,2)$ – pięć par.",
+          "why": "Para $(4,4)$ jest tylko jedna."
+        },
+        {
+          "text": "$P(A)=\\dfrac{5}{36}$",
+          "why": "Sprzyjające przez wszystkie."
+        }
+      ],
+      "solution": "Odpowiedź: $\\dfrac{5}{36}$.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          300,
+          290
+        ],
+        "items": [
+          {
+            "text": "I\\II",
+            "at": [
+              24,
+              24
+            ]
+          },
+          {
+            "text": "1",
+            "at": [
+              65,
+              24
+            ]
+          },
+          {
+            "text": "1",
+            "at": [
+              24,
+              65
+            ]
+          },
+          {
+            "text": "2",
+            "at": [
+              105,
+              24
+            ]
+          },
+          {
+            "text": "2",
+            "at": [
+              24,
+              105
+            ]
+          },
+          {
+            "text": "3",
+            "at": [
+              145,
+              24
+            ]
+          },
+          {
+            "text": "3",
+            "at": [
+              24,
+              145
+            ]
+          },
+          {
+            "text": "4",
+            "at": [
+              185,
+              24
+            ]
+          },
+          {
+            "text": "4",
+            "at": [
+              24,
+              185
+            ]
+          },
+          {
+            "text": "5",
+            "at": [
+              225,
+              24
+            ]
+          },
+          {
+            "text": "5",
+            "at": [
+              24,
+              225
+            ]
+          },
+          {
+            "text": "6",
+            "at": [
+              265,
+              24
+            ]
+          },
+          {
+            "text": "6",
+            "at": [
+              24,
+              265
+            ]
+          },
+          {
+            "poly": [
+              [
+                45,
+                40
+              ],
+              [
+                85,
+                40
+              ],
+              [
+                85,
+                80
+              ],
+              [
+                45,
+                80
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                40
+              ],
+              [
+                125,
+                40
+              ],
+              [
+                125,
+                80
+              ],
+              [
+                85,
+                80
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                125,
+                40
+              ],
+              [
+                165,
+                40
+              ],
+              [
+                165,
+                80
+              ],
+              [
+                125,
+                80
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                165,
+                40
+              ],
+              [
+                205,
+                40
+              ],
+              [
+                205,
+                80
+              ],
+              [
+                165,
+                80
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                205,
+                40
+              ],
+              [
+                245,
+                40
+              ],
+              [
+                245,
+                80
+              ],
+              [
+                205,
+                80
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                245,
+                40
+              ],
+              [
+                285,
+                40
+              ],
+              [
+                285,
+                80
+              ],
+              [
+                245,
+                80
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                45,
+                80
+              ],
+              [
+                85,
+                80
+              ],
+              [
+                85,
+                120
+              ],
+              [
+                45,
+                120
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                80
+              ],
+              [
+                125,
+                80
+              ],
+              [
+                125,
+                120
+              ],
+              [
+                85,
+                120
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                125,
+                80
+              ],
+              [
+                165,
+                80
+              ],
+              [
+                165,
+                120
+              ],
+              [
+                125,
+                120
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                165,
+                80
+              ],
+              [
+                205,
+                80
+              ],
+              [
+                205,
+                120
+              ],
+              [
+                165,
+                120
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                205,
+                80
+              ],
+              [
+                245,
+                80
+              ],
+              [
+                245,
+                120
+              ],
+              [
+                205,
+                120
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                245,
+                80
+              ],
+              [
+                285,
+                80
+              ],
+              [
+                285,
+                120
+              ],
+              [
+                245,
+                120
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                45,
+                120
+              ],
+              [
+                85,
+                120
+              ],
+              [
+                85,
+                160
+              ],
+              [
+                45,
+                160
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                120
+              ],
+              [
+                125,
+                120
+              ],
+              [
+                125,
+                160
+              ],
+              [
+                85,
+                160
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                125,
+                120
+              ],
+              [
+                165,
+                120
+              ],
+              [
+                165,
+                160
+              ],
+              [
+                125,
+                160
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                165,
+                120
+              ],
+              [
+                205,
+                120
+              ],
+              [
+                205,
+                160
+              ],
+              [
+                165,
+                160
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                205,
+                120
+              ],
+              [
+                245,
+                120
+              ],
+              [
+                245,
+                160
+              ],
+              [
+                205,
+                160
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                245,
+                120
+              ],
+              [
+                285,
+                120
+              ],
+              [
+                285,
+                160
+              ],
+              [
+                245,
+                160
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                45,
+                160
+              ],
+              [
+                85,
+                160
+              ],
+              [
+                85,
+                200
+              ],
+              [
+                45,
+                200
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                160
+              ],
+              [
+                125,
+                160
+              ],
+              [
+                125,
+                200
+              ],
+              [
+                85,
+                200
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                125,
+                160
+              ],
+              [
+                165,
+                160
+              ],
+              [
+                165,
+                200
+              ],
+              [
+                125,
+                200
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                165,
+                160
+              ],
+              [
+                205,
+                160
+              ],
+              [
+                205,
+                200
+              ],
+              [
+                165,
+                200
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                205,
+                160
+              ],
+              [
+                245,
+                160
+              ],
+              [
+                245,
+                200
+              ],
+              [
+                205,
+                200
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                245,
+                160
+              ],
+              [
+                285,
+                160
+              ],
+              [
+                285,
+                200
+              ],
+              [
+                245,
+                200
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                45,
+                200
+              ],
+              [
+                85,
+                200
+              ],
+              [
+                85,
+                240
+              ],
+              [
+                45,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                200
+              ],
+              [
+                125,
+                200
+              ],
+              [
+                125,
+                240
+              ],
+              [
+                85,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                125,
+                200
+              ],
+              [
+                165,
+                200
+              ],
+              [
+                165,
+                240
+              ],
+              [
+                125,
+                240
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                165,
+                200
+              ],
+              [
+                205,
+                200
+              ],
+              [
+                205,
+                240
+              ],
+              [
+                165,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                205,
+                200
+              ],
+              [
+                245,
+                200
+              ],
+              [
+                245,
+                240
+              ],
+              [
+                205,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                245,
+                200
+              ],
+              [
+                285,
+                200
+              ],
+              [
+                285,
+                240
+              ],
+              [
+                245,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                45,
+                240
+              ],
+              [
+                85,
+                240
+              ],
+              [
+                85,
+                280
+              ],
+              [
+                45,
+                280
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                240
+              ],
+              [
+                125,
+                240
+              ],
+              [
+                125,
+                280
+              ],
+              [
+                85,
+                280
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                125,
+                240
+              ],
+              [
+                165,
+                240
+              ],
+              [
+                165,
+                280
+              ],
+              [
+                125,
+                280
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                165,
+                240
+              ],
+              [
+                205,
+                240
+              ],
+              [
+                205,
+                280
+              ],
+              [
+                165,
+                280
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                205,
+                240
+              ],
+              [
+                245,
+                240
+              ],
+              [
+                245,
+                280
+              ],
+              [
+                205,
+                280
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                245,
+                240
+              ],
+              [
+                285,
+                240
+              ],
+              [
+                285,
+                280
+              ],
+              [
+                245,
+                280
+              ]
+            ],
+            "style": "off"
+          }
+        ],
+        "alt": "Tabela 36 wyników z zaznaczoną sumą 8"
+      },
+      "trap": "Policzenie $(4,4)$ dwa razy albo pominięcie par odwróconych.",
+      "verify": "Pola o tej samej sumie leżą na jednej ukośnej linii tabeli."
+    },
+    {
+      "id": "mp-kp-12",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "drzewa",
+      "question": "W urnie są $3$ kule białe i $2$ czarne. Losujemy kolejno bez zwracania dwie kule. Prawdopodobieństwo, że obie będą białe, jest równe",
+      "options": [
+        "$\\dfrac{9}{25}$",
+        "$\\dfrac{3}{10}$",
+        "$\\dfrac{6}{25}$",
+        "$\\dfrac{3}{5}$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "To wynik dla losowania **ze zwracaniem**: $\\frac35\\cdot\\frac35$.",
+        "2": "W drugim losowaniu są już tylko $4$ kule, a nie $5$.",
+        "3": "To prawdopodobieństwo tylko pierwszego losowania."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "wzor",
+        "3": "przypadek"
+      },
+      "hints": [
+        "Ile kul zostaje po pierwszym losowaniu?"
+      ],
+      "idea": "Po wyjęciu białej kuli zawartość urny się zmienia. Mnożymy prawdopodobieństwa wzdłuż gałęzi drzewa.",
+      "steps": [
+        {
+          "text": "Pierwsza biała: $\\dfrac35$.",
+          "why": "Trzy białe z pięciu kul."
+        },
+        {
+          "text": "Druga biała: $\\dfrac24$.",
+          "why": "Zostały dwie białe wśród czterech kul."
+        },
+        {
+          "text": "$\\dfrac35\\cdot\\dfrac24=\\dfrac{6}{20}=\\dfrac{3}{10}$",
+          "why": "Oba zdarzenia mają zajść jedno po drugim."
+        }
+      ],
+      "solution": "$\\dfrac{3}{10}$, odpowiedź B.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          480,
+          200
+        ],
+        "items": [
+          {
+            "line": [
+              240,
+              15,
+              90,
+              85
+            ]
+          },
+          {
+            "text": "3/5",
+            "at": [
+              143,
+              45
+            ]
+          },
+          {
+            "text": "biała",
+            "at": [
+              90,
+              98
+            ]
+          },
+          {
+            "line": [
+              90,
+              106,
+              40,
+              170
+            ]
+          },
+          {
+            "text": "2/4",
+            "at": [
+              47,
+              138
+            ]
+          },
+          {
+            "text": "biała",
+            "at": [
+              40,
+              184
+            ]
+          },
+          {
+            "line": [
+              90,
+              106,
+              140,
+              170
+            ]
+          },
+          {
+            "text": "2/4",
+            "at": [
+              133,
+              138
+            ]
+          },
+          {
+            "text": "czarna",
+            "at": [
+              140,
+              184
+            ]
+          },
+          {
+            "line": [
+              240,
+              15,
+              390,
+              85
+            ]
+          },
+          {
+            "text": "2/5",
+            "at": [
+              337,
+              45
+            ]
+          },
+          {
+            "text": "czarna",
+            "at": [
+              390,
+              98
+            ]
+          },
+          {
+            "line": [
+              390,
+              106,
+              340,
+              170
+            ]
+          },
+          {
+            "text": "3/4",
+            "at": [
+              347,
+              138
+            ]
+          },
+          {
+            "text": "biała",
+            "at": [
+              340,
+              184
+            ]
+          },
+          {
+            "line": [
+              390,
+              106,
+              440,
+              170
+            ]
+          },
+          {
+            "text": "1/4",
+            "at": [
+              433,
+              138
+            ]
+          },
+          {
+            "text": "czarna",
+            "at": [
+              440,
+              184
+            ]
+          }
+        ],
+        "alt": "Drzewo dla losowania dwóch kul bez zwracania"
+      },
+      "trap": "Niezmieniony mianownik w drugim losowaniu.",
+      "verify": "Pary: $5\\cdot 4=20$ wszystkich i $3\\cdot 2=6$ sprzyjających."
+    },
+    {
+      "id": "mp-kp-13",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "zliczanie",
+      "question": "Ile jest liczb trzycyfrowych o **różnych** cyfrach?",
+      "answer": [
+        "648"
+      ],
+      "answerDisplay": "$648$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "720",
+          "kind": "przypadek",
+          "text": "Dopuszczono zero na pierwszym miejscu ($10\\cdot 9\\cdot 8$)."
+        },
+        {
+          "value": "900",
+          "kind": "przypadek",
+          "text": "To wszystkie liczby trzycyfrowe, także z powtórzeniami."
+        },
+        {
+          "value": "504",
+          "kind": "przypadek",
+          "text": "Wykluczono zero zupełnie ($9\\cdot 8\\cdot 7$). Zero może stać w środku lub na końcu."
+        }
+      ],
+      "hints": [
+        "Zacznij od cyfry setek – ma najwięcej ograniczeń."
+      ],
+      "idea": "Wybieramy cyfry od miejsca z największym ograniczeniem. Potem każda następna musi być inna niż poprzednie.",
+      "steps": [
+        {
+          "text": "Setki: $9$ możliwości.",
+          "why": "Bez zera."
+        },
+        {
+          "text": "Dziesiątki: $9$ możliwości.",
+          "why": "Dochodzi zero, odpada cyfra setek."
+        },
+        {
+          "text": "Jedności: $8$ możliwości, razem $9\\cdot 9\\cdot 8=648$.",
+          "why": "Odpadają dwie użyte cyfry."
+        }
+      ],
+      "solution": "Odpowiedź: $648$.",
+      "trap": "Rozpoczęcie od cyfry jedności – wtedy nie wiadomo, czy zero zostało użyte.",
+      "verify": "Wszystkich trzycyfrowych jest $900$, z powtórzeniami $252$, a $900-252=648$."
+    },
+    {
+      "id": "mp-kp-14",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "zliczanie",
+      "question": "Każdej sytuacji przyporządkuj liczbę możliwości.",
+      "scoring": "perItem",
+      "left": [
+        "ustawienie $4$ osób w kolejce",
+        "trzykrotny rzut monetą (wyniki)",
+        "wybór przewodniczącego i zastępcy spośród $4$ osób"
+      ],
+      "right": [
+        "$8$",
+        "$12$",
+        "$24$",
+        "$6$"
+      ],
+      "answer": [
+        2,
+        0,
+        1
+      ],
+      "why": [
+        "$4\\cdot 3\\cdot 2\\cdot 1=24$ – każda następna osoba ma o jedno miejsce mniej.",
+        "$2\\cdot 2\\cdot 2=8$.",
+        "$4\\cdot 3=12$ – role są różne, więc kolejność ma znaczenie."
+      ],
+      "mistakes": {
+        "0": "$4\\cdot 3\\cdot 2\\cdot 1=24$ – każda następna osoba ma o jedno miejsce mniej.",
+        "1": "$2\\cdot 2\\cdot 2=8$.",
+        "2": "$4\\cdot 3=12$ – role są różne, więc kolejność ma znaczenie."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "2": "wzor"
+      },
+      "hints": [
+        "Rozpisz każdą sytuację na etapy."
+      ],
+      "idea": "We wszystkich trzech wystarczy reguła mnożenia. Różnią się tym, czy liczba możliwości maleje.",
+      "steps": [
+        {
+          "text": "Kolejka: $4\\cdot 3\\cdot 2\\cdot 1=24$.",
+          "why": "Osoba już ustawiona nie może stanąć drugi raz."
+        },
+        {
+          "text": "Moneta: $2\\cdot 2\\cdot 2=8$.",
+          "why": "Każdy rzut ma zawsze dwa wyniki."
+        },
+        {
+          "text": "Role: $4\\cdot 3=12$.",
+          "why": "Zastępcą nie może być przewodniczący."
+        }
+      ],
+      "solution": "1 – C, 2 – A, 3 – B.",
+      "trap": "Odpowiedź $6$: dla ról byłaby dobra, gdyby wybierano dwie osoby bez rozróżniania funkcji.",
+      "verify": "Trzy rzuty: OOO, OOR, ORO, ORR, ROO, ROR, RRO, RRR – osiem."
+    },
+    {
+      "id": "mp-kp-15",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "przeciwne",
+      "question": "Rzucamy trzy razy symetryczną monetą. Prawdopodobieństwo, że co najmniej raz wypadnie reszka, jest równe",
+      "options": [
+        "$\\dfrac{1}{8}$",
+        "$\\dfrac{3}{8}$",
+        "$\\dfrac{7}{8}$",
+        "$\\dfrac{1}{2}$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "To prawdopodobieństwo zdarzenia przeciwnego: samych orłów.",
+        "1": "To „dokładnie raz”. „Co najmniej raz” to także dwa i trzy razy.",
+        "3": "To wynik dla jednego rzutu."
+      },
+      "mistakeKinds": {
+        "0": "odczyt",
+        "1": "przypadek",
+        "3": "wzor"
+      },
+      "hints": [
+        "Łatwiej policzyć zdarzenie przeciwne."
+      ],
+      "idea": "„Co najmniej raz” obejmuje wiele przypadków, a zdarzenie przeciwne – „ani razu” – tylko jeden.",
+      "steps": [
+        {
+          "text": "Wszystkich wyników: $2\\cdot 2\\cdot 2=8$.",
+          "why": "Trzy rzuty po dwie możliwości."
+        },
+        {
+          "text": "„Ani razu reszka”: tylko OOO, czyli $\\dfrac18$.",
+          "why": "Zdarzenie przeciwne."
+        },
+        {
+          "text": "$1-\\dfrac18=\\dfrac78$",
+          "why": "Odejmujemy od całości."
+        }
+      ],
+      "solution": "$\\dfrac{7}{8}$, odpowiedź C.",
+      "trap": "Policzenie tylko „dokładnie raz”.",
+      "verify": "Dokładnie raz, dwa i trzy razy: $\\dfrac38+\\dfrac38+\\dfrac18=\\dfrac78$."
+    },
+    {
+      "id": "mp-kp-16",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "prawdopodobienstwo",
+      "question": "Ze zbioru $\\{1,2,3,4,5,6,7\\}$ losujemy kolejno ze zwracaniem dwie liczby. Oblicz prawdopodobieństwo, że iloczyn wylosowanych liczb będzie nieparzysty.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Podanie liczby wszystkich par ($49$) lub liczby par sprzyjających ($16$)."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie prawdopodobieństwa: $\\dfrac{16}{49}$."
+        }
+      ],
+      "noPoints": [
+        "Potraktowanie losowania jako „bez zwracania”.",
+        "Wynik większy od $1$."
+      ],
+      "final": [
+        "\\dfrac{16}{49}"
+      ],
+      "hints": [
+        "Kiedy iloczyn dwóch liczb jest nieparzysty?"
+      ],
+      "idea": "Jedna liczba parzysta wystarczy, żeby iloczyn był parzysty. Obie liczby muszą więc być nieparzyste.",
+      "steps": [
+        {
+          "text": "Wszystkich par: $7\\cdot 7=49$.",
+          "why": "Losujemy ze zwracaniem, więc za każdym razem jest siedem liczb."
+        },
+        {
+          "text": "Par liczb nieparzystych: $4\\cdot 4=16$.",
+          "why": "Nieparzyste to $1,3,5,7$."
+        },
+        {
+          "text": "$P(A)=\\dfrac{16}{49}$",
+          "why": "Sprzyjające przez wszystkie."
+        }
+      ],
+      "solution": "Odpowiedź: $\\dfrac{16}{49}$.",
+      "trap": "Uznanie, że wystarczy jedna liczba nieparzysta.",
+      "verify": "$\\dfrac47\\cdot\\dfrac47=\\dfrac{16}{49}$ – z drzewa wychodzi to samo."
+    },
+    {
+      "id": "mp-kp-17",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "zliczanie",
+      "question": "Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Pięć różnych książek można ustawić na półce na $120$ sposobów.",
+          "answer": true,
+          "why": "$5\\cdot 4\\cdot 3\\cdot 2\\cdot 1=120$."
+        },
+        {
+          "text": "Jeśli każda z $6$ osób przywita się z każdą inną uściskiem dłoni, to będzie $30$ uścisków.",
+          "answer": false,
+          "why": "$6\\cdot 5=30$ liczy każdy uścisk dwa razy. Jest ich $15$."
+        }
+      ],
+      "mistakes": {
+        "0": "$5\\cdot 4\\cdot 3\\cdot 2\\cdot 1=120$.",
+        "1": "$6\\cdot 5=30$ liczy każdy uścisk dwa razy. Jest ich $15$."
+      },
+      "mistakeKinds": {
+        "0": "rachunek",
+        "1": "przypadek"
+      },
+      "hints": [
+        "W uścisku biorą udział dwie osoby. Czy kolejność ma znaczenie?"
+      ],
+      "idea": "W pierwszym zdaniu kolejność ma znaczenie, w drugim nie: „Ania z Bartkiem” i „Bartek z Anią” to ten sam uścisk.",
+      "steps": [
+        {
+          "text": "$5\\cdot 4\\cdot 3\\cdot 2\\cdot 1=120$. Prawda.",
+          "why": "Na kolejne miejsca zostaje coraz mniej książek."
+        },
+        {
+          "text": "$\\dfrac{6\\cdot 5}{2}=15$. Fałsz.",
+          "why": "Dzielimy przez $2$, bo każdy uścisk policzono z obu stron."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Podwójne liczenie par.",
+      "verify": "Pierwsza osoba wita się z $5$, następna z $4$ nowymi: $5+4+3+2+1=15$."
+    },
+    {
+      "id": "mp-kp-18",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "zliczanie",
+      "question": "Ile jest liczb czterocyfrowych, w których zapisie występują wyłącznie cyfry $0$, $3$, $7$ i które są podzielne przez $10$? Cyfry mogą się powtarzać.",
+      "answer": [
+        "18"
+      ],
+      "answerDisplay": "$18$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "27",
+          "kind": "przypadek",
+          "text": "Dopuszczono zero na pierwszym miejscu ($3\\cdot 3\\cdot 3$)."
+        },
+        {
+          "value": "54",
+          "kind": "przypadek",
+          "text": "Nie uwzględniono podzielności przez $10$: ostatnia cyfra musi być zerem."
+        }
+      ],
+      "hints": [
+        "Podzielna przez $10$ znaczy: ostatnia cyfra to $0$."
+      ],
+      "idea": "Dwa miejsca mają ograniczenia: pierwsze (nie zero) i ostatnie (tylko zero). Od nich zaczynamy.",
+      "steps": [
+        {
+          "text": "Tysiące: $2$ możliwości ($3$ lub $7$), jedności: $1$ możliwość.",
+          "why": "Miejsca z warunkami."
+        },
+        {
+          "text": "Setki i dziesiątki: po $3$ możliwości.",
+          "why": "Cyfry mogą się powtarzać."
+        },
+        {
+          "text": "$2\\cdot 3\\cdot 3\\cdot 1=18$",
+          "why": "Reguła mnożenia."
+        }
+      ],
+      "solution": "Odpowiedź: $18$.",
+      "trap": "Zapomnienie o jednym z dwóch warunków.",
+      "verify": "Zaczynających się od $3$ jest $9$ i tyle samo od $7$."
+    },
+    {
+      "id": "mp-kp-19",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "drzewa",
+      "question": "W klasie jest $12$ dziewcząt i $8$ chłopców. Losujemy kolejno dwie różne osoby. Prawdopodobieństwo, że wylosujemy dziewczynę i chłopca (w dowolnej kolejności), jest równe",
+      "options": [
+        "$\\dfrac{24}{95}$",
+        "$\\dfrac{12}{25}$",
+        "$\\dfrac{14}{95}$",
+        "$\\dfrac{48}{95}$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Policzono tylko jedną kolejność: najpierw dziewczyna, potem chłopiec.",
+        "1": "To wynik dla losowania ze zwracaniem. Tu osoby są różne.",
+        "2": "To prawdopodobieństwo wylosowania dwóch chłopców."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "wzor",
+        "2": "odczyt"
+      },
+      "hints": [
+        "Są dwie gałęzie drzewa: DC i CD."
+      ],
+      "idea": "„W dowolnej kolejności” oznacza dwie różne drogi w drzewie. Prawdopodobieństwa dróg dodajemy.",
+      "steps": [
+        {
+          "text": "Wszystkich par: $20\\cdot 19=380$.",
+          "why": "Druga osoba jest inna niż pierwsza."
+        },
+        {
+          "text": "Sprzyjających: $12\\cdot 8+8\\cdot 12=192$.",
+          "why": "Dziewczyna–chłopiec albo chłopiec–dziewczyna."
+        },
+        {
+          "text": "$\\dfrac{192}{380}=\\dfrac{48}{95}$",
+          "why": "Skracamy przez $4$."
+        }
+      ],
+      "solution": "$\\dfrac{48}{95}$, odpowiedź D.",
+      "trap": "Pominięcie drugiej kolejności.",
+      "verify": "Pary tej samej płci: $12\\cdot 11+8\\cdot 7=188$, a $192+188=380$."
+    },
+    {
+      "id": "mp-kp-20",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "open",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "drzewa",
+      "question": "W pudełku jest $10$ żarówek, w tym $3$ wadliwe. Losujemy kolejno bez zwracania dwie żarówki. Oblicz prawdopodobieństwo, że obie są dobre, oraz prawdopodobieństwo, że dokładnie jedna jest wadliwa.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Poprawny model: drzewo z prawdopodobieństwami lub liczba wszystkich par $90$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie prawdopodobieństwa dwóch dobrych: $\\dfrac{7}{15}$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie prawdopodobieństwa dokładnie jednej wadliwej: $\\dfrac{7}{15}$."
+        }
+      ],
+      "noPoints": [
+        "Losowanie potraktowane jako „ze zwracaniem”.",
+        "Uwzględnienie tylko jednej gałęzi przy „dokładnie jedna”."
+      ],
+      "final": [
+        "\\dfrac{7}{15}",
+        "\\dfrac{7}{15}"
+      ],
+      "hints": [
+        "Narysuj drzewo z ułamkami na gałęziach."
+      ],
+      "idea": "Wzdłuż gałęzi mnożymy, a między gałęziami dodajemy. „Dokładnie jedna wadliwa” to dwie gałęzie.",
+      "steps": [
+        {
+          "text": "Obie dobre: $\\dfrac{7}{10}\\cdot\\dfrac69=\\dfrac{42}{90}=\\dfrac{7}{15}$.",
+          "why": "Po wyjęciu dobrej zostaje $6$ dobrych wśród $9$."
+        },
+        {
+          "text": "Dobra, potem wadliwa: $\\dfrac{7}{10}\\cdot\\dfrac39=\\dfrac{21}{90}$; wadliwa, potem dobra: $\\dfrac{3}{10}\\cdot\\dfrac79=\\dfrac{21}{90}$.",
+          "why": "Dwie różne kolejności."
+        },
+        {
+          "text": "Razem: $\\dfrac{42}{90}=\\dfrac{7}{15}$.",
+          "why": "Dodajemy obie gałęzie."
+        }
+      ],
+      "solution": "Obie dobre: $\\dfrac{7}{15}$, dokładnie jedna wadliwa: $\\dfrac{7}{15}$.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          480,
+          200
+        ],
+        "items": [
+          {
+            "line": [
+              240,
+              15,
+              90,
+              85
+            ]
+          },
+          {
+            "text": "7/10",
+            "at": [
+              143,
+              45
+            ]
+          },
+          {
+            "text": "dobra",
+            "at": [
+              90,
+              98
+            ]
+          },
+          {
+            "line": [
+              90,
+              106,
+              40,
+              170
+            ]
+          },
+          {
+            "text": "6/9",
+            "at": [
+              47,
+              138
+            ]
+          },
+          {
+            "text": "dobra",
+            "at": [
+              40,
+              184
+            ]
+          },
+          {
+            "line": [
+              90,
+              106,
+              140,
+              170
+            ]
+          },
+          {
+            "text": "3/9",
+            "at": [
+              133,
+              138
+            ]
+          },
+          {
+            "text": "wadliwa",
+            "at": [
+              140,
+              184
+            ]
+          },
+          {
+            "line": [
+              240,
+              15,
+              390,
+              85
+            ]
+          },
+          {
+            "text": "3/10",
+            "at": [
+              337,
+              45
+            ]
+          },
+          {
+            "text": "wadliwa",
+            "at": [
+              390,
+              98
+            ]
+          },
+          {
+            "line": [
+              390,
+              106,
+              340,
+              170
+            ]
+          },
+          {
+            "text": "7/9",
+            "at": [
+              347,
+              138
+            ]
+          },
+          {
+            "text": "dobra",
+            "at": [
+              340,
+              184
+            ]
+          },
+          {
+            "line": [
+              390,
+              106,
+              440,
+              170
+            ]
+          },
+          {
+            "text": "2/9",
+            "at": [
+              433,
+              138
+            ]
+          },
+          {
+            "text": "wadliwa",
+            "at": [
+              440,
+              184
+            ]
+          }
+        ],
+        "alt": "Drzewo dla losowania dwóch żarówek bez zwracania"
+      },
+      "trap": "Zapomnienie o drugiej kolejności.",
+      "verify": "Obie wadliwe: $\\dfrac{3}{10}\\cdot\\dfrac29=\\dfrac{6}{90}$, a $\\dfrac{42}{90}+\\dfrac{42}{90}+\\dfrac{6}{90}=1$."
+    },
+    {
+      "id": "mp-kp-21",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "zliczanie",
+      "question": "Flaga składa się z trzech poziomych pasów. Mamy $5$ kolorów, a sąsiednie pasy muszą być różne (kolor górny i dolny mogą być takie same). Różnych flag można zaprojektować",
+      "options": [
+        "$80$",
+        "$60$",
+        "$125$",
+        "$100$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Wymuszono trzy różne kolory. Skrajne pasy mogą być takie same.",
+        "2": "Pominięto warunek o sąsiednich pasach.",
+        "3": "Warunek uwzględniono tylko dla jednej pary pasów: $5\\cdot 5\\cdot 4$."
+      },
+      "mistakeKinds": {
+        "1": "przypadek",
+        "2": "przypadek",
+        "3": "przypadek"
+      },
+      "hints": [
+        "Od czego zależy wybór dolnego pasa?"
+      ],
+      "idea": "Kolorujemy od góry. Każdy następny pas musi się różnić tylko od pasa tuż nad nim.",
+      "steps": [
+        {
+          "text": "Górny: $5$ możliwości, środkowy: $4$.",
+          "why": "Środkowy musi być inny niż górny."
+        },
+        {
+          "text": "Dolny: $4$ możliwości, razem $5\\cdot 4\\cdot 4=80$.",
+          "why": "Dolny musi być inny niż środkowy, ale może być taki jak górny."
+        }
+      ],
+      "solution": "$80$, odpowiedź A.",
+      "trap": "Dopisanie warunku, którego nie ma w treści.",
+      "verify": "Flag z trzema różnymi kolorami jest $60$, a ze skrajnymi takimi samymi $5\\cdot 4=20$. Razem $80$."
+    },
+    {
+      "id": "mp-kp-03",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "short",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "przeciwne",
+      "question": "Rzucamy dwa razy symetryczną monetą. Oblicz prawdopodobieństwo, że co najmniej raz wypadnie orzeł. Wynik zapisz w postaci ułamka.",
+      "answer": [
+        "3/4"
+      ],
+      "answerDisplay": "$\\dfrac34$",
+      "inputHint": "np. 1/2",
+      "mistakes": [
+        {
+          "value": "1/2",
+          "kind": "przypadek",
+          "text": "„Co najmniej raz” to jeden **lub** dwa razy. Policz też wynik $OO$."
+        },
+        {
+          "value": "2/3",
+          "kind": "przypadek",
+          "text": "Wyniki $OR$ i $RO$ są różne – zbiór $\\Omega$ ma $4$ elementy, a nie $3$."
+        },
+        {
+          "value": "1/4",
+          "kind": "odczyt",
+          "text": "To prawdopodobieństwo zdarzenia przeciwnego ($RR$)."
+        }
+      ],
+      "hints": [
+        "Wypisz wszystkie wyniki: OO, OR, RO, RR.",
+        "Albo użyj zdarzenia przeciwnego: „ani razu orzeł”."
+      ],
+      "idea": "Wyników jest mało, więc można je wypisać. Szybciej: od całości odjąć jedyny niepasujący wynik.",
+      "steps": [
+        {
+          "text": "Wyniki: $OO,OR,RO,RR$ – cztery.",
+          "why": "Kolejność rzutów ma znaczenie."
+        },
+        {
+          "text": "Nie pasuje tylko $RR$, więc $P=1-\\dfrac14=\\dfrac34$.",
+          "why": "Zdarzenie przeciwne to „ani razu orzeł”."
+        }
+      ],
+      "solution": "Odpowiedź: $\\dfrac34$.",
+      "trap": "Uznanie $OR$ i $RO$ za jeden wynik.",
+      "verify": "Sprzyjają $OO$, $OR$, $RO$ – trzy z czterech."
+    },
+    {
+      "id": "mp-kp-22",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "open",
+      "difficulty": 3,
+      "points": 4,
+      "lesson": "prawdopodobienstwo",
+      "question": "Ze zbioru wszystkich liczb naturalnych dwucyfrowych losujemy jedną. Oblicz prawdopodobieństwo, że wylosowana liczba jest podzielna przez $4$ lub przez $6$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Podanie liczby wszystkich wyników: $90$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie liczby wielokrotności $4$ ($22$) i $6$ ($15$)."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie liczby wielokrotności $12$ ($8$) i uwzględnienie ich jeden raz."
+        },
+        {
+          "points": 1,
+          "text": "Wynik: $\\dfrac{29}{90}$."
+        }
+      ],
+      "noPoints": [
+        "Dodanie $22+15$ bez odjęcia części wspólnej.",
+        "Odjęcie wielokrotności $24$."
+      ],
+      "final": [
+        "\\dfrac{29}{90}"
+      ],
+      "hints": [
+        "Policz osobno liczby podzielne przez $4$ i przez $6$.",
+        "Które liczby policzono dwa razy?"
+      ],
+      "idea": "„Lub” oznacza, że wystarczy jeden warunek. Dodajemy obie grupy, ale liczby spełniające oba warunki odejmujemy, bo weszły do sumy dwa razy.",
+      "steps": [
+        {
+          "text": "Wszystkich liczb: $90$.",
+          "why": "Od $10$ do $99$."
+        },
+        {
+          "text": "Podzielne przez $4$: $12,16,\\ldots,96$, czyli $\\dfrac{96-12}{4}+1=22$.",
+          "why": "Ciąg arytmetyczny o różnicy $4$."
+        },
+        {
+          "text": "Podzielne przez $6$: $12,18,\\ldots,96$, czyli $\\dfrac{96-12}{6}+1=15$.",
+          "why": "Ciąg o różnicy $6$."
+        },
+        {
+          "text": "Podzielne przez obie (czyli przez $12$): $12,24,\\ldots,96$ – jest ich $8$.",
+          "why": "Najmniejsza wspólna wielokrotność $4$ i $6$ to $12$, a nie $24$."
+        },
+        {
+          "text": "$22+15-8=29$, więc $P(A)=\\dfrac{29}{90}$.",
+          "why": "Odejmujemy liczby policzone podwójnie."
+        }
+      ],
+      "solution": "Odpowiedź: $\\dfrac{29}{90}$.",
+      "trap": "Uznanie, że obie podzielności dają podzielność przez $24$.",
+      "verify": "Tylko przez $4$: $14$, tylko przez $6$: $7$, przez obie: $8$. Razem $14+7+8=29$."
+    },
+    {
+      "id": "mp-kp-23",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "open",
+      "difficulty": 3,
+      "points": 2,
+      "lesson": "zliczanie",
+      "question": "Wykaż, że liczb trzycyfrowych, w których zapisie występuje **co najmniej jedna** siódemka, jest $252$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie liczby liczb trzycyfrowych bez siódemki ($648$) albo poprawny podział na rozłączne przypadki."
+        },
+        {
+          "points": 1,
+          "text": "Pełne uzasadnienie wyniku $252$."
+        }
+      ],
+      "noPoints": [
+        "Zliczenie z powtórzeniami ($280$).",
+        "Wypisanie kilku przykładów bez pełnego rachunku."
+      ],
+      "final": [],
+      "hints": [
+        "Policz liczby bez siódemki."
+      ],
+      "idea": "„Co najmniej jedna” – sięgamy po zdarzenie przeciwne: wszystkie liczby minus te bez siódemki.",
+      "steps": [
+        {
+          "text": "Wszystkich liczb trzycyfrowych: $9\\cdot 10\\cdot 10=900$.",
+          "why": "Pierwsza cyfra nie jest zerem."
+        },
+        {
+          "text": "Bez siódemki: $8\\cdot 9\\cdot 9=648$.",
+          "why": "Pierwsza cyfra: bez $0$ i $7$. Pozostałe: bez $7$."
+        },
+        {
+          "text": "$900-648=252$, co kończy dowód.",
+          "why": "Każda liczba albo ma siódemkę, albo jej nie ma."
+        }
+      ],
+      "solution": "Odpowiedź: $900-648=252$.",
+      "trap": "Policzenie $1\\cdot 10\\cdot 10+9\\cdot 1\\cdot 10+9\\cdot 10\\cdot 1=280$. Liczby z dwiema siódemkami weszły tu kilka razy.",
+      "verify": "Dokładnie jedna siódemka: $81+72+72=225$, dwie: $9+9+8=26$, trzy: $1$. Razem $252$."
+    },
+    {
+      "id": "mp-kp-24",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "open",
+      "difficulty": 3,
+      "points": 3,
+      "lesson": "drzewa",
+      "question": "W urnie jest $n$ kul, w tym dokładnie $3$ białe. Losujemy kolejno bez zwracania dwie kule. Prawdopodobieństwo wylosowania dwóch kul białych jest równe $\\dfrac{1}{15}$. Oblicz $n$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie prawdopodobieństwa: $\\dfrac{6}{n(n-1)}$."
+        },
+        {
+          "points": 1,
+          "text": "Doprowadzenie do równania $n^{2}-n-90=0$ (lub $n(n-1)=90$)."
+        },
+        {
+          "points": 1,
+          "text": "Podanie $n=10$ i odrzucenie rozwiązania ujemnego."
+        }
+      ],
+      "noPoints": [
+        "Podanie obu rozwiązań jako odpowiedzi.",
+        "Odgadnięcie $n=10$ bez sprawdzenia i uzasadnienia."
+      ],
+      "final": [
+        "n=10"
+      ],
+      "hints": [
+        "Zapisz prawdopodobieństwo za pomocą $n$."
+      ],
+      "idea": "Budujemy zwykły model losowania, tylko liczba kul jest niewiadomą. Warunek z treści staje się równaniem kwadratowym.",
+      "steps": [
+        {
+          "text": "$P=\\dfrac3n\\cdot\\dfrac{2}{n-1}=\\dfrac{6}{n(n-1)}$",
+          "why": "Po wyjęciu białej zostają dwie białe wśród $n-1$ kul."
+        },
+        {
+          "text": "$\\dfrac{6}{n(n-1)}=\\dfrac{1}{15}$, więc $n(n-1)=90$.",
+          "why": "Mnożymy na krzyż."
+        },
+        {
+          "text": "$n^{2}-n-90=0$, więc $n=10$ lub $n=-9$.",
+          "why": "$\\Delta=1+360=361=19^{2}$."
+        },
+        {
+          "text": "$n=10$",
+          "why": "Liczba kul jest naturalna i nie mniejsza od $3$."
+        }
+      ],
+      "solution": "Odpowiedź: $n=10$.",
+      "trap": "Zapis $\\dfrac3n\\cdot\\dfrac3n$, czyli losowanie ze zwracaniem.",
+      "verify": "$\\dfrac{3}{10}\\cdot\\dfrac29=\\dfrac{6}{90}=\\dfrac{1}{15}$."
+    },
+    {
+      "id": "mp-kp-25",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "single",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "prawdopodobienstwo",
+      "question": "Rzucamy dwa razy symetryczną sześcienną kostką. Prawdopodobieństwo, że w drugim rzucie wypadnie **więcej** oczek niż w pierwszym, jest równe",
+      "options": [
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{5}{12}$",
+        "$\\dfrac{7}{12}$",
+        "$\\dfrac{5}{36}$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Zapomniano o remisach. Połowa byłaby, gdyby wyniki nie mogły się powtarzać.",
+        "2": "To „nie mniej”, razem z remisami.",
+        "3": "Policzono tylko jeden wiersz tabeli."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "2": "odczyt",
+        "3": "rachunek"
+      },
+      "hints": [
+        "Najpierw policz remisy."
+      ],
+      "idea": "Wykorzystujemy symetrię: „więcej w drugim” i „więcej w pierwszym” są tak samo prawdopodobne. Wystarczy odjąć remisy i podzielić na pół.",
+      "steps": [
+        {
+          "text": "Remisów jest $6$, więc wyników bez remisu: $36-6=30$.",
+          "why": "$(1,1),(2,2),\\ldots,(6,6)$."
+        },
+        {
+          "text": "Sprzyjających: $30:2=15$.",
+          "why": "Zamiana rzutów miejscami łączy wyniki w pary."
+        },
+        {
+          "text": "$\\dfrac{15}{36}=\\dfrac{5}{12}$",
+          "why": "Skracamy przez $3$."
+        }
+      ],
+      "solution": "$\\dfrac{5}{12}$, odpowiedź B.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          300,
+          290
+        ],
+        "items": [
+          {
+            "text": "I\\II",
+            "at": [
+              24,
+              24
+            ]
+          },
+          {
+            "text": "1",
+            "at": [
+              65,
+              24
+            ]
+          },
+          {
+            "text": "1",
+            "at": [
+              24,
+              65
+            ]
+          },
+          {
+            "text": "2",
+            "at": [
+              105,
+              24
+            ]
+          },
+          {
+            "text": "2",
+            "at": [
+              24,
+              105
+            ]
+          },
+          {
+            "text": "3",
+            "at": [
+              145,
+              24
+            ]
+          },
+          {
+            "text": "3",
+            "at": [
+              24,
+              145
+            ]
+          },
+          {
+            "text": "4",
+            "at": [
+              185,
+              24
+            ]
+          },
+          {
+            "text": "4",
+            "at": [
+              24,
+              185
+            ]
+          },
+          {
+            "text": "5",
+            "at": [
+              225,
+              24
+            ]
+          },
+          {
+            "text": "5",
+            "at": [
+              24,
+              225
+            ]
+          },
+          {
+            "text": "6",
+            "at": [
+              265,
+              24
+            ]
+          },
+          {
+            "text": "6",
+            "at": [
+              24,
+              265
+            ]
+          },
+          {
+            "poly": [
+              [
+                45,
+                40
+              ],
+              [
+                85,
+                40
+              ],
+              [
+                85,
+                80
+              ],
+              [
+                45,
+                80
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                40
+              ],
+              [
+                125,
+                40
+              ],
+              [
+                125,
+                80
+              ],
+              [
+                85,
+                80
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                125,
+                40
+              ],
+              [
+                165,
+                40
+              ],
+              [
+                165,
+                80
+              ],
+              [
+                125,
+                80
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                165,
+                40
+              ],
+              [
+                205,
+                40
+              ],
+              [
+                205,
+                80
+              ],
+              [
+                165,
+                80
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                205,
+                40
+              ],
+              [
+                245,
+                40
+              ],
+              [
+                245,
+                80
+              ],
+              [
+                205,
+                80
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                245,
+                40
+              ],
+              [
+                285,
+                40
+              ],
+              [
+                285,
+                80
+              ],
+              [
+                245,
+                80
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                45,
+                80
+              ],
+              [
+                85,
+                80
+              ],
+              [
+                85,
+                120
+              ],
+              [
+                45,
+                120
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                80
+              ],
+              [
+                125,
+                80
+              ],
+              [
+                125,
+                120
+              ],
+              [
+                85,
+                120
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                125,
+                80
+              ],
+              [
+                165,
+                80
+              ],
+              [
+                165,
+                120
+              ],
+              [
+                125,
+                120
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                165,
+                80
+              ],
+              [
+                205,
+                80
+              ],
+              [
+                205,
+                120
+              ],
+              [
+                165,
+                120
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                205,
+                80
+              ],
+              [
+                245,
+                80
+              ],
+              [
+                245,
+                120
+              ],
+              [
+                205,
+                120
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                245,
+                80
+              ],
+              [
+                285,
+                80
+              ],
+              [
+                285,
+                120
+              ],
+              [
+                245,
+                120
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                45,
+                120
+              ],
+              [
+                85,
+                120
+              ],
+              [
+                85,
+                160
+              ],
+              [
+                45,
+                160
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                120
+              ],
+              [
+                125,
+                120
+              ],
+              [
+                125,
+                160
+              ],
+              [
+                85,
+                160
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                125,
+                120
+              ],
+              [
+                165,
+                120
+              ],
+              [
+                165,
+                160
+              ],
+              [
+                125,
+                160
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                165,
+                120
+              ],
+              [
+                205,
+                120
+              ],
+              [
+                205,
+                160
+              ],
+              [
+                165,
+                160
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                205,
+                120
+              ],
+              [
+                245,
+                120
+              ],
+              [
+                245,
+                160
+              ],
+              [
+                205,
+                160
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                245,
+                120
+              ],
+              [
+                285,
+                120
+              ],
+              [
+                285,
+                160
+              ],
+              [
+                245,
+                160
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                45,
+                160
+              ],
+              [
+                85,
+                160
+              ],
+              [
+                85,
+                200
+              ],
+              [
+                45,
+                200
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                160
+              ],
+              [
+                125,
+                160
+              ],
+              [
+                125,
+                200
+              ],
+              [
+                85,
+                200
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                125,
+                160
+              ],
+              [
+                165,
+                160
+              ],
+              [
+                165,
+                200
+              ],
+              [
+                125,
+                200
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                165,
+                160
+              ],
+              [
+                205,
+                160
+              ],
+              [
+                205,
+                200
+              ],
+              [
+                165,
+                200
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                205,
+                160
+              ],
+              [
+                245,
+                160
+              ],
+              [
+                245,
+                200
+              ],
+              [
+                205,
+                200
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                245,
+                160
+              ],
+              [
+                285,
+                160
+              ],
+              [
+                285,
+                200
+              ],
+              [
+                245,
+                200
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                45,
+                200
+              ],
+              [
+                85,
+                200
+              ],
+              [
+                85,
+                240
+              ],
+              [
+                45,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                200
+              ],
+              [
+                125,
+                200
+              ],
+              [
+                125,
+                240
+              ],
+              [
+                85,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                125,
+                200
+              ],
+              [
+                165,
+                200
+              ],
+              [
+                165,
+                240
+              ],
+              [
+                125,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                165,
+                200
+              ],
+              [
+                205,
+                200
+              ],
+              [
+                205,
+                240
+              ],
+              [
+                165,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                205,
+                200
+              ],
+              [
+                245,
+                200
+              ],
+              [
+                245,
+                240
+              ],
+              [
+                205,
+                240
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                245,
+                200
+              ],
+              [
+                285,
+                200
+              ],
+              [
+                285,
+                240
+              ],
+              [
+                245,
+                240
+              ]
+            ],
+            "style": "on"
+          },
+          {
+            "poly": [
+              [
+                45,
+                240
+              ],
+              [
+                85,
+                240
+              ],
+              [
+                85,
+                280
+              ],
+              [
+                45,
+                280
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                85,
+                240
+              ],
+              [
+                125,
+                240
+              ],
+              [
+                125,
+                280
+              ],
+              [
+                85,
+                280
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                125,
+                240
+              ],
+              [
+                165,
+                240
+              ],
+              [
+                165,
+                280
+              ],
+              [
+                125,
+                280
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                165,
+                240
+              ],
+              [
+                205,
+                240
+              ],
+              [
+                205,
+                280
+              ],
+              [
+                165,
+                280
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                205,
+                240
+              ],
+              [
+                245,
+                240
+              ],
+              [
+                245,
+                280
+              ],
+              [
+                205,
+                280
+              ]
+            ],
+            "style": "off"
+          },
+          {
+            "poly": [
+              [
+                245,
+                240
+              ],
+              [
+                285,
+                240
+              ],
+              [
+                285,
+                280
+              ],
+              [
+                245,
+                280
+              ]
+            ],
+            "style": "off"
+          }
+        ],
+        "alt": "Tabela 36 wyników, zaznaczone pola, gdzie drugi rzut jest większy"
+      },
+      "trap": "Przeoczenie remisów.",
+      "verify": "Po kolei: $5+4+3+2+1+0=15$."
+    },
+    {
+      "id": "mp-kp-26",
+      "topic": "kombinatoryka-prawdopodobienstwo",
+      "type": "truefalse",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "prawdopodobienstwo",
+      "question": "Rzucamy dwa razy symetryczną sześcienną kostką. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Najbardziej prawdopodobną sumą oczek jest $7$.",
+          "answer": true,
+          "why": "Sumę $7$ daje aż sześć par, najwięcej ze wszystkich."
+        },
+        {
+          "text": "Suma $2$ i suma $3$ są jednakowo prawdopodobne.",
+          "answer": false,
+          "why": "Sumę $2$ daje jedna para, a sumę $3$ dwie: $(1,2)$ i $(2,1)$."
+        }
+      ],
+      "mistakes": {
+        "0": "Sumę $7$ daje aż sześć par, najwięcej ze wszystkich.",
+        "1": "Sumę $2$ daje jedna para, a sumę $3$ dwie: $(1,2)$ i $(2,1)$."
+      },
+      "mistakeKinds": {
+        "0": "przypadek",
+        "1": "przypadek"
+      },
+      "hints": [
+        "Wypisz pary dające każdą sumę."
+      ],
+      "idea": "Sumy nie są jednakowo możliwe. Jednakowo możliwe są **pary**, więc liczymy pary.",
+      "steps": [
+        {
+          "text": "Suma $7$: $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$ – sześć par. Każda inna suma ma ich mniej. Prawda.",
+          "why": "To najdłuższa przekątna tabeli wyników."
+        },
+        {
+          "text": "Suma $2$: jedna para, suma $3$: dwie. Fałsz.",
+          "why": "$\\dfrac{1}{36}$ i $\\dfrac{2}{36}$."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Przyjęcie, że $11$ możliwych sum jest jednakowo prawdopodobnych.",
+      "verify": "Liczby par dla sum od $2$ do $12$: $1,2,3,4,5,6,5,4,3,2,1$, razem $36$."
+    }
+  ]
+}

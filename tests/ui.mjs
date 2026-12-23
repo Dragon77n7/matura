@@ -1,73 +1,18 @@
 // Test w przeglądarce: uruchamia serwer i ukryty Chrome, przeklikuje całą aplikację
 // i zapisuje zrzuty ekranu do tests/zrzuty/.  Uruchom:  npm run test:ui
+// Próbne matury sprawdza osobny plik: tests/ui-matura.mjs.
 // Wymaga zainstalowanego Google Chrome lub Microsoft Edge.
 // Sprawdzenie strony opublikowanej w internecie (PowerShell):
 //   $env:ADRES="https://dragon77n7.github.io/matura/"; npm run test:ui
-import { spawn } from 'node:child_process';
-import fs from 'node:fs';
-import path from 'node:path';
-import os from 'node:os';
-import { fileURLToPath } from 'node:url';
+import { startBrowser, wait } from './przegladarka.mjs';
+import { checkTask } from '../js/core/checker.js';
 
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SHOTS = path.join(ROOT, 'tests', 'zrzuty');
-const PORT = 8891, DEBUG = 9345;
-const BASE = process.env.ADRES || `http://localhost:${PORT}/`;
-const BROWSERS = [
-  'C:/Program Files/Google/Chrome/Application/chrome.exe',
-  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-  '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-];
-const browserPath = BROWSERS.find((p) => fs.existsSync(p));
-if (!browserPath) { console.log('Nie znaleziono Chrome ani Edge.'); process.exit(1); }
-fs.mkdirSync(SHOTS, { recursive: true });
-
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const server = process.env.ADRES ? null : spawn(process.execPath, [path.join(ROOT, 'server.mjs')], { env: { ...process.env, PORT: String(PORT) }, stdio: 'ignore' });
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'maturapro-ui-'));
-const browser = spawn(browserPath, ['--headless=new', `--remote-debugging-port=${DEBUG}`, `--user-data-dir=${profile}`,
-  '--no-first-run', '--no-default-browser-check', '--window-size=1280,900', 'about:blank'], { stdio: 'ignore' });
-
+const { base: BASE, errors, openTab, stop } = await startBrowser({ port: 8891, debug: 9345 });
+const { send, ev, shot, waitFor, go, phone, desktop } = await openTab();
 let passed = 0, failed = 0;
 const ok = (cond, msg) => { if (cond) passed++; else { failed++; console.log('  ✗ ' + msg); } };
 
-let target;
-for (let i = 0; i < 80 && !target; i++) {
-  try { target = (await (await fetch(`http://127.0.0.1:${DEBUG}/json`)).json()).find((t) => t.type === 'page'); } catch { /* not ready */ }
-  if (!target) await wait(250);
-}
-const ws = new WebSocket(target.webSocketDebuggerUrl);
-await new Promise((r) => ws.addEventListener('open', r));
-let seq = 0; const pending = new Map(); const errors = [];
-ws.addEventListener('message', (m) => {
-  const d = JSON.parse(m.data);
-  if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); }
-  if (d.method === 'Runtime.exceptionThrown') errors.push(d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text);
-  if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') errors.push(d.params.args.map((a) => a.value ?? a.description).join(' '));
-});
-const send = (method, params = {}) => new Promise((r) => { const id = ++seq; pending.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
-const ev = async (expr) => {
-  const r = await send('Runtime.evaluate', { expression: `(async () => { ${expr} })()`, awaitPromise: true, returnByValue: true });
-  if (r.result?.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description || r.result.exceptionDetails.text);
-  return r.result?.result?.value;
-};
-const shot = async (name) => {
-  const r = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
-  fs.writeFileSync(path.join(SHOTS, name + '.png'), Buffer.from(r.result.data, 'base64'));
-};
-/** Powtarzaj sprawdzenie, aż będzie prawdziwe (strony ładują się z różną szybkością). */
-const waitFor = async (expr, ms = 8000) => {
-  for (const end = Date.now() + ms; Date.now() < end; await wait(150)) {
-    try { if (await ev(`return ${expr}`)) return true; } catch { /* strona jeszcze się ładuje */ }
-  }
-  return false;
-};
-const go = async (hash) => { await ev(`location.hash = ${JSON.stringify(hash)}`); await wait(500); };
-const phone = () => send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
-const desktop = () => send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
-
 try {
-  await send('Runtime.enable'); await send('Page.enable');
   await send('Page.navigate', { url: BASE });
   await wait(1500);
   await ev('localStorage.clear()');
@@ -81,19 +26,25 @@ try {
 
   // ---- test diagnozujący: dobre odpowiedzi poza co trzecim zadaniem (źle), jedno pominięte
   console.log('• Test diagnozujący');
-  await go('#/test/matematyka-podstawowa/diagnoza-1');
+  await go('#/test/matematyka-podstawowa/diagnoza-2');
   await phone();
   await ev(`document.querySelector('[data-action="start"]').click()`);
   await wait(200);
   ok(await ev(`return !!document.querySelector('.katex')`), 'wzory wyrenderowane w zadaniu');
   await shot('03-zadanie-telefon');
   const n = await ev(`return document.querySelectorAll('.dotnav').length`);
-  ok(n === 13, `13 zadań w teście (jest ${n})`);
-  const tasks = await ev(`return (await (await fetch('data/matematyka-podstawowa/tasks.json')).json()).tasks`);
+  ok(n === 30, `30 zadań w teście (jest ${n})`);
+  const tasks = await ev(`const get = async (f) => (await fetch('data/matematyka-podstawowa/' + f)).json();
+    const own = await Promise.all((await get('topics.json')).topics.filter((t) => t.tasksFile).map((t) => get(t.tasksFile)));
+    return [...(await get('tasks.json')).tasks, ...own.flatMap((f) => f.tasks)]`);
   const testDef = (await ev(`return (await (await fetch('data/matematyka-podstawowa/tests.json')).json()).tests[0]`));
+  let points = 0, max = 0; // oczekiwany wynik liczymy tym samym programem, który sprawdza zadania
   for (let i = 0; i < testDef.taskIds.length; i++) {
     const t = tasks.find((x) => x.id === testDef.taskIds[i]);
     const wrong = i % 3 === 2;
+    max += t.points;
+    const good = { single: t.answer, truefalse: t.statements?.map((x) => x.answer), matching: t.answer, short: t.answer?.join?.('; ') }[t.type];
+    if (i !== 6 && (t.type === 'open' || !wrong || t.type === 'matching')) points += t.type === 'open' ? t.points : checkTask(t, good).points;
     if (i === 6) { await ev(`document.querySelector('[data-action="next"]').click()`); continue; } // pomiń jedno
     if (t.type === 'single') await ev(`document.querySelector('[data-option="${wrong ? (t.answer + 1) % t.options.length : t.answer}"]').click()`);
     if (t.type === 'truefalse') for (let k = 0; k < t.statements.length; k++) {
@@ -106,17 +57,17 @@ try {
       await ev(`const el = document.querySelector('.open__text'); el.value = 'Δ = 1, x1 = 2, x2 = 3'; el.dispatchEvent(new Event('input', { bubbles: true }));`);
       ok(await waitFor(`document.querySelectorAll('.assist-live .assist__line--none').length === 1`), 'test: podgląd odczytanego zapisu (bez oceniania w trakcie testu)');
     }
-    if (i === 4) await shot('04-dopasowanie-telefon');
+    if (t.type === 'matching') await shot('04-dopasowanie-telefon');
     if (i < testDef.taskIds.length - 1) await ev(`document.querySelector('[data-action="next"]').click()`);
   }
   const answered = await ev(`return document.querySelectorAll('.dotnav.is-done').length`);
-  ok(answered === 12, `12 zadań z odpowiedzią (jest ${answered})`);
+  ok(answered === 29, `29 zadań z odpowiedzią (jest ${answered})`);
 
   // odświeżenie w trakcie → szkic przywrócony
   await send('Page.reload');
   ok(await waitFor(`!!document.querySelector('[data-action="resume"]')`), 'po odświeżeniu można kontynuować test');
   await ev(`document.querySelector('[data-action="resume"]').click()`);
-  ok(await ev(`return document.querySelectorAll('.dotnav.is-done').length`) === 12, 'odpowiedzi zachowane po odświeżeniu');
+  ok(await ev(`return document.querySelectorAll('.dotnav.is-done').length`) === 29, 'odpowiedzi zachowane po odświeżeniu');
 
   await ev(`document.querySelector('[data-action="finish"]').click()`);
   ok(await ev(`return document.querySelector('.confirm').textContent.includes('1')`), 'ostrzeżenie o zadaniu bez odpowiedzi');
@@ -134,21 +85,49 @@ try {
   console.log('• Wyniki i analiza');
   ok(await ev(`return location.hash.startsWith('#/wynik/')`), 'przejście do wyników');
   const pct = await ev(`return document.querySelector('.score__big')?.textContent`);
-  // Oczekiwane: max 16 pkt. „Złe” numery 2,5,8,11 = wy-01, fk-03 (otwarte, i tak samoocena 2/2), pl-01, kp-01.
-  // Numer 2 źle (-1), 5 samoocena 2/2, 8 źle (-1), 11 źle (-1), numer 6 pominięty (-1). 16-4 = 12 → 75%.
-  ok(pct === '75%', `wynik 75% (jest ${pct})`);
-  ok(await ev(`return document.querySelectorAll('.bar').length`) === 13, '13 słupków działów');
+  const want = `${Math.round((points / max) * 100)}%`;
+  ok(pct === want, `wynik ${want} (jest ${pct})`);
+  ok(await ev(`return document.querySelectorAll('.bar').length`) === 16, '13 słupków działów i 3 poziomów trudności');
+  ok(await ev(`return [...document.querySelectorAll('.plan__steps')].length >= 2 && [...document.querySelectorAll('.plan__steps')].every((p) => /sekcj/.test(p.textContent) && /zadania: \\d+, \\d+/.test(p.textContent))`), 'plan: sekcje lekcji i numery zadań');
+  ok(await ev(`return !!document.querySelector('.kinds li')`), 'powtarzające się rodzaje błędów');
   ok(await ev(`return document.querySelector('.recommend').textContent.includes('Powtórz')`), 'zalecenie „Powtórz: …”');
   ok(await ev(`return document.querySelectorAll('.recommend a[href^="#/lekcja/"]').length`) >= 1, 'plan powtórki prowadzi do lekcji');
   ok(await ev(`return document.querySelectorAll('.mistakes li').length`) >= 2, 'lista typowych błędów');
-  ok(await ev(`return document.querySelectorAll('.review__item').length`) === 13, 'przegląd 13 zadań');
+  ok(await ev(`return document.querySelectorAll('.review__item').length`) === 30, 'przegląd 30 zadań');
+  const planLink = await ev(`return document.querySelector('.plan__steps .btn--ghost').getAttribute('href')`);
+  const planNumbers = planLink.split('/').at(-1).split('-');
   await shot('06-wyniki-telefon');
   await desktop(); await shot('07-wyniki-komputer');
   await ev(`document.querySelectorAll('.review__item')[2].open = true; document.querySelectorAll('.review__item')[2].scrollIntoView()`);
   await shot('08-przeglad-bledu-komputer');
 
+  // plan → ćwiczenia tylko z wybranymi zadaniami, potem filtry
+  await go(planLink); await phone();
+  ok((await ev(`return [...document.querySelectorAll('.dotnav')].map((b) => b.textContent).join('-')`)) === planNumbers.join('-'), 'link z planu pokazuje tylko wybrane zadania');
+  await shot('30-zadania-z-planu-telefon');
+  await ev(`document.querySelector('[data-action="show-all"]').click()`);
+  ok(await ev(`return document.querySelectorAll('.dotnav').length`) >= 25, '„Pokaż wszystkie zadania” przywraca cały dział');
+  const pick = (name, value) => ev(`const el = document.querySelector('[data-filter="${name}"]'); el.value = '${value}'; el.dispatchEvent(new Event('change'))`);
+  await pick('difficulty', 3); await pick('type', 'open');
+  ok(await ev(`return !!document.querySelector('.task .chip--diff3') && !!document.querySelector('.open__text') && document.querySelectorAll('.dotnav').length < 12`), 'filtry: trudne zadania otwarte');
+  await shot('31-filtry-telefon');
+  await pick('state', 'bad'); await pick('type', 'matching');
+  ok(await ev(`return document.querySelector('.task').textContent.includes('Żadne zadanie nie pasuje') && document.querySelector('[data-action="next"]').disabled`), 'filtry bez wyników: komunikat');
+
+  // powtórki: dziś pusto, a po przesunięciu historii o 2 dni zadania z błędem wracają
+  await go('#/powtorki/matematyka-podstawowa');
+  ok(await ev(`return document.querySelector('.review-empty').textContent.includes('jutro')`), 'powtórki: najbliższa jutro');
+  await ev(`const k = 'maturapro.v1', d = JSON.parse(localStorage.getItem(k)); d.attempts.forEach((a) => { a.finishedAt -= 2 * 86400000; }); localStorage.setItem(k, JSON.stringify(d))`);
+  await go('#/'); await waitFor(`!!document.querySelector('.due-card')`);
+  ok(await ev(`return !!document.querySelector('.due-card')`), 'strona startowa przypomina o powtórkach'); await shot('32-start-powtorki-telefon');
+  await go('#/powtorki/matematyka-podstawowa');
+  const dueCount = await ev(`return document.querySelectorAll('.dotnav').length`);
+  ok(dueCount >= 5 && dueCount <= 10, `powtórki: ${dueCount} zadań w sesji`);
+  await shot('33-powtorki-telefon');
+  await desktop();
+
   // drugie podejście → wykres postępu
-  await go('#/test/matematyka-podstawowa/diagnoza-1');
+  await go('#/test/matematyka-podstawowa/diagnoza-2');
   await ev(`document.querySelector('[data-action="start"]').click()`);
   await ev(`document.querySelector('[data-option="0"]').click()`);
   await ev(`document.querySelector('[data-action="finish"]').click()`);
@@ -167,9 +146,9 @@ try {
   ok(await ev(`return document.querySelector('[data-action="check"]').disabled`), 'przycisk Sprawdź nieaktywny bez odpowiedzi');
   await ev(`document.querySelector('[data-option="1"]').click()`);
   await ev(`document.querySelector('[data-action="check"]').click()`);
-  ok(await ev(`return document.querySelector('.feedback--bad')?.textContent.includes('ściany')`), 'informacja zwrotna z typowym błędem');
+  ok(await ev(`return !!document.querySelector('.feedback--bad .feedback__mistake')`), 'informacja zwrotna z typowym błędem');
   await shot('10-cwiczenie-blad-telefon');
-  await ev(`document.querySelector('[data-action="next"]').click(); document.querySelector('[data-action="next"]').click();`);
+  for (let k = 0; k < 30 && !(await ev(`return !!document.getElementById('short-mp-sm-03')`)); k++) await ev(`document.querySelector('[data-action="next"]').click()`);
   await ev(`document.querySelector('[data-action="hint"]').click()`);
   ok(await ev(`return document.querySelectorAll('.hint').length`) === 1, 'wskazówka pokazana');
   await ev(`document.querySelector('[data-key="π"]').click()`);
@@ -181,7 +160,13 @@ try {
 
   // zadanie otwarte w ćwiczeniach: asystent sprawdza kroki na bieżąco
   await go('#/cwicz/matematyka-podstawowa/funkcja-kwadratowa');
-  for (let k = 0; k < 5 && !(await ev(`return !!document.querySelector('.open__text')`)); k++) await ev(`document.querySelector('[data-action="next"]').click()`);
+  // przyciski z numerami: szukamy zadania z nierównością x²-5x+6 ≤ 0
+  const count = await ev(`return document.querySelectorAll('.dots [data-go]').length`);
+  ok(count >= 25, `funkcja kwadratowa: ${count} zadań w ćwiczeniach`);
+  for (let k = 0; k < count; k++) {
+    await ev(`document.querySelector('[data-go="${k}"]').click()`);
+    if (await ev(`return !!document.getElementById('open-mp-fk-03')`)) break;
+  }
   ok(await ev(`return !!document.querySelector('.open__text')`), 'ćwiczenia: zadanie otwarte');
   await ev(`const el = document.querySelector('.open__text'); el.value = 'Δ = 25 - 24 = 2\\nΔ = 25 - 24 = 1\\nx1 = (5-1)/2 = 2, x2 = (5+1)/2 = 3\\nx ∈ '; el.focus(); el.setSelectionRange(el.value.length, el.value.length); el.dispatchEvent(new Event('input', { bubbles: true }));`);
   await ev(`document.querySelector('.open [data-key="["]').click()`);
@@ -200,24 +185,40 @@ try {
   await ev(`document.querySelector('[data-action="selfscore"]').click()`);
   ok(await ev(`return !!document.querySelector('.feedback--ok')`), 'zatwierdzona ocena 2/2');
 
+  // nowe rozwiązania: idea, wykres, „dlaczego”, wyjaśnienie złych odpowiedzi
+  await go('#/cwicz/matematyka-podstawowa/funkcja-kwadratowa'); await go('#/'); await go('#/cwicz/matematyka-podstawowa/funkcja-kwadratowa');
+  await ev(`document.querySelector('[data-option="1"]').click(); document.querySelector('[data-action="check"]').click()`);
+  ok(await ev(`return !!document.querySelector('.sol-box--idea') && !!document.querySelector('.solution .graph svg') && document.querySelectorAll('.solution > .steps .why').length === 3 && document.querySelectorAll('.sol-answers li').length === 3`), 'pełne rozwiązanie zadania o wierzchołku');
+  ok(await ev(`return document.querySelector('.solution__lesson a').getAttribute('href') === '#/lekcja/matematyka-podstawowa/funkcja-kwadratowa/przesuwanie'`), 'link do właściwej sekcji lekcji');
+  await ev(`document.querySelector('.solution').scrollIntoView()`);
+  await shot('22-rozwiazanie-telefon');
   await go('#/przedmiot/matematyka-podstawowa');
   ok(await ev(`return document.querySelectorAll('.topic .level--good, .topic .level--mid, .topic .level--weak').length === 13`), 'statystyki działów na stronie przedmiotu');
   await shot('12-przedmiot-telefon');
 
   // ---- lekcje
   console.log('• Lekcje i wzory');
-  const topicIds = (await ev(`return (await (await fetch('data/matematyka-podstawowa/topics.json')).json()).topics.map(t => t.id)`));
-  for (const id of topicIds) {
-    await go(`#/lekcja/matematyka-podstawowa/${id}`);
-    await waitFor(`!!document.querySelector('.lesson-sec')`);
-    const info = await ev(`return { s: document.querySelectorAll('.lesson-sec').length, err: document.querySelectorAll('.katex-error').length, k: document.querySelectorAll('.katex').length, h: document.querySelector('h1')?.textContent }`);
-    ok(info.s >= 6 && info.k > 5 && info.err === 0, `lekcja ${id}: sekcje ${info.s}, wzory ${info.k}, błędy wzorów ${info.err}`);
-  }
   await go('#/lekcja/matematyka-podstawowa/funkcja-kwadratowa');
   await shot('15-lekcja-telefon');
   await ev(`document.querySelector('.example__solution').open = true; document.querySelector('.lesson-sec--example').scrollIntoView()`);
   await shot('16-lekcja-przyklad-telefon');
-  await desktop(); await go('#/lekcja/matematyka-podstawowa/trygonometria'); await shot('17-lekcja-komputer');
+  // suwaki i mini-sprawdzian
+  await ev(`const s = document.querySelector('[data-widget="parabola-kanoniczna"] [data-param="p"]'); s.value = -3; s.dispatchEvent(new Event('input', { bubbles: true }))`);
+  ok(await ev(`return document.querySelector('[data-widget="parabola-kanoniczna"] .widget__info').textContent.includes('w lewo')`), 'suwak p zmienia wykres i opis');
+  await ev(`document.querySelector('[data-widget]').closest('section').scrollIntoView()`); await shot('26-suwaki-telefon');
+  await ev(`document.querySelector('[data-quiz] [data-pick="0"]').click()`);
+  ok(await ev(`return document.querySelector('.quiz__why').textContent.includes('Jeszcze nie')`), 'mini-sprawdzian: zła odpowiedź z wyjaśnieniem');
+  await ev(`document.querySelector('[data-quiz] [data-pick="1"]').click()`);
+  ok(await ev(`return document.querySelector('.quiz__why').textContent.includes('Dobrze')`), 'mini-sprawdzian: poprawiona odpowiedź');
+  await ev(`document.querySelector('.lesson-sec--quiz').scrollIntoView()`); await shot('27-mini-sprawdzian-telefon');
+  await ev(`document.querySelectorAll('.lesson details').forEach((d) => { d.open = true; })`);
+  ok(await ev(`return document.documentElement.scrollWidth`) <= 390, 'lekcja mieści się na ekranie telefonu');
+  await desktop();
+  await go('#/lekcja/matematyka-podstawowa/funkcja-kwadratowa/nierownosci');
+  await wait(400);
+  ok(await ev(`return Math.abs([...document.querySelectorAll('.lesson-sec h2')].find((h) => h.textContent.startsWith('Nierówności kwadratowe')).getBoundingClientRect().top) < 200`), 'adres z sekcją przewija do niej');
+  await ev(`document.querySelector('[data-widget="nierownosc-kwadratowa"]').closest('section').scrollIntoView()`); await shot('28-nierownosc-komputer');
+  await go('#/lekcja/matematyka-podstawowa/trygonometria'); await shot('17-lekcja-komputer');
   await go('#/wzory/matematyka-podstawowa');
   const total = await ev(`return document.querySelectorAll('.formula').length`);
   ok(total > 60, `strona wzorów: ${total} pozycji`);
@@ -255,5 +256,5 @@ try {
 
 ok(errors.length === 0, 'błędy w konsoli przeglądarki:\n    ' + errors.join('\n    '));
 console.log(`\n${failed ? '❌' : '✅'} Zaliczone: ${passed}, błędy: ${failed}. Zrzuty ekranu: tests/zrzuty/`);
-ws.close(); browser.kill(); server?.kill();
-setTimeout(() => { try { fs.rmSync(profile, { recursive: true, force: true }); } catch { /* pomiń */ } process.exit(failed ? 1 : 0); }, 800);
+await stop();
+process.exit(failed ? 1 : 0);

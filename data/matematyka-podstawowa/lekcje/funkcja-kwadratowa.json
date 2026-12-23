@@ -1,109 +1,1163 @@
 {
   "topic": "funkcja-kwadratowa",
   "title": "Funkcja kwadratowa",
-  "minutes": 35,
-  "intro": "Funkcja kwadratowa to jeden z najważniejszych działów matury – pojawia się w zadaniach zamkniętych, nierównościach i zadaniach optymalizacyjnych. Jej wykresem jest parabola, a wszystko kręci się wokół delty i wierzchołka.",
+  "minutes": 90,
+  "intro": "Ta lekcja nie zaczyna się od wzorów do wykucia. Najpierw zobaczysz, **skąd** bierze się kształt paraboli i dlaczego minus w nawiasie przesuwa ją w prawo. Potem delta, wierzchołek i nierówności okażą się różnymi sposobami patrzenia na ten sam rysunek. Lekcja jest długa – podziel ją na 2–3 podejścia.",
   "sections": [
     {
+      "type": "text",
+      "id": "ksztalt",
+      "title": "Skąd bierze się parabola?",
+      "body": "Zacznijmy od najprostszej funkcji z kwadratem: $y=x^{2}$. Policzmy kilka wartości.\n\n- Dla $x=0$ wychodzi $0$.\n- Dla $x=1$ i dla $x=-1$ wychodzi $1$.\n- Dla $x=2$ i dla $x=-2$ wychodzi $4$.\n- Dla $x=3$ i dla $x=-3$ wychodzi $9$.\n\nWidać dwie rzeczy, z których wynika prawie wszystko w tym dziale:\n\n- **Kwadrat nigdy nie jest ujemny.** Dlatego wykres ma najniższy punkt, a jest nim $(0,0)$ – **wierzchołek**.\n- **Liczby przeciwne mają ten sam kwadrat.** Dlatego lewa strona wykresu jest lustrzanym odbiciem prawej. Lustro to **oś symetrii** – pionowa prosta przechodząca przez wierzchołek.",
+      "graph": {
+        "x": [
+          -4,
+          4
+        ],
+        "y": [
+          -1,
+          7
+        ],
+        "curves": [
+          {
+            "f": "x^2"
+          }
+        ],
+        "vlines": [
+          {
+            "x": 0
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 0,
+            "label": "wierzchołek",
+            "pos": "se"
+          },
+          {
+            "x": -1,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": -2,
+            "y": 4,
+            "label": "(−2, 4)",
+            "pos": "w"
+          },
+          {
+            "x": 2,
+            "y": 4,
+            "label": "(2, 4)",
+            "pos": "e"
+          }
+        ],
+        "alt": "Parabola y = x² z zaznaczonymi symetrycznymi punktami"
+      },
+      "after": "Zauważ też, że wykres robi się coraz bardziej stromy: od $x=1$ do $x=2$ rośnie o $3$, a od $x=2$ do $x=3$ już o $5$. To dlatego parabola nie jest „literą V”."
+    },
+    {
       "type": "definition",
-      "title": "Definicja i postaci",
+      "title": "Funkcja kwadratowa",
       "term": "Funkcja kwadratowa",
-      "body": "Funkcja kwadratowa to $f(x)=ax^{2}+bx+c$, gdzie $a\\ne 0$. Jej wykresem jest **parabola**.\n\n- $a>0$ – ramiona skierowane **w górę** (parabola ma najniższy punkt),\n- $a<0$ – ramiona skierowane **w dół** (parabola ma najwyższy punkt),\n- $c$ – punkt przecięcia z osią $Oy$: $(0,c)$.\n\nTę samą funkcję można zapisać w trzech postaciach – każda pokazuje co innego."
+      "body": "To funkcja, którą można zapisać wzorem $f(x)=ax^{2}+bx+c$, gdzie $a\\ne 0$. Jej wykresem jest **parabola**.\n\n- $a>0$ – ramiona skierowane **w górę**, wierzchołek jest najniższym punktem,\n- $a<0$ – ramiona skierowane **w dół**, wierzchołek jest najwyższym punktem,\n- $c$ – miejsce przecięcia z osią $Oy$, czyli punkt $(0,c)$, bo $f(0)=c$.\n\nWarunek $a\\ne 0$ jest konieczny: bez wyrazu $x^{2}$ zostaje $bx+c$, a wykresem jest prosta."
+    },
+    {
+      "type": "text",
+      "id": "przesuwanie",
+      "title": "Dlaczego $(x-2)^{2}$ przesuwa wykres w prawo?",
+      "body": "Minus kojarzy się z ruchem w lewo, a tu wykres idzie **w prawo**. To najczęstsza pułapka w całym dziale, więc warto ją raz porządnie zrozumieć.\n\nPorównajmy dwie funkcje: $y=x^{2}$ i $y=(x-2)^{2}$. Zapytajmy obie o to samo: **kiedy osiągasz swoje najniższe miejsce, czyli $0$?**\n\n- $x^{2}=0$ dla $x=0$.\n- $(x-2)^{2}=0$ dla $x=2$, bo wtedy nawias jest zerem.\n\nDruga funkcja potrzebuje $x$ większego o $2$, żeby dostać w nawiasie to samo. I tak jest z **każdą** wartością: pierwsza osiąga $9$ dla $x=3$, druga – dopiero dla $x=5$, bo $5-2=3$. Każdy punkt wykresu pojawia się o $2$ dalej na osi, więc cała parabola przesuwa się o $2$ w prawo.\n\nZ liczbą **poza** nawiasem jest prościej: w $y=(x-2)^{2}+3$ do każdej wartości dodajemy $3$, więc każdy punkt idzie o $3$ w górę."
+    },
+    {
+      "type": "table",
+      "title": "Te same wartości, tylko o $2$ dalej",
+      "head": [
+        "$x$",
+        "$-1$",
+        "$0$",
+        "$1$",
+        "$2$",
+        "$3$",
+        "$4$",
+        "$5$"
+      ],
+      "rows": [
+        [
+          "$x^{2}$",
+          "$1$",
+          "$\\mathbf{0}$",
+          "$1$",
+          "$4$",
+          "$9$",
+          "$16$",
+          "$25$"
+        ],
+        [
+          "$(x-2)^{2}$",
+          "$9$",
+          "$4$",
+          "$1$",
+          "$\\mathbf{0}$",
+          "$1$",
+          "$4$",
+          "$9$"
+        ]
+      ],
+      "note": "W dolnym wierszu są te same liczby co w górnym, przesunięte o dwie kolumny w prawo."
+    },
+    {
+      "type": "widget",
+      "title": "Przesuń parabolę",
+      "widget": "parabola-kanoniczna",
+      "body": "Przerywana linia to $y=x^{2}$. Zmieniaj suwaki i sprawdź:\n\n- Ustaw $p=2$, a potem $p=-2$. Jaki znak pojawia się we wzorze?\n- Zmieniaj $q$ – parabola jeździ tylko w górę i w dół.\n- Ustaw $a=3$, potem $a=0{,}5$, a na końcu $a=-1$. Wierzchołek stoi w miejscu, zmienia się szerokość i kierunek ramion."
     },
     {
       "type": "formulas",
-      "title": "Postaci funkcji kwadratowej",
+      "title": "Postać kanoniczna",
       "items": [
-        { "name": "Postać ogólna", "formula": "f(x)=ax^{2}+bx+c", "note": "Widać przecięcie z osią $Oy$: $(0,c)$." },
-        { "name": "Postać kanoniczna", "formula": "f(x)=a(x-p)^{2}+q", "note": "Widać wierzchołek $W=(p,q)$." },
-        { "name": "Postać iloczynowa", "formula": "f(x)=a(x-x_1)(x-x_2)", "note": "Widać miejsca zerowe $x_1$, $x_2$ (istnieje tylko, gdy $\\Delta\\ge 0$)." }
-      ]
-    },
-    {
-      "type": "formulas",
-      "title": "Delta, pierwiastki i wierzchołek",
-      "items": [
-        { "name": "Wyróżnik (delta)", "formula": "\\Delta=b^{2}-4ac" },
-        { "name": "Pierwiastki dla Δ > 0", "formula": "x_1=\\dfrac{-b-\\sqrt{\\Delta}}{2a},\\qquad x_2=\\dfrac{-b+\\sqrt{\\Delta}}{2a}", "note": "Dwa miejsca zerowe." },
-        { "name": "Pierwiastek dla Δ = 0", "formula": "x_0=-\\dfrac{b}{2a}", "note": "Jedno miejsce zerowe (wierzchołek leży na osi $Ox$). Dla $\\Delta<0$ brak miejsc zerowych." },
-        { "name": "Wierzchołek paraboli", "formula": "W=(p,q),\\qquad p=-\\dfrac{b}{2a},\\qquad q=-\\dfrac{\\Delta}{4a}", "note": "Można też liczyć $q=f(p)$." },
-        { "name": "Wzory Viète'a", "formula": "x_1+x_2=-\\dfrac{b}{a},\\qquad x_1\\cdot x_2=\\dfrac{c}{a}", "note": "Gdy $\\Delta\\ge 0$." }
+        {
+          "name": "Postać kanoniczna",
+          "formula": "f(x)=a(x-p)^{2}+q",
+          "note": "Od razu widać wierzchołek $W=(p,q)$. We wzorze jest $x-p$, więc $(x-2)$ daje $p=2$, a $(x+2)=(x-(-2))$ daje $p=-2$."
+        },
+        {
+          "name": "Oś symetrii",
+          "formula": "x=p",
+          "note": "Pionowa prosta przechodząca przez wierzchołek."
+        }
       ]
     },
     {
       "type": "text",
-      "title": "Monotoniczność, zbiór wartości, najmniejsza i największa wartość",
-      "body": "Dla $a>0$: funkcja maleje w $(-\\infty,p]$, rośnie w $[p,+\\infty)$, zbiór wartości to $[q,+\\infty)$, a najmniejsza wartość to $q$.\n\nDla $a<0$: funkcja rośnie w $(-\\infty,p]$, maleje w $[p,+\\infty)$, zbiór wartości to $(-\\infty,q]$, a największa wartość to $q$.\n\n**W przedziale domkniętym** $[m,n]$ najmniejszą i największą wartość szukamy wśród liczb: $f(m)$, $f(n)$ oraz $f(p)$ – ale $f(p)$ tylko wtedy, gdy $p$ należy do przedziału."
+      "id": "wspolczynnik-a",
+      "title": "Za co odpowiada współczynnik $a$?",
+      "body": "Współczynnik $a$ mnoży wszystkie wartości kwadratu, czyli rozciąga wykres w pionie.\n\n- $y=3x^{2}$: każda wartość jest trzy razy większa niż dla $y=x^{2}$. Wykres szybciej ucieka w górę, więc wygląda na **węższy**.\n- $y=\\frac12x^{2}$: wartości są o połowę mniejsze, parabola jest **szersza**.\n- $y=-x^{2}$: wartości zmieniają znak, więc wykres odbija się względem osi $Ox$ i ramiona idą **w dół**.\n\nWierzchołek zostaje na miejscu, bo $a\\cdot 0=0$ dla każdego $a$.",
+      "graph": {
+        "x": [
+          -4,
+          4
+        ],
+        "y": [
+          -4,
+          5
+        ],
+        "curves": [
+          {
+            "f": "3x^2"
+          },
+          {
+            "f": "x^2",
+            "style": "ghost"
+          },
+          {
+            "f": "0.5x^2",
+            "style": "alt"
+          },
+          {
+            "f": "-x^2",
+            "style": "ghost"
+          }
+        ],
+        "caption": "Niebieska: 3x². Żółta: ½x². Przerywane: x² i −x².",
+        "alt": "Porównanie parabol o różnych współczynnikach a"
+      }
+    },
+    {
+      "type": "example",
+      "level": 1,
+      "title": "Przykład 1 – wierzchołek z postaci kanonicznej",
+      "problem": "Podaj wierzchołek paraboli $y=-3(x+4)^{2}+7$ i określ, czy funkcja ma wartość największą, czy najmniejszą.",
+      "idea": "Szukamy $x$, dla którego nawias jest zerem, a potem patrzymy na znak $a$.",
+      "steps": [
+        {
+          "text": "Nawias zeruje się, gdy $x+4=0$, czyli dla $x=-4$. Stąd $p=-4$.",
+          "why": "Można też zapisać $x+4=x-(-4)$ i porównać z $x-p$."
+        },
+        {
+          "text": "Dla $x=-4$ mamy $y=-3\\cdot 0+7=7$, więc $q=7$.",
+          "why": "Kwadrat znika i zostaje sama liczba stojąca na końcu."
+        },
+        {
+          "text": "$a=-3<0$, więc ramiona są w dół i $7$ to wartość największa.",
+          "why": "Od $7$ odejmujemy $3(x+4)^{2}$, czyli liczbę nieujemną. Wynik nie może przekroczyć $7$."
+        }
+      ],
+      "answer": "$W=(-4,7)$; funkcja ma wartość największą, równą $7$."
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Wierzchołek paraboli $y=(x+5)^{2}-1$ to",
+          "options": [
+            "$(5,-1)$",
+            "$(-5,-1)$",
+            "$(-5,1)$"
+          ],
+          "answer": 1,
+          "why": [
+            "Sprawdź, dla jakiego $x$ nawias $(x+5)$ jest równy $0$.",
+            "Nawias zeruje się dla $x=-5$, a na końcu stoi $-1$.",
+            "$p$ jest dobre, ale $q$ odczytujemy bez zmiany znaku: $-1$."
+          ]
+        },
+        {
+          "question": "Wykres $y=x^{2}$ przesunięto o $4$ w prawo. Nowy wzór to",
+          "options": [
+            "$y=x^{2}+4$",
+            "$y=(x+4)^{2}$",
+            "$y=(x-4)^{2}$"
+          ],
+          "answer": 2,
+          "why": [
+            "To przesunięcie w górę – liczba jest poza nawiasem.",
+            "Ten nawias zeruje się dla $x=-4$, czyli wykres poszedł w lewo.",
+            "Wierzchołek jest teraz dla $x=4$, a tam zeruje się nawias $(x-4)$."
+          ]
+        },
+        {
+          "question": "Która parabola jest najszersza?",
+          "options": [
+            "$y=\\frac14x^{2}$",
+            "$y=2x^{2}$",
+            "$y=-5x^{2}$"
+          ],
+          "answer": 0,
+          "why": [
+            "Im $a$ bliższe zera, tym wolniej rosną wartości i tym szersza parabola.",
+            "Tu wartości rosną dwa razy szybciej niż w $x^{2}$ – parabola jest węższa.",
+            "Minus odwraca ramiona, a piątka mocno zwęża parabolę."
+          ]
+        }
+      ]
     },
     {
       "type": "text",
-      "title": "Nierówności kwadratowe",
-      "body": "Schemat:\n- Przenieś wszystko na jedną stronę ($\\ldots>0$, $\\ldots\\le 0$ itp.).\n- Znajdź miejsca zerowe (delta).\n- Narysuj **szkic paraboli**: zaznacz miejsca zerowe na osi i ramiona zgodnie ze znakiem $a$.\n- Odczytaj, gdzie parabola jest nad osią ($>0$) albo pod osią ($<0$).\n\nDla $a>0$ i dwóch pierwiastków: $f(x)<0$ **między** pierwiastkami, $f(x)>0$ **na zewnątrz**."
+      "id": "postac-ogolna",
+      "title": "Skąd wziął się wzór $p=-\\dfrac{b}{2a}$?",
+      "body": "W postaci ogólnej $ax^{2}+bx+c$ wierzchołka nie widać. Można go jednak znaleźć samą symetrią, bez pamiętania wzoru.\n\nWeźmy $f(x)=x^{2}-6x+5$. Szukamy dwóch argumentów, dla których funkcja ma **tę samą wartość** – wierzchołek będzie w połowie między nimi. Najłatwiej o wartość $c$, czyli $5$:\n\n$$x^{2}-6x+5=5$$\n\nPiątki się znoszą i zostaje $x^{2}-6x=0$, czyli $x(x-6)=0$. Mamy $x=0$ oraz $x=6$. Połowa drogi to $3$, więc $p=3$.\n\nTeraz to samo na literach: $ax^{2}+bx+c=c$ daje $x(ax+b)=0$, czyli $x=0$ lub $x=-\\dfrac{b}{a}$. Środek między tymi liczbami to połowa z $-\\dfrac{b}{a}$, a więc\n\n$$p=-\\dfrac{b}{2a}$$\n\nStąd bierze się i minus, i dwójka w mianowniku. Drugą współrzędną liczymy najprościej: $q=f(p)$, bo wierzchołek leży na wykresie.",
+      "graph": {
+        "x": [
+          -2,
+          8
+        ],
+        "y": [
+          -5,
+          8
+        ],
+        "curves": [
+          {
+            "f": "x^2-6x+5"
+          }
+        ],
+        "vlines": [
+          {
+            "x": 3,
+            "label": "x = 3"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 5,
+            "label": "(0, 5)",
+            "pos": "w"
+          },
+          {
+            "x": 6,
+            "y": 5,
+            "label": "(6, 5)",
+            "pos": "e"
+          },
+          {
+            "x": 3,
+            "y": -4,
+            "label": "W",
+            "pos": "e"
+          }
+        ],
+        "caption": "Dwa punkty na tej samej wysokości, wierzchołek dokładnie w połowie.",
+        "alt": "Parabola z punktami (0, 5) i (6, 5) oraz osią symetrii x = 3"
+      }
+    },
+    {
+      "type": "text",
+      "title": "Dopełnianie do kwadratu – przejście do postaci kanonicznej",
+      "body": "Drugi sposób polega na „ulepieniu” kwadratu nawiasu. Dla $x^{2}-6x+5$:\n\n- Bierzemy połowę liczby przy $x$: połowa z $-6$ to $-3$. Kwadrat będzie postaci $(x-3)^{2}$.\n- Rozwijamy go: $(x-3)^{2}=x^{2}-6x+9$. Pierwsze dwa wyrazy się zgadzają, ale mamy $9$ zamiast $5$.\n- Odejmujemy nadmiar: $x^{2}-6x+5=(x-3)^{2}-9+5=(x-3)^{2}-4$.\n\nWierzchołek to $(3,-4)$ – dokładnie tak, jak wyszło z symetrii."
+    },
+    {
+      "type": "widget",
+      "title": "Zmieniaj $a$, $b$ i $c$",
+      "widget": "parabola-ogolna",
+      "body": "Spróbuj odpowiedzieć, zanim ruszysz suwakiem:\n\n- Co stanie się z wykresem po zwiększeniu $c$ o $1$? Czy zmieni się $p$?\n- Ustaw $a=1$, $b=-2$ i znajdź takie $c$, żeby delta była równa $0$. Gdzie leży wtedy wierzchołek?\n- Ustaw $a=0$. Dlaczego definicja tego zabrania?"
+    },
+    {
+      "type": "formulas",
+      "title": "Postać ogólna i wierzchołek",
+      "items": [
+        {
+          "name": "Postać ogólna",
+          "formula": "f(x)=ax^{2}+bx+c",
+          "note": "Widać przecięcie z osią $Oy$: $(0,c)$."
+        },
+        {
+          "name": "Wierzchołek paraboli",
+          "formula": "W=(p,q),\\qquad p=-\\dfrac{b}{2a},\\qquad q=f(p)=-\\dfrac{\\Delta}{4a}",
+          "note": "$q$ najwygodniej policzyć jako $f(p)$ – jeden wzór mniej do zapamiętania."
+        }
+      ]
     },
     {
       "type": "example",
-      "title": "Przykład 1 – trzy postaci",
-      "problem": "Zapisz $f(x)=2x^{2}-8x+6$ w postaci kanonicznej i iloczynowej.",
+      "level": 1,
+      "title": "Przykład 2 – wierzchołek z postaci ogólnej",
+      "problem": "Wyznacz wierzchołek paraboli $f(x)=2x^{2}-8x+3$ i zapisz funkcję w postaci kanonicznej.",
+      "idea": "Liczymy $p$ ze wzoru, a $q$ jako wartość funkcji. Współczynnik $a$ przepisujemy.",
       "steps": [
-        "$p=-\\dfrac{-8}{2\\cdot 2}=2$, $q=f(2)=8-16+6=-2$. Postać kanoniczna: $f(x)=2(x-2)^{2}-2$.",
-        "$\\Delta=64-48=16$, $\\sqrt{\\Delta}=4$.",
-        "$x_1=\\dfrac{8-4}{4}=1$, $x_2=\\dfrac{8+4}{4}=3$. Postać iloczynowa: $f(x)=2(x-1)(x-3)$."
+        {
+          "text": "$a=2$, $b=-8$, więc $p=-\\dfrac{-8}{2\\cdot 2}=\\dfrac{8}{4}=2$.",
+          "why": "Dwa minusy dają plus. Wypisanie współczynników ze znakami chroni przed pomyłką."
+        },
+        {
+          "text": "$q=f(2)=2\\cdot 4-8\\cdot 2+3=8-16+3=-5$.",
+          "why": "Wierzchołek leży na wykresie, więc wystarczy podstawić $x=2$."
+        },
+        {
+          "text": "Postać kanoniczna: $f(x)=2(x-2)^{2}-5$.",
+          "why": "Współczynnik $a$ jest taki sam we wszystkich postaciach, bo to on decyduje o kształcie paraboli."
+        },
+        {
+          "text": "Sprawdzenie: $2(x^{2}-4x+4)-5=2x^{2}-8x+8-5=2x^{2}-8x+3$.",
+          "why": "Rozwinięcie powinno odtworzyć wzór z treści. To najpewniejszy test."
+        }
       ],
-      "answer": "$f(x)=2(x-2)^{2}-2=2(x-1)(x-3)$"
+      "answer": "$W=(2,-5)$, $f(x)=2(x-2)^{2}-5$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Pierwsza współrzędna wierzchołka paraboli $y=x^{2}+10x+1$ to",
+          "options": [
+            "$5$",
+            "$-5$",
+            "$-10$"
+          ],
+          "answer": 1,
+          "why": [
+            "Zgubiony minus: $p=-\\frac{b}{2a}=-\\frac{10}{2}$.",
+            "$p=-\\frac{10}{2\\cdot 1}=-5$.",
+            "Zabrakło dwójki w mianowniku: $p=-\\frac{b}{2a}$."
+          ]
+        },
+        {
+          "question": "Wykres $y=3x^{2}-7x-2$ przecina oś $Oy$ w punkcie",
+          "options": [
+            "$(0,-2)$",
+            "$(-2,0)$",
+            "$(0,3)$"
+          ],
+          "answer": 0,
+          "why": [
+            "Dla $x=0$ zostaje samo $c=-2$.",
+            "Ten punkt leży na osi $Ox$. Na osi $Oy$ zerem jest pierwsza współrzędna.",
+            "$3$ to współczynnik $a$ – mówi o kształcie, a nie o przecięciu z osią."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "miejsca-zerowe",
+      "title": "Miejsca zerowe i delta – skąd ten wzór?",
+      "body": "Miejsce zerowe to argument, dla którego $f(x)=0$, czyli punkt wspólny paraboli z osią $Ox$.\n\nRozwiążmy $x^{2}-6x+5=0$ **bez delty**, korzystając z postaci kanonicznej:\n\n$$(x-3)^{2}-4=0$$\n\n$$(x-3)^{2}=4$$\n\nLiczba, której kwadrat jest równy $4$, to $2$ albo $-2$. Zatem $x-3=2$ lub $x-3=-2$, czyli $x=5$ lub $x=1$.\n\nZauważ: oba rozwiązania to $3$ (oś symetrii) **plus lub minus** $2$. Dokładnie to mówi wzór z deltą:\n\n$$x=-\\dfrac{b}{2a}\\pm\\dfrac{\\sqrt{\\Delta}}{2a}$$\n\nPierwszy składnik to oś symetrii, a drugi – odległość od niej do miejsc zerowych. Delta to po prostu wynik takiego samego rachunku wykonanego raz na literach, żeby nie powtarzać go za każdym razem."
+    },
+    {
+      "type": "text",
+      "title": "Co mówi znak delty?",
+      "body": "We wzorze jest $\\sqrt{\\Delta}$, więc wszystko zależy od tego, czy ten pierwiastek istnieje:\n\n- $\\Delta>0$ – odległość od osi jest dodatnia: **dwa** miejsca zerowe po obu stronach osi symetrii,\n- $\\Delta=0$ – odległość jest równa $0$: **jedno** miejsce zerowe, wierzchołek leży na osi $Ox$,\n- $\\Delta<0$ – pierwiastek z liczby ujemnej nie istnieje: **brak** miejsc zerowych, cała parabola jest nad osią albo pod osią.",
+      "graph": {
+        "x": [
+          -1,
+          7
+        ],
+        "y": [
+          -5,
+          8
+        ],
+        "curves": [
+          {
+            "f": "x^2-6x+5"
+          },
+          {
+            "f": "x^2-6x+9",
+            "style": "alt"
+          },
+          {
+            "f": "x^2-6x+12",
+            "style": "ghost"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "caption": "Niebieska: Δ > 0. Żółta: Δ = 0. Przerywana: Δ < 0.",
+        "alt": "Trzy parabole: z dwoma, jednym i bez miejsc zerowych"
+      }
+    },
+    {
+      "type": "text",
+      "id": "postac-iloczynowa",
+      "title": "Postać iloczynowa",
+      "body": "Jeśli znamy miejsca zerowe, wzór można zapisać jako iloczyn. Dla $x^{2}-6x+5$ miejsca zerowe to $1$ i $5$, więc\n\n$$x^{2}-6x+5=(x-1)(x-5)$$\n\nDlaczego to działa? Iloczyn jest równy zero **tylko wtedy**, gdy któryś czynnik jest zerem. Nawias $(x-1)$ „pilnuje” jedynki, a $(x-5)$ – piątki.\n\nDziała to też w drugą stronę: jeśli wzór jest już iloczynem, **nie wymnażaj go i nie licz delty**. Miejsca zerowe odczytasz od razu."
+    },
+    {
+      "type": "formulas",
+      "title": "Delta i miejsca zerowe",
+      "items": [
+        {
+          "name": "Wyróżnik (delta)",
+          "formula": "\\Delta=b^{2}-4ac",
+          "note": "Liczby ujemne podstawiaj w nawiasach."
+        },
+        {
+          "name": "Miejsca zerowe dla Δ > 0",
+          "formula": "x_1=\\dfrac{-b-\\sqrt{\\Delta}}{2a},\\qquad x_2=\\dfrac{-b+\\sqrt{\\Delta}}{2a}"
+        },
+        {
+          "name": "Miejsce zerowe dla Δ = 0",
+          "formula": "x_0=-\\dfrac{b}{2a}",
+          "note": "Dla $\\Delta<0$ miejsc zerowych nie ma."
+        },
+        {
+          "name": "Postać iloczynowa",
+          "formula": "f(x)=a(x-x_1)(x-x_2)",
+          "note": "Istnieje tylko dla $\\Delta\\ge 0$. Dla $\\Delta=0$: $f(x)=a(x-x_0)^{2}$."
+        },
+        {
+          "name": "Wzory Viète'a (dodatkowo)",
+          "formula": "x_1+x_2=-\\dfrac{b}{a},\\qquad x_1\\cdot x_2=\\dfrac{c}{a}",
+          "note": "Materiał poziomu rozszerzonego. Na podstawie nie jest wymagany, ale przydaje się do szybkiego sprawdzenia pierwiastków."
+        }
+      ]
     },
     {
       "type": "example",
-      "title": "Przykład 2 – nierówność kwadratowa",
-      "problem": "Rozwiąż nierówność $-x^{2}+x+6>0$.",
+      "level": 1,
+      "title": "Przykład 3 – miejsca zerowe bez delty",
+      "problem": "Wyznacz miejsca zerowe funkcji $f(x)=3x^{2}-12x$ oraz $g(x)=x^{2}-16$.",
+      "idea": "Gdy brakuje jednego z wyrazów, delta jest zbędna: wystarczy wyłączyć $x$ albo użyć wzoru skróconego mnożenia.",
       "steps": [
-        "Mnożymy przez $-1$ i odwracamy zwrot: $x^{2}-x-6<0$.",
-        "$\\Delta=1+24=25$, $x_1=\\dfrac{1-5}{2}=-2$, $x_2=\\dfrac{1+5}{2}=3$.",
-        "Parabola $x^{2}-x-6$ ma ramiona w górę, więc jest pod osią między pierwiastkami."
+        {
+          "text": "$3x^{2}-12x=3x(x-4)$, więc $x=0$ lub $x=4$.",
+          "why": "Brak wyrazu wolnego oznacza, że $x$ jest w każdym składniku i można go wyłączyć przed nawias."
+        },
+        {
+          "text": "$x^{2}-16=(x-4)(x+4)$, więc $x=4$ lub $x=-4$.",
+          "why": "Różnica kwadratów: $a^{2}-b^{2}=(a-b)(a+b)$. Uwaga: z $x^{2}=16$ wynikają **dwa** rozwiązania, nie jedno."
+        }
       ],
-      "answer": "$x\\in(-2,3)$"
+      "answer": "$f$: $0$ i $4$; $g$: $-4$ i $4$."
     },
     {
       "type": "example",
-      "title": "Przykład 3 – wartości w przedziale",
+      "level": 2,
+      "title": "Przykład 4 – trzy postaci jednej funkcji",
+      "problem": "Zapisz $f(x)=-x^{2}+2x+8$ w postaci kanonicznej i iloczynowej.",
+      "idea": "Delta da miejsca zerowe, a ich średnia – oś symetrii.",
+      "graph": {
+        "x": [
+          -4,
+          6
+        ],
+        "y": [
+          -4,
+          10
+        ],
+        "curves": [
+          {
+            "f": "-x^2+2x+8"
+          }
+        ],
+        "points": [
+          {
+            "x": -2,
+            "y": 0,
+            "label": "−2",
+            "pos": "nw"
+          },
+          {
+            "x": 4,
+            "y": 0,
+            "label": "4",
+            "pos": "ne"
+          },
+          {
+            "x": 1,
+            "y": 9,
+            "label": "(1, 9)",
+            "pos": "ne"
+          },
+          {
+            "x": 0,
+            "y": 8,
+            "label": "(0, 8)",
+            "pos": "w"
+          }
+        ],
+        "alt": "Parabola z miejscami zerowymi −2 i 4 i wierzchołkiem (1, 9)"
+      },
+      "steps": [
+        {
+          "text": "$\\Delta=2^{2}-4\\cdot(-1)\\cdot 8=4+32=36$, $\\sqrt{\\Delta}=6$.",
+          "why": "$a$ i $c$ mają różne znaki, więc $-4ac$ jest dodatnie i delta musi być dodatnia."
+        },
+        {
+          "text": "$x_1=\\dfrac{-2-6}{-2}=4$, $x_2=\\dfrac{-2+6}{-2}=-2$.",
+          "why": "Mianownik to $2a=-2$. Liczba ujemna podzielona przez ujemną jest dodatnia."
+        },
+        {
+          "text": "Postać iloczynowa: $f(x)=-(x-4)(x+2)$.",
+          "why": "Minus na początku to $a=-1$. Bez niego ramiona byłyby w górę i powstałaby inna funkcja."
+        },
+        {
+          "text": "$p=\\dfrac{4+(-2)}{2}=1$, $q=f(1)=-1+2+8=9$. Postać kanoniczna: $f(x)=-(x-1)^{2}+9$.",
+          "why": "Wierzchołek jest w połowie między miejscami zerowymi."
+        }
+      ],
+      "answer": "$f(x)=-(x-1)^{2}+9=-(x-4)(x+2)$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Ile miejsc zerowych ma funkcja $f(x)=x^{2}+x+3$?",
+          "options": [
+            "dwa",
+            "jedno",
+            "żadnego"
+          ],
+          "answer": 2,
+          "why": [
+            "Policz deltę: $1-12=-11$.",
+            "Jedno byłoby dla $\\Delta=0$, a tu $\\Delta=1-12=-11$.",
+            "$\\Delta=1-12=-11<0$: cała parabola leży nad osią $Ox$."
+          ]
+        },
+        {
+          "question": "Miejsca zerowe funkcji $f(x)=-2(x+3)(x-6)$ to",
+          "options": [
+            "$-3$ i $6$",
+            "$3$ i $-6$",
+            "$-2$, $-3$ i $6$"
+          ],
+          "answer": 0,
+          "why": [
+            "$x+3=0$ daje $-3$, a $x-6=0$ daje $6$.",
+            "Znaki są odwrócone. Podstaw $x=3$: $-2\\cdot 6\\cdot(-3)=36\\ne 0$.",
+            "$-2$ to współczynnik $a$. Parabola nie może mieć trzech miejsc zerowych."
+          ]
+        },
+        {
+          "question": "Która równość jest prawdziwa dla $\\Delta$ funkcji $y=x^{2}-4x-1$?",
+          "options": [
+            "$\\Delta=16-4=12$",
+            "$\\Delta=-16+4=-12$",
+            "$\\Delta=16+4=20$"
+          ],
+          "answer": 2,
+          "why": [
+            "Zgubiony minus przy $c=-1$: $-4\\cdot 1\\cdot(-1)=+4$.",
+            "$(-4)^{2}$ to $16$, a nie $-16$.",
+            "$(-4)^{2}-4\\cdot 1\\cdot(-1)=16+4=20$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "symetria",
+      "title": "Symetria – najszybsze narzędzie w tym dziale",
+      "body": "Wiele zadań maturalnych da się rozwiązać bez delty, samą symetrią paraboli:\n\n- **Znasz miejsca zerowe?** Wierzchołek jest w połowie: $p=\\dfrac{x_1+x_2}{2}$.\n- **Wiesz, że $f(m)=f(n)$?** Oś symetrii też jest w połowie: $p=\\dfrac{m+n}{2}$.\n- **Znasz jedno miejsce zerowe i oś?** Drugie leży po drugiej stronie osi, w tej samej odległości.\n\nPrzykład: oś symetrii to $x=4$, a jedno miejsce zerowe to $1$. Odległość wynosi $3$, więc drugie miejsce zerowe to $4+3=7$."
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Miejsca zerowe funkcji kwadratowej to $-3$ i $5$. Osią symetrii wykresu jest prosta",
+          "options": [
+            "$x=1$",
+            "$x=4$",
+            "$x=2$"
+          ],
+          "answer": 0,
+          "why": [
+            "$\\frac{-3+5}{2}=1$.",
+            "$4$ to połowa **odległości** między miejscami zerowymi. Szukamy środka: $\\frac{-3+5}{2}$.",
+            "$2$ to suma $-3+5$. Trzeba ją jeszcze podzielić przez $2$."
+          ]
+        },
+        {
+          "question": "Parabola ma oś symetrii $x=2$ i $f(-1)=10$. Wtedy na pewno",
+          "options": [
+            "$f(1)=10$",
+            "$f(5)=10$",
+            "$f(3)=10$"
+          ],
+          "answer": 1,
+          "why": [
+            "$1$ jest odległe od osi o $1$, a $-1$ o $3$. To nie są punkty symetryczne.",
+            "$-1$ leży $3$ jednostki na lewo od osi, a $5$ – $3$ jednostki na prawo.",
+            "$3$ jest odległe od osi tylko o $1$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "wartosci",
+      "title": "Monotoniczność, zbiór wartości, największa i najmniejsza wartość",
+      "body": "Idź wzrokiem po paraboli **od lewej do prawej**.\n\n- Dla $a>0$ najpierw schodzisz w dół, a od wierzchołka wspinasz się w górę. Funkcja maleje w $(-\\infty,p]$ i rośnie w $[p,+\\infty)$. Najmniejsza wartość to $q$, a zbiór wartości to $[q,+\\infty)$.\n- Dla $a<0$ jest odwrotnie: rośnie w $(-\\infty,p]$, maleje w $[p,+\\infty)$. Największa wartość to $q$, zbiór wartości to $(-\\infty,q]$.\n\nPilnuj różnicy: przedziały monotoniczności odczytujemy z osi $Ox$ (kończą się na $p$), a zbiór wartości z osi $Oy$ (kończy się na $q$).\n\n**A jeśli interesuje nas tylko przedział $[m,n]$?** Wtedy oglądamy kawałek paraboli. Najwyższy i najniższy punkt takiego kawałka może być tylko w trzech miejscach: na lewym końcu, na prawym końcu albo w wierzchołku – **o ile wierzchołek leży w tym przedziale**.",
+      "graph": {
+        "x": [
+          -1,
+          7
+        ],
+        "y": [
+          -5,
+          6
+        ],
+        "curves": [
+          {
+            "f": "x^2-6x+5",
+            "from": 2,
+            "to": 6
+          },
+          {
+            "f": "x^2-6x+5",
+            "style": "ghost"
+          }
+        ],
+        "points": [
+          {
+            "x": 2,
+            "y": -3,
+            "label": "f(2) = −3",
+            "pos": "w"
+          },
+          {
+            "x": 3,
+            "y": -4,
+            "label": "W",
+            "pos": "s"
+          },
+          {
+            "x": 6,
+            "y": 5,
+            "label": "f(6) = 5",
+            "pos": "w"
+          }
+        ],
+        "caption": "W przedziale [2, 6] najmniejsza wartość to −4 (wierzchołek), a największa to 5 (prawy koniec).",
+        "alt": "Fragment paraboli nad przedziałem od 2 do 6"
+      }
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 5 – wartości w przedziale",
       "problem": "Wyznacz najmniejszą i największą wartość funkcji $f(x)=x^{2}-4x+1$ w przedziale $[3,5]$.",
+      "idea": "Najpierw sprawdzamy, czy wierzchołek w ogóle należy do przedziału.",
+      "graph": {
+        "x": [
+          -1,
+          6
+        ],
+        "y": [
+          -4,
+          8
+        ],
+        "curves": [
+          {
+            "f": "x^2-4x+1",
+            "from": 3,
+            "to": 5
+          },
+          {
+            "f": "x^2-4x+1",
+            "style": "ghost"
+          }
+        ],
+        "points": [
+          {
+            "x": 3,
+            "y": -2,
+            "label": "(3, −2)",
+            "pos": "e"
+          },
+          {
+            "x": 5,
+            "y": 6,
+            "label": "(5, 6)",
+            "pos": "w"
+          },
+          {
+            "x": 2,
+            "y": -3,
+            "label": "W",
+            "pos": "s",
+            "open": true
+          }
+        ],
+        "alt": "Fragment paraboli od 3 do 5, wierzchołek poza przedziałem"
+      },
       "steps": [
-        "$p=-\\dfrac{-4}{2}=2$ – **nie należy** do przedziału $[3,5]$, więc liczymy tylko końce.",
-        "$f(3)=9-12+1=-2$, $f(5)=25-20+1=6$."
+        {
+          "text": "$p=-\\dfrac{-4}{2}=2$. Liczba $2$ **nie należy** do $[3,5]$.",
+          "why": "Wierzchołek jest poza oglądanym fragmentem, więc wartości $q$ nie bierzemy pod uwagę."
+        },
+        {
+          "text": "$f(3)=9-12+1=-2$, $f(5)=25-20+1=6$.",
+          "why": "Bez wierzchołka zostają tylko dwa kandydaty – końce przedziału."
+        },
+        {
+          "text": "Najmniejsza wartość to $-2$, największa to $6$.",
+          "why": "Zgadza się to z rysunkiem: na prawo od wierzchołka funkcja rośnie."
+        }
       ],
       "answer": "Najmniejsza wartość $-2$, największa $6$."
     },
     {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Zbiór wartości funkcji $f(x)=-(x-3)^{2}+2$ to",
+          "options": [
+            "$(-\\infty,2]$",
+            "$[2,+\\infty)$",
+            "$(-\\infty,3]$"
+          ],
+          "answer": 0,
+          "why": [
+            "Ramiona w dół, najwyższy punkt na wysokości $2$.",
+            "Tak byłoby dla ramion w górę. Tutaj $a=-1$.",
+            "$3$ to $p$. Zbiór wartości kończy się na $q$."
+          ]
+        },
+        {
+          "question": "Funkcja $f(x)=(x+1)^{2}-4$ jest rosnąca w przedziale",
+          "options": [
+            "$[1,+\\infty)$",
+            "$[-4,+\\infty)$",
+            "$[-1,+\\infty)$ – i jest to najdłuższy taki przedział"
+          ],
+          "answer": 2,
+          "why": [
+            "Tam też rośnie, ale to nie cały przedział. Wierzchołek jest dla $x=-1$, więc funkcja rośnie już od $-1$.",
+            "$-4$ to $q$ – koniec zbioru wartości, a nie przedziału monotoniczności.",
+            "Ramiona w górę, wierzchołek dla $x=-1$: od tego miejsca funkcja rośnie."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "nierownosci",
+      "title": "Nierówności kwadratowe – to pytanie o rysunek",
+      "body": "Nierówność $x^{2}-x-6<0$ pyta: **dla jakich $x$ parabola leży pod osią $Ox$?** Nie ma tu nic do „wyliczania” poza miejscami zerowymi – resztę widać.\n\nSchemat zawsze jest ten sam:\n\n- Przenieś wszystko na jedną stronę, żeby po drugiej było $0$.\n- Znajdź miejsca zerowe.\n- Naszkicuj parabolę: oś, miejsca zerowe, ramiona zgodne ze znakiem $a$. Dokładność nie jest potrzebna.\n- Odczytaj część osi, nad którą (lub pod którą) biegnie wykres.\n- Zdecyduj o końcach: $\\le$ i $\\ge$ dopuszczają zero, więc nawias kwadratowy; $<$ i $>$ nie dopuszczają, więc okrągły.\n\n**A gdy delta jest ujemna?** Parabola nie przecina osi, więc cała leży po jednej stronie. Wtedy odpowiedzią jest zbiór wszystkich liczb rzeczywistych albo zbiór pusty – decyduje znak $a$."
+    },
+    {
+      "type": "widget",
+      "title": "Zobacz rozwiązanie na osi",
+      "widget": "nierownosc-kwadratowa",
+      "body": "Zielony kolor to zbiór rozwiązań. Zmieniaj kierunek ramion i znak nierówności. Zanim spojrzysz na wynik, przewiduj: **środek czy zewnętrze?**"
+    },
+    {
       "type": "example",
-      "title": "Przykład 4 – optymalizacja",
-      "problem": "Obwód prostokąta wynosi $20$ cm. Jakie wymiary ma prostokąt o największym polu?",
+      "level": 1,
+      "title": "Przykład 6 – nierówność krok po kroku",
+      "problem": "Rozwiąż nierówność $x^{2}-x-6\\ge 0$.",
+      "idea": "Szukamy tych $x$, dla których parabola jest nad osią lub na niej.",
+      "graph": {
+        "x": [
+          -5,
+          6
+        ],
+        "y": [
+          -7,
+          7
+        ],
+        "curves": [
+          {
+            "f": "x^2-x-6"
+          }
+        ],
+        "ranges": [
+          {
+            "to": -2,
+            "closedRight": true
+          },
+          {
+            "from": 3,
+            "closedLeft": true
+          }
+        ],
+        "alt": "Parabola nad osią dla x ≤ −2 oraz x ≥ 3"
+      },
       "steps": [
-        "Boki: $x$ i $10-x$ (bo połowa obwodu to $10$), gdzie $0<x<10$.",
-        "Pole: $P(x)=x(10-x)=-x^{2}+10x$ – parabola z ramionami w dół.",
-        "Maksimum w wierzchołku: $p=-\\dfrac{10}{-2}=5$, $P(5)=25$."
+        {
+          "text": "$\\Delta=1+24=25$, $x_1=\\dfrac{1-5}{2}=-2$, $x_2=\\dfrac{1+5}{2}=3$.",
+          "why": "Tylko w miejscach zerowych wykres może przejść na drugą stronę osi."
+        },
+        {
+          "text": "Szkic: $a=1>0$, ramiona w górę. Nad osią są części na lewo od $-2$ i na prawo od $3$.",
+          "why": "Pod osią jest tylko „dołek” między miejscami zerowymi."
+        },
+        {
+          "text": "Znak $\\ge$ dopuszcza zero, więc $-2$ i $3$ należą do rozwiązania.",
+          "why": "Dla tych liczb lewa strona jest równa dokładnie $0$, a $0\\ge 0$ to prawda."
+        }
       ],
-      "answer": "Kwadrat $5\\times 5$ cm, pole $25\\ \\text{cm}^{2}$."
+      "answer": "$x\\in(-\\infty,-2]\\cup[3,+\\infty)$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Rozwiązaniem nierówności $(x-1)(x-4)<0$ jest",
+          "options": [
+            "$(-\\infty,1)\\cup(4,+\\infty)$",
+            "$(1,4)$",
+            "$[1,4]$"
+          ],
+          "answer": 1,
+          "why": [
+            "Tam parabola z ramionami w górę jest nad osią. Szukamy części pod osią.",
+            "Ramiona w górę, pod osią jest środek, a nierówność ostra daje nawiasy okrągłe.",
+            "Końce odpadają: dla $x=1$ iloczyn jest równy $0$, a nie mniejszy od $0$."
+          ]
+        },
+        {
+          "question": "Rozwiązaniem nierówności $x^{2}+4>0$ jest",
+          "options": [
+            "zbiór wszystkich liczb rzeczywistych",
+            "zbiór pusty",
+            "$(-2,2)$"
+          ],
+          "answer": 0,
+          "why": [
+            "Kwadrat jest nieujemny, więc $x^{2}+4\\ge 4>0$ dla każdego $x$.",
+            "Podstaw $x=0$: $4>0$ to prawda, więc rozwiązania istnieją.",
+            "To skojarzenie z $x^{2}-4$. Tutaj jest plus i miejsc zerowych nie ma."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "wzor-funkcji",
+      "title": "Wyznaczanie wzoru: wybierz postać, która pasuje do danych",
+      "body": "Dobry wybór postaci oszczędza większość rachunków. Patrz, co jest dane:\n\n- **wierzchołek** i punkt – postać kanoniczna $a(x-p)^{2}+q$, brakuje tylko $a$,\n- **miejsca zerowe** i punkt – postać iloczynowa $a(x-x_1)(x-x_2)$, brakuje tylko $a$,\n- **przecięcie z osią $Oy$** – od razu znasz $c$ w postaci ogólnej.\n\nBrakujące $a$ zawsze wyznaczasz tak samo: podstaw współrzędne znanego punktu i rozwiąż proste równanie."
+    },
+    {
+      "type": "example",
+      "level": 2,
+      "title": "Przykład 7 – wzór z miejsc zerowych",
+      "problem": "Funkcja kwadratowa ma miejsca zerowe $-2$ i $4$, a jej wykres przecina oś $Oy$ w punkcie $(0,4)$. Wyznacz jej wzór w postaci ogólnej.",
+      "idea": "Miejsca zerowe podpowiadają postać iloczynową, a punkt $(0,4)$ posłuży do wyznaczenia $a$.",
+      "graph": {
+        "x": [
+          -4,
+          6
+        ],
+        "y": [
+          -3,
+          6
+        ],
+        "curves": [
+          {
+            "f": "-0.5x^2+x+4"
+          }
+        ],
+        "points": [
+          {
+            "x": -2,
+            "y": 0,
+            "label": "−2",
+            "pos": "nw"
+          },
+          {
+            "x": 4,
+            "y": 0,
+            "label": "4",
+            "pos": "ne"
+          },
+          {
+            "x": 0,
+            "y": 4,
+            "label": "(0, 4)",
+            "pos": "w"
+          }
+        ],
+        "alt": "Parabola przez punkty (−2, 0), (0, 4), (4, 0)"
+      },
+      "steps": [
+        {
+          "text": "$f(x)=a(x+2)(x-4)$.",
+          "why": "Nawiasy muszą się zerować dla $-2$ i dla $4$."
+        },
+        {
+          "text": "$f(0)=4$, więc $a(0+2)(0-4)=4$, czyli $-8a=4$ i $a=-\\dfrac{1}{2}$.",
+          "why": "Punkt $(0,4)$ leży na wykresie, więc jego współrzędne spełniają wzór."
+        },
+        {
+          "text": "$f(x)=-\\dfrac{1}{2}(x^{2}-2x-8)=-\\dfrac{1}{2}x^{2}+x+4$.",
+          "why": "Najpierw wymnażamy nawiasy, dopiero potem mnożymy każdy wyraz przez $-\\frac12$."
+        }
+      ],
+      "answer": "$f(x)=-\\dfrac{1}{2}x^{2}+x+4$"
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Dany jest wierzchołek $(2,-3)$ i punkt $(0,1)$. Od czego najlepiej zacząć?",
+          "options": [
+            "$f(x)=a(x-2)^{2}-3$",
+            "$f(x)=ax^{2}+bx+c$",
+            "$f(x)=a(x-2)(x+3)$"
+          ],
+          "answer": 0,
+          "why": [
+            "Wierzchołek daje od razu $p$ i $q$, zostaje jedna niewiadoma.",
+            "Można, ale są tu trzy niewiadome zamiast jednej – to najdłuższa droga.",
+            "To postać dla miejsc zerowych $2$ i $-3$, a tych nie znamy."
+          ]
+        },
+        {
+          "question": "Ile jest równe $a$, jeśli $f(x)=a(x-2)^{2}-3$ i $f(0)=1$?",
+          "options": [
+            "$a=-1$",
+            "$a=1$",
+            "$a=2$"
+          ],
+          "answer": 1,
+          "why": [
+            "$(0-2)^{2}=4$, liczba dodatnia: $4a-3=1$.",
+            "$4a-3=1$, więc $4a=4$ i $a=1$.",
+            "$(0-2)^{2}$ to $4$, a nie $2$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "optymalizacja",
+      "title": "Optymalizacja – po co komu wierzchołek",
+      "body": "„Jakie wymiary dadzą największe pole?”, „przy jakiej cenie zysk będzie największy?” – to pytania o wierzchołek paraboli, tylko ukryte w tekście.\n\n- **Oznacz** niewiadomą i napisz pełnym zdaniem, co oznacza.\n- **Znajdź związek** między wielkościami (obwód, długość siatki, podobieństwo) i wyznacz jedną przez drugą.\n- **Zapisz** badaną wielkość jako funkcję **jednej** zmiennej.\n- **Ustal, jakie wartości** zmiennej mają sens (długości dodatnie itp.).\n- **Znajdź wierzchołek** i sprawdź, czy należy do dozwolonego zakresu.\n- **Odpowiedz na pytanie** z treści – często trzeba podać coś więcej niż samo $x$.\n\nDlaczego pojawia się funkcja kwadratowa? Bo pole czy przychód to **iloczyn** dwóch wielkości, z których jedna rośnie, gdy druga maleje. Iloczyn dwóch wyrażeń liniowych daje $x^{2}$."
+    },
+    {
+      "type": "example",
+      "level": 3,
+      "title": "Przykład 8 – największe pole",
+      "problem": "Z drutu o długości $60$ cm zrobiono ramkę w kształcie prostokąta podzielonego na pół dodatkowym drutem równoległym do krótszego boku. Jakie wymiary powinna mieć ramka, żeby obejmowała największe pole?",
+      "idea": "Drut zużywamy na $2$ boki poziome i $3$ pionowe (dwa boki i przegroda). To daje związek między wymiarami.",
+      "graph": {
+        "kind": "figure",
+        "box": [
+          320,
+          190
+        ],
+        "items": [
+          {
+            "poly": [
+              [
+                60,
+                20
+              ],
+              [
+                260,
+                20
+              ],
+              [
+                260,
+                150
+              ],
+              [
+                60,
+                150
+              ]
+            ]
+          },
+          {
+            "line": [
+              160,
+              20,
+              160,
+              150
+            ]
+          },
+          {
+            "text": "x",
+            "at": [
+              44,
+              90
+            ]
+          },
+          {
+            "text": "x",
+            "at": [
+              174,
+              90
+            ]
+          },
+          {
+            "text": "y",
+            "at": [
+              160,
+              176
+            ]
+          }
+        ],
+        "alt": "Prostokąt podzielony na pół pionową przegrodą"
+      },
+      "steps": [
+        {
+          "text": "Niech $x$ – długość boku pionowego (i przegrody), $y$ – bok poziomy. Wtedy $3x+2y=60$.",
+          "why": "Przegroda też zużywa drut. Rysunek pozwala policzyć wszystkie odcinki."
+        },
+        {
+          "text": "$y=\\dfrac{60-3x}{2}=30-\\dfrac{3}{2}x$, gdzie $0<x<20$.",
+          "why": "Dla $x\\ge 20$ na boki poziome nie zostałoby drutu."
+        },
+        {
+          "text": "$P(x)=x\\left(30-\\dfrac{3}{2}x\\right)=-\\dfrac{3}{2}x^{2}+30x$.",
+          "why": "Pole zależy już od jednej zmiennej, a $a<0$ gwarantuje, że wierzchołek to maksimum."
+        },
+        {
+          "text": "Miejsca zerowe: $0$ i $20$, więc $p=\\dfrac{0+20}{2}=10$.",
+          "why": "Symetria paraboli zastępuje wzór na $p$. Liczba $10$ mieści się w dozwolonym zakresie."
+        },
+        {
+          "text": "$y=30-\\dfrac{3}{2}\\cdot 10=15$, pole: $10\\cdot 15=150$.",
+          "why": "Trzeba podać oba wymiary. Bok pionowy $10$ jest krótszy od poziomego $15$, zgodnie z treścią."
+        }
+      ],
+      "answer": "Ramka $10$ cm $\\times$ $15$ cm, pole $150\\ \\text{cm}^{2}$."
+    },
+    {
+      "type": "example",
+      "level": 3,
+      "title": "Przykład 9 – dowód z kwadratem",
+      "problem": "Wykaż, że dla każdej liczby rzeczywistej $x$ zachodzi nierówność $x^{2}+13>6x$.",
+      "idea": "Zbieramy wszystko po jednej stronie i szukamy kwadratu nawiasu – on nigdy nie jest ujemny.",
+      "steps": [
+        {
+          "text": "Przekształcamy równoważnie: $x^{2}-6x+13>0$.",
+          "why": "Odjęcie $6x$ od obu stron nie zmienia prawdziwości nierówności."
+        },
+        {
+          "text": "$x^{2}-6x+13=x^{2}-6x+9+4=(x-3)^{2}+4$.",
+          "why": "Połowa z $6$ to $3$, a $3^{2}=9$. Z trzynastu odkładamy $9$ na kwadrat, zostaje $4$."
+        },
+        {
+          "text": "$(x-3)^{2}\\ge 0$ dla każdego $x$, więc $(x-3)^{2}+4\\ge 4>0$. Koniec dowodu.",
+          "why": "To zdanie jest właściwym uzasadnieniem. Bez niego dowód jest niepełny."
+        }
+      ],
+      "answer": "Nierówność jest równoważna $(x-3)^{2}+4>0$, a to jest prawda dla każdego $x$."
+    },
+    {
+      "type": "quiz",
+      "title": "Mini-sprawdzian",
+      "items": [
+        {
+          "question": "Suma dwóch boków prostokąta to $12$. Pole jako funkcja boku $x$ to",
+          "options": [
+            "$P(x)=12x$",
+            "$P(x)=x(12-x)$",
+            "$P(x)=x(6-x)$"
+          ],
+          "answer": 1,
+          "why": [
+            "Drugi bok nie jest stały – zmienia się razem z $x$.",
+            "Drugi bok to $12-x$, a pole jest iloczynem boków.",
+            "$6-x$ byłoby drugim bokiem, gdyby **suma** boków wynosiła $6$ (obwód $12$)."
+          ]
+        },
+        {
+          "question": "Dla jakiego $x$ funkcja $P(x)=x(12-x)$ ma największą wartość?",
+          "options": [
+            "$x=12$",
+            "$x=36$",
+            "$x=6$"
+          ],
+          "answer": 2,
+          "why": [
+            "To miejsce zerowe: pole jest wtedy równe $0$.",
+            "$36$ to największe **pole**, a nie bok.",
+            "Środek między miejscami zerowymi $0$ i $12$."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "exam",
+      "id": "na-maturze",
+      "title": "Na maturze to wygląda tak",
+      "body": "Funkcja kwadratowa pojawia się praktycznie w każdym arkuszu, i to w kilku miejscach. Typowe zadania:\n\n- **Zadania zamknięte (zwykle po 1 pkt):** wierzchołek z postaci kanonicznej, oś symetrii, miejsca zerowe z postaci iloczynowej, zbiór wartości lub przedziały monotoniczności odczytane z wykresu.\n- **Wiązka zadań do jednego wykresu:** na rysunku jest parabola, a pod nią kilka krótkich poleceń – uzupełnij zbiór wartości, dopasuj wzór, oceń prawdziwość zdań.\n- **Nierówność kwadratowa (zwykle 2 pkt):** pierwszy punkt za miejsca zerowe, drugi za poprawny zbiór rozwiązań. To jedne z najłatwiejszych punktów w części otwartej – warto mieć je pewne.\n- **Wyznaczenie wzoru funkcji (zwykle 2–3 pkt):** z wierzchołka lub miejsc zerowych i dodatkowego punktu.\n- **Optymalizacja (zwykle 3–4 pkt):** punkty dostaje się po kolei – za związek między wielkościami, za wzór funkcji, za wierzchołek i za pełną odpowiedź. Opłaca się zacząć, nawet jeśli nie widać końca.\n\nPamiętaj, że w „Wybranych wzorach matematycznych” są wzory na deltę, pierwiastki i wierzchołek. Nie ma tam schematu rozwiązywania nierówności ani wskazówki, że w $(x-p)$ odwraca się znak – to trzeba rozumieć."
     },
     {
       "type": "traps",
+      "id": "pulapki",
       "title": "Typowe pułapki",
       "items": [
-        "W postaci $a(x-p)^{2}+q$: $(x-2)^{2}$ oznacza $p=2$, a $(x+2)^{2}$ oznacza $p=-2$.",
-        "Pytanie o **wartość** funkcji to pytanie o $q$ (drugą współrzędną), a nie o $p$.",
-        "W nierówności nie kończ na pierwiastkach – narysuj parabolę i odczytaj przedział.",
-        "Nawiasy: dla $<$, $>$ – okrągłe; dla $\\le$, $\\ge$ – kwadratowe.",
-        "Przy wartościach w przedziale sprawdź, czy wierzchołek do niego należy.",
-        "$\\Delta=b^{2}-4ac$: gdy $b$ jest ujemne, $b^{2}$ i tak jest dodatnie, np. $(-5)^{2}=25$."
+        "**Znak w nawiasie.** $(x-2)^{2}$ daje $p=2$, a $(x+2)^{2}$ daje $p=-2$. Ratunek: zapytaj, dla jakiego $x$ nawias jest zerem.",
+        "**Mylenie $p$ z $q$.** „Dla jakiego $x$” to $p$, „jaka jest wartość” to $q$. Po rachunku wróć do pytania.",
+        "**Liczby ujemne bez nawiasu.** $(-5)^{2}=25$, ale $-5^{2}=-25$. Do wzoru na deltę podstawiaj zawsze z nawiasami.",
+        "**Nierówność zakończona na pierwiastkach.** Miejsca zerowe to połowa rozwiązania. Bez szkicu łatwo wybrać złą część osi.",
+        "**Dzielenie przez $x$.** Z $x^{2}=5x$ nie wynika samo $x=5$ – ginie rozwiązanie $x=0$. Przenieś wszystko na jedną stronę i wyłącz $x$.",
+        "**Mnożenie nierówności przez liczbę ujemną.** Zwrot nierówności trzeba odwrócić.",
+        "**Wierzchołek poza przedziałem.** Przy wartościach w $[m,n]$ najpierw sprawdź, czy $p$ do niego należy.",
+        "**Zgubiony współczynnik $a$.** W postaci iloczynowej pisz $a(x-x_1)(x-x_2)$. Bez $a$ to zwykle inna funkcja.",
+        "**Odpowiedź bez wymiarów lub jednostek.** W optymalizacji przeczytaj jeszcze raz, o co pyta zadanie: o $x$, o oba wymiary czy o pole."
       ]
     },
     {
       "type": "summary",
+      "id": "podsumowanie",
       "title": "Podsumowanie",
       "items": [
-        "$\\Delta=b^{2}-4ac$; pierwiastki $\\frac{-b\\pm\\sqrt\\Delta}{2a}$.",
-        "Wierzchołek: $p=-\\frac{b}{2a}$, $q=-\\frac{\\Delta}{4a}$ (lub $f(p)$).",
-        "$a>0$ – ramiona w górę, minimum $q$; $a<0$ – w dół, maksimum $q$.",
-        "Nierówność: pierwiastki → szkic → odczyt.",
-        "Optymalizacja: zapisz wielkość jako funkcję kwadratową i znajdź wierzchołek."
+        "Kwadrat nigdy nie jest ujemny – stąd wierzchołek, zbiór wartości i dowody nierówności.",
+        "Parabola jest symetryczna – stąd $p$ w połowie między miejscami zerowymi (i między każdymi dwoma punktami na tej samej wysokości).",
+        "Trzy postaci, trzy informacje: kanoniczna $a(x-p)^{2}+q$ – wierzchołek, iloczynowa $a(x-x_1)(x-x_2)$ – miejsca zerowe, ogólna $ax^{2}+bx+c$ – przecięcie z osią $Oy$.",
+        "$a>0$ – ramiona w górę i wartość najmniejsza $q$; $a<0$ – w dół i wartość największa $q$.",
+        "$\\Delta=b^{2}-4ac$: dodatnia – dwa miejsca zerowe, zero – jedno, ujemna – żadnego.",
+        "$p=-\\dfrac{b}{2a}$, $q=f(p)$.",
+        "Nierówność: miejsca zerowe → szkic → odczyt → decyzja o końcach.",
+        "Optymalizacja: jedna zmienna → funkcja kwadratowa → wierzchołek → odpowiedź na pytanie z treści."
       ]
     }
   ]

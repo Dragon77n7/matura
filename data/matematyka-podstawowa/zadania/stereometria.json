@@ -1,0 +1,2338 @@
+{
+  "subjectId": "matematyka-podstawowa",
+  "topic": "stereometria",
+  "tasks": [
+    {
+      "id": "mp-sm-01",
+      "topic": "stereometria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "graniastoslupy",
+      "question": "Objętość sześcianu o krawędzi długości $3$ jest równa",
+      "options": [
+        "$27$",
+        "$9$",
+        "$54$",
+        "$12$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "$9$ to pole jednej ściany ($a^{2}$), a nie objętość.",
+        "2": "$54$ to pole powierzchni całkowitej ($6a^{2}$).",
+        "3": "Pomylono potęgowanie z mnożeniem."
+      },
+      "mistakeKinds": {
+        "1": "wzor",
+        "2": "wzor",
+        "3": "rachunek"
+      },
+      "hints": [
+        "$V=a^{3}$."
+      ],
+      "idea": "Objętość mówi, ile sześcianików o krawędzi $1$ zmieści się w środku: $3$ wzdłuż, $3$ wszerz i $3$ warstwy.",
+      "steps": [
+        {
+          "text": "$V=3\\cdot 3\\cdot 3=27$",
+          "why": "Mnożymy trzy wymiary, tu równe."
+        }
+      ],
+      "solution": "$27$, odpowiedź A.",
+      "trap": "Pomylenie objętości z polem powierzchni.",
+      "verify": "Trzy warstwy po $9$ sześcianików: $27$."
+    },
+    {
+      "id": "mp-sm-04",
+      "topic": "stereometria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "ostroslupy",
+      "question": "Liczba krawędzi ostrosłupa jest równa $16$. Podstawą tego ostrosłupa jest",
+      "options": [
+        "szesnastokąt",
+        "piętnastokąt",
+        "ośmiokąt",
+        "czworokąt"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Krawędzie są też boczne: łącznie $2n$, a nie $n$.",
+        "1": "$n+1$ to liczba wierzchołków (i ścian), a nie krawędzi.",
+        "3": "Ostrosłup czworokątny ma $8$ krawędzi."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Ile krawędzi ma podstawa, a ile dochodzi do wierzchołka?"
+      ],
+      "idea": "Z każdego wierzchołka podstawy wychodzi jedna krawędź boczna, więc krawędzi bocznych jest tyle, ile krawędzi podstawy.",
+      "steps": [
+        {
+          "text": "$2n=16$, więc $n=8$.",
+          "why": "$n$ krawędzi podstawy i $n$ bocznych."
+        }
+      ],
+      "solution": "Ośmiokąt, odpowiedź C.",
+      "trap": "Policzenie tylko jednego rodzaju krawędzi.",
+      "verify": "Ostrosłup trójkątny ma $6=2\\cdot 3$ krawędzi."
+    },
+    {
+      "id": "mp-sm-05",
+      "topic": "stereometria",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "graniastoslupy",
+      "question": "Pole powierzchni całkowitej sześcianu jest równe $96$. Oblicz długość jego krawędzi.",
+      "answer": [
+        "4"
+      ],
+      "answerDisplay": "$a=4$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "16",
+          "kind": "przypadek",
+          "text": "To pole jednej ściany. Trzeba jeszcze spierwiastkować."
+        },
+        {
+          "value": "8",
+          "kind": "wzor",
+          "text": "Podzielono $16$ przez $2$ zamiast wyciągnąć pierwiastek."
+        }
+      ],
+      "hints": [
+        "$6a^{2}=96$"
+      ],
+      "idea": "Sześcian ma sześć jednakowych ścian. Najpierw pole jednej, potem jej bok.",
+      "steps": [
+        {
+          "text": "$a^{2}=96:6=16$",
+          "why": "Dzielimy przez liczbę ścian."
+        },
+        {
+          "text": "$a=4$",
+          "why": "Ściana jest kwadratem o polu $16$."
+        }
+      ],
+      "solution": "Odpowiedź: $a=4$.",
+      "trap": "Zatrzymanie się na polu ściany.",
+      "verify": "$6\\cdot 16=96$."
+    },
+    {
+      "id": "mp-sm-06",
+      "topic": "stereometria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "obrotowe",
+      "question": "Walec ma promień podstawy $3$ i wysokość $5$. Jego objętość jest równa",
+      "options": [
+        "$15\\pi$",
+        "$30\\pi$",
+        "$75\\pi$",
+        "$45\\pi$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Promień nie został podniesiony do kwadratu.",
+        "1": "To pole powierzchni **bocznej** ($2\\pi rh$).",
+        "2": "Zamieniono promień z wysokością."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "2": "odczyt"
+      },
+      "hints": [
+        "$V=\\pi r^{2}h$"
+      ],
+      "idea": "Objętość walca to pole podstawy razy wysokość, tak jak w graniastosłupie.",
+      "steps": [
+        {
+          "text": "$V=\\pi\\cdot 3^{2}\\cdot 5=45\\pi$",
+          "why": "Podstawą jest koło o polu $9\\pi$."
+        }
+      ],
+      "solution": "$45\\pi$, odpowiedź D.",
+      "trap": "Pomylenie objętości z polem bocznym.",
+      "verify": "Prostopadłościan $6\\times 6\\times 5$ opisany na walcu ma objętość $180$, a $45\\pi\\approx 141$."
+    },
+    {
+      "id": "mp-sm-07",
+      "topic": "stereometria",
+      "type": "truefalse",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "obrotowe",
+      "question": "Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Stożek o tej samej podstawie i wysokości co walec ma trzy razy mniejszą objętość.",
+          "answer": true,
+          "why": "We wzorze stożka jest czynnik $\\frac13$."
+        },
+        {
+          "text": "Gdy promień kuli wzrośnie dwa razy, jej objętość wzrośnie dwa razy.",
+          "answer": false,
+          "why": "Objętość rośnie $2^{3}=8$ razy."
+        }
+      ],
+      "mistakes": {
+        "0": "We wzorze stożka jest czynnik $\\frac13$.",
+        "1": "Objętość rośnie $2^{3}=8$ razy."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor"
+      },
+      "hints": [
+        "Porównaj wzory na objętość."
+      ],
+      "idea": "Oba zdania wynikają wprost ze wzorów. Trzeba spojrzeć na współczynnik i na potęgę promienia.",
+      "steps": [
+        {
+          "text": "$\\dfrac13\\pi r^{2}h$ to trzecia część $\\pi r^{2}h$. Prawda.",
+          "why": "Reszta wzoru jest taka sama."
+        },
+        {
+          "text": "$\\dfrac43\\pi(2r)^{3}=8\\cdot\\dfrac43\\pi r^{3}$. Fałsz.",
+          "why": "Promień jest w trzeciej potędze."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Przekonanie, że wszystko rośnie proporcjonalnie do promienia.",
+      "verify": "Promienie $1$ i $2$: $\\dfrac43\\pi$ i $\\dfrac{32}{3}\\pi$."
+    },
+    {
+      "id": "mp-sm-08",
+      "topic": "stereometria",
+      "type": "short",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "ostroslupy",
+      "question": "Podstawą ostrosłupa jest kwadrat o boku $6$, a wysokość ostrosłupa jest równa $5$. Oblicz jego objętość.",
+      "answer": [
+        "60"
+      ],
+      "answerDisplay": "$V=60$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "180",
+          "kind": "wzor",
+          "text": "Zapomniano o czynniku $\\frac13$ – to objętość graniastosłupa."
+        },
+        {
+          "value": "10",
+          "kind": "wzor",
+          "text": "Jako pole podstawy wzięto bok $6$ zamiast $36$."
+        }
+      ],
+      "hints": [
+        "$V=\\dfrac13P_p\\cdot H$"
+      ],
+      "idea": "Ostrosłup zajmuje trzecią część graniastosłupa o tej samej podstawie i wysokości.",
+      "steps": [
+        {
+          "text": "$P_p=6^{2}=36$",
+          "why": "Podstawa jest kwadratem."
+        },
+        {
+          "text": "$V=\\dfrac13\\cdot 36\\cdot 5=60$",
+          "why": "Podstawiamy do wzoru."
+        }
+      ],
+      "solution": "Odpowiedź: $V=60$.",
+      "trap": "Brak $\\frac13$.",
+      "verify": "$3\\cdot 60=180=36\\cdot 5$."
+    },
+    {
+      "id": "mp-sm-09",
+      "topic": "stereometria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "obrotowe",
+      "question": "Pole powierzchni kuli o promieniu $3$ jest równe",
+      "options": [
+        "$36\\pi$",
+        "$9\\pi$",
+        "$12\\pi$",
+        "$27\\pi$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "To pole koła o tym promieniu. Kula ma czterokrotnie większe.",
+        "2": "Promień nie został podniesiony do kwadratu.",
+        "3": "Użyto trzeciej potęgi promienia."
+      },
+      "mistakeKinds": {
+        "1": "wzor",
+        "2": "rachunek",
+        "3": "wzor"
+      },
+      "hints": [
+        "$P=4\\pi r^{2}$"
+      ],
+      "idea": "Powierzchnia kuli to dokładnie cztery koła o tym samym promieniu.",
+      "steps": [
+        {
+          "text": "$P=4\\pi\\cdot 3^{2}=36\\pi$",
+          "why": "Najpierw potęga, potem mnożenie."
+        }
+      ],
+      "solution": "$36\\pi$, odpowiedź A.",
+      "trap": "Pomylenie z objętością. Dla $r=3$ objętość też jest równa $36\\pi$ – to przypadek!",
+      "verify": "$4\\cdot 9=36$."
+    },
+    {
+      "id": "mp-sm-10",
+      "topic": "stereometria",
+      "type": "single",
+      "difficulty": 1,
+      "points": 1,
+      "lesson": "katy",
+      "question": "Kąt między tworzącą stożka a płaszczyzną jego podstawy to kąt między tworzącą a",
+      "options": [
+        "wysokością stożka",
+        "promieniem podstawy",
+        "drugą tworzącą",
+        "styczną do okręgu podstawy"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "To połowa kąta rozwarcia stożka.",
+        "2": "To kąt rozwarcia stożka (w przekroju osiowym).",
+        "3": "Tworząca jest do niej prostopadła, a kąt z płaszczyzną jest zwykle mniejszy."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Zrzuć tworzącą prostopadle na podstawę."
+      ],
+      "idea": "Kąt prostej z płaszczyzną to kąt prostej z jej „cieniem” na tej płaszczyźnie. Światło pada pionowo z góry.",
+      "steps": [
+        {
+          "text": "Rzutem wierzchołka stożka na podstawę jest środek podstawy.",
+          "why": "Wysokość jest prostopadła do podstawy."
+        },
+        {
+          "text": "Rzutem tworzącej jest więc promień.",
+          "why": "Drugi koniec tworzącej już leży na podstawie."
+        }
+      ],
+      "solution": "Promieniem podstawy, odpowiedź B.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          280,
+          220
+        ],
+        "items": [
+          {
+            "path": "M40 180A100 24 0 0 0 240 180"
+          },
+          {
+            "path": "M40 180A100 24 0 0 1 240 180",
+            "style": "ghost"
+          },
+          {
+            "line": [
+              40,
+              180,
+              140,
+              20
+            ]
+          },
+          {
+            "line": [
+              240,
+              180,
+              140,
+              20
+            ]
+          },
+          {
+            "line": [
+              140,
+              20,
+              140,
+              180
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              140,
+              180,
+              240,
+              180
+            ],
+            "style": "ghost"
+          },
+          {
+            "text": "r",
+            "at": [
+              188,
+              172
+            ]
+          },
+          {
+            "text": "H",
+            "at": [
+              128,
+              115
+            ]
+          },
+          {
+            "text": "l",
+            "at": [
+              206,
+              92
+            ]
+          }
+        ],
+        "alt": "Stożek z promieniem, wysokością i tworzącą"
+      },
+      "trap": "Mylenie z kątem między tworzącą a wysokością.",
+      "verify": "Te dwa kąty są ostrymi kątami jednego trójkąta prostokątnego, więc dają razem $90^\\circ$."
+    },
+    {
+      "id": "mp-sm-02",
+      "topic": "stereometria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "graniastoslupy",
+      "question": "Przekątna sześcianu o krawędzi długości $a$ ma długość",
+      "options": [
+        "$a\\sqrt{3}$",
+        "$a\\sqrt{2}$",
+        "$3a$",
+        "$2a$"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "$a\\sqrt2$ to przekątna **ściany** (kwadratu), a nie całego sześcianu.",
+        "2": "Długości nie dodają się wprost – potrzebne jest twierdzenie Pitagorasa.",
+        "3": "Długości nie dodają się wprost – potrzebne jest twierdzenie Pitagorasa."
+      },
+      "mistakeKinds": {
+        "1": "odczyt",
+        "2": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Najpierw przekątna ściany: $a\\sqrt2$.",
+        "Przekątna sześcianu, przekątna podstawy i krawędź boczna tworzą trójkąt prostokątny."
+      ],
+      "idea": "Twierdzenie Pitagorasa stosujemy dwa razy: najpierw w podstawie, potem w pionie.",
+      "steps": [
+        {
+          "text": "Przekątna podstawy: $\\sqrt{a^{2}+a^{2}}=a\\sqrt2$.",
+          "why": "Podstawa to kwadrat."
+        },
+        {
+          "text": "$d^{2}=(a\\sqrt2)^{2}+a^{2}=3a^{2}$",
+          "why": "Krawędź boczna jest prostopadła do podstawy, więc i do jej przekątnej."
+        },
+        {
+          "text": "$d=a\\sqrt3$",
+          "why": "Wyciągamy pierwiastek."
+        }
+      ],
+      "solution": "$a\\sqrt{3}$, odpowiedź A.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          320,
+          230
+        ],
+        "items": [
+          {
+            "line": [
+              50,
+              190,
+              110,
+              150
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              110,
+              150,
+              270,
+              150
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              110,
+              150,
+              110,
+              40
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              50,
+              190,
+              210,
+              190
+            ]
+          },
+          {
+            "line": [
+              210,
+              190,
+              270,
+              150
+            ]
+          },
+          {
+            "line": [
+              50,
+              190,
+              50,
+              80
+            ]
+          },
+          {
+            "line": [
+              210,
+              190,
+              210,
+              80
+            ]
+          },
+          {
+            "line": [
+              270,
+              150,
+              270,
+              40
+            ]
+          },
+          {
+            "line": [
+              50,
+              80,
+              210,
+              80
+            ]
+          },
+          {
+            "line": [
+              210,
+              80,
+              270,
+              40
+            ]
+          },
+          {
+            "line": [
+              50,
+              80,
+              110,
+              40
+            ]
+          },
+          {
+            "line": [
+              110,
+              40,
+              270,
+              40
+            ]
+          },
+          {
+            "line": [
+              50,
+              190,
+              270,
+              150
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              50,
+              190,
+              270,
+              40
+            ],
+            "style": "sin"
+          },
+          {
+            "text": "a",
+            "at": [
+              130,
+              208
+            ]
+          },
+          {
+            "text": "a",
+            "at": [
+              254,
+              180
+            ]
+          },
+          {
+            "text": "a",
+            "at": [
+              284,
+              98
+            ]
+          },
+          {
+            "text": "d",
+            "at": [
+              150,
+              108
+            ]
+          },
+          {
+            "text": "e",
+            "at": [
+              178,
+              158
+            ]
+          }
+        ],
+        "alt": "Prostopadłościan z podpisanymi krawędziami"
+      },
+      "trap": "Zatrzymanie się na przekątnej ściany.",
+      "verify": "$\\sqrt3\\approx 1{,}73$ – dłużej niż przekątna ściany, krócej niż $3a$ po krawędziach."
+    },
+    {
+      "id": "mp-sm-11",
+      "topic": "stereometria",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "graniastoslupy",
+      "question": "Prostopadłościan ma krawędzie długości $3$, $4$ i $12$. Oblicz długość jego przekątnej oraz pole powierzchni całkowitej.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie przekątnej: $13$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie pola powierzchni całkowitej: $192$."
+        }
+      ],
+      "noPoints": [
+        "Podanie przekątnej ściany zamiast prostopadłościanu.",
+        "Pole bez podwojenia: $96$."
+      ],
+      "final": [
+        "d=13",
+        "192"
+      ],
+      "hints": [
+        "$d=\\sqrt{a^{2}+b^{2}+c^{2}}$"
+      ],
+      "idea": "Przekątna to dwa razy Pitagoras, a powierzchnia to trzy pary jednakowych prostokątów.",
+      "steps": [
+        {
+          "text": "$d=\\sqrt{3^{2}+4^{2}+12^{2}}=\\sqrt{169}=13$",
+          "why": "Przekątna podstawy ma $5$, a potem trójkąt $5,12,13$."
+        },
+        {
+          "text": "$P_c=2(3\\cdot 4+3\\cdot 12+4\\cdot 12)=2\\cdot 96=192$",
+          "why": "Każda ściana ma swoją parę po przeciwnej stronie."
+        }
+      ],
+      "solution": "Odpowiedź: $d=13$, $P_c=192$.",
+      "trap": "Zapomnienie o podwojeniu pól ścian.",
+      "verify": "Ściany: $12+12+36+36+48+48=192$."
+    },
+    {
+      "id": "mp-sm-12",
+      "topic": "stereometria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "ostroslupy",
+      "question": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $6$ i wysokość $4$. Pole jego powierzchni bocznej jest równe",
+      "options": [
+        "$48$",
+        "$96$",
+        "$60$",
+        "$120$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Użyto wysokości ostrosłupa zamiast wysokości ściany bocznej.",
+        "1": "To pole powierzchni **całkowitej** ($60+36$).",
+        "3": "Zapomniano o $\\frac12$ we wzorze na pole trójkąta."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "odczyt",
+        "3": "wzor"
+      },
+      "hints": [
+        "Znajdź wysokość ściany bocznej z trójkąta prostokątnego."
+      ],
+      "idea": "Ściany boczne to trójkąty, a do ich pola potrzeba **ich** wysokości. Daje ją trójkąt: wysokość ostrosłupa, połowa krawędzi podstawy, wysokość ściany.",
+      "steps": [
+        {
+          "text": "$h=\\sqrt{4^{2}+3^{2}}=5$",
+          "why": "Od środka podstawy do boku jest połowa krawędzi, $3$."
+        },
+        {
+          "text": "$P_b=4\\cdot\\dfrac12\\cdot 6\\cdot 5=60$",
+          "why": "Cztery jednakowe trójkąty."
+        }
+      ],
+      "solution": "$60$, odpowiedź C.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          320,
+          240
+        ],
+        "items": [
+          {
+            "line": [
+              40,
+              205,
+              110,
+              150
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              110,
+              150,
+              280,
+              150
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              110,
+              150,
+              160,
+              25
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              40,
+              205,
+              210,
+              205
+            ]
+          },
+          {
+            "line": [
+              210,
+              205,
+              280,
+              150
+            ]
+          },
+          {
+            "line": [
+              40,
+              205,
+              160,
+              25
+            ]
+          },
+          {
+            "line": [
+              210,
+              205,
+              160,
+              25
+            ]
+          },
+          {
+            "line": [
+              280,
+              150,
+              160,
+              25
+            ]
+          },
+          {
+            "line": [
+              160,
+              25,
+              160,
+              178
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              160,
+              178,
+              245,
+              178
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              160,
+              25,
+              245,
+              178
+            ],
+            "style": "sin"
+          },
+          {
+            "text": "6",
+            "at": [
+              125,
+              222
+            ]
+          },
+          {
+            "text": "4",
+            "at": [
+              150,
+              115
+            ]
+          },
+          {
+            "text": "h",
+            "at": [
+              216,
+              108
+            ]
+          },
+          {
+            "text": "",
+            "at": [
+              85,
+              110
+            ]
+          },
+          {
+            "text": "",
+            "at": [
+              226,
+              172
+            ]
+          }
+        ],
+        "alt": "Ostrosłup prawidłowy czworokątny z wysokością i wysokością ściany bocznej"
+      },
+      "trap": "Pomylenie dwóch wysokości.",
+      "verify": "Wysokość ściany ($5$) musi być większa od wysokości ostrosłupa ($4$)."
+    },
+    {
+      "id": "mp-sm-13",
+      "topic": "stereometria",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "katy",
+      "question": "Przekątna prostopadłościanu o podstawie kwadratowej tworzy z podstawą kąt $45^\\circ$. Przekątna podstawy ma długość $8$. Oblicz objętość tego prostopadłościanu.",
+      "answer": [
+        "256"
+      ],
+      "answerDisplay": "$V=256$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "512",
+          "kind": "wzor",
+          "text": "Jako bok podstawy wzięto $8$, a to jest przekątna. Pole podstawy to $\\frac{8^{2}}{2}=32$."
+        },
+        {
+          "value": "32",
+          "kind": "przypadek",
+          "text": "To pole podstawy. Trzeba pomnożyć przez wysokość."
+        }
+      ],
+      "hints": [
+        "W trójkącie z kątem $45^\\circ$ przyprostokątne są równe."
+      ],
+      "idea": "Kąt $45^\\circ$ mówi, że wysokość jest równa przekątnej podstawy.",
+      "steps": [
+        {
+          "text": "$H=8\\cdot\\operatorname{tg}45^\\circ=8$",
+          "why": "Wysokość jest naprzeciw kąta, a przekątna podstawy przy kącie."
+        },
+        {
+          "text": "$P_p=\\dfrac{8^{2}}{2}=32$",
+          "why": "Pole kwadratu to połowa kwadratu przekątnej."
+        },
+        {
+          "text": "$V=32\\cdot 8=256$",
+          "why": "Pole podstawy razy wysokość."
+        }
+      ],
+      "solution": "Odpowiedź: $V=256$.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          320,
+          230
+        ],
+        "items": [
+          {
+            "line": [
+              50,
+              190,
+              110,
+              150
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              110,
+              150,
+              270,
+              150
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              110,
+              150,
+              110,
+              40
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              50,
+              190,
+              210,
+              190
+            ]
+          },
+          {
+            "line": [
+              210,
+              190,
+              270,
+              150
+            ]
+          },
+          {
+            "line": [
+              50,
+              190,
+              50,
+              80
+            ]
+          },
+          {
+            "line": [
+              210,
+              190,
+              210,
+              80
+            ]
+          },
+          {
+            "line": [
+              270,
+              150,
+              270,
+              40
+            ]
+          },
+          {
+            "line": [
+              50,
+              80,
+              210,
+              80
+            ]
+          },
+          {
+            "line": [
+              210,
+              80,
+              270,
+              40
+            ]
+          },
+          {
+            "line": [
+              50,
+              80,
+              110,
+              40
+            ]
+          },
+          {
+            "line": [
+              110,
+              40,
+              270,
+              40
+            ]
+          },
+          {
+            "line": [
+              50,
+              190,
+              270,
+              150
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              50,
+              190,
+              270,
+              40
+            ],
+            "style": "sin"
+          },
+          {
+            "text": "a",
+            "at": [
+              130,
+              208
+            ]
+          },
+          {
+            "text": "a",
+            "at": [
+              254,
+              180
+            ]
+          },
+          {
+            "text": "H",
+            "at": [
+              284,
+              98
+            ]
+          },
+          {
+            "text": "d",
+            "at": [
+              150,
+              108
+            ]
+          },
+          {
+            "text": "8",
+            "at": [
+              178,
+              158
+            ]
+          }
+        ],
+        "alt": "Prostopadłościan z podpisanymi krawędziami"
+      },
+      "trap": "Wzięcie przekątnej za bok.",
+      "verify": "Bok podstawy: $4\\sqrt2$, a $(4\\sqrt2)^{2}=32$."
+    },
+    {
+      "id": "mp-sm-14",
+      "topic": "stereometria",
+      "type": "matching",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "obrotowe",
+      "question": "Każdej bryle przyporządkuj jej objętość.",
+      "scoring": "perItem",
+      "left": [
+        "kula o promieniu $3$",
+        "stożek o promieniu $3$ i wysokości $8$",
+        "walec o średnicy $6$ i wysokości $8$"
+      ],
+      "right": [
+        "$24\\pi$",
+        "$36\\pi$",
+        "$48\\pi$",
+        "$72\\pi$"
+      ],
+      "answer": [
+        1,
+        0,
+        3
+      ],
+      "why": [
+        "$\\frac43\\pi\\cdot 27=36\\pi$.",
+        "$\\frac13\\pi\\cdot 9\\cdot 8=24\\pi$.",
+        "Promień to $3$, więc $\\pi\\cdot 9\\cdot 8=72\\pi$."
+      ],
+      "mistakes": {
+        "0": "$\\frac43\\pi\\cdot 27=36\\pi$.",
+        "1": "$\\frac13\\pi\\cdot 9\\cdot 8=24\\pi$.",
+        "2": "Promień to $3$, więc $\\pi\\cdot 9\\cdot 8=72\\pi$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "2": "odczyt"
+      },
+      "hints": [
+        "Uwaga: w walcu podano średnicę."
+      ],
+      "idea": "Trzy wzory i jedna pułapka: średnica zamiast promienia.",
+      "steps": [
+        {
+          "text": "Kula: $\\dfrac43\\pi\\cdot 3^{3}=36\\pi$.",
+          "why": "Promień do trzeciej potęgi."
+        },
+        {
+          "text": "Stożek: $\\dfrac13\\pi\\cdot 3^{2}\\cdot 8=24\\pi$.",
+          "why": "Czynnik $\\frac13$, bo bryła zwęża się do wierzchołka."
+        },
+        {
+          "text": "Walec: $r=3$, $V=\\pi\\cdot 3^{2}\\cdot 8=72\\pi$.",
+          "why": "Promień to połowa średnicy."
+        }
+      ],
+      "solution": "1 – B, 2 – A, 3 – D.",
+      "trap": "Użycie średnicy jako promienia.",
+      "verify": "Walec i stożek mają tę samą podstawę i wysokość: $72\\pi=3\\cdot 24\\pi$."
+    },
+    {
+      "id": "mp-sm-15",
+      "topic": "stereometria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "obrotowe",
+      "question": "Przekrojem osiowym walca jest kwadrat o polu $36$. Pole powierzchni bocznej tego walca jest równe",
+      "options": [
+        "$72\\pi$",
+        "$36\\pi$",
+        "$54\\pi$",
+        "$18\\pi$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "Jako promień wzięto bok kwadratu. To średnica.",
+        "2": "To pole całkowite albo objętość ($\\pi\\cdot 9\\cdot 6$).",
+        "3": "We wzorze $2\\pi rh$ zapomniano o dwójce."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "2": "odczyt",
+        "3": "wzor"
+      },
+      "hints": [
+        "Bok kwadratu to wysokość i średnica walca."
+      ],
+      "idea": "Przekrój osiowy to prostokąt: średnica podstawy na wysokość. Tu oba wymiary są równe.",
+      "steps": [
+        {
+          "text": "Bok kwadratu: $6$, więc $h=6$ i $r=3$.",
+          "why": "Średnica to $6$."
+        },
+        {
+          "text": "$P_b=2\\pi\\cdot 3\\cdot 6=36\\pi$",
+          "why": "Rozwinięta powierzchnia boczna to prostokąt: obwód podstawy razy wysokość."
+        }
+      ],
+      "solution": "$36\\pi$, odpowiedź B.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          260,
+          230
+        ],
+        "items": [
+          {
+            "path": "M40 40A90 20 0 0 0 220 40"
+          },
+          {
+            "path": "M40 40A90 20 0 0 1 220 40"
+          },
+          {
+            "path": "M40 190A90 20 0 0 0 220 190"
+          },
+          {
+            "path": "M40 190A90 20 0 0 1 220 190",
+            "style": "ghost"
+          },
+          {
+            "line": [
+              40,
+              40,
+              40,
+              190
+            ]
+          },
+          {
+            "line": [
+              220,
+              40,
+              220,
+              190
+            ]
+          },
+          {
+            "line": [
+              130,
+              190,
+              220,
+              190
+            ],
+            "style": "ghost"
+          },
+          {
+            "text": "3",
+            "at": [
+              172,
+              182
+            ]
+          },
+          {
+            "text": "6",
+            "at": [
+              236,
+              118
+            ]
+          }
+        ],
+        "alt": "Walec z zaznaczonym promieniem podstawy i wysokością"
+      },
+      "trap": "Średnica potraktowana jak promień.",
+      "verify": "Obwód podstawy $6\\pi$, razy wysokość $6$: $36\\pi$."
+    },
+    {
+      "id": "mp-sm-16",
+      "topic": "stereometria",
+      "type": "open",
+      "difficulty": 2,
+      "points": 2,
+      "lesson": "katy",
+      "question": "Tworząca stożka ma długość $8$ i jest nachylona do płaszczyzny podstawy pod kątem $60^\\circ$. Oblicz objętość tego stożka.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie promienia $4$ i wysokości $4\\sqrt3$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie objętości: $\\dfrac{64\\sqrt3}{3}\\pi$."
+        }
+      ],
+      "noPoints": [
+        "Zaznaczenie kąta $60^\\circ$ między tworzącą a wysokością.",
+        "Pominięcie czynnika $\\dfrac13$."
+      ],
+      "final": [
+        "V=\\dfrac{64\\sqrt{3}}{3}\\pi"
+      ],
+      "hints": [
+        "W trójkącie z tworzącą wyznacz promień i wysokość."
+      ],
+      "idea": "Tworząca, promień i wysokość tworzą trójkąt prostokątny z kątem $60^\\circ$ przy podstawie.",
+      "steps": [
+        {
+          "text": "$r=8\\cos 60^\\circ=4$, $H=8\\sin 60^\\circ=4\\sqrt3$",
+          "why": "Promień leży przy kącie, a wysokość naprzeciw."
+        },
+        {
+          "text": "$V=\\dfrac13\\pi\\cdot 4^{2}\\cdot 4\\sqrt3=\\dfrac{64\\sqrt3}{3}\\pi$",
+          "why": "Podstawiamy do wzoru na objętość stożka."
+        }
+      ],
+      "solution": "$V=\\dfrac{64\\sqrt{3}}{3}\\pi$",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          280,
+          220
+        ],
+        "items": [
+          {
+            "path": "M40 180A100 24 0 0 0 240 180"
+          },
+          {
+            "path": "M40 180A100 24 0 0 1 240 180",
+            "style": "ghost"
+          },
+          {
+            "line": [
+              40,
+              180,
+              140,
+              20
+            ]
+          },
+          {
+            "line": [
+              240,
+              180,
+              140,
+              20
+            ]
+          },
+          {
+            "line": [
+              140,
+              20,
+              140,
+              180
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              140,
+              180,
+              240,
+              180
+            ],
+            "style": "ghost"
+          },
+          {
+            "text": "r",
+            "at": [
+              188,
+              172
+            ]
+          },
+          {
+            "text": "H",
+            "at": [
+              128,
+              115
+            ]
+          },
+          {
+            "text": "8",
+            "at": [
+              206,
+              92
+            ]
+          }
+        ],
+        "alt": "Stożek z promieniem, wysokością i tworzącą"
+      },
+      "trap": "Zamiana sinusa z cosinusem, czyli zamiana $r$ z $H$.",
+      "verify": "$4^{2}+(4\\sqrt3)^{2}=16+48=64=8^{2}$."
+    },
+    {
+      "id": "mp-sm-17",
+      "topic": "stereometria",
+      "type": "truefalse",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "katy",
+      "question": "Dany jest sześcian. Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Kąt między przekątną ściany bocznej a płaszczyzną podstawy ma $45^\\circ$.",
+          "answer": true,
+          "why": "Rzutem przekątnej ściany bocznej jest krawędź podstawy, a przekątna kwadratu tworzy z bokiem $45^\\circ$."
+        },
+        {
+          "text": "Kąt między przekątną sześcianu a płaszczyzną podstawy ma $45^\\circ$.",
+          "answer": false,
+          "why": "Jego tangens to $\\frac{a}{a\\sqrt2}=\\frac{\\sqrt2}{2}$, a nie $1$. Kąt ma około $35^\\circ$."
+        }
+      ],
+      "mistakes": {
+        "0": "Rzutem przekątnej ściany bocznej jest krawędź podstawy, a przekątna kwadratu tworzy z bokiem $45^\\circ$.",
+        "1": "Jego tangens to $\\frac{a}{a\\sqrt2}=\\frac{\\sqrt2}{2}$, a nie $1$. Kąt ma około $35^\\circ$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor"
+      },
+      "hints": [
+        "Narysuj rzut każdej przekątnej na podstawę."
+      ],
+      "idea": "W obu przypadkach wysokość to $a$, ale rzuty mają różne długości: $a$ i $a\\sqrt2$.",
+      "steps": [
+        {
+          "text": "Przekątna ściany: rzut $a$, wysokość $a$, tangens $1$. Prawda.",
+          "why": "Trójkąt prostokątny równoramienny."
+        },
+        {
+          "text": "Przekątna sześcianu: rzut $a\\sqrt2$, wysokość $a$, tangens $\\dfrac{1}{\\sqrt2}$. Fałsz.",
+          "why": "Rzut jest przekątną podstawy."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Przyjęcie, że każda przekątna w sześcianie „idzie pod $45^\\circ$”.",
+      "verify": "Dłuższy rzut przy tej samej wysokości daje mniejszy kąt."
+    },
+    {
+      "id": "mp-sm-18",
+      "topic": "stereometria",
+      "type": "short",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "podobne",
+      "question": "Dwa stożki są podobne w skali $2$. Objętość mniejszego jest równa $7$. Oblicz objętość większego.",
+      "answer": [
+        "56"
+      ],
+      "answerDisplay": "$56$",
+      "inputHint": "np. 12",
+      "mistakes": [
+        {
+          "value": "14",
+          "kind": "wzor",
+          "text": "Objętość rośnie $k^{3}$ razy, a nie $k$ razy."
+        },
+        {
+          "value": "28",
+          "kind": "wzor",
+          "text": "Użyto $k^{2}$ – tak rosną pola powierzchni."
+        }
+      ],
+      "hints": [
+        "Objętości mnożą się przez $k^{3}$."
+      ],
+      "idea": "Każdy z trzech wymiarów rośnie dwa razy, więc objętość rośnie $2\\cdot 2\\cdot 2$ razy.",
+      "steps": [
+        {
+          "text": "$k^{3}=2^{3}=8$",
+          "why": "Stosunek objętości brył podobnych to sześcian skali."
+        },
+        {
+          "text": "$8\\cdot 7=56$",
+          "why": "Większa bryła mieści osiem mniejszych."
+        }
+      ],
+      "solution": "Odpowiedź: $56$.",
+      "trap": "Pomylenie $k^{2}$ z $k^{3}$.",
+      "verify": "Sześcian o krawędzi $2$ składa się z $8$ sześcianików."
+    },
+    {
+      "id": "mp-sm-19",
+      "topic": "stereometria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "graniastoslupy",
+      "question": "Graniastosłup prawidłowy trójkątny ma wszystkie krawędzie długości $4$. Jego objętość jest równa",
+      "options": [
+        "$\\dfrac{16\\sqrt{3}}{3}$",
+        "$64$",
+        "$32\\sqrt{3}$",
+        "$16\\sqrt{3}$"
+      ],
+      "answer": 3,
+      "mistakes": {
+        "0": "Dopisano $\\frac13$. Ten czynnik jest tylko w ostrosłupie i stożku.",
+        "1": "To objętość sześcianu. Podstawa jest trójkątem.",
+        "2": "Pole podstawy policzono z dzieleniem przez $2$ zamiast przez $4$."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor",
+        "2": "wzor"
+      },
+      "hints": [
+        "Podstawą jest trójkąt równoboczny."
+      ],
+      "idea": "„Prawidłowy trójkątny” znaczy: podstawa to trójkąt równoboczny, a krawędzie boczne są do niej prostopadłe.",
+      "steps": [
+        {
+          "text": "$P_p=\\dfrac{4^{2}\\sqrt3}{4}=4\\sqrt3$",
+          "why": "Pole trójkąta równobocznego."
+        },
+        {
+          "text": "$V=4\\sqrt3\\cdot 4=16\\sqrt3$",
+          "why": "Wysokość to krawędź boczna."
+        }
+      ],
+      "solution": "$16\\sqrt{3}$, odpowiedź D.",
+      "trap": "Odruchowe $\\frac13$.",
+      "verify": "$16\\sqrt3\\approx 27{,}7$ – mniej niż połowa sześcianu ($32$)."
+    },
+    {
+      "id": "mp-sm-20",
+      "topic": "stereometria",
+      "type": "open",
+      "difficulty": 2,
+      "points": 3,
+      "lesson": "ostroslupy",
+      "question": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $8$ i krawędź boczną $9$. Oblicz jego wysokość, objętość i długość wysokości ściany bocznej.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Obliczenie wysokości ostrosłupa: $7$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie objętości: $\\dfrac{448}{3}$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie wysokości ściany bocznej: $\\sqrt{65}$."
+        }
+      ],
+      "noPoints": [
+        "Trójkąt z krawędzią boczną i połową boku użyty do wysokości ostrosłupa.",
+        "Objętość bez czynnika $\\dfrac13$."
+      ],
+      "final": [
+        "H=7",
+        "V=\\dfrac{448}{3}",
+        "h=\\sqrt{65}"
+      ],
+      "hints": [
+        "Wysokość pada na środek kwadratu, czyli w połowie jego przekątnej."
+      ],
+      "idea": "Krawędź boczna tworzy dwa różne trójkąty prostokątne: z wysokością ostrosłupa (i połową przekątnej podstawy) oraz z wysokością ściany (i połową krawędzi).",
+      "steps": [
+        {
+          "text": "Połowa przekątnej podstawy: $\\dfrac{8\\sqrt2}{2}=4\\sqrt2$.",
+          "why": "Od środka kwadratu do wierzchołka."
+        },
+        {
+          "text": "$H=\\sqrt{9^{2}-(4\\sqrt2)^{2}}=\\sqrt{81-32}=7$",
+          "why": "Krawędź boczna jest przeciwprostokątną."
+        },
+        {
+          "text": "$V=\\dfrac13\\cdot 8^{2}\\cdot 7=\\dfrac{448}{3}$",
+          "why": "Pole podstawy to $64$."
+        },
+        {
+          "text": "$h=\\sqrt{9^{2}-4^{2}}=\\sqrt{65}$",
+          "why": "Ściana boczna to trójkąt równoramienny, a jego wysokość dzieli podstawę na połowy."
+        }
+      ],
+      "solution": "$H=7$, $V=\\dfrac{448}{3}$, $h=\\sqrt{65}$",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          320,
+          240
+        ],
+        "items": [
+          {
+            "line": [
+              40,
+              205,
+              110,
+              150
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              110,
+              150,
+              280,
+              150
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              110,
+              150,
+              160,
+              25
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              40,
+              205,
+              210,
+              205
+            ]
+          },
+          {
+            "line": [
+              210,
+              205,
+              280,
+              150
+            ]
+          },
+          {
+            "line": [
+              40,
+              205,
+              160,
+              25
+            ]
+          },
+          {
+            "line": [
+              210,
+              205,
+              160,
+              25
+            ]
+          },
+          {
+            "line": [
+              280,
+              150,
+              160,
+              25
+            ]
+          },
+          {
+            "line": [
+              160,
+              25,
+              160,
+              178
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              160,
+              178,
+              245,
+              178
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              160,
+              25,
+              245,
+              178
+            ],
+            "style": "sin"
+          },
+          {
+            "text": "8",
+            "at": [
+              125,
+              222
+            ]
+          },
+          {
+            "text": "H",
+            "at": [
+              150,
+              115
+            ]
+          },
+          {
+            "text": "h",
+            "at": [
+              216,
+              108
+            ]
+          },
+          {
+            "text": "9",
+            "at": [
+              85,
+              110
+            ]
+          },
+          {
+            "text": "",
+            "at": [
+              226,
+              172
+            ]
+          }
+        ],
+        "alt": "Ostrosłup prawidłowy czworokątny z wysokością i wysokością ściany bocznej"
+      },
+      "trap": "Użycie połowy krawędzi zamiast połowy przekątnej przy liczeniu wysokości ostrosłupa.",
+      "verify": "$H^{2}+4^{2}=49+16=65=h^{2}$."
+    },
+    {
+      "id": "mp-sm-21",
+      "topic": "stereometria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "obrotowe",
+      "question": "Trójkąt prostokątny o przyprostokątnych $3$ i $4$ obracamy wokół dłuższej przyprostokątnej. Pole powierzchni bocznej otrzymanego stożka jest równe",
+      "options": [
+        "$20\\pi$",
+        "$12\\pi$",
+        "$15\\pi$",
+        "$24\\pi$"
+      ],
+      "answer": 2,
+      "mistakes": {
+        "0": "Zamieniono role przyprostokątnych: promieniem jest $3$, a nie $4$.",
+        "1": "Użyto wysokości zamiast tworzącej (albo policzono objętość).",
+        "3": "To pole powierzchni **całkowitej** ($15\\pi+9\\pi$)."
+      },
+      "mistakeKinds": {
+        "0": "odczyt",
+        "1": "wzor",
+        "3": "odczyt"
+      },
+      "hints": [
+        "Bok, wokół którego obracamy, staje się wysokością."
+      ],
+      "idea": "Oś obrotu to wysokość, druga przyprostokątna zatacza koło, a przeciwprostokątna jest tworzącą.",
+      "steps": [
+        {
+          "text": "$H=4$, $r=3$, $l=\\sqrt{3^{2}+4^{2}}=5$",
+          "why": "Ustalamy elementy stożka."
+        },
+        {
+          "text": "$P_b=\\pi rl=\\pi\\cdot 3\\cdot 5=15\\pi$",
+          "why": "Wzór na pole boczne stożka."
+        }
+      ],
+      "solution": "$15\\pi$, odpowiedź C.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          280,
+          220
+        ],
+        "items": [
+          {
+            "path": "M40 180A100 24 0 0 0 240 180"
+          },
+          {
+            "path": "M40 180A100 24 0 0 1 240 180",
+            "style": "ghost"
+          },
+          {
+            "line": [
+              40,
+              180,
+              140,
+              20
+            ]
+          },
+          {
+            "line": [
+              240,
+              180,
+              140,
+              20
+            ]
+          },
+          {
+            "line": [
+              140,
+              20,
+              140,
+              180
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              140,
+              180,
+              240,
+              180
+            ],
+            "style": "ghost"
+          },
+          {
+            "text": "3",
+            "at": [
+              188,
+              172
+            ]
+          },
+          {
+            "text": "4",
+            "at": [
+              128,
+              115
+            ]
+          },
+          {
+            "text": "5",
+            "at": [
+              206,
+              92
+            ]
+          }
+        ],
+        "alt": "Stożek z promieniem, wysokością i tworzącą"
+      },
+      "trap": "Pomylenie osi obrotu z promieniem.",
+      "verify": "Pole boczne jest większe od pola podstawy: $15\\pi>9\\pi$."
+    },
+    {
+      "id": "mp-sm-22",
+      "topic": "stereometria",
+      "type": "single",
+      "difficulty": 2,
+      "points": 1,
+      "lesson": "graniastoslupy",
+      "question": "Akwarium w kształcie prostopadłościanu ma dno o wymiarach $50$ cm na $40$ cm. Wlano do niego $30$ litrów wody. Woda sięga na wysokość",
+      "options": [
+        "$15$ cm",
+        "$1{,}5$ cm",
+        "$60$ cm",
+        "$150$ cm"
+      ],
+      "answer": 0,
+      "mistakes": {
+        "1": "Błąd zamiany jednostek: $1$ litr to $1000$ cm³.",
+        "2": "Podzielono przez jeden wymiar dna i zgubiono zera.",
+        "3": "Przyjęto, że litr to $10\\,000$ cm³."
+      },
+      "mistakeKinds": {
+        "1": "rachunek",
+        "2": "rachunek",
+        "3": "rachunek"
+      },
+      "hints": [
+        "$1$ litr to $1000$ cm³."
+      ],
+      "idea": "Woda też tworzy prostopadłościan. Znamy jego objętość i dno, szukamy wysokości.",
+      "steps": [
+        {
+          "text": "$30$ l to $30\\,000$ cm³.",
+          "why": "Litr to decymetr sześcienny: $10\\cdot 10\\cdot 10$ cm."
+        },
+        {
+          "text": "$h=\\dfrac{30\\,000}{50\\cdot 40}=15$",
+          "why": "Dzielimy objętość przez pole dna."
+        }
+      ],
+      "solution": "$15$ cm, odpowiedź A.",
+      "trap": "Zamiana jednostek objętości.",
+      "verify": "$50\\cdot 40\\cdot 15=30\\,000$."
+    },
+    {
+      "id": "mp-sm-03",
+      "topic": "stereometria",
+      "type": "short",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "obrotowe",
+      "question": "Stożek ma promień podstawy $r=3$ i tworzącą $l=5$. Oblicz objętość tego stożka. Wynik zapisz z użyciem $\\pi$.",
+      "answer": [
+        "12π"
+      ],
+      "answerDisplay": "$V=12\\pi$",
+      "inputHint": "np. 7π (przycisk π poniżej)",
+      "mistakes": [
+        {
+          "value": "36π",
+          "kind": "wzor",
+          "text": "Zapomniany czynnik $\\dfrac13$ – to objętość walca, nie stożka."
+        },
+        {
+          "value": "15π",
+          "kind": "wzor",
+          "text": "Zamiast wysokości użyto tworzącej ($l=5$). Najpierw oblicz $h=4$."
+        },
+        {
+          "value": "45π",
+          "kind": "wzor",
+          "text": "Brak $\\dfrac13$ i użyta tworząca zamiast wysokości."
+        }
+      ],
+      "hints": [
+        "Potrzebujesz wysokości $h$: tworząca, promień i wysokość tworzą trójkąt prostokątny.",
+        "$V=\\dfrac13\\pi r^{2}h$."
+      ],
+      "idea": "We wzorze jest wysokość, a podano tworzącą. Trzeba więc zacząć od twierdzenia Pitagorasa.",
+      "steps": [
+        {
+          "text": "$h=\\sqrt{5^{2}-3^{2}}=4$",
+          "why": "Tworząca jest przeciwprostokątną."
+        },
+        {
+          "text": "$V=\\dfrac13\\pi\\cdot 3^{2}\\cdot 4=12\\pi$",
+          "why": "Podstawiamy do wzoru."
+        }
+      ],
+      "solution": "Odpowiedź: $V=12\\pi$.",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          280,
+          220
+        ],
+        "items": [
+          {
+            "path": "M40 180A100 24 0 0 0 240 180"
+          },
+          {
+            "path": "M40 180A100 24 0 0 1 240 180",
+            "style": "ghost"
+          },
+          {
+            "line": [
+              40,
+              180,
+              140,
+              20
+            ]
+          },
+          {
+            "line": [
+              240,
+              180,
+              140,
+              20
+            ]
+          },
+          {
+            "line": [
+              140,
+              20,
+              140,
+              180
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              140,
+              180,
+              240,
+              180
+            ],
+            "style": "ghost"
+          },
+          {
+            "text": "3",
+            "at": [
+              188,
+              172
+            ]
+          },
+          {
+            "text": "h",
+            "at": [
+              128,
+              115
+            ]
+          },
+          {
+            "text": "5",
+            "at": [
+              206,
+              92
+            ]
+          }
+        ],
+        "alt": "Stożek z promieniem, wysokością i tworzącą"
+      },
+      "trap": "Wstawienie tworzącej zamiast wysokości.",
+      "verify": "Walec o tych wymiarach ma $36\\pi$, a stożek trzecią część."
+    },
+    {
+      "id": "mp-sm-23",
+      "topic": "stereometria",
+      "type": "open",
+      "difficulty": 3,
+      "points": 4,
+      "lesson": "katy",
+      "question": "Podstawą ostrosłupa prawidłowego czworokątnego jest kwadrat o boku $6$. Ściana boczna jest nachylona do płaszczyzny podstawy pod kątem $60^\\circ$. Oblicz objętość ostrosłupa, jego pole powierzchni całkowitej oraz tangens kąta nachylenia krawędzi bocznej do podstawy.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Poprawne zaznaczenie kąta $60^\\circ$ i obliczenie $H=3\\sqrt3$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie objętości: $36\\sqrt3$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie pola powierzchni całkowitej: $108$."
+        },
+        {
+          "points": 1,
+          "text": "Obliczenie tangensa kąta nachylenia krawędzi bocznej: $\\dfrac{\\sqrt6}{2}$."
+        }
+      ],
+      "noPoints": [
+        "Kąt $60^\\circ$ zaznaczony przy krawędzi bocznej.",
+        "Pole powierzchni bez podstawy."
+      ],
+      "final": [
+        "V=36\\sqrt{3}",
+        "108",
+        "\\dfrac{\\sqrt{6}}{2}"
+      ],
+      "hints": [
+        "Kąt nachylenia ściany leży między wysokością ściany a odcinkiem łączącym środek podstawy ze środkiem boku.",
+        "Rzutem krawędzi bocznej jest połowa przekątnej podstawy."
+      ],
+      "idea": "Zadanie wymaga dwóch różnych trójkątów prostokątnych z tą samą wysokością. W jednym jest połowa boku (ściana), a w drugim połowa przekątnej (krawędź).",
+      "steps": [
+        {
+          "text": "$H=3\\cdot\\operatorname{tg}60^\\circ=3\\sqrt3$",
+          "why": "Od środka podstawy do środka boku jest $3$. Wysokość leży naprzeciw kąta."
+        },
+        {
+          "text": "$V=\\dfrac13\\cdot 36\\cdot 3\\sqrt3=36\\sqrt3$",
+          "why": "Pole podstawy to $36$."
+        },
+        {
+          "text": "$h=\\dfrac{3}{\\cos 60^\\circ}=6$, $P_c=36+4\\cdot\\dfrac12\\cdot 6\\cdot 6=108$",
+          "why": "$h$ jest przeciwprostokątną. Dodajemy podstawę i cztery ściany."
+        },
+        {
+          "text": "$\\operatorname{tg}\\beta=\\dfrac{3\\sqrt3}{3\\sqrt2}=\\dfrac{\\sqrt6}{2}$",
+          "why": "Połowa przekątnej podstawy: $\\frac{6\\sqrt2}{2}=3\\sqrt2$."
+        }
+      ],
+      "solution": "$V=36\\sqrt{3}$, $P_c=108$, $\\operatorname{tg}\\beta=\\dfrac{\\sqrt{6}}{2}$",
+      "solutionGraph": {
+        "kind": "figure",
+        "box": [
+          320,
+          240
+        ],
+        "items": [
+          {
+            "line": [
+              40,
+              205,
+              110,
+              150
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              110,
+              150,
+              280,
+              150
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              110,
+              150,
+              160,
+              25
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              40,
+              205,
+              210,
+              205
+            ]
+          },
+          {
+            "line": [
+              210,
+              205,
+              280,
+              150
+            ]
+          },
+          {
+            "line": [
+              40,
+              205,
+              160,
+              25
+            ]
+          },
+          {
+            "line": [
+              210,
+              205,
+              160,
+              25
+            ]
+          },
+          {
+            "line": [
+              280,
+              150,
+              160,
+              25
+            ]
+          },
+          {
+            "line": [
+              160,
+              25,
+              160,
+              178
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              160,
+              178,
+              245,
+              178
+            ],
+            "style": "ghost"
+          },
+          {
+            "line": [
+              160,
+              25,
+              245,
+              178
+            ],
+            "style": "sin"
+          },
+          {
+            "text": "6",
+            "at": [
+              125,
+              222
+            ]
+          },
+          {
+            "text": "H",
+            "at": [
+              150,
+              115
+            ]
+          },
+          {
+            "text": "h",
+            "at": [
+              216,
+              108
+            ]
+          },
+          {
+            "text": "",
+            "at": [
+              85,
+              110
+            ]
+          },
+          {
+            "text": "60°",
+            "at": [
+              226,
+              172
+            ]
+          }
+        ],
+        "alt": "Ostrosłup prawidłowy czworokątny z wysokością i wysokością ściany bocznej"
+      },
+      "trap": "Pomylenie kąta nachylenia ściany z kątem nachylenia krawędzi.",
+      "verify": "$H^{2}+3^{2}=27+9=36=6^{2}$, a krawędź nachylona jest pod mniejszym kątem niż ściana: $\\dfrac{\\sqrt6}{2}\\approx 1{,}22<\\sqrt3$."
+    },
+    {
+      "id": "mp-sm-24",
+      "topic": "stereometria",
+      "type": "open",
+      "difficulty": 3,
+      "points": 3,
+      "lesson": "optymalizacja",
+      "question": "Suma długości wszystkich krawędzi graniastosłupa prawidłowego czworokątnego jest równa $48$. Wyznacz wymiary takiego graniastosłupa, którego pole powierzchni **bocznej** jest największe, i oblicz to pole.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie zależności $h=12-2a$ z warunku na krawędzie."
+        },
+        {
+          "points": 1,
+          "text": "Zapisanie funkcji $P(a)=-8a^{2}+48a$ i wyznaczenie $a=3$ z uzasadnieniem."
+        },
+        {
+          "points": 1,
+          "text": "Podanie wysokości $6$ i pola $72$."
+        }
+      ],
+      "noPoints": [
+        "Założenie, że największe pole ma sześcian.",
+        "Sprawdzenie kilku wartości bez uzasadnienia maksimum."
+      ],
+      "final": [
+        "3",
+        "6",
+        "72"
+      ],
+      "hints": [
+        "Krawędzi podstawy jest $8$, a bocznych $4$."
+      ],
+      "idea": "Warunek na sumę krawędzi łączy bok podstawy i wysokość. Pole boczne staje się wtedy funkcją kwadratową jednej zmiennej.",
+      "steps": [
+        {
+          "text": "$8a+4h=48$, więc $h=12-2a$ dla $a\\in(0,6)$.",
+          "why": "Dwie podstawy po cztery krawędzie i cztery krawędzie boczne."
+        },
+        {
+          "text": "$P(a)=4a(12-2a)=-8a^{2}+48a$",
+          "why": "Cztery ściany boczne o wymiarach $a$ na $h$."
+        },
+        {
+          "text": "$a=\\dfrac{-48}{2\\cdot(-8)}=3$, $h=12-6=6$",
+          "why": "Ramiona w dół – maksimum w wierzchołku. $3$ należy do dziedziny."
+        },
+        {
+          "text": "$P=4\\cdot 3\\cdot 6=72$",
+          "why": "Obliczamy największe pole."
+        }
+      ],
+      "solution": "Krawędź podstawy $3$, wysokość $6$, największe pole boczne $72$.",
+      "trap": "Zła liczba krawędzi, np. $4a+4h=48$.",
+      "verify": "$8\\cdot 3+4\\cdot 6=48$. Dla $a=2$: $4\\cdot 2\\cdot 8=64<72$."
+    },
+    {
+      "id": "mp-sm-25",
+      "topic": "stereometria",
+      "type": "open",
+      "difficulty": 3,
+      "points": 2,
+      "lesson": "dowody",
+      "question": "Prostopadłościan ma krawędzie $a$, $b$, $c$ i przekątną $d$. Wykaż, że jego pole powierzchni całkowitej jest równe $(a+b+c)^{2}-d^{2}$.",
+      "criteria": [
+        {
+          "points": 1,
+          "text": "Zapisanie $d^{2}=a^{2}+b^{2}+c^{2}$ oraz poprawne rozwinięcie $(a+b+c)^{2}$."
+        },
+        {
+          "points": 1,
+          "text": "Doprowadzenie różnicy do $2ab+2ac+2bc$ i wniosek."
+        }
+      ],
+      "noPoints": [
+        "Sprawdzenie dla wybranych wymiarów.",
+        "Rozwinięcie bez podwojonych iloczynów."
+      ],
+      "final": [],
+      "hints": [
+        "$d^{2}=a^{2}+b^{2}+c^{2}$"
+      ],
+      "idea": "Rozpisujemy obie wielkości wzorami i porównujemy. Kwadraty powinny się skrócić, a zostać podwojone iloczyny.",
+      "steps": [
+        {
+          "text": "$(a+b+c)^{2}=a^{2}+b^{2}+c^{2}+2ab+2ac+2bc$",
+          "why": "Mnożymy każdy składnik przez każdy."
+        },
+        {
+          "text": "$d^{2}=a^{2}+b^{2}+c^{2}$",
+          "why": "Dwa razy twierdzenie Pitagorasa."
+        },
+        {
+          "text": "$(a+b+c)^{2}-d^{2}=2ab+2ac+2bc$, a to jest pole powierzchni całkowitej, co kończy dowód.",
+          "why": "Trzy pary prostokątów."
+        }
+      ],
+      "solution": "Różnica jest równa $2ab+2ac+2bc$, czyli $P_c$.",
+      "trap": "Zapis $(a+b+c)^{2}=a^{2}+b^{2}+c^{2}$.",
+      "verify": "Dla $1,2,2$: $25-9=16$ i $2(2+2+4)=16$."
+    },
+    {
+      "id": "mp-sm-26",
+      "topic": "stereometria",
+      "type": "single",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "obrotowe",
+      "question": "Powierzchnia boczna stożka po rozwinięciu jest półkolem o promieniu $10$. Promień podstawy tego stożka jest równy",
+      "options": [
+        "$10$",
+        "$5$",
+        "$5\\pi$",
+        "$20$"
+      ],
+      "answer": 1,
+      "mistakes": {
+        "0": "To tworząca stożka (promień półkola).",
+        "2": "Pominięto $\\pi$ po drugiej stronie równania.",
+        "3": "Porównano z całym kołem i pomnożono zamiast podzielić."
+      },
+      "mistakeKinds": {
+        "0": "odczyt",
+        "2": "wzor",
+        "3": "wzor"
+      },
+      "hints": [
+        "Łuk półkola po zwinięciu staje się okręgiem podstawy."
+      ],
+      "idea": "Przy zwijaniu kartki długości się nie zmieniają: łuk półkola to obwód podstawy.",
+      "steps": [
+        {
+          "text": "Łuk półkola: $\\dfrac12\\cdot 2\\pi\\cdot 10=10\\pi$.",
+          "why": "Połowa okręgu o promieniu $10$."
+        },
+        {
+          "text": "$2\\pi r=10\\pi$, więc $r=5$.",
+          "why": "Obwód podstawy jest równy długości łuku."
+        }
+      ],
+      "solution": "$5$, odpowiedź B.",
+      "trap": "Pomylenie promienia półkola z promieniem podstawy.",
+      "verify": "Pole półkola: $50\\pi$, a $\\pi rl=\\pi\\cdot 5\\cdot 10=50\\pi$."
+    },
+    {
+      "id": "mp-sm-27",
+      "topic": "stereometria",
+      "type": "truefalse",
+      "difficulty": 3,
+      "points": 1,
+      "lesson": "podobne",
+      "question": "Oceń prawdziwość zdań.",
+      "scoring": "all",
+      "statements": [
+        {
+          "text": "Jeżeli pole powierzchni sześcianu wzrośnie $4$ razy, to jego objętość wzrośnie $8$ razy.",
+          "answer": true,
+          "why": "Pole razy $4$ oznacza skalę $2$, a objętość rośnie $2^{3}=8$ razy."
+        },
+        {
+          "text": "Jeżeli promień walca zwiększymy dwa razy, a wysokość zmniejszymy dwa razy, to objętość się nie zmieni.",
+          "answer": false,
+          "why": "Promień jest w kwadracie: $\\pi(2r)^{2}\\cdot\\frac h2=2\\pi r^{2}h$ – objętość wzrośnie dwa razy."
+        }
+      ],
+      "mistakes": {
+        "0": "Pole razy $4$ oznacza skalę $2$, a objętość rośnie $2^{3}=8$ razy.",
+        "1": "Promień jest w kwadracie: $\\pi(2r)^{2}\\cdot\\frac h2=2\\pi r^{2}h$ – objętość wzrośnie dwa razy."
+      },
+      "mistakeKinds": {
+        "0": "wzor",
+        "1": "wzor"
+      },
+      "hints": [
+        "Zapisz nowe wymiary i podstaw je do wzoru."
+      ],
+      "idea": "Nie zgadujemy – podstawiamy nowe wymiary do wzoru i porównujemy ze starą objętością.",
+      "steps": [
+        {
+          "text": "$k^{2}=4$, więc $k=2$ i $k^{3}=8$. Prawda.",
+          "why": "Pole to kwadrat skali, objętość – sześcian."
+        },
+        {
+          "text": "$\\pi(2r)^{2}\\cdot\\dfrac{h}{2}=\\pi\\cdot 4r^{2}\\cdot\\dfrac h2=2\\pi r^{2}h$. Fałsz.",
+          "why": "Zmiana promienia działa „podwójnie”."
+        }
+      ],
+      "solution": "1 – prawda, 2 – fałsz.",
+      "trap": "Przekonanie, że „dwa razy więcej i dwa razy mniej” zawsze się znosi.",
+      "verify": "$r=1$, $h=2$: $2\\pi$. Po zmianie $r=2$, $h=1$: $4\\pi$."
+    }
+  ]
+}
