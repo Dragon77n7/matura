@@ -1,5 +1,6 @@
 // Stałe ekrany informacyjne: linki do arkuszy CKE i informacja o prywatności.
 import { deleteAllData, exportData } from '../core/storage.js';
+import { crumbs, LINKS } from '../ui/nav.js';
 import { toast } from '../ui/dom.js';
 
 const CKE = 'https://cke.gov.pl/egzamin-maturalny/egzamin-maturalny-w-formule-2023';
@@ -7,7 +8,7 @@ const CKE = 'https://cke.gov.pl/egzamin-maturalny/egzamin-maturalny-w-formule-20
 export function ckeView(_p, root) {
   const years = [2026, 2025, 2024, 2023];
   root.innerHTML = `
-    <nav class="crumbs"><a href="#/">Start</a> › Arkusze CKE</nav>
+    ${crumbs(['Testy', LINKS.tests], ['Arkusze CKE'])}
     <h1>Oficjalne arkusze CKE</h1>
     <section class="card">
       <p>Najlepszy trening przed maturą to rozwiązywanie <b>prawdziwych arkuszy</b> z poprzednich lat – w warunkach
@@ -44,7 +45,7 @@ export function ckeView(_p, root) {
 
 export function privacyView(_p, root) {
   root.innerHTML = `
-    <nav class="crumbs"><a href="#/">Start</a> › Prywatność</nav>
+    ${crumbs(['Prywatność'])}
     <h1>Prywatność i Twoje dane</h1>
     <section class="card prose">
       <p><b>W skrócie: MaturaPro nie zbiera żadnych danych osobowych.</b></p>

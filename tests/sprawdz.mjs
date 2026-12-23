@@ -325,6 +325,46 @@ const path5 = [one(0, false)]; let when = 0;
 for (const gap of INTERVALS) { when += gap; path5.push(one(when, true)); }
 ok(queue(...path5).length === 0 && queue(...path5.slice(0, -1)).length === 1, 'powtórki: po pięciu udanych zadanie znika');
 
+section('Menu: grupy działów, statusy, następny krok, odliczanie');
+const cfg = await import('../js/config.js');
+const { topicStates, nextStep, daysUntil, bestScore } = await import('../js/core/progress.js');
+const { ICON_NAMES } = await import('../js/ui/icons.js');
+const grouped = cfg.GROUPS.flatMap((g) => g.topics);
+ok(grouped.length === topics.length && topics.every((t) => grouped.filter((id) => id === t.id).length === 1), 'każdy dział jest dokładnie w jednej grupie');
+ok(topics.every((t) => ICON_NAMES.includes(cfg.TOPIC_ICON[t.id])) && cfg.GROUPS.every((g) => ICON_NAMES.includes(g.icon)), 'każdy dział i grupa ma istniejącą ikonę');
+const testList = readJSON('data/matematyka-podstawowa/tests.json').tests;
+ok(testList.some((t) => t.id === cfg.DIAGNOSTIC_TEST && t.type === 'diagnostic'), 'DIAGNOSTIC_TEST wskazuje test diagnozujący');
+ok(/^\d{4}-\d{2}-\d{2}$/.test(cfg.MATURA_DATE) && /^\d{2}:\d{2}$/.test(cfg.MATURA_TIME), 'data i godzina matury w dobrym zapisie');
+ok(daysUntil('2027-05-05', new Date(2027, 4, 5, 23)) === 0 && daysUntil('2027-05-05', new Date(2027, 2, 1, 12)) === 65 && daysUntil('2027-05-05', new Date(2027, 4, 6)) === -1, 'odliczanie dni (także przez zmianę czasu)');
+
+const PROC = 'procenty', procTasks = practiceOrder(bank, PROC);
+const now = start + 40 * DAY;
+/** Podejście z odpowiedziami na n pierwszych zadań działu; good(i) – czy i-te jest dobre. */
+const work = (topicId, n, good, at, more = {}) => ({ id: topicId + at, mode: 'practice', finishedAt: at, results: Object.fromEntries(practiceOrder(bank, topicId).slice(0, n).map((t, i) => [t.id, { points: good(i) ? t.points : 0, max: t.points, status: good(i) ? 'correct' : 'wrong' }])), ...more });
+const states = (attempts, read = []) => topicStates({ subjectId: 'S', topics, tasks: bank, taskById: byId, attempts, read: new Set(read), now });
+const proc = (...args) => states(...args).find((s) => s.topic.id === PROC);
+ok(states([]).every((s) => s.status === 'new' && s.percent === 0 && s.main.label === 'Zacznij lekcję'), 'nowa osoba: wszystkie działy nowe');
+ok(proc([], [PROC]).status === 'progress' && proc([], [PROC]).main.label === 'Ćwicz', 'po lekcji: „Ćwicz”');
+const two = proc([work(PROC, 2, () => true, now)], [PROC]);
+ok(two.percent === 25 && !two.mastered && two.main.href.endsWith('/od-3'), 'dwa dobre zadania to 25%, a ćwiczenia zaczynają się od trzeciego');
+const full = proc([work(PROC, 8, () => true, now)]);
+ok(full.status === 'done' && full.mastered && full.main.label === 'Powtórz', 'osiem dobrych zadań: opanowane, „Powtórz”');
+const withDue = proc([work(PROC, 8, (i) => i !== 4, now - 2 * DAY)]);
+ok(withDue.status === 'review' && withDue.due === 1 && withDue.main.href === '#/cwicz/S/procenty/5', 'błąd sprzed dwóch dni: „do powtórki” i link do tego zadania');
+ok(states([{ ...work(PROC, 0, () => true, now - 2 * DAY), results: { 'mp-m1-01': { points: 0, max: 1, status: 'wrong' } } }]).find((s) => s.due).main.href === '#/powtorki/S', 'błąd z próbnej matury prowadzi do powtórek');
+
+const step = (attempts, more = {}) => nextStep({ subjectId: 'S', attempts, states: states(attempts), tests: testList, dueCount: 0, diagnosticId: cfg.DIAGNOSTIC_TEST, ...more });
+ok(step([]).kind === 'diagnosis' && step([], { drafts: { [cfg.DIAGNOSTIC_TEST]: {} } }).label === 'Dokończ test', 'krok: nowa osoba → test diagnozujący');
+const everything = (percent, good) => topics.map((t, k) => ({ ...work(t.id, 3, (i) => good(k, i), now), mode: 'test', testId: cfg.DIAGNOSTIC_TEST, percent }));
+const weakOne = step(everything(60, (k, i) => k !== 4 || i === 0));
+ok(weakOne.kind === 'topic' && weakOne.topicId === topics[4].id, 'krok: po teście → najsłabszy dział');
+ok(step(everything(60, () => false), { dueCount: 3 }).kind === 'review', 'krok: zaległe powtórki → powtórki');
+const strong = everything(95, () => true);
+ok(step(strong).kind === 'mock' && step(strong).href.endsWith('/matura-1'), 'krok: mocne wyniki → próbna matura');
+const mocks = testList.filter((t) => t.type === 'mock').map((t) => ({ ...strong[0], id: t.id, testId: t.id, percent: 90 }));
+ok(step([...strong, mocks[0]]).href.endsWith('/matura-2') && step([...strong, ...mocks]).kind === 'cke', 'krok: kolejne matury, a na końcu arkusze CKE');
+ok(bestScore([...strong, { ...strong[0], percent: 40 }], cfg.DIAGNOSTIC_TEST) === 95 && bestScore(strong, 'matura-1') === null, 'najlepszy wynik testu');
+
 // ---------------------------------------------------------------- lista plików PWA
 section('Lista plików offline (sw.js)');
 const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');

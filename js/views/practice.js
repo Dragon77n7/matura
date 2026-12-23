@@ -6,14 +6,16 @@ import { checkTask, isEmpty } from '../core/checker.js';
 import { percentOf } from '../core/analysis.js';
 import { practiceOrder, latestResults } from '../core/plan.js';
 import { reviewQueue, dueNow, INTERVALS } from '../core/review.js';
-import { saveAttempt, getAttempts, newId } from '../core/storage.js';
+import { saveAttempt, getAttempts, newId, setLast } from '../core/storage.js';
 import { esc, $, $$, plural } from '../ui/dom.js';
+import { icon } from '../ui/icons.js';
+import { crumbs, LINKS } from '../ui/nav.js';
 import { taskMeta, taskBody, bindTask, feedbackHTML, selfScoreHTML, readCriteria, hintsHTML, TYPE_LABEL, DIFFICULTY } from '../ui/task-view.js';
 
 /** Ile zadań najwyżej w jednej sesji powtórek – krótko, ale regularnie. */
 const REVIEW_LIMIT = 10;
 
-/** Zadania z działu. picked – numery zadań z planu, np. „4-7-12” (opcjonalnie). */
+/** Zadania z działu. picked (opcjonalnie) – numery zadań z planu, np. „4-7-12”, albo miejsce startu, np. „od-7”. */
 export async function practiceView({ subject: subjectId, topic: topicId, picked }, root) {
   const data = await loadSubject(subjectId);
   const topic = data.topicById.get(topicId);
@@ -21,12 +23,17 @@ export async function practiceView({ subject: subjectId, topic: topicId, picked 
   const tasks = practiceOrder(data.tasks, topicId);
   if (!tasks.length) throw new Error('Ten dział nie ma jeszcze zadań.');
   const numbers = (picked || '').split('-').map(Number).filter((n) => tasks[n - 1]);
+  const from = Number((picked || '').match(/^od-(\d+)$/)?.[1] || 1);
+  const base = `#/cwicz/${subjectId}/${topicId}`;
   session(root, {
-    data, subjectId, topicId, tasks, picked: numbers, filters: true,
-    name: `Ćwiczenia: ${topic.name}`, title: topic.name, crumb: 'ćwiczenia',
-    intro: `<p class="practice__lesson">Nie pamiętasz teorii? <a href="#/lekcja/${esc(subjectId)}/${esc(topicId)}">📖 Lekcja: ${esc(topic.short)}</a> · <a href="#/wzory/${esc(subjectId)}">wzory</a></p>`,
+    data, subjectId, topicId, tasks, picked: numbers, filters: true, start: tasks[from - 1] ? from - 1 : 0,
+    // zapamiętaj miejsce dla karty „Kontynuuj” na stronie startowej
+    remember: (index) => setLast({ kind: 'practice', topicId, task: index + 1, path: numbers.length ? `${base}/${numbers.join('-')}` : `${base}/od-${index + 1}` }),
+    path: crumbs(['Nauka', LINKS.learn], ['Ćwiczenia']),
+    name: `Ćwiczenia: ${topic.name}`, title: topic.name,
+    intro: `<p class="practice__lesson">Nie pamiętasz teorii? <a href="#/lekcja/${esc(subjectId)}/${esc(topicId)}">Otwórz lekcję</a> albo <a href="${LINKS.formulas}">wzory</a>.</p>`,
     allDone: 'To wszystkie zadania z tego działu.',
-    links: `<a class="btn btn--ghost" href="#/lekcja/${esc(subjectId)}/${esc(topicId)}">Wróć do lekcji</a><a class="btn btn--ghost" href="#/przedmiot/${esc(subjectId)}">Inne działy</a>`,
+    links: `<a class="btn btn--ghost" href="#/lekcja/${esc(subjectId)}/${esc(topicId)}">Wróć do lekcji</a><a class="btn btn--ghost" href="${LINKS.learn}">Inne działy</a>`,
   });
 }
 
@@ -41,35 +48,36 @@ export async function reviewView({ subject: subjectId }, root) {
     const next = queue[0];
     const days = next ? Math.round((next.due - new Date().setHours(0, 0, 0, 0)) / 86400000) : 0;
     root.innerHTML = `
-      <nav class="crumbs"><a href="#/">Start</a> › <a href="#/przedmiot/${esc(subjectId)}">${esc(data.subject.name)}</a> › powtórki</nav>
+      ${crumbs(['Powtórki'])}
       <h1>Powtórki</h1>
       <section class="card review-empty">
-        <h2>${next ? 'Na dziś nic nie czeka 🎉' : 'Nie masz jeszcze zadań do powtórki'}</h2>
+        <span class="tile tile--big" aria-hidden="true">${icon(next ? 'check' : 'repeat')}</span>
+        <h2>${next ? 'Na dziś nic nie czeka' : 'Nie masz jeszcze zadań do powtórki'}</h2>
         <p>${next ? `Najbliższa powtórka: <b>${days === 1 ? 'jutro' : `za ${days} dni`}</b>. Łącznie w powtórkach: ${queue.length} ${plural(queue.length, 'zadanie', 'zadania', 'zadań')}.`
           : 'Gdy w teście albo w ćwiczeniach zrobisz błąd, zadanie samo tu trafi.'}</p>
         ${how}
-        <a class="btn" href="#/przedmiot/${esc(subjectId)}">Ćwicz działy</a>
+        <a class="btn" href="${LINKS.learn}">Ćwicz działy</a>
       </section>`;
     return;
   }
   const tasks = due.slice(0, REVIEW_LIMIT).map((q) => data.taskById.get(q.taskId));
   session(root, {
     data, subjectId, topicId: null, tasks, picked: [], filters: false,
-    name: 'Powtórki', title: 'Powtórki', crumb: 'powtórki',
+    name: 'Powtórki', title: 'Powtórki', path: crumbs(['Powtórki']),
     intro: `<p>Na dziś: <b>${due.length}</b> ${plural(due.length, 'zadanie', 'zadania', 'zadań')}${due.length > tasks.length ? `, w tej sesji ${tasks.length}` : ''}.</p>${how}`,
     allDone: due.length > tasks.length ? 'Koniec tej sesji. Kolejne zadania czekają – możesz zacząć następną.' : 'Wszystkie powtórki na dziś zrobione.',
-    links: `${due.length > tasks.length ? '<button type="button" class="btn" data-action="more">Następne powtórki</button>' : ''}<a class="btn btn--ghost" href="#/przedmiot/${esc(subjectId)}">Wróć do przedmiotu</a>`,
+    links: `${due.length > tasks.length ? '<button type="button" class="btn" data-action="more">Następne powtórki</button>' : ''}<a class="btn btn--ghost" href="${LINKS.start}">Wróć na start</a>`,
     more: () => reviewView({ subject: subjectId }, root),
   });
 }
 
 /** Wspólny silnik ćwiczeń. tasks – lista zadań, numer zadania to miejsce na tej liście (filtry go nie zmieniają). */
-function session(root, { data, subjectId, topicId, tasks, picked, filters, name, title, crumb, intro, allDone, links, more }) {
+function session(root, { data, subjectId, topicId, tasks, picked, filters, name, title, path, intro, allDone, links, more, start = 0, remember = () => {} }) {
   const before = latestResults(getAttempts(subjectId)); // wyniki sprzed tej sesji – do filtra „stan”
   const filter = { difficulty: '', type: '', state: '', picked: picked.length > 0 };
 
   const s = {
-    index: 0,
+    index: start,
     answers: {},
     results: {},     // id zadania → wynik po „Sprawdź”
     hints: {},       // id zadania → liczba pokazanych wskazówek
@@ -123,7 +131,7 @@ function session(root, { data, subjectId, topicId, tasks, picked, filters, name,
   }
 
   root.innerHTML = `
-    <nav class="crumbs"><a href="#/">Start</a> › <a href="#/przedmiot/${esc(subjectId)}">${esc(data.subject.name)}</a> › ${crumb}</nav>
+    ${path}
     <h1>${esc(title)}</h1>
     <p class="muted practice__info"></p>
     ${intro}
@@ -179,7 +187,9 @@ function session(root, { data, subjectId, topicId, tasks, picked, filters, name,
   if (showAll) showAll.onclick = () => { filter.picked = false; $('.picked', root).remove(); applyFilters(); };
   $('.summary-area', root).onclick = (e) => { if (e.target.closest('[data-action="more"]')) { more(); window.scrollTo({ top: 0 }); } };
 
+  let remembered = -1;
   function draw() {
+    if (shown.length && remembered !== s.index) { remembered = s.index; remember(s.index); }
     if (!shown.length) {
       card.innerHTML = '<p>Żadne zadanie nie pasuje do tych filtrów. Zmień trudność, rodzaj albo stan.</p>';
       $('.practice__info', root).textContent = `Pasujące zadania: 0 z ${tasks.length}`;
@@ -191,7 +201,7 @@ function session(root, { data, subjectId, topicId, tasks, picked, filters, name,
     const answer = s.answers[t.id];
     let bottom;
     if (result) {
-      bottom = feedbackHTML(t, result, { lessonBase: `#/lekcja/${subjectId}` }) + `<div class="row"><button class="btn btn--ghost btn--small" data-action="retry">↻ Spróbuj jeszcze raz</button></div>`;
+      bottom = feedbackHTML(t, result, { lessonBase: `#/lekcja/${subjectId}` }) + `<div class="row"><button class="btn btn--ghost btn--small" data-action="retry">${icon('repeat')} Spróbuj jeszcze raz</button></div>`;
     } else if (s.selfScoring[t.id]) {
       bottom = selfScoreHTML(t, answer) + '<button class="btn" data-action="selfscore">Zatwierdź ocenę</button>';
     } else {

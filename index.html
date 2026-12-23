@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>MaturaPro – przygotowanie do matury</title>
-  <meta name="description" content="Darmowa nauka do matury (Formuła 2023): test diagnozujący, zadania w stylu maturalnym z rozwiązaniami krok po kroku i analiza słabych stron.">
+  <title>MaturaPro – matura z matematyki</title>
+  <meta name="description" content="Darmowa nauka do matury z matematyki, poziom podstawowy (Formuła 2023): test diagnozujący, zadania w stylu maturalnym z rozwiązaniami krok po kroku i analiza słabych stron.">
   <meta name="theme-color" content="#2563c9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="manifest.webmanifest">
@@ -30,14 +30,11 @@
     <a class="logo" href="#/" aria-label="MaturaPro – strona główna">
       <span class="logo__mark" aria-hidden="true">M</span><span class="logo__text">Matura<b>Pro</b></span>
     </a>
-    <nav class="menu" aria-label="Menu główne">
-      <a href="#/">Start</a>
-      <a href="#/przedmiot/matematyka-podstawowa">Matematyka</a>
-      <a href="#/powtorki/matematyka-podstawowa">Powtórki</a>
-      <a href="#/wzory/matematyka-podstawowa">Wzory</a>
-      <a href="#/arkusze">Arkusze CKE</a>
-    </nav>
-    <button id="theme-btn" class="icon-btn" type="button" aria-label="Motyw">◐</button>
+    <!-- Tytuł otwartego ekranu – widoczny tylko na telefonie (wpisuje go js/ui/nav.js). -->
+    <span id="page-title" class="top__title"></span>
+    <!-- Pozycje menu są w js/ui/nav.js. Na telefonie CSS przenosi menu na dół ekranu. -->
+    <nav class="menu" aria-label="Menu główne"></nav>
+    <button id="theme-btn" class="icon-btn" type="button" aria-label="Motyw"></button>
   </header>
 
   <main id="app" class="container" tabindex="-1">
@@ -46,7 +43,8 @@
 
   <footer class="foot">
     <p>MaturaPro · zadania autorskie w stylu matury (Formuła 2023) – nie są kopiami arkuszy CKE.</p>
-    <p><a href="#/prywatnosc">Prywatność i dane</a> · <a href="#/arkusze">Oficjalne arkusze CKE</a></p>
+    <p class="foot__links"><a href="#/prywatnosc">Prywatność i dane</a><a href="#/arkusze">Arkusze CKE</a></p>
+    <button id="theme-btn-foot" class="foot__theme" type="button"></button>
   </footer>
 </body>
 </html>

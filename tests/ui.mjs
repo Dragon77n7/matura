@@ -193,7 +193,7 @@ try {
   await ev(`document.querySelector('.solution').scrollIntoView()`);
   await shot('22-rozwiazanie-telefon');
   await go('#/przedmiot/matematyka-podstawowa');
-  ok(await ev(`return document.querySelectorAll('.topic .level--good, .topic .level--mid, .topic .level--weak').length === 13`), 'statystyki działów na stronie przedmiotu');
+  ok(await ev(`return document.querySelectorAll('.topic').length === 13 && document.querySelectorAll('.topic .status--new').length === 0 && document.querySelectorAll('.topic .status').length === 13`), 'status każdego działu po teście');
   await shot('12-przedmiot-telefon');
 
   // ---- lekcje
@@ -229,8 +229,7 @@ try {
   ok(found >= 1 && found < total, `wyszukiwanie „delta”: ${found} wyników`);
   await phone(); await shot('19-wzory-szukaj-telefon');
   await go('#/przedmiot/matematyka-podstawowa');
-  ok(await ev(`return document.querySelectorAll('.topic a[href^="#/lekcja/"]').length`) === 13, 'przyciski „Lekcja” przy każdym dziale');
-  ok(await ev(`return document.body.textContent.includes('lekcja przeczytana')`), 'oznaczenie przeczytanych lekcji');
+  ok(await ev(`return [...document.querySelectorAll('.topic')].filter((t) => t.querySelectorAll('.btn').length === 1 && t.querySelectorAll('.topic__other').length === 1).length`) === 13, 'każdy dział: jeden przycisk i jeden mały link');
 
   // ---- tryb ciemny + strony informacyjne
   console.log('• Tryb ciemny i strony informacyjne');

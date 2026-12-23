@@ -1,64 +1,102 @@
-// Ekran startowy: przedmioty, ostatni wynik, seria dni nauki.
-import { loadSubjects, loadSubject } from '../core/data.js';
+// Ekran startowy: odliczanie do matury, „Kontynuuj”, jedna rada „Twój następny krok” i krótkie podsumowanie.
+import { SUBJECT, DIAGNOSTIC_TEST, MATURA_DATE, MATURA_TIME, TOPIC_ICON } from '../config.js';
+import { loadSubject } from '../core/data.js';
 import { reviewQueue, dueNow } from '../core/review.js';
-import { getAttempts, getStreak } from '../core/storage.js';
+import { topicStates, nextStep, daysUntil } from '../core/progress.js';
+import { getAttempts, getStreak, getReadLessons, getLast, getDrafts } from '../core/storage.js';
 import { esc, formatDate, plural } from '../ui/dom.js';
+import { icon } from '../ui/icons.js';
+import { LINKS } from '../ui/nav.js';
+
+const STEP_ICON = { diagnosis: 'target', review: 'repeat', mock: 'test', cke: 'file' };
+
+/** Pasek „Do matury zostało X dni”. Datę ustawia się w js/config.js. */
+function countdownHTML() {
+  const days = daysUntil(MATURA_DATE);
+  if (days < 0) return ''; // po maturze pasek znika, dopóki ktoś nie wpisze nowej daty
+  const [y, m, d] = MATURA_DATE.split('-').map(Number);
+  const date = new Date(y, m - 1, d).toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const text = days === 0 ? '<b>Dziś matura z matematyki.</b> Powodzenia!'
+    : `Do matury z matematyki ${plural(days, 'został', 'zostały', 'zostało')} <b>${days} ${plural(days, 'dzień', 'dni', 'dni')}</b>`;
+  return `<p class="countdown">${icon('calendar')}<span>${text}<span class="countdown__date">${esc(date)}, godz. ${MATURA_TIME}</span></span></p>`;
+}
+
+/** Karta „Kontynuuj”: ostatnia lekcja, ćwiczenia albo niedokończony test. */
+function continueHTML(last, data, drafts) {
+  if (!last) return '';
+  let title, sub, name;
+  if (last.kind === 'test') {
+    const test = data.tests.find((t) => t.id === last.testId);
+    if (!test || !drafts[last.testId]) return ''; // test już zakończony
+    name = 'test'; title = test.type === 'diagnostic' ? 'Test diagnozujący' : test.name; sub = 'Niedokończony test';
+  } else {
+    const topic = data.topicById.get(last.topicId);
+    if (!topic) return '';
+    name = last.kind === 'lesson' ? 'book' : 'pencil';
+    title = topic.name;
+    sub = last.kind === 'lesson' ? 'Lekcja' : `Zadanie ${last.task}`;
+  }
+  return `<a class="card continue" href="${esc(last.path)}">
+    <span class="tile" aria-hidden="true">${icon(name)}</span>
+    <span class="continue__text"><span class="kicker">Kontynuuj</span><b>${esc(title)}</b><span class="muted small">${esc(sub)}</span></span>
+    ${icon('right', 'continue__go')}
+  </a>`;
+}
+
+const INTRO = [
+  ['Test diagnozujący', 'Pokaże, co już umiesz.'],
+  ['Lekcje i zadania', 'Zaczniesz od najsłabszych działów.'],
+  ['Próbne matury', 'Pełne arkusze z zegarem.'],
+];
 
 export async function homeView(_params, root) {
-  const subjects = await loadSubjects();
-  const attempts = getAttempts().filter((a) => a.mode === 'test').sort((a, b) => b.finishedAt - a.finishedAt);
-  const last = attempts[0];
+  const attempts = getAttempts(SUBJECT);
+  const tests = attempts.filter((a) => a.mode === 'test' && a.finishedAt).sort((a, b) => b.finishedAt - a.finishedAt);
+  const last = getLast();
+  const drafts = getDrafts(SUBJECT);
+  const isNew = !tests.length;
+
+  // Pliki z zadaniami wczytujemy dopiero, gdy jest jakaś historia – pierwszy start strony pozostaje szybki.
+  const data = attempts.length || last ? await loadSubject(SUBJECT) : null;
+  const dueCount = data ? dueNow(reviewQueue(attempts, data.taskById)).length : 0;
+  const states = data ? topicStates({ ...data, subjectId: SUBJECT, attempts, read: getReadLessons(SUBJECT) }) : [];
+  const step = nextStep({ subjectId: SUBJECT, attempts, states, tests: data?.tests || [], dueCount, diagnosticId: DIAGNOSTIC_TEST, drafts });
+  const resume = data ? continueHTML(last, data, drafts) : '';
   const streak = getStreak();
-  // Zadania wczytujemy tylko wtedy, gdy jest już jakaś historia – pierwszy start strony pozostaje szybki.
-  const SUBJECT = 'matematyka-podstawowa';
-  const history = getAttempts(SUBJECT);
-  const due = history.length ? dueNow(reviewQueue(history, (await loadSubject(SUBJECT)).taskById)).length : 0;
 
   root.innerHTML = `
-    <section class="hero">
-      <h1>Przygotuj się do matury <span class="accent">spokojnie i skutecznie</span></h1>
-      <p class="lead">Rozwiąż test diagnozujący, zobacz, które działy już umiesz, a które trzeba powtórzyć.
-        Każdy dział ma lekcję z teorią, wzorami i przykładami, a zadania mają wskazówki i rozwiązania krok po kroku. Formuła 2023.</p>
-      <div class="hero__actions">
-        <a class="btn btn--big" href="#/test/matematyka-podstawowa/diagnoza-2">Zacznij test diagnozujący</a>
-        <a class="btn btn--ghost btn--big" href="#/przedmiot/matematyka-podstawowa">Lekcje i zadania</a>
-        <a class="btn btn--ghost btn--big" href="#/wzory/matematyka-podstawowa">Wzory i definicje</a>
-      </div>
-    </section>
+    <header class="home-head">
+      <h1>${isNew ? 'Przygotuj się do matury z matematyki' : 'Twoja nauka do matury'}</h1>
+      ${isNew ? '<p class="lead">Lekcje, zadania z rozwiązaniami krok po kroku i próbne matury. Poziom podstawowy, za darmo.</p>' : ''}
+      ${countdownHTML()}
+    </header>
 
-    ${due ? `<a class="card due-card" href="#/powtorki/${SUBJECT}">🔁 Powtórki na dziś: <b>${due} ${plural(due, 'zadanie', 'zadania', 'zadań')}</b> ›</a>` : ''}
+    <div class="home-main">
+      ${resume}
+      <section class="card next" data-step="${step.kind}">
+        <span class="tile tile--solid" aria-hidden="true">${icon(STEP_ICON[step.kind] || TOPIC_ICON[step.topicId] || 'target')}</span>
+        <div class="next__text">
+          <p class="kicker">Twój następny krok</p>
+          <h2>${esc(step.title)}</h2>
+          <p class="muted">${esc(step.text)}</p>
+        </div>
+        <a class="btn next__btn" href="${esc(step.href)}">${esc(step.label)}</a>
+      </section>
+    </div>
 
-    ${last || streak ? `<section class="stats">
-      ${last ? `<a class="stat card" href="#/wynik/${esc(last.id)}">
-        <span class="stat__label">Ostatni test</span>
-        <span class="stat__value">${last.percent}%</span>
-        <span class="stat__sub">${esc(formatDate(last.finishedAt, false))} · ${last.passed ? 'próg 30% osiągnięty' : 'poniżej progu 30%'}</span>
-      </a>` : ''}
-      <div class="stat card">
-        <span class="stat__label">Seria nauki</span>
-        <span class="stat__value">${streak} ${plural(streak, 'dzień', 'dni', 'dni')}</span>
-        <span class="stat__sub">${streak ? 'Ucz się codziennie choć 15 minut!' : 'Rozwiąż dziś coś, by zacząć serię.'}</span>
-      </div>
+    ${attempts.length || streak ? `<section class="tiles" aria-label="Podsumowanie">
+      <div class="card stat">${icon('flame', 'stat__ico')}
+        <span class="stat__value">${streak} ${plural(streak, 'dzień', 'dni', 'dni')}</span><span class="stat__label">nauki z rzędu</span></div>
+      <a class="card stat ${dueCount ? 'due-card' : ''}" href="${LINKS.review}">${icon('repeat', 'stat__ico')}
+        <span class="stat__value">${dueCount}</span><span class="stat__label">${plural(dueCount, 'powtórka', 'powtórki', 'powtórek')} na dziś</span></a>
+      ${tests.length ? `<a class="card stat" href="#/wynik/${esc(tests[0].id)}" title="${esc(tests[0].testName)}, ${esc(formatDate(tests[0].finishedAt, false))}">${icon('chart', 'stat__ico')}
+        <span class="stat__value">${tests[0].percent}%</span><span class="stat__label">ostatni test</span></a>`
+        : `<div class="card stat">${icon('chart', 'stat__ico')}<span class="stat__value">–</span><span class="stat__label">ostatni test</span></div>`}
     </section>` : ''}
 
-    <section>
-      <h2>Przedmioty</h2>
-      <div class="grid">
-        ${subjects.map((s) => `
-          <${s.available ? `a href="#/przedmiot/${esc(s.id)}"` : 'div aria-disabled="true"'} class="subject card ${s.available ? '' : 'subject--soon'}">
-            <span class="subject__icon" aria-hidden="true">${esc(s.icon)}</span>
-            <span class="subject__name">${esc(s.name)}</span>
-            <span class="subject__level">poziom ${esc(s.level)}</span>
-            <span class="subject__desc">${esc(s.description)}</span>
-            ${s.available ? '' : '<span class="chip">wkrótce</span>'}
-          </${s.available ? 'a' : 'div'}>`).join('')}
-      </div>
-    </section>
-
-    <section class="card note">
-      <h2>Ćwicz też na prawdziwych arkuszach</h2>
-      <p>Zadania w MaturaPro są autorskie, napisane w stylu matury. Oficjalne arkusze i zasady oceniania z poprzednich lat
-      znajdziesz na stronie CKE.</p>
-      <a class="btn btn--ghost" href="#/arkusze">Arkusze CKE – linki</a>
-    </section>`;
+    ${isNew ? `<section class="intro3" aria-label="Jak to działa">
+      <h2>Jak to działa?</h2>
+      <ol>${INTRO.map(([title, text], i) => `<li class="card"><span class="intro3__no" aria-hidden="true">${i + 1}</span>
+        <span><b>${title}</b><span class="muted small">${text}</span></span></li>`).join('')}</ol>
+    </section>` : ''}`;
 }

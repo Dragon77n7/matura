@@ -3,9 +3,11 @@
 import { loadSubject } from '../core/data.js';
 import { checkTask, isEmpty } from '../core/checker.js';
 import { percentOf, isOpenTask } from '../core/analysis.js';
-import { saveAttempt, saveDraft, getDraft, clearDraft, newId } from '../core/storage.js';
+import { saveAttempt, saveDraft, getDraft, clearDraft, newId, setLast } from '../core/storage.js';
 import { navigate } from '../router.js';
 import { esc, $, $$, plural, toast } from '../ui/dom.js';
+import { icon } from '../ui/icons.js';
+import { crumbs, LINKS } from '../ui/nav.js';
 import { taskMeta, taskBody, bindTask, selfScoreHTML, readCriteria } from '../ui/task-view.js';
 
 const fmtTime = (sec) => {
@@ -30,6 +32,7 @@ export async function testView({ subject: subjectId, test: testId }, root) {
   // Stan testu. Zapisywany jako szkic po każdej zmianie.
   let state = null;
   const persist = () => saveDraft(state);
+  const remember = () => setLast({ kind: 'test', testId, path: `#/test/${subjectId}/${testId}` }); // karta „Kontynuuj”
 
   // ---------- wstęp ----------
   function showIntro() {
@@ -37,7 +40,7 @@ export async function testView({ subject: subjectId, test: testId }, root) {
     const hasDraft = !!draft;
     const openCount = tasks.filter((t) => t.type === 'open').length;
     root.innerHTML = `
-      <nav class="crumbs"><a href="#/">Start</a> › <a href="#/przedmiot/${esc(subjectId)}">${esc(data.subject.name)}</a> › test</nav>
+      ${crumbs(['Testy', LINKS.tests], [isMock ? test.name : 'Test diagnozujący'])}
       <section class="card intro">
         <h1>${esc(test.name)}</h1>
         <p>${esc(test.description)}</p>
@@ -62,10 +65,11 @@ export async function testView({ subject: subjectId, test: testId }, root) {
     root.querySelector('[data-action="start"]').onclick = () => {
       state = { subjectId, testId, answers: {}, index: 0, startedAt: Date.now(), phase: 'solve' };
       persist();
+      remember();
       showSolve();
     };
     const resume = root.querySelector('[data-action="resume"]');
-    if (resume) resume.onclick = () => { state = draft; state.phase === 'selfscore' ? showSelfScore() : showSolve(); };
+    if (resume) resume.onclick = () => { remember(); state = draft; state.phase === 'selfscore' ? showSelfScore() : showSolve(); };
   }
 
   // ---------- rozwiązywanie ----------
@@ -217,11 +221,11 @@ export async function testView({ subject: subjectId, test: testId }, root) {
       const elapsed = (Date.now() - state.startedAt) / 1000;
       if (test.timeLimitMinutes) {
         const left = test.timeLimitMinutes * 60 - elapsed;
-        el.textContent = `⏱ pozostało ${fmtTime(left)}`;
+        el.innerHTML = `${icon('clock')} pozostało ${fmtTime(left)}`;
         el.classList.toggle('is-low', left < 600);
         if (left <= 0) { toast('Koniec czasu!'); finishSolving(); }
       } else {
-        el.textContent = `⏱ ${fmtTime(elapsed)}`;
+        el.innerHTML = `${icon('clock')} ${fmtTime(elapsed)}`;
       }
     };
     timer = setInterval(tick, 1000); // przed tick(), bo tick może od razu zakończyć test i zatrzymać zegar

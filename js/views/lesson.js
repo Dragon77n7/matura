@@ -1,9 +1,11 @@
 // Lekcje powtórkowe (teoria, definicje, wzory, przykłady, pułapki)
 // oraz strona „Wzory i definicje” zbierająca wzory ze wszystkich lekcji.
 import { loadSubject, loadLesson, loadLessons } from '../core/data.js';
-import { markLessonRead, getReadLessons } from '../core/storage.js';
+import { markLessonRead, setLast } from '../core/storage.js';
 import { esc, rich, blocks, $, $$, plural } from '../ui/dom.js';
+import { crumbs, LINKS } from '../ui/nav.js';
 import { graphSVG } from '../ui/graph.js';
+import { icon } from '../ui/icons.js';
 import { stepsHTML } from '../ui/solution.js';
 import { EXTRA_CHIP } from '../ui/task-view.js';
 import { widgetHTML, bindWidgets } from '../ui/widgets.js';
@@ -93,7 +95,7 @@ export function sectionHTML(s, index) {
         <p class="muted small">Spróbuj najpierw rozwiązać samodzielnie, dopiero potem otwórz rozwiązanie.</p></section>`;
     case 'traps':
       return `<section class="card lesson-sec lesson-sec--traps">${head}
-        <ul class="traps">${s.items.map((t) => `<li>${rich(t)}</li>`).join('')}</ul></section>`;
+        <ul class="traps">${s.items.map((t) => `<li>${icon('warning')}${rich(t)}</li>`).join('')}</ul></section>`;
     case 'summary':
       return `<section class="card lesson-sec lesson-sec--summary">${head}
         <ul class="summary-list">${s.items.map((t) => `<li>${rich(t)}</li>`).join('')}</ul></section>`;
@@ -124,7 +126,7 @@ export async function lessonView({ subject: subjectId, topic: topicId, section: 
   const taskCount = data.tasks.filter((t) => t.topic === topicId).length;
 
   root.innerHTML = `
-    <nav class="crumbs"><a href="#/">Start</a> › <a href="#/przedmiot/${esc(subjectId)}">${esc(data.subject.name)}</a> › lekcja</nav>
+    ${crumbs(['Nauka', LINKS.learn], ['Lekcja'])}
     <header class="lesson-head">
       <p class="kind">Lekcja ${i + 1} z ${data.topics.length} · ok. ${lesson.minutes} min czytania</p>
       <h1>${esc(lesson.title)}</h1>
@@ -163,6 +165,22 @@ export async function lessonView({ subject: subjectId, topic: topicId, section: 
   // Adres z nazwą sekcji (np. z rozwiązania zadania) – przewiń do niej, gdy router skończy rysować ekran.
   const at = lesson.sections.findIndex((s) => s.id && s.id === sectionId);
   if (at >= 0) setTimeout(() => document.getElementById('sekcja-' + at)?.scrollIntoView({ block: 'start' }), 50);
+
+  // Zapamiętuj miejsce czytania dla karty „Kontynuuj”: ostatnią sekcję z własnym id, która jest już na ekranie.
+  const base = `#/lekcja/${subjectId}/${topicId}`;
+  let saved = null;
+  const remember = (path) => { if (path !== saved) { saved = path; setLast({ kind: 'lesson', topicId, path }); } };
+  remember(at >= 0 ? `${base}/${sectionId}` : base);
+  let wait = null;
+  const onScroll = () => {
+    clearTimeout(wait);
+    wait = setTimeout(() => {
+      const seen = lesson.sections.filter((s, k) => s.id && document.getElementById('sekcja-' + k)?.getBoundingClientRect().top < window.innerHeight / 2);
+      remember(seen.length ? `${base}/${seen.at(-1).id}` : base);
+    }, 300);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  return () => { clearTimeout(wait); window.removeEventListener('scroll', onScroll); }; // sprzątanie po wyjściu z lekcji
 }
 
 // ---------------------------------------------------------------- wzory i definicje
@@ -183,7 +201,7 @@ export async function formulasView({ subject: subjectId }, root) {
   });
 
   root.innerHTML = `
-    <nav class="crumbs"><a href="#/">Start</a> › <a href="#/przedmiot/${esc(subjectId)}">${esc(data.subject.name)}</a> › wzory</nav>
+    ${crumbs(['Wzory'])}
     <h1>Wzory i definicje</h1>
     <p class="lead">Wszystkie wzory i definicje z lekcji w jednym miejscu. Na maturze dostaniesz broszurę CKE
       „Wybrane wzory matematyczne” – warto wcześniej wiedzieć, co w niej jest i jak z niej korzystać.</p>

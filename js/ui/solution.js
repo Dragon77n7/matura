@@ -1,6 +1,7 @@
 // Rozwiązanie „które uczy”: wspólny wygląd dla zadań i przykładów w lekcjach.
 // Wszystkie pola poza steps są opcjonalne, więc zadania w starszym, krótszym formacie nadal działają.
 import { esc, rich } from './dom.js';
+import { icon } from './icons.js';
 import { graphSVG } from './graph.js';
 import { LETTERS } from '../core/checker.js';
 
@@ -36,12 +37,12 @@ function answersExplained(task) {
 /** Całe rozwiązanie: idea → rysunek → kroki → wynik → błędy → inny sposób → sprawdzenie. */
 export function solutionBody(task) {
   return `
-    ${task.idea ? box('idea', '🔎 Co tu się dzieje?', `<p>${rich(task.idea)}</p>`) : ''}
+    ${task.idea ? box('idea', `${icon('search')} Co tu się dzieje?`, `<p>${rich(task.idea)}</p>`) : ''}
     ${task.solutionGraph ? graphSVG(task.solutionGraph) : ''}
     ${stepsHTML(task.steps)}
     <p class="solution__final"><b>${task.idea ? 'Odpowiedź' : 'Podsumowanie'}:</b> ${rich(task.solution)}</p>
     ${answersExplained(task)}
-    ${task.trap ? box('trap', '⚠ Typowy błąd w tym zadaniu', `<p>${rich(task.trap)}</p>`) : ''}
+    ${task.trap ? box('trap', `${icon('warning')} Typowy błąd w tym zadaniu`, `<p>${rich(task.trap)}</p>`) : ''}
     ${task.alt ? `<details class="sol-alt"><summary>Inny sposób: ${rich(task.alt.title)}</summary>${stepsHTML(task.alt.steps)}</details>` : ''}
-    ${task.verify ? box('verify', '✓ Sprawdź się', `<p>${rich(task.verify)}</p>`) : ''}`;
+    ${task.verify ? box('verify', `${icon('check')} Sprawdź się`, `<p>${rich(task.verify)}</p>`) : ''}`;
 }

@@ -5,6 +5,7 @@ import { LETTERS, STATUS_LABEL } from '../core/checker.js';
 import { evaluate, splitValues } from '../core/answer-parser.js';
 import { analyzeSolution, proposeScore } from '../core/step-check.js';
 import { tokenize, parseSegment, segmentLatex } from '../core/expr.js';
+import { icon } from './icons.js';
 import { graphSVG } from './graph.js';
 import { solutionBody } from './solution.js';
 
@@ -157,7 +158,7 @@ function howtoHTML() {
     return node ? rich(`$${segmentLatex(node)}$`) : '';
   };
   return `<details class="howto">
-    <summary>✍️ Jak zapisywać matematykę, żeby komputer zrozumiał</summary>
+    <summary>${icon('pencil')} Jak zapisywać matematykę, żeby komputer zrozumiał</summary>
     <div class="table-wrap"><table class="howto__table">
       <thead><tr><th>Pisz tak</th><th>Komputer odczyta</th></tr></thead>
       <tbody>${HOWTO.map(([what, src, note]) => `<tr>
@@ -183,7 +184,7 @@ export function assistHTML(analysis, { marks = true } = {}) {
   const SR = { ok: 'poprawne', bad: 'błąd', warn: 'uwaga', none: '' };
   const { ok, bad, warn } = analysis.summary;
   const head = marks
-    ? `🤖 Asystent: <b>${ok}</b> ${ok === 1 ? 'linia poprawna' : 'linie poprawne'}${bad ? `, <b>${bad}</b> z błędem` : ''}${warn ? `, <b>${warn}</b> do sprawdzenia` : ''}`
+    ? `${icon('assistant')} Asystent: <b>${ok}</b> ${ok === 1 ? 'linia poprawna' : 'linie poprawne'}${bad ? `, <b>${bad}</b> z błędem` : ''}${warn ? `, <b>${warn}</b> do sprawdzenia` : ''}`
     : 'Tak komputer odczytał Twój zapis:';
   return `<p class="assist__head">${head}</p>
   <ol class="assist">${analysis.lines.map((l) => {
@@ -288,19 +289,19 @@ export function solutionHTML(task, { open = false, lessonBase = '' } = {}) {
 /** Link do fragmentu lekcji, którego dotyczy zadanie (nowa karta, żeby nie stracić miejsca w ćwiczeniach). */
 function lessonLink(task, lessonBase) {
   if (!task.lesson || !lessonBase) return '';
-  return `<p class="solution__lesson"><a href="${esc(`${lessonBase}/${task.topic}/${task.lesson}`)}" target="_blank" rel="noopener">📖 Powtórz ten fragment lekcji</a></p>`;
+  return `<p class="solution__lesson"><a href="${esc(`${lessonBase}/${task.topic}/${task.lesson}`)}" target="_blank" rel="noopener">${icon('book')} Powtórz ten fragment lekcji</a></p>`;
 }
 
 /** Ramka z informacją zwrotną po sprawdzeniu zadania. */
 /** lessonBase – początek adresu lekcji przedmiotu, np. „#/lekcja/matematyka-podstawowa” (opcjonalnie). */
 export function feedbackHTML(task, result, { lessonBase = '' } = {}) {
   const cls = { correct: 'ok', partial: 'mid', wrong: 'bad', empty: 'bad', unreadable: 'mid' }[result.status];
-  const icon = { ok: '✓', mid: '◐', bad: '✗' }[cls];
+  const mark = { ok: '✓', mid: '≈', bad: '✗' }[cls];
   const extra = result.status === 'unreadable'
     ? '<p>Nie udało się odczytać odpowiedzi. Używaj cyfr i symboli: √ π / ^ ( ) ; – np. <code>2√3</code>, <code>3/4</code>, <code>-2; 5</code>.</p>'
     : '';
   return `<div class="feedback feedback--${cls}" role="status">
-    <p class="feedback__head"><span class="status-icon" aria-hidden="true">${icon}</span>
+    <p class="feedback__head"><span class="status-icon" aria-hidden="true">${mark}</span>
       <b>${STATUS_LABEL[result.status]}</b> · ${result.points}/${result.max} pkt</p>
     ${extra}
     ${task.type !== 'open' && result.status !== 'correct' ? `<p>Poprawna odpowiedź: ${correctAnswerHTML(task)}</p>` : ''}
@@ -317,7 +318,7 @@ export function selfScoreHTML(task, answer) {
   const ticked = answer?.criteria || (proposal?.available ? proposal.met : []);
   return `<div class="selfscore">
     ${analysis ? `<div class="selfscore__own"><b>Twoje rozwiązanie – sprawdzone przez asystenta:</b>${assistHTML(analysis)}</div>` : ''}
-    ${proposal?.available ? `<p class="assist__proposal">🤖 Propozycja asystenta: <b>${proposal.points}/${task.points} pkt</b>.
+    ${proposal?.available ? `<p class="assist__proposal">${icon('assistant')} Propozycja asystenta: <b>${proposal.points}/${task.points} pkt</b>.
       Kryteria, które znalazł w Twoim zapisie, są już zaznaczone. Sprawdź je i popraw, jeśli czegoś nie zrozumiał
       (np. rozumowania opisanego słowami albo rysunku na kartce).</p>` : ''}
     <h3>Rozwiązanie wzorcowe</h3>
@@ -326,7 +327,7 @@ export function selfScoreHTML(task, answer) {
       <legend>Zasady oceniania (0–${task.points} pkt) – zaznacz to, co jest w Twoim rozwiązaniu:</legend>
       ${task.criteria.map((c, i) => `<label class="criterion">
         <input type="checkbox" data-criterion="${i}" ${ticked[i] ? 'checked' : ''}>
-        <span><b>${c.points === 1 ? `${i + 1}. punkt` : pts(c.points)}</b> – ${rich(c.text)}${proposal?.met[i] ? ' <span class="chip chip--auto">🤖 wykrył asystent</span>' : ''}</span>
+        <span><b>${c.points === 1 ? `${i + 1}. punkt` : pts(c.points)}</b> – ${rich(c.text)}${proposal?.met[i] ? ` <span class="chip chip--auto">${icon('assistant')} wykrył asystent</span>` : ''}</span>
       </label>`).join('')}
     </fieldset>
     ${task.noPoints?.length ? `<div class="no-points"><p class="sol-box__title">Za to nie ma punktu:</p>
@@ -347,7 +348,7 @@ export function hintsHTML(task, shown) {
   if (!hints.length) return '';
   return `<div class="hints">
     ${hints.slice(0, shown).map((h, i) => `<p class="hint"><b>Wskazówka ${i + 1}:</b> ${rich(h)}</p>`).join('')}
-    ${shown < hints.length ? `<button type="button" class="btn btn--ghost btn--small" data-action="hint">💡 Pokaż wskazówkę (${shown + 1}/${hints.length})</button>` : ''}
+    ${shown < hints.length ? `<button type="button" class="btn btn--ghost btn--small" data-action="hint">${icon('bulb')} Pokaż wskazówkę (${shown + 1}/${hints.length})</button>` : ''}
   </div>`;
 }
 

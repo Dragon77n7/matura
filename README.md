@@ -22,11 +22,11 @@ Potrzebny jest **Node.js** (masz go już zainstalowanego).
 
 ```
 npm test          # sprawdza dane, rozwiązuje wszystkie zadania drugi raz niezależnie, sprawdza analizę i powtórki
-npm run test:ui   # (ui.mjs, ui-matura.mjs, ui-dzialy.mjs) otwiera ukrytą przeglądarkę Chrome/Edge, przeklikuje całą aplikację, robi zrzuty do tests/zrzuty/
+npm run test:ui   # (ui.mjs, ui-menu.mjs, ui-matura.mjs, ui-dzialy.mjs) otwiera ukrytą przeglądarkę Chrome/Edge, przeklikuje całą aplikację, robi zrzuty do tests/zrzuty/
 ```
 
 Szybciej: uruchom testy przeglądarki równocześnie, każdy w osobnym oknie terminala:
-`node tests/ui.mjs`, `node tests/ui-matura.mjs`, `node tests/ui-dzialy.mjs --czesc=1/2`, `node tests/ui-dzialy.mjs --czesc=2/2`.
+`node tests/ui.mjs`, `node tests/ui-menu.mjs`, `node tests/ui-matura.mjs`, `node tests/ui-dzialy.mjs --czesc=1/2`, `node tests/ui-dzialy.mjs --czesc=2/2`.
 
 **Po każdym dodaniu zadań uruchom `npm test`** – wyłapie literówki w danych (np. zły numer odpowiedzi, brakujący `$`).
 
@@ -41,18 +41,22 @@ publikuj.bat            wysyła zmiany na GitHuba (aktualizuje stronę w interne
 PUBLIKACJA.md           instrukcja publikacji krok po kroku
 css/style.css           wygląd (tryb jasny/ciemny, telefon/komputer)
 js/app.js               start aplikacji, lista ekranów
-js/router.js            przełączanie ekranów (#/adres)
+js/config.js            USTAWIENIA: data matury, grupy działów, kiedy dział jest „opanowany”
+js/router.js            przełączanie ekranów (#/adres), powrót w to samo miejsce po „Wstecz”
 js/core/                logika BEZ wyglądu (łatwa do testowania):
    answer-parser.js       odczyt odpowiedzi typu „2√3”, „3/4”, „12π”
    checker.js             sprawdzanie zadań i punktacja
    analysis.js            analiza wyniku: działy, trudność, zadania zamknięte/otwarte, zalecenia
    plan.js                plan nauki (sekcje lekcji + numery zadań), powtarzające się rodzaje błędów
+   progress.js            postęp w działach, „Twój następny krok”, odliczanie do matury
    review.js              powtórki rozłożone w czasie (1, 3, 7, 14, 30 dni)
    storage.js             zapis w przeglądarce (później: konto w chmurze)
    data.js                wczytywanie plików JSON
 js/ui/                  elementy wyglądu: zadanie, wykresy, pomocnicze funkcje
-js/views/               ekrany: start, przedmiot, test, ćwiczenia, wyniki, CKE, prywatność
-data/subjects.json      lista przedmiotów
+   nav.js                 menu (dół ekranu na telefonie, górny pasek na komputerze), okruszki, tytuły
+   icons.js               jeden zestaw ikon SVG
+js/views/               ekrany: start, nauka (zakładki Działy | Testy | Historia), test, ćwiczenia, wyniki, CKE, prywatność
+data/subjects.json      opis przedmiotu (folder z treścią)
 data/<przedmiot>/       topics.json (działy), tasks.json (zadania), tests.json (testy)
 data/<przedmiot>/zadania/ duże banki zadań – jeden plik na dział (pole tasksFile w topics.json)
 data/<przedmiot>/lekcje/ lekcje powtórkowe – jeden plik na dział (<id działu>.json)
@@ -209,12 +213,18 @@ W polu `body` pusta linia (`\n\n`) zaczyna nowy akapit, wiersz zaczynający się
 Pole `formula` piszesz w LaTeX **bez** znaków dolara; w pozostałych polach wzory są między dwoma znakami dolara, np. `$x^{2}$`.
 Po zmianach uruchom `npm test` – sprawdzi każdy wzór, czy KaTeX potrafi go wyświetlić.
 
-## Jak dodać przedmiot
+## Co roku: nowa data matury
 
-1. W `data/subjects.json` dopisz przedmiot (`"available": true`, `"folder": "data/<id>"`).
-2. Utwórz folder z plikami `topics.json`, `tasks.json`, `tests.json` w tym samym formacie.
-3. Dodaj lekcje w podfolderze `lekcje/`.
-4. Dopisz nowe pliki do listy `PRECACHE` w `sw.js` (działanie offline), zwiększ `VERSION` i uruchom `npm test`.
+Otwórz `js/config.js` i zmień `MATURA_DATE` (i w razie potrzeby `MATURA_TIME`) według harmonogramu z cke.gov.pl. Po dniu matury odliczanie samo znika,
+dopóki nie wpiszesz nowej daty. W tym samym pliku są grupy działów, ich ikony i kolory.
+
+## Jak strona wybiera status i radę
+
+- **Pasek działu** to wynik z ostatnich odpowiedzi, liczony z co najmniej 8 zadań (np. 2 dobre odpowiedzi z testu to 25%, a nie 100%).
+- **Status:** „do powtórki” (czekają zadania z błędem), „opanowane” (od 80%), „w trakcie”, „nowe”.
+- **Twój następny krok:** brak testu → test diagnozujący; zaległe powtórki → powtórki; ostatni test od 80% albo wszystkie działy mocne → próbna matura; w innych przypadkach → najsłabszy dział.
+
+Zasady są w `js/core/progress.js`, a liczby 80% i 8 zadań w `js/config.js`.
 
 ## Publikacja w internecie
 

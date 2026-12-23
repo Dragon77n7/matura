@@ -3,7 +3,7 @@
 // bez internetu używa kopii zapisanej w pamięci podręcznej.
 // Po dodaniu nowych plików dopisz je do PRECACHE i zwiększ VERSION.
 
-const VERSION = 'maturapro-v6';
+const VERSION = 'maturapro-v7';
 const PRECACHE = [
   './',
   'index.html',
@@ -15,6 +15,7 @@ const PRECACHE = [
   'icons/icon-192.png',
   'js/app.js',
   'js/router.js',
+  'js/config.js',
   'js/core/answer-parser.js',
   'js/core/expr.js',
   'js/core/step-check.js',
@@ -22,10 +23,13 @@ const PRECACHE = [
   'js/core/mistakes.js',
   'js/core/analysis.js',
   'js/core/plan.js',
+  'js/core/progress.js',
   'js/core/review.js',
   'js/core/storage.js',
   'js/core/data.js',
   'js/ui/dom.js',
+  'js/ui/icons.js',
+  'js/ui/nav.js',
   'js/ui/task-view.js',
   'js/ui/charts.js',
   'js/ui/graph.js',

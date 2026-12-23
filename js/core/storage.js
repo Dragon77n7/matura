@@ -115,6 +115,23 @@ export function clearDraft(subjectId, testId) {
   storeDrafts(drafts);
 }
 
+/** Wszystkie niedokończone testy przedmiotu: { id testu: szkic }. */
+export function getDrafts(subjectId) {
+  return Object.fromEntries(Object.values(loadDrafts()).filter((d) => d.subjectId === subjectId).map((d) => [d.testId, d]));
+}
+
+// ---------- ostatnio otwarta lekcja, ćwiczenia albo test (karta „Kontynuuj”) ----------
+
+/** Zapisz ostatnie miejsce nauki: { kind: 'lesson' | 'practice' | 'test', path: '#/…', topicId albo testId, task }. */
+export function setLast(last) {
+  const state = load();
+  state.last = { ...last, at: Date.now() };
+  save(state);
+}
+export function getLast() {
+  return load().last || null;
+}
+
 // ---------- ustawienia i seria dni ----------
 
 export function getSettings() {

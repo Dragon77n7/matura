@@ -6,6 +6,8 @@ import { buildPlan, mistakeKinds } from '../core/plan.js';
 import { MISTAKE_ADVICE } from '../core/mistakes.js';
 import { STATUS_LABEL } from '../core/checker.js';
 import { esc, rich, formatDate, plural } from '../ui/dom.js';
+import { icon } from '../ui/icons.js';
+import { crumbs, LINKS } from '../ui/nav.js';
 import { topicBars, progressLine } from '../ui/charts.js';
 import { taskMeta, taskBody, feedbackHTML } from '../ui/task-view.js';
 
@@ -44,8 +46,8 @@ export async function resultsView({ id }, root) {
       <div class="plan__steps">
         <p>Powtórz lekcję${p.sections.length ? `, ${p.sections.length === 1 ? 'sekcja' : 'sekcje'}: ${p.sections.map((x) => `<a href="${lesson}/${esc(x.id)}">${rich(x.title)}</a>`).join(' · ')}` : ''}.</p>
         ${p.tasks.length ? `<p>Potem zrób zadania: <b>${p.tasks.map((t) => t.no).join(', ')}</b>.</p>` : '<p>Wszystkie zadania z tego działu masz już zrobione dobrze – zostały powtórki.</p>'}
-        <a class="btn btn--small" href="${lesson}${p.sections[0] ? `/${esc(p.sections[0].id)}` : ''}">📖 Lekcja</a>
-        <a class="btn btn--ghost btn--small" href="${practice}${p.tasks.length ? `/${p.tasks.map((t) => t.no).join('-')}` : ''}">✏️ Zadania</a>
+        <a class="btn btn--small" href="${lesson}${p.sections[0] ? `/${esc(p.sections[0].id)}` : ''}">${icon('book')} Lekcja</a>
+        <a class="btn btn--ghost btn--small" href="${practice}${p.tasks.length ? `/${p.tasks.map((t) => t.no).join('-')}` : ''}">${icon('pencil')} Zadania</a>
       </div>
     </div>`;
   }).join('');
@@ -64,7 +66,7 @@ export async function resultsView({ id }, root) {
     </li>`).join('');
 
   root.innerHTML = `
-    <nav class="crumbs"><a href="#/">Start</a> › <a href="#/przedmiot/${esc(attempt.subjectId)}">${esc(data.subject.name)}</a> › wynik</nav>
+    ${crumbs(['Testy', LINKS.tests], ['Historia', LINKS.history], ['Wynik'])}
 
     <section class="card result-head">
       <h1>${esc(attempt.testName)}</h1>
@@ -150,6 +152,6 @@ export async function resultsView({ id }, root) {
 
     <div class="row row--center">
       ${isTest && testExists ? `<a class="btn btn--ghost" href="#/test/${esc(attempt.subjectId)}/${esc(attempt.testId)}">Powtórz test</a>` : ''}
-      <a class="btn btn--ghost" href="#/przedmiot/${esc(attempt.subjectId)}">Wróć do przedmiotu</a>
+      <a class="btn btn--ghost" href="${LINKS.tests}">Wróć do testów</a>
     </div>`;
 }
