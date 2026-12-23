@@ -14,6 +14,7 @@ try {
   // ---- próbna matura
   console.log('• Próbna matura');
   await go('#/test/matematyka-podstawowa/matura-1');
+  await waitFor(`!!document.querySelector('.intro')`); // pierwsze wczytanie zadań przez internet trwa dłużej
   ok(await ev(`const t = document.querySelector('.intro').textContent; return t.includes('50 pkt') && t.includes('180 min') && t.includes('21') && t.includes('11')`), 'wstęp: 50 pkt, 180 min, 21 zamkniętych i 11 otwartych');
   await phone(); await shot('34-matura-wstep-telefon');
   await ev(`document.querySelector('[data-action="start"]').click()`); await wait(200);
